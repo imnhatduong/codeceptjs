@@ -18,6 +18,7 @@
     "@dynamic-labs/react-native-extension": "^4.0.0-alpha.48",
     "@dynamic-labs/utils": "^4.0.0-alpha.48",
     "@dynamic-labs/viem-extension": "^4.0.0-alpha.48",
+    "@expo-google-fonts/manrope": "^0.2.3",
     "@expo/vector-icons": "^14.0.2",
     "@react-native-async-storage/async-storage": "1.23.1",
     "@react-native-community/datetimepicker": "8.2.0",
@@ -25,6 +26,7 @@
     "@react-navigation/native": "6.0.2",
     "@react-navigation/native-stack": "6.9.26",
     "@shopify/flash-list": "1.7.1",
+    "@tamagui/config": "^1.120.2",
     "expo": "^52.0.0",
     "expo-constants": "~17.0.3",
     "expo-font": "~13.0.2",
@@ -46,6 +48,7 @@
     "react-native-svg": "15.8.0",
     "react-native-wagmi-charts": "^2.6.0",
     "react-native-webview": "13.12.5",
+    "tamagui": "^1.120.2",
     "viem": "^2.21.55"
   },
   "devDependencies": {

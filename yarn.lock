@@ -1151,6 +1151,18 @@
   dependencies:
     "@types/hammerjs" "^2.0.36"
 
+"@emotion/is-prop-valid@^0.8.2":
+  version "0.8.8"
+  resolved "https://registry.yarnpkg.com/@emotion/is-prop-valid/-/is-prop-valid-0.8.8.tgz#db28b1c4368a259b60a97311d6a952d4fd01ac1a"
+  integrity sha512-u5WtneEAr5IDG2Wv65yhunPSMLIpuKsbuOktRojfrEiEvRyC85LgPMZI63cr7NUqT8ZIGdSVg8ZKGxIug4lXcA==
+  dependencies:
+    "@emotion/memoize" "0.7.4"
+
+"@emotion/memoize@0.7.4":
+  version "0.7.4"
+  resolved "https://registry.yarnpkg.com/@emotion/memoize/-/memoize-0.7.4.tgz#19bf0f5af19149111c40d98bb0cf82119f5d9eeb"
+  integrity sha512-Ja/Vfqe3HpuzRsG1oBtWTHk2PGZ7GR+2Vz5iYGelAw8dx32K0y7PjVuxK6z1nMpZOqAFsRUPCkK1YjJ56qJlgw==
+
 "@emotion/use-insertion-effect-with-fallbacks@^1.0.0":
   version "1.0.1"
   resolved "https://registry.npmjs.org/@emotion/use-insertion-effect-with-fallbacks/-/use-insertion-effect-with-fallbacks-1.0.1.tgz"
@@ -1297,6 +1309,11 @@
   version "8.57.0"
   resolved "https://registry.npmjs.org/@eslint/js/-/js-8.57.0.tgz"
   integrity sha512-Ys+3g2TaW7gADOJzPt83SJtCDhMjndcDMFVQ/Tj9iA1BfJzFKD9mAUXT3OenpuPHbI6P/myECxRJrofUsDx/5g==
+
+"@expo-google-fonts/manrope@^0.2.3":
+  version "0.2.3"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/manrope/-/manrope-0.2.3.tgz#7ae7eec06232a9efdae460ac05b99bac3075e101"
+  integrity sha512-2M9hzi5ku97ZbheGMyzqIdiIEmve0/ihBk9nVWRy2lVIchWqR2k2yIQPS7jKC/Az/e43tW3POLNeU6gQJQL9hw==
 
 "@expo/bunyan@^4.0.0":
   version "4.0.1"
@@ -1651,10 +1668,38 @@
   dependencies:
     "@floating-ui/dom" "^1.0.0"
 
+"@floating-ui/react-dom@^2.1.2":
+  version "2.1.2"
+  resolved "https://registry.yarnpkg.com/@floating-ui/react-dom/-/react-dom-2.1.2.tgz#a1349bbf6a0e5cb5ded55d023766f20a4d439a31"
+  integrity sha512-06okr5cgPzMNBy+Ycse2A6udMi4bqwW/zgBF/rwjcNqWkyr82Mcg8b0vjX8OJpZFy/FKjJmw6wV7t44kK6kW7A==
+  dependencies:
+    "@floating-ui/dom" "^1.0.0"
+
+"@floating-ui/react-native@^0.10.6":
+  version "0.10.7"
+  resolved "https://registry.yarnpkg.com/@floating-ui/react-native/-/react-native-0.10.7.tgz#2735e1f9423e34945e11bf54bc801e4e608beab0"
+  integrity sha512-deSecLPrdfl8RL1yyNJlbgqDDZFPuhBtJhY2aTnOZOoJWaal2vVOad9EBVIa0QV/YordgTyFPgDI8oLfyLZuZA==
+  dependencies:
+    "@floating-ui/core" "^1.0.0"
+
+"@floating-ui/react@^0.26.24":
+  version "0.26.28"
+  resolved "https://registry.yarnpkg.com/@floating-ui/react/-/react-0.26.28.tgz#93f44ebaeb02409312e9df9507e83aab4a8c0dc7"
+  integrity sha512-yORQuuAtVpiRjpMhdc0wJj06b9JFjrYF4qp96j++v2NBpbi6SEGF7donUJ3TMieerQ6qVkAv1tgr7L4r5roTqw==
+  dependencies:
+    "@floating-ui/react-dom" "^2.1.2"
+    "@floating-ui/utils" "^0.2.8"
+    tabbable "^6.0.0"
+
 "@floating-ui/utils@^0.2.0":
   version "0.2.2"
   resolved "https://registry.npmjs.org/@floating-ui/utils/-/utils-0.2.2.tgz"
   integrity sha512-J4yDIIthosAsRZ5CPYP/jQvUAQtlZTTD/4suA08/FEnlxqW3sKS9iAhgsa9VYLZ6vDHn/ixJgIqRQPotoBjxIw==
+
+"@floating-ui/utils@^0.2.8":
+  version "0.2.8"
+  resolved "https://registry.yarnpkg.com/@floating-ui/utils/-/utils-0.2.8.tgz#21a907684723bbbaa5f0974cf7730bd797eb8e62"
+  integrity sha512-kym7SodPp8/wloecOpcmSnWJsK7M0E5Wg8UcFA+uO4B9s5d0ywXOEro/8HM9x0rW+TljRzul/14UYz3TleT3ig==
 
 "@humanwhocodes/config-array@^0.11.14":
   version "0.11.14"
@@ -1951,6 +1996,59 @@
   version "3.4.0"
   resolved "https://registry.npmjs.org/@juggle/resize-observer/-/resize-observer-3.4.0.tgz"
   integrity sha512-dfLbk+PwWvFzSxwk3n5ySL0hfBog779o8h68wK/7/APo/7cgyWp5jcXockbxdk5kFRkbeXWm4Fbi9FrdN381sA==
+
+"@motionone/animation@^10.12.0":
+  version "10.18.0"
+  resolved "https://registry.yarnpkg.com/@motionone/animation/-/animation-10.18.0.tgz#868d00b447191816d5d5cf24b1cafa144017922b"
+  integrity sha512-9z2p5GFGCm0gBsZbi8rVMOAJCtw1WqBTIPw3ozk06gDvZInBPIsQcHgYogEJ4yuHJ+akuW8g1SEIOpTOvYs8hw==
+  dependencies:
+    "@motionone/easing" "^10.18.0"
+    "@motionone/types" "^10.17.1"
+    "@motionone/utils" "^10.18.0"
+    tslib "^2.3.1"
+
+"@motionone/dom@10.12.0":
+  version "10.12.0"
+  resolved "https://registry.yarnpkg.com/@motionone/dom/-/dom-10.12.0.tgz#ae30827fd53219efca4e1150a5ff2165c28351ed"
+  integrity sha512-UdPTtLMAktHiqV0atOczNYyDd/d8Cf5fFsd1tua03PqTwwCe/6lwhLSQ8a7TbnQ5SN0gm44N1slBfj+ORIhrqw==
+  dependencies:
+    "@motionone/animation" "^10.12.0"
+    "@motionone/generators" "^10.12.0"
+    "@motionone/types" "^10.12.0"
+    "@motionone/utils" "^10.12.0"
+    hey-listen "^1.0.8"
+    tslib "^2.3.1"
+
+"@motionone/easing@^10.18.0":
+  version "10.18.0"
+  resolved "https://registry.yarnpkg.com/@motionone/easing/-/easing-10.18.0.tgz#7b82f6010dfee3a1bb0ee83abfbaff6edae0c708"
+  integrity sha512-VcjByo7XpdLS4o9T8t99JtgxkdMcNWD3yHU/n6CLEz3bkmKDRZyYQ/wmSf6daum8ZXqfUAgFeCZSpJZIMxaCzg==
+  dependencies:
+    "@motionone/utils" "^10.18.0"
+    tslib "^2.3.1"
+
+"@motionone/generators@^10.12.0":
+  version "10.18.0"
+  resolved "https://registry.yarnpkg.com/@motionone/generators/-/generators-10.18.0.tgz#fe09ab5cfa0fb9a8884097feb7eb60abeb600762"
+  integrity sha512-+qfkC2DtkDj4tHPu+AFKVfR/C30O1vYdvsGYaR13W/1cczPrrcjdvYCj0VLFuRMN+lP1xvpNZHCRNM4fBzn1jg==
+  dependencies:
+    "@motionone/types" "^10.17.1"
+    "@motionone/utils" "^10.18.0"
+    tslib "^2.3.1"
+
+"@motionone/types@^10.12.0", "@motionone/types@^10.17.1":
+  version "10.17.1"
+  resolved "https://registry.yarnpkg.com/@motionone/types/-/types-10.17.1.tgz#cf487badbbdc9da0c2cb86ffc1e5d11147c6e6fb"
+  integrity sha512-KaC4kgiODDz8hswCrS0btrVrzyU2CSQKO7Ps90ibBVSQmjkrt2teqta6/sOG59v7+dPnKMAg13jyqtMKV2yJ7A==
+
+"@motionone/utils@^10.12.0", "@motionone/utils@^10.18.0":
+  version "10.18.0"
+  resolved "https://registry.yarnpkg.com/@motionone/utils/-/utils-10.18.0.tgz#a59ff8932ed9009624bca07c56b28ef2bb2f885e"
+  integrity sha512-3XVF7sgyTSI2KWvTf6uLlBJ5iAgRgmvp3bpuOiQJvInd4nZ19ET8lX5unn30SlmRH7hXbBbH+Gxd0m0klJ3Xtw==
+  dependencies:
+    "@motionone/types" "^10.17.1"
+    hey-listen "^1.0.8"
+    tslib "^2.3.1"
 
 "@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1":
   version "5.1.1-v1"
@@ -2483,6 +2581,11 @@
     hermes-parser "0.23.1"
     nullthrows "^1.1.1"
 
+"@react-native/normalize-color@^2.1.0":
+  version "2.1.0"
+  resolved "https://registry.yarnpkg.com/@react-native/normalize-color/-/normalize-color-2.1.0.tgz#939b87a9849e81687d3640c5efa2a486ac266f91"
+  integrity sha512-Z1jQI2NpdFJCVgpY+8Dq/Bt3d+YUi1928Q+/CZm/oh66fzM0RUl54vvuXlPJKybH4pdCZey1eDTPaLHkMPNgWA==
+
 "@react-native/normalize-colors@0.76.5":
   version "0.76.5"
   resolved "https://registry.yarnpkg.com/@react-native/normalize-colors/-/normalize-colors-0.76.5.tgz#a33560736311aefcf1d3cb594597befe81a9a53c"
@@ -3006,6 +3109,949 @@
     "@types/babel__core" "^7.0.0"
     "@types/express" "^4.7.0"
     file-system-cache "2.3.0"
+
+"@tamagui/accordion@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/accordion/-/accordion-1.120.2.tgz#b2df713d4635a3042c7d6cb0dee8f36d805d8237"
+  integrity sha512-FLTA4VoLeh9sA9b1FRK0PbxKqt5vsI+wcGd/xBWxOtELFA9PVxSi4HKBhkwDj37nAH6dmkBrMczszqOxGL7nRA==
+  dependencies:
+    "@tamagui/collapsible" "1.120.2"
+    "@tamagui/collection" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/adapt@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/adapt/-/adapt-1.120.2.tgz#06dd7f8186fd5fa36343ef114e109e65a42f771b"
+  integrity sha512-KmuGVH1P6IDCXpyFSd4ykDL5T0HHeZ/MMRFiayBw71tfUIKiwRAWsVMHS4RydR3bxY1E46za0x1prhsBVWCZPA==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+
+"@tamagui/alert-dialog@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/alert-dialog/-/alert-dialog-1.120.2.tgz#dff5cf1b3014d9ebc81a7280d85d00f1c1861efd"
+  integrity sha512-3/S06GXPVC0RmSBK24OypPhGBHJHgrK5MKHmkDEiXtleHacxtHNqOcT5PZI3phDH4EK43A8+gPVhm77nIjtQgg==
+  dependencies:
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/aria-hidden" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/dialog" "1.120.2"
+    "@tamagui/dismissable" "1.120.2"
+    "@tamagui/focus-scope" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/popper" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/remove-scroll" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/animate-presence@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/animate-presence/-/animate-presence-1.120.2.tgz#f0dbb7508711732c11b54b3c1f3881ccbd650617"
+  integrity sha512-pELiN9IiMPmUgkXYTkQRxxJ0cLoIO69oVRbYCTKGdiFNDLTzDHNSg6JPYGiuDNpbF6Rh6n+G0Ya7PykUXD7hJg==
+  dependencies:
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/use-constant" "1.120.2"
+    "@tamagui/use-force-update" "1.120.2"
+    "@tamagui/use-presence" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/animate@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/animate/-/animate-1.120.2.tgz#2ac7ed4813bf9bc6a8d8ec27767c40f097a5591b"
+  integrity sha512-1+cOx41y3L3+3df1uRVrxChU2JzDGZwVvwOkj0FgK3JxJVc082Dn/EZtk+cHC1t/jyGUNEFNdSSmWTXEgYWOag==
+  dependencies:
+    "@tamagui/animate-presence" "1.120.2"
+
+"@tamagui/animations-css@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/animations-css/-/animations-css-1.120.2.tgz#ef6bc0c28c33c29fdfca243a86defdebdc291491"
+  integrity sha512-usSH8pw5DDMwKboqGRJxxaXJsHMFzgbUFGEX+DQebLWKfBnD45Xw/v7w/iIAQhCJmWQ8T07QoYTgV2qNC73nsA==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/cubic-bezier-animator" "1.120.2"
+    "@tamagui/use-presence" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/animations-moti@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/animations-moti/-/animations-moti-1.120.2.tgz#920f64cc6dc3f61b5c0d9247f51c41baef113aec"
+  integrity sha512-yu5mW1DUN31L3M+1s6NC3mn6pVH2CYGOqEhbiDvs6xo/iBbZyJRv88fmSWkg58PNrgGeaXlWOFG62UItZpxByQ==
+  dependencies:
+    "@tamagui/use-presence" "1.120.2"
+    "@tamagui/web" "1.120.2"
+    moti "^0.29.0"
+
+"@tamagui/animations-react-native@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/animations-react-native/-/animations-react-native-1.120.2.tgz#e66791546748bdedd0cb72dc457db1ff63ac33f4"
+  integrity sha512-bIpaFIqJQUNJJS9xT1FOfsrpIfxBJQxgsh1n0cnj7HhZ6e0UIDO+eKQ1xlxNhxXcid5VWrmCV4avM3fnwTAxjA==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/use-presence" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/aria-hidden@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/aria-hidden/-/aria-hidden-1.120.2.tgz#db28a62e2ba2ec17e6d4a7d3288aff95502d0ddc"
+  integrity sha512-6/w54MEMak8vLAHzMLz8eCHU325gO0pVhMtfDiEa3KszFbUy9wkXCrxSoEtivGiYYuPW6IBT6+HcxQ2fFqxnBQ==
+  dependencies:
+    aria-hidden "^1.1.3"
+
+"@tamagui/avatar@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/avatar/-/avatar-1.120.2.tgz#91480ba44543b840b030b9986b7da6fe1318c4d6"
+  integrity sha512-RDA3OnYtPuMWw93eRZGuzmhvPQtnEW1ETo/1jHccGoKiQA3G4A4oFGQ9p+ViJ+OnjzRN6fT0+YGYggBbS6MAXQ==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/image" "1.120.2"
+    "@tamagui/shapes" "1.120.2"
+    "@tamagui/text" "1.120.2"
+
+"@tamagui/button@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/button/-/button-1.120.2.tgz#16bce8f9323c23674a159e2a28361e02b1fafcab"
+  integrity sha512-NuLSkajFrmG0CnNFR0JCePO3aXbBJaGGcd3Otd/NEhy06jdmspmmSSIiZKTwVtYSuaGNlRnHv1BB0G9TSmfK0A==
+  dependencies:
+    "@tamagui/font-size" "1.120.2"
+    "@tamagui/get-button-sized" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/card@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/card/-/card-1.120.2.tgz#c6e18cf2b69aa7431676dee92a8386406ccac561"
+  integrity sha512-/rL2HEfDbnLB3f4KjzdsPHDlwSS2u4slSdn2FkkhhFG5QUJutnunt2p9bhNAg3Pdylm2b6QYbqfi74MMboNKiw==
+  dependencies:
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/checkbox-headless@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/checkbox-headless/-/checkbox-headless-1.120.2.tgz#049c679961c12a2a5193663adc9e725572dea9ac"
+  integrity sha512-qTA7YlTKjbvHA/ea4sbyZTVnUsRkNIDKKRBC0HooKDEu/6ij8Il10ArhvWAqTcNyBFdpLbVs50VJGTYfAx9oew==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/checkbox@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/checkbox/-/checkbox-1.120.2.tgz#0fdbbfd0d2b9dd80cc4e373952e2dc7887241737"
+  integrity sha512-ORhu7f0Um0+aERpynmQAF81fguqZ4SegBW6Ieh/o9qaS0HBnb/7pbk5bw+pWq+wC2TKz3wvc2hlHa+bQV5w+3g==
+  dependencies:
+    "@tamagui/checkbox-headless" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/font-size" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/collapsible@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/collapsible/-/collapsible-1.120.2.tgz#917ec58c8396d033899b36dbec8da8edbf3ec67c"
+  integrity sha512-EigsqqqPTumnUn9h4U6JfMjrUsJQUbxvj4qFBJU8LZ516sOgd7GQdIxTPTWvUUrBzXcIFJZX39udgK615ycbqw==
+  dependencies:
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/collection@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/collection/-/collection-1.120.2.tgz#f89d937fc24ab2230c76c94688c65338acaaff58"
+  integrity sha512-QYWzUWsWpcYyAY/wB5pGFc6c8jd6Yse2si9LkCW5BaHdfss11nxDUaQ/bP5Y4IlrAJjsJci//DhvkAZPLPCCig==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/colors@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/colors/-/colors-1.120.2.tgz#85c655f2f2a3bb21cb464b3821afc410a64db0d3"
+  integrity sha512-YgbVcWJccEq3As3h11iQaLeUg34L/TW/DvYZtC2R0JfqG/IzdsptkNKukCM6lHsXrLm3SXXcGKzhDIeFjY1DCA==
+
+"@tamagui/compose-refs@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/compose-refs/-/compose-refs-1.120.2.tgz#3863753dd99c008f8d0629b94ddcebf5c4165a27"
+  integrity sha512-E7JGQR5YdKsySI36h7WOMIGpDxKlz73z5xgUNFj/kEe2Pml/ONrrq3nl5g8ofxlB+ZpGmZ0q0MqzGrWF5Whd4Q==
+
+"@tamagui/config@^1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/config/-/config-1.120.2.tgz#75202982c50b0250f7d97e28380d113eb9b5e86a"
+  integrity sha512-ZY9gHdAENSHZxl0dRxdNoIFRUCVvJ/l1bydi2hWDUzWYVZaxXm7sJJN0nrgJswReX0iq0m2yCi3OJkiIuN7HDQ==
+  dependencies:
+    "@tamagui/animations-css" "1.120.2"
+    "@tamagui/animations-moti" "1.120.2"
+    "@tamagui/animations-react-native" "1.120.2"
+    "@tamagui/colors" "1.120.2"
+    "@tamagui/font-inter" "1.120.2"
+    "@tamagui/font-silkscreen" "1.120.2"
+    "@tamagui/react-native-media-driver" "1.120.2"
+    "@tamagui/shorthands" "1.120.2"
+    "@tamagui/themes" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/constants@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/constants/-/constants-1.120.2.tgz#0eb34a160084043282cf6a0a39aed179c4a2cc93"
+  integrity sha512-UzRhQh2AST+oSWNc45BH6gdWB3Ewev7L0J2LglpKSw+eibBBtz3XvsRdZIOjw3jzDxkV7xfJWvZtyLMzQdGpMw==
+
+"@tamagui/core@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/core/-/core-1.120.2.tgz#135fd57fbcaeb0c7d5ec146cbdbfb41e719dcff7"
+  integrity sha512-7nsBJSM9/JMU4y+bcCGP257F+xGjODvJ0z3216t5KCmM+rUe847jiD23pd4Oj5mYE1wu7eyecodxwEwO3wihuA==
+  dependencies:
+    "@tamagui/react-native-use-pressable" "1.120.2"
+    "@tamagui/react-native-use-responder-events" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/create-context@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/create-context/-/create-context-1.120.2.tgz#478854d63708e52bff911c6ba908aa5047d1a7c0"
+  integrity sha512-7h6ImASNU48+MYiKiTWF/GS1EHr272utzjlCTxbwSHYena90oOKo0PGCjLpX/3q7rBMM29efYKSRG/39D8I1lg==
+
+"@tamagui/create-theme@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/create-theme/-/create-theme-1.120.2.tgz#727377c7e6fb4883a0fea5fffad44536a50a52ad"
+  integrity sha512-EMse4e4X+nnmLvh1Ar1R1ipIkiXReI9GM5O2iERDYmNeRIzqM7Hnitrq5kzqLXzL61roMKYPVzC6Why+dt8/sw==
+  dependencies:
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/cubic-bezier-animator@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/cubic-bezier-animator/-/cubic-bezier-animator-1.120.2.tgz#5f6ffd5532eb7d7e748b7f56c21d565a616b0152"
+  integrity sha512-3EKGjHMAuodgpyIDj7XVB4QEiIXEY6Fjv9IQEjX9o277Rg1Dd8xIFPvmwLyOhJ3kzLHpWDF/yzBfT8INwh7x5A==
+
+"@tamagui/dialog@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/dialog/-/dialog-1.120.2.tgz#ccc441b73bf8c5e61116a7e8b2ec98605795934e"
+  integrity sha512-97pMzYBJHkXhwTVw+GMBbXC4HKYCOFj29WGRWtj1+rWZh4vtEnOIHVBpTaujBtmayfqtZhKuluuxV2fO3GSrCA==
+  dependencies:
+    "@tamagui/adapt" "1.120.2"
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/aria-hidden" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/dismissable" "1.120.2"
+    "@tamagui/focus-scope" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/popper" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/remove-scroll" "1.120.2"
+    "@tamagui/sheet" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/dismissable@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/dismissable/-/dismissable-1.120.2.tgz#04ebcbb2573b4d630250171bc717b26e48d17e52"
+  integrity sha512-Y4vqnDiahtTA7syxsv5d2uDl25UkVMDZcSLYhLA8OUiQaJ9Wi7stCfGA6NjGd9BvUhkmj5CC9V7HACLAAcrkhg==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/use-escape-keydown" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+
+"@tamagui/elements@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/elements/-/elements-1.120.2.tgz#0d7cb021542f6cf2a235c0f6f57b9ca09c504798"
+  integrity sha512-is9X8zLm0JLg5EwWzTqzUyD1D61GytCxP5bYY9XBZfDenv8seY22LgSG2L0mj7KNEGJksRLkuN2KkjwRFjDQow==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/fake-react-native@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/fake-react-native/-/fake-react-native-1.120.2.tgz#0f94a68a914d0f71667909a77f6c480e2be57c40"
+  integrity sha512-V4IShxhwgzWulcVMKxenRXbmC6QMvTAP80vJEgCXbsLCUcMkjoxJ4mLBt3liJ6CKV051kButNkX3bIVg6NcDrg==
+
+"@tamagui/floating@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/floating/-/floating-1.120.2.tgz#f75b06cdcc406f67c63d45d0289fb01d32093f34"
+  integrity sha512-gZ7IZ/IJyF1BbKy4cIYVgwAv8qAHZZRgBHUrOWJr+fnZCnFLUeYi/8EBakFXozasv0KwelwH6eDXG2Eb8HuLug==
+  dependencies:
+    "@floating-ui/react-dom" "^2.1.2"
+    "@floating-ui/react-native" "^0.10.6"
+
+"@tamagui/focus-scope@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/focus-scope/-/focus-scope-1.120.2.tgz#6bda87b8092c3ad6ef0a3a5020c931cb411a7d59"
+  integrity sha512-gK899TC3aFiRiQNM0726gBNIEyPsliGlqgIS0PnuqvGBrtHgDUaCma5Z4Trdf8LuT2kGZBvWp1oggiLyz3u9KQ==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/start-transition" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+
+"@tamagui/focusable@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/focusable/-/focusable-1.120.2.tgz#71965e5c07f55770bb652e19b6d1a580eb0204fb"
+  integrity sha512-Bazo/NJUQd3r5hXfUG+tW1J1FqBgXtopzHrZerUcCKXjuIJ31ppKzgmj8/PR0v5K4gS/ZykaVzSYvbfqbueDUw==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/font-inter@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/font-inter/-/font-inter-1.120.2.tgz#391c90b65aeabf0e00838b8de7795921ddfb3af2"
+  integrity sha512-TBpgyXJ0lT/zOoafQfvWu6sgNSVQiibShtXRBp3WEGOsuGM/+q5gI4eTGKWMcj7OVLxzrOlISOfFaLC8lgt35w==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/font-silkscreen@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/font-silkscreen/-/font-silkscreen-1.120.2.tgz#4bf132830abdefbf5e18e02d6edd75e9e7acf0e2"
+  integrity sha512-qHP6YZIEo6vJ310LS9+CBqpvcaUQRHdgK8h8ATv1c4s3o4C19RozfpHoArTHcl3DYvdPnK0+cx1JklxTumgf+A==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/font-size@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/font-size/-/font-size-1.120.2.tgz#4b0f66b8165ea6347ac8e32e909170e239dbf7b5"
+  integrity sha512-k5EeGccP+vZ7e1LD0Q547naHv+h3liPPnnFgLaH9EOOh2yuBzquVNmToAiGGujCW7Qw0l/P4E8WhJATvNTJ4uA==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/form@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/form/-/form-1.120.2.tgz#9bba7341ba6553c496aec8b23f7279f657cdde7e"
+  integrity sha512-UK/F/W5QBMhznJsdVsKtvTg1lhhCx4igE8LVQMJJZkrtvFGPmgE0hIAWSyFP69Au7MUcMT+aHm7neUzEm5C7Xw==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/get-button-sized" "1.120.2"
+    "@tamagui/get-font-sized" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/text" "1.120.2"
+
+"@tamagui/get-button-sized@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/get-button-sized/-/get-button-sized-1.120.2.tgz#cb584757cffe29252c599ce85719bd21de1a4b51"
+  integrity sha512-QA8ODHGu7iJV9Rl2wE0rsJn4Z9qv0y4gml1DWW58T3yf4zvs0F5yPGvLHkRfc8jzoC0u4VtqVa3LuYwvWTAA2A==
+  dependencies:
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/get-font-sized@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/get-font-sized/-/get-font-sized-1.120.2.tgz#d3b1d0226b00d0d14aaeffb377ddf628b4c2f817"
+  integrity sha512-is4F/V/Pw4C8SoGyxbXVfWGX7DsqLHRKZl2ze6uvwYTsmp8kuIh9YyLw8bCO+S6FWqgJW9HeGikTY1zD7HB3bw==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/get-token@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/get-token/-/get-token-1.120.2.tgz#40fe71a91aed288a75468d3b73ea16c8e495ef51"
+  integrity sha512-DX19TZpJLa+j9M16XRQ2sQD0WDrD4viDZufYTLkb/hcA/6xqnLODUngHBx0stB3YRZYd+OvjeK1bz/dqoVYlDw==
+  dependencies:
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/group@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/group/-/group-1.120.2.tgz#67e10071f2b88abd362696c4dc0a05003801283e"
+  integrity sha512-NKZoPerVDCZcs1MzBJMj8zNKU6lM5F/RrIZyYtCO9Z/3vRqTil76D4b4H605+h3q7V7AqA42263AYBYH7UEqLw==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/helpers-tamagui@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/helpers-tamagui/-/helpers-tamagui-1.120.2.tgz#fd1b273f2a901dffa20b43b4b905280f41881f71"
+  integrity sha512-Ot11vSBZbQejAXN3TOCTWh7HHNNoI4hZaYaCnXSzGZ9lTBeVDxc2i/R46AK0zfw6BPGMZpSM3rZhO+E6kYKZCQ==
+  dependencies:
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/helpers@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/helpers/-/helpers-1.120.2.tgz#cd25c1ce78a35e36d6f0e3c9c52227169975b29c"
+  integrity sha512-Q5OEWNmZ+GW/6ZUiKddFL+9sAWbyXnyd5DOp7gwewfWG73I41i3MYMUufrB3tAlhJAVboIWlw7aWXwfd5r+oHw==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/simple-hash" "1.120.2"
+
+"@tamagui/image@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/image/-/image-1.120.2.tgz#c71804039ccd39c9031666e810e3b913bf0c5cf2"
+  integrity sha512-3b/IYmmda7IT3/HPqX7naHPDik/fQkNOhYpX0qPX72lzWyNWkm5eH7kF6CSIaUR7BDN5hl1qeEWwbm4yjIQsZQ==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/label@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/label/-/label-1.120.2.tgz#457624bc8982b4db86a48161bc334696a0d7bf8a"
+  integrity sha512-JpU45XsY/fwH4/RCcZG6/Fw0iRCN286dnfS1jBQ6vyrmlFZF6u7Jcmev2lbWLkM2aSm3NYH56K7Pn11dtgiSXw==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/get-button-sized" "1.120.2"
+    "@tamagui/get-font-sized" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/linear-gradient@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/linear-gradient/-/linear-gradient-1.120.2.tgz#431711dae09c602600ce483bd6a266a09764f90c"
+  integrity sha512-ha+PauhI1tPWzqZstzoIwXlePlCKDaADO/oX7Ja2Dvj1SldMKOXCCrYz86HC12I9CV54a9EK2BeCNMWFdYJwfg==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+
+"@tamagui/list-item@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/list-item/-/list-item-1.120.2.tgz#19f130e9e2115263c8ecb87f6de4207460cbaec3"
+  integrity sha512-i2POFcI1uWBNyVbGfvz/rDBiadEU/S2a0zcHa+FnwWyXMDYImJRJssFezrhEp+cq0pBh79NCerQcxlPYCSKPpw==
+  dependencies:
+    "@tamagui/font-size" "1.120.2"
+    "@tamagui/get-font-sized" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/normalize-css-color@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/normalize-css-color/-/normalize-css-color-1.120.2.tgz#120083c28ad3339089a790fa7ca3d981a89de455"
+  integrity sha512-LGZoeB864ZeqPiwV+um9h3B7IZbai1o1gcOb+qvki4OqXrdkHzb5LDhi7sjZVaJRc09YsoCgEyw5xGn5IaXX+Q==
+  dependencies:
+    "@react-native/normalize-color" "^2.1.0"
+
+"@tamagui/polyfill-dev@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/polyfill-dev/-/polyfill-dev-1.120.2.tgz#89dbd2b0d76fb56febc618e0a229df53817e102f"
+  integrity sha512-5a/4cfyCFVJxrQ5tlL1CgD/oeDeV6o11cQyXGICzYOm4+AQc2RLpsJh1Zngm7REi04UGsdWr7KhHx0/1k8XztA==
+
+"@tamagui/popover@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/popover/-/popover-1.120.2.tgz#3532c73139c4420dfb0a2ab06db834ac0f4d305b"
+  integrity sha512-24SGZnZYLPMI++1cZIR1R51dKqrakhhktuXiS7eIrFkqY946r6sjdFg4LKarSJ3iZQNez791BlwoJTmaWahu0w==
+  dependencies:
+    "@floating-ui/react" "^0.26.24"
+    "@tamagui/adapt" "1.120.2"
+    "@tamagui/animate" "1.120.2"
+    "@tamagui/aria-hidden" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/dismissable" "1.120.2"
+    "@tamagui/floating" "1.120.2"
+    "@tamagui/focus-scope" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/popper" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/remove-scroll" "1.120.2"
+    "@tamagui/scroll-view" "1.120.2"
+    "@tamagui/sheet" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    react-freeze "^1.0.3"
+
+"@tamagui/popper@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/popper/-/popper-1.120.2.tgz#05eac7c6e3dd055297de18bded6dfce82615cc14"
+  integrity sha512-4EpoYQar6vvyk2lQJDW8Ogoj5fN1zvRzgw9q0P+IRv6FHxR7Z9uyfQvNU+hnLdTgtwSzEqZ0au4BzBU9Xkgs0g==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/floating" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/start-transition" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/portal@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/portal/-/portal-1.120.2.tgz#f2722dc71bfed981a96de7a1eb9a8b926e7fa708"
+  integrity sha512-btcvYJt2s5gmlHa/B0orPrBuSh9rbLqHkMLOlIgKtKUNckKxL7OhFbM6YLUuFqJmvCc4f4lE/yGUQ/MHAkZnmg==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/start-transition" "1.120.2"
+    "@tamagui/use-did-finish-ssr" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+
+"@tamagui/progress@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/progress/-/progress-1.120.2.tgz#e95d663b52ebcb0ed3c3c6783e5a4bed0879b325"
+  integrity sha512-wA309e+QIC66S/w8IJb8MZ0rMod0oAxuhreZj1bZyOXZX2vK591wFE/TCSt/qsbzhC6kmoxlS2mDcbmOSfqk4A==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+
+"@tamagui/radio-group@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/radio-group/-/radio-group-1.120.2.tgz#c6a6ffa4e48c8cad0c0ae7996ed0e65746644e74"
+  integrity sha512-7/ICi/S8+BilKVynOE/388yddFuQQop8f+jfJi/WXPxiTZAbOUooVMYowIbCmI1Gs9gxWbRm9/oTT2b/SizfRg==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/radio-headless" "1.120.2"
+    "@tamagui/roving-focus" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/radio-headless@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/radio-headless/-/radio-headless-1.120.2.tgz#0b3278d7eb4f521e15a18b1f506cda63e9f39ae7"
+  integrity sha512-LDnMHflVIaonoU9FE9YRiKKuo5NkuI/7AI4SeLyOU8jiOAQ0pmUEPf0n2cq557J34MtVLYnJpqwL7Mrzey8Gfw==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/react-native-media-driver@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/react-native-media-driver/-/react-native-media-driver-1.120.2.tgz#4e0e54d3f9acc550f06dd027daf1b2b112794f7f"
+  integrity sha512-aRLgZEw3DO4CaBGGRjc2RyNZc1EOuYFYsT6Mp8HsMkCavARIRreMHyG63Eu/8WlPy9wohw2uFrBB4Jhkb7X97Q==
+  dependencies:
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/react-native-use-pressable@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/react-native-use-pressable/-/react-native-use-pressable-1.120.2.tgz#ec8f8e0be3a101a1d7634c9818a22c5c132625b0"
+  integrity sha512-9R7EsNt8LAQm7cGcIrMiVUQ1gR4voDGiGvtz3wL4AtjSNWvWqn/zEBRIm5QnRHOpq/yDgPlwUaTMXoWeyPEvwQ==
+
+"@tamagui/react-native-use-responder-events@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/react-native-use-responder-events/-/react-native-use-responder-events-1.120.2.tgz#f7c6fb4e3d74656c0e0702259569ac12876be696"
+  integrity sha512-h6AjMH93P++mebAf0ONm0S9CTCqBP3OQN6+x6e2+0Cgr07jqNhyyle/wzNSS8ux/AKaW9sqzQgZwX8AO2/moHg==
+
+"@tamagui/remove-scroll@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/remove-scroll/-/remove-scroll-1.120.2.tgz#10170c7effac906bd8305c69c5c65f0df594432b"
+  integrity sha512-GRnd/ddFW8+iQl63mtYQ72MEfAc2ycB3TdzASuPvTQ5zAMOSeszc/iMyGUm27Ilg49T68doH4k6svtiCewqxhw==
+  dependencies:
+    react-remove-scroll "^2.6.0"
+
+"@tamagui/roving-focus@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/roving-focus/-/roving-focus-1.120.2.tgz#cc02f0bccb8fe0d4e5de658cd042e51511298882"
+  integrity sha512-gO5D+4T8fuE9zhk6/aYPmsJVq6kCewtqSqCTDCd2qy0ZpGUK20AysZVsh2BmWieMWH6obgWatWPTbmu1Hhq1XA==
+  dependencies:
+    "@tamagui/collection" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-direction" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+
+"@tamagui/scroll-view@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/scroll-view/-/scroll-view-1.120.2.tgz#46cfe99c6b962e8e510d0c612a29c90eb619b826"
+  integrity sha512-ldOL5efblDWV2DL3gZvrIe56qmplWKb6jeJYSllExIkVVtb7nTXL6/SHRlx15mq2WmJKBXIuKwxli6Fw6KOCdg==
+  dependencies:
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/select@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/select/-/select-1.120.2.tgz#bb3c9cf7f5cd1c47d094a424c587fdf789844c6f"
+  integrity sha512-DzToZp8rMwsnm/OsKcQfF4Pqqp0twnQTBbsozvfmAfp4Wl7pjFE4Qrf1ZQe5Dh3ztop3J1QnoLFam5p8CAptAw==
+  dependencies:
+    "@floating-ui/react" "^0.26.24"
+    "@floating-ui/react-dom" "^2.1.2"
+    "@floating-ui/react-native" "^0.10.6"
+    "@tamagui/adapt" "1.120.2"
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/dismissable" "1.120.2"
+    "@tamagui/focus-scope" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/list-item" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/remove-scroll" "1.120.2"
+    "@tamagui/separator" "1.120.2"
+    "@tamagui/sheet" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-debounce" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/separator@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/separator/-/separator-1.120.2.tgz#3e1c11fa10b2e8ade47b1103096a1aaccabfbdb5"
+  integrity sha512-aiX9yjIeqs1RQeyvHtckEnl2eTk8XGpT4uqyVlGxUPKa43Nk9ayfUHNqyMqlTN15eyNFYEU3khh/8rq66WrazQ==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/shapes@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/shapes/-/shapes-1.120.2.tgz#8224372e7c89814ddb8d89ee02acb5c2f1503cb6"
+  integrity sha512-2mVEBI/WiWIMi9raEp49T7133n71veGbgNAR78I/J5cpCF0Ijob4BqjWj+wmI52M1V6aP8+d2Mh/LeRQ9kuXeg==
+  dependencies:
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/sheet@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/sheet/-/sheet-1.120.2.tgz#a7f7be3166f7737533b3749f8ad26eec74fd6ad3"
+  integrity sha512-ABvBXLEWhKMZSfatHjR83Os9q0duiIDO4w56fh/KdzNBhwB2Jiy9sHD6mf4v7vi/pDs94BztIsvgHtRvRvGECA==
+  dependencies:
+    "@tamagui/adapt" "1.120.2"
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/animations-react-native" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/remove-scroll" "1.120.2"
+    "@tamagui/scroll-view" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-constant" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-did-finish-ssr" "1.120.2"
+    "@tamagui/use-keyboard-visible" "1.120.2"
+
+"@tamagui/shorthands@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/shorthands/-/shorthands-1.120.2.tgz#3cbf2dc4ff29ce882388d083966895a720890fcc"
+  integrity sha512-Po4CgZ+Iphq6NXKDMoXlVId/9/tdkYGGR3p+Omc1LXHjBSKsKqZ72HhF1/jXfQrFBviS3QgntWi9H5/eNfwdqA==
+
+"@tamagui/simple-hash@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/simple-hash/-/simple-hash-1.120.2.tgz#b92c7fb1c80688f4c260c0d0f87f2f2fb20d036c"
+  integrity sha512-FVY2pbvxrKLu+YYZTyjSPph2Trnxfc/SuEon3ymI+O62ePJQYKdWtVX7qrLxCdVId4LcFdGzZ924oLRrfa7xQw==
+
+"@tamagui/slider@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/slider/-/slider-1.120.2.tgz#2528129c1ec4d0ac4ab0023b6a553067e4653f6c"
+  integrity sha512-/pOT05l516AqFdMBjj8dslaDmOojO0gUt0S2x0qzVsN9t4aaINVq3/e+behYRiLd4LDvVSl9QGrX8a8KygPZjg==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-debounce" "1.120.2"
+    "@tamagui/use-direction" "1.120.2"
+
+"@tamagui/stacks@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/stacks/-/stacks-1.120.2.tgz#97de1dce9bd3b672f26a4acd458bc42dea658907"
+  integrity sha512-qBfyPnU/aTj+p1FJCJyKn2vuZlNoUlngGZ8tnLMVDuEi5iyp4HO1xZ8nnlnOImoQVijWvDw2Q9RLzn2sYC6MCA==
+  dependencies:
+    "@tamagui/core" "1.120.2"
+
+"@tamagui/start-transition@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/start-transition/-/start-transition-1.120.2.tgz#2c88fdb18d9de3bc3ec037520446b4bc8b9dc531"
+  integrity sha512-Id22tMIbTCnoxVTpRSY+3JOJuBml+ZlQaVTPV2ykyDt//AXIxS5diKAyVix/SLTwokiR3VWUykht8rYKvhJoxQ==
+
+"@tamagui/switch-headless@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/switch-headless/-/switch-headless-1.120.2.tgz#82c492888601c652d2e8f6db7ca7d39d79bd1a38"
+  integrity sha512-w1s8eWR8p0qZ5glNMiQnjJdBQZDmlUWC+kdlOnVwrgk035qu8exIF3jZgOlqggRGhUpkRZS2W7pwhMMcRplvpg==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/switch@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/switch/-/switch-1.120.2.tgz#f9da54733a3d27d4db86e9c92e06fa2d27c8eba4"
+  integrity sha512-uqhHNEd7lO2h956yJhvJ0CRg964d3L3j/vdfGrxoqBXtiJvV/ceW7Ow7qwj8ivIcOdfe2aAAa6yijoeFsUDfIA==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/switch-headless" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-previous" "1.120.2"
+
+"@tamagui/tabs@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/tabs/-/tabs-1.120.2.tgz#080cdb12d1fc38c971ae43311de79aae75143ae1"
+  integrity sha512-DnwVD5kKMwwFIAOmTUz2qXpDG+AAxACV/7WthvkdyzL3FoDtK0IPfGQdMoZ02I1RnaOWaIh9/y10DYRBgrSJTA==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/get-button-sized" "1.120.2"
+    "@tamagui/group" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/roving-focus" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-direction" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/text@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/text/-/text-1.120.2.tgz#f4c77a424581f035249608d1ca497de039f79edc"
+  integrity sha512-suidPv/QPz0uyjjCC/ETb/OL1SGLtdDZ4JtL0F+dTTDZlTF91ElPKTCemcL0lu7TXmqUtdNAhlNNyApUJZNs2A==
+  dependencies:
+    "@tamagui/get-font-sized" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/theme-builder@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/theme-builder/-/theme-builder-1.120.2.tgz#c4294c2a4daff462f641e4521d05dcd662455c1c"
+  integrity sha512-syrnfQoqSWcOWIPMCEsJHtW5izlQyFKN/dH9ggONXJppxuxACpYcy71jKSCGXrr4HeLk4o4VUcrsmKnTbG+PJg==
+  dependencies:
+    "@tamagui/create-theme" "1.120.2"
+    color2k "^2.0.2"
+
+"@tamagui/theme@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/theme/-/theme-1.120.2.tgz#5f1435f30b4ff41ef5d411971cb8ebcfe1baf35a"
+  integrity sha512-DoMp5up1NUB+Kx10eTEjjbfyq4XwXKdhLP8V1rB8qVdvg7zCOUO3F+KNcgaA+pHtmw2rFMMZgyN0/RgVwYtQ/Q==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/themes@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/themes/-/themes-1.120.2.tgz#cc80380e0a0b974901db588bd56cd41c3359429c"
+  integrity sha512-Q1+40ibF8BRuQG0m+D+GBiSMJ2E5R+Y7U8TYf1+6E/w8guKzOig5JW1XcaZw3oXASDog806dSo62IeddRMIHTg==
+  dependencies:
+    "@tamagui/colors" "1.120.2"
+    "@tamagui/create-theme" "1.120.2"
+    "@tamagui/theme-builder" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/timer@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/timer/-/timer-1.120.2.tgz#65ba7f3545198bc7d2e7e09817852eaf2d8c8fc7"
+  integrity sha512-ia17Nd6bsQrT244cqpmoPefNJaNxDu7bbwlcdX58zF9+e5egiBCogwRwkllx4aBKioTBOFd5VquF59/761HItg==
+
+"@tamagui/toggle-group@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/toggle-group/-/toggle-group-1.120.2.tgz#efe928967a40976e85c95b23c5c12202a5ed3ef8"
+  integrity sha512-VAHlB7Rfb9UM0gECM4iGeioK+ikW8PMsulbtQA23BQT8Ed1LJh2eaLGyASxLFaMxNUbMieG+9Qa2vgBPBzwo9g==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/font-size" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/group" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/roving-focus" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-direction" "1.120.2"
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/tooltip@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/tooltip/-/tooltip-1.120.2.tgz#a26249eaca6d8cd8b0375a3aafcae1012974f217"
+  integrity sha512-+2MJZOCobj72vpfb1HSo93ePne/BmORsOu9ijhKjMjFnmt2gtHzTvH8RLStKDidYr+Cx/O87T5mZzj0/I5SLZQ==
+  dependencies:
+    "@floating-ui/react" "^0.26.24"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/floating" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/popover" "1.120.2"
+    "@tamagui/popper" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+
+"@tamagui/types@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/types/-/types-1.120.2.tgz#c0bfce8b3b93f3a77a3d584bd3c53b378105d47b"
+  integrity sha512-ZnIW10k8bfaGjnPkfIQJ0hWEVo/aHqF1wFEslXh2560d04Jgw6YHsOKimjp/Z4Ze0sdXgdO2SclJs/dsY3zDsQ==
+
+"@tamagui/use-callback-ref@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-callback-ref/-/use-callback-ref-1.120.2.tgz#28e94244b0706a5292fd6aec77f35f13ce494949"
+  integrity sha512-iYXC/cizhh/dcP+UvBCk9TeS5TlsWW/Oena+iKRpCBfL4LkQ4T5u8LC7ZQgmnRriRvW9834LV0EfI3Ot0snzNQ==
+
+"@tamagui/use-constant@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-constant/-/use-constant-1.120.2.tgz#6742d935489c7db4958a5d12d86ecc2709125494"
+  integrity sha512-RN0uClWlc6zErByay2/AViVD/2hFORchDpxdow63wU764i8DzHu/8ynCUSgNCNjEoMfdMCeqmVuAATiJ+1dHjg==
+
+"@tamagui/use-controllable-state@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-controllable-state/-/use-controllable-state-1.120.2.tgz#44f8d79cbe859895d23f53fce957e2402fb27bf4"
+  integrity sha512-D6xLadCLGyjvTQh1UUpv5PGVCVy16vziOevMpZkAyII0HGFHzrtUO0GulSp0NgPu30g7dNgosA1XW914CktACg==
+  dependencies:
+    "@tamagui/start-transition" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+
+"@tamagui/use-debounce@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-debounce/-/use-debounce-1.120.2.tgz#421bddd376bfe0503e3ab49169489308c33cf07f"
+  integrity sha512-9CAnKpxGfExGm6qHD3FnpZee980wXLped/MVkYH+sonvbZ4f9D+ulm6MkT/hnRUUOGY1925wEjZiO+3PvsGj6w==
+
+"@tamagui/use-did-finish-ssr@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-did-finish-ssr/-/use-did-finish-ssr-1.120.2.tgz#b5810bcc1566d1574a02057b9cf50ddf2a84d8a8"
+  integrity sha512-zaAOJMmwRZaB7EljIoJBnWwnQUVe4sXGbNlPBrpAYq3+RKFmeR6RaGRiQG7l6lQH37Z+69CU6pabHMOs9osDQA==
+
+"@tamagui/use-direction@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-direction/-/use-direction-1.120.2.tgz#e33463b02d3e467229e7feb2c38b903b7f2bbbcd"
+  integrity sha512-v19ilh+GTZdGtzGGsuJD422HHrhi/HQRS+GDS78qAut0rnRPnD3yCrJeokhk+KcsLetxEOXUdIVFASONeXFxrQ==
+
+"@tamagui/use-escape-keydown@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-escape-keydown/-/use-escape-keydown-1.120.2.tgz#a09f90f2af6d2b805ff99a875e8f5a54a7242f78"
+  integrity sha512-bB8BZmjmJJ8Hr+NArcAzhfXE7+XNCzk6dqs4IHTwdM9lGtzS4p51/k978jNwOzeWWTeu+2oXwIepuSQDjzl5Jw==
+  dependencies:
+    "@tamagui/use-callback-ref" "1.120.2"
+
+"@tamagui/use-event@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-event/-/use-event-1.120.2.tgz#32a3bcb00957e046e64de539bc1ec2e8437d7a7f"
+  integrity sha512-2gmlxBXkzq0dOAgEsZmJrT4MczyM8ToFrg/X/zgvzW01xzFZxR4iZWwklX9o7y6SKVVG7Hg4B8dHkETr84jBWg==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+
+"@tamagui/use-force-update@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-force-update/-/use-force-update-1.120.2.tgz#94b56b233adeacdb23775510bc854b1b5241ec00"
+  integrity sha512-eM2TyJGtVWLoBY3NLxB7hGzExwe1igD4SVCmgMC6f8v9FQXqWnCN280bGt/PPX81A6I24dqxc4Hn9b/j+hjvug==
+
+"@tamagui/use-keyboard-visible@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-keyboard-visible/-/use-keyboard-visible-1.120.2.tgz#8f0aa1e3f07395f28cb12da802382699d724da72"
+  integrity sha512-tQnLDAZv02XxfdV+he6BeJ5dJv2HcUPeVQsl5XOp1dbb3mCtRmlwnMT8/JqdjFhGWVldt3IPms5MDsLQpEjLMQ==
+
+"@tamagui/use-presence@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-presence/-/use-presence-1.120.2.tgz#807545893aef1b7e0b64a911e33018a78ab21450"
+  integrity sha512-Wz5YKH9oRG3+8JMZoANehSq+hiGzzOX3dPaCrrWnfNtfn+7cUhDFxOr5ez0p9MlSR3/wq3/os52mbw+2t6nYYA==
+  dependencies:
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/use-previous@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-previous/-/use-previous-1.120.2.tgz#05ddc70e7aaed1f51a97a3cc59be812d0489a85b"
+  integrity sha512-FrGGUZpHflXPK7lIzoP6Ay3qX7Uuapv3FkrSCg+lwiJSfshsoXkKejzeIehXSDus09fpgmef5p4GIi8gxV1ppA==
+
+"@tamagui/use-window-dimensions@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/use-window-dimensions/-/use-window-dimensions-1.120.2.tgz#95160a7fead0bb580a96b670dd6ed0d425d84674"
+  integrity sha512-R0P+nEhqT+vKK/BlfertFNQv800Bbn6NliRxn+QqtmFQFtlOU2+Kgc63zcsHyesV6D2dlq73qeH24WHd72q+Lg==
+  dependencies:
+    "@tamagui/constants" "1.120.2"
+
+"@tamagui/visually-hidden@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/visually-hidden/-/visually-hidden-1.120.2.tgz#a8926861facaa37e4fb2573f43e9e74b2ef22856"
+  integrity sha512-Gk1jpP5+XcUAdCjAMHoGCkgSknojwUAZu1DzBxpolI39CJuqNblwWCyR+ETSp2R9XtReAjOAUaBbwzXLOnq75A==
+  dependencies:
+    "@tamagui/web" "1.120.2"
+
+"@tamagui/web@1.120.2":
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/@tamagui/web/-/web-1.120.2.tgz#9f6cf2c3c610614ec22c7742f6a285da5545a553"
+  integrity sha512-43xIMg0JsUSUzL0MT+sfzt4ofvCB9CneqSPNcOv4ZJAcysuHJ5VU6Qz/UlOdkyHBRDYEzO6eOIYvCyAuK2UCmA==
+  dependencies:
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/helpers" "1.120.2"
+    "@tamagui/normalize-css-color" "1.120.2"
+    "@tamagui/timer" "1.120.2"
+    "@tamagui/types" "1.120.2"
+    "@tamagui/use-did-finish-ssr" "1.120.2"
+    "@tamagui/use-event" "1.120.2"
+    "@tamagui/use-force-update" "1.120.2"
 
 "@testing-library/react-native@12.5.1":
   version "12.5.1"
@@ -3733,9 +4779,9 @@ argparse@^2.0.1:
   resolved "https://registry.npmjs.org/argparse/-/argparse-2.0.1.tgz"
   integrity sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==
 
-aria-hidden@^1.1.1:
+aria-hidden@^1.1.1, aria-hidden@^1.1.3:
   version "1.2.4"
-  resolved "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.4.tgz"
+  resolved "https://registry.yarnpkg.com/aria-hidden/-/aria-hidden-1.2.4.tgz#b78e383fdbc04d05762c78b4a25a501e736c4522"
   integrity sha512-y+CcFFwelSXpLZk/7fMB2mUbGtX9lKycf1MWJ7CaTIERyitVlyQx6C+sxcROU2BAJ24OiZyK+8wj2i8AlBoS3A==
   dependencies:
     tslib "^2.0.0"
@@ -4423,6 +5469,11 @@ color-name@~1.1.4:
   version "1.1.4"
   resolved "https://registry.npmjs.org/color-name/-/color-name-1.1.4.tgz"
   integrity sha512-dOy+3AuW3a2wNbZHIuMZpTcgjGuLU/uBL/ubcZF9OXbDo8ff4O8yVp5Bf0efS8uEoYo5q4Fx7dY9OgQGXgAsQA==
+
+color2k@^2.0.2:
+  version "2.0.3"
+  resolved "https://registry.yarnpkg.com/color2k/-/color2k-2.0.3.tgz#a771244f6b6285541c82aa65ff0a0c624046e533"
+  integrity sha512-zW190nQTIoXcGCaU08DvVNFTmQhUpnJfVuAKfWqUQkflXKpaDdpaYoM0iluLS9lgJNHyBF58KKA2FBEwkD7wog==
 
 colorette@^2.0.20:
   version "2.0.20"
@@ -6002,6 +7053,27 @@ form-data@^4.0.0:
     combined-stream "^1.0.8"
     mime-types "^2.1.12"
 
+framer-motion@^6.5.1:
+  version "6.5.1"
+  resolved "https://registry.yarnpkg.com/framer-motion/-/framer-motion-6.5.1.tgz#802448a16a6eb764124bf36d8cbdfa6dd6b931a7"
+  integrity sha512-o1BGqqposwi7cgDrtg0dNONhkmPsUFDaLcKXigzuTFC5x58mE8iyTazxSudFzmT6MEyJKfjjU8ItoMe3W+3fiw==
+  dependencies:
+    "@motionone/dom" "10.12.0"
+    framesync "6.0.1"
+    hey-listen "^1.0.8"
+    popmotion "11.0.3"
+    style-value-types "5.0.0"
+    tslib "^2.1.0"
+  optionalDependencies:
+    "@emotion/is-prop-valid" "^0.8.2"
+
+framesync@6.0.1:
+  version "6.0.1"
+  resolved "https://registry.yarnpkg.com/framesync/-/framesync-6.0.1.tgz#5e32fc01f1c42b39c654c35b16440e07a25d6f20"
+  integrity sha512-fUY88kXvGiIItgNC7wcTOl0SNRCVXMKSWW2Yzfmn7EKNc+MpCzcz9DhdHcdjbrtN3c6R4H5dTY2jiCpPdysEjA==
+  dependencies:
+    tslib "^2.1.0"
+
 freeport-async@^2.0.0:
   version "2.0.0"
   resolved "https://registry.yarnpkg.com/freeport-async/-/freeport-async-2.0.0.tgz#6adf2ec0c629d11abff92836acd04b399135bab4"
@@ -6382,6 +7454,11 @@ hermes-parser@0.25.1:
   integrity sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==
   dependencies:
     hermes-estree "0.25.1"
+
+hey-listen@^1.0.8:
+  version "1.0.8"
+  resolved "https://registry.yarnpkg.com/hey-listen/-/hey-listen-1.0.8.tgz#8e59561ff724908de1aa924ed6ecc84a56a9aa68"
+  integrity sha512-COpmrF2NOg4TBWUJ5UVyaCU2A88wEMkUPK4hNqyCkqHbxT92BbvfjoSozkAIIm6XhicGlJHhFdullInrdhwU8Q==
 
 hoist-non-react-statics@^3.3.0:
   version "3.3.2"
@@ -8300,6 +9377,13 @@ mkdirp@^1.0.3, mkdirp@^1.0.4:
   resolved "https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz"
   integrity sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==
 
+moti@^0.29.0:
+  version "0.29.0"
+  resolved "https://registry.yarnpkg.com/moti/-/moti-0.29.0.tgz#bd8820749bbaae61ef28298b53fabb84fe4ad171"
+  integrity sha512-o/blVE3lm0i/6E5X0RLK59SVWEGxo7pQh8dTm+JykVCYY9bcz0lWyZFCO1s+MMNq+nMsSZBX8lkp4im/AZmhyw==
+  dependencies:
+    framer-motion "^6.5.1"
+
 ms@2.0.0:
   version "2.0.0"
   resolved "https://registry.npmjs.org/ms/-/ms-2.0.0.tgz"
@@ -8889,6 +9973,16 @@ polished@^4.2.2:
   dependencies:
     "@babel/runtime" "^7.17.8"
 
+popmotion@11.0.3:
+  version "11.0.3"
+  resolved "https://registry.yarnpkg.com/popmotion/-/popmotion-11.0.3.tgz#565c5f6590bbcddab7a33a074bb2ba97e24b0cc9"
+  integrity sha512-Y55FLdj3UxkR7Vl3s7Qr4e9m0onSnP8W7d/xQLsoJM40vs6UKHFdygs6SWryasTZYqugMjm3BepCF4CWXDiHgA==
+  dependencies:
+    framesync "6.0.1"
+    hey-listen "^1.0.8"
+    style-value-types "5.0.0"
+    tslib "^2.1.0"
+
 possible-typed-array-names@^1.0.0:
   version "1.0.0"
   resolved "https://registry.npmjs.org/possible-typed-array-names/-/possible-typed-array-names-1.0.0.tgz"
@@ -9099,7 +10193,7 @@ react-element-to-jsx-string@^15.0.0:
     is-plain-object "5.0.0"
     react-is "18.1.0"
 
-react-freeze@^1.0.0:
+react-freeze@^1.0.0, react-freeze@^1.0.3:
   version "1.0.4"
   resolved "https://registry.npmjs.org/react-freeze/-/react-freeze-1.0.4.tgz"
   integrity sha512-r4F0Sec0BLxWicc7HEyo2x3/2icUTrRmDjaaRyzzn+7aDyFZliszMDOgLVwSnQnYENOlL1o569Ze2HZefk8clA==
@@ -9308,6 +10402,14 @@ react-remove-scroll-bar@^2.3.3:
     react-style-singleton "^2.2.1"
     tslib "^2.0.0"
 
+react-remove-scroll-bar@^2.3.7:
+  version "2.3.8"
+  resolved "https://registry.yarnpkg.com/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.8.tgz#99c20f908ee467b385b68a3469b4a3e750012223"
+  integrity sha512-9r+yi9+mgU33AKcj6IbT9oRCO78WriSj6t/cF8DWBZJ9aOGPOTEDvdUDz1FwKim7QXWwmHqtdHnRJfhAxEG46Q==
+  dependencies:
+    react-style-singleton "^2.2.2"
+    tslib "^2.0.0"
+
 react-remove-scroll@2.5.5:
   version "2.5.5"
   resolved "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.5.5.tgz"
@@ -9317,6 +10419,17 @@ react-remove-scroll@2.5.5:
     react-style-singleton "^2.2.1"
     tslib "^2.1.0"
     use-callback-ref "^1.3.0"
+    use-sidecar "^1.1.2"
+
+react-remove-scroll@^2.6.0:
+  version "2.6.2"
+  resolved "https://registry.yarnpkg.com/react-remove-scroll/-/react-remove-scroll-2.6.2.tgz#2518d2c5112e71ea8928f1082a58459b5c7a2a97"
+  integrity sha512-KmONPx5fnlXYJQqC62Q+lwIeAk64ws/cUw6omIumRzMRPqgnYqhSSti99nbj0Ry13bv7dF+BKn7NB+OqkdZGTw==
+  dependencies:
+    react-remove-scroll-bar "^2.3.7"
+    react-style-singleton "^2.2.1"
+    tslib "^2.1.0"
+    use-callback-ref "^1.3.3"
     use-sidecar "^1.1.2"
 
 react-server-dom-webpack@19.0.0-rc-6230622a1a-20240610:
@@ -9342,6 +10455,14 @@ react-style-singleton@^2.2.1:
   dependencies:
     get-nonce "^1.0.0"
     invariant "^2.2.4"
+    tslib "^2.0.0"
+
+react-style-singleton@^2.2.2:
+  version "2.2.3"
+  resolved "https://registry.yarnpkg.com/react-style-singleton/-/react-style-singleton-2.2.3.tgz#4265608be69a4d70cfe3047f2c6c88b2c3ace388"
+  integrity sha512-b6jSvxvVnyptAiLjbkWLE/lOnR4lfTtDAl+eUC7RZy+QQWc6wRzIV2CE6xBuMmDxc2qIihtDCZD5NPOFl7fRBQ==
+  dependencies:
+    get-nonce "^1.0.0"
     tslib "^2.0.0"
 
 react-test-renderer@18.2.0:
@@ -10232,6 +11353,14 @@ structured-headers@^0.4.1:
   resolved "https://registry.npmjs.org/structured-headers/-/structured-headers-0.4.1.tgz"
   integrity sha512-0MP/Cxx5SzeeZ10p/bZI0S6MpgD+yxAhi1BOQ34jgnMXsCq3j1t6tQnZu+KdlL7dvJTLT3g9xN8tl10TqgFMcg==
 
+style-value-types@5.0.0:
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/style-value-types/-/style-value-types-5.0.0.tgz#76c35f0e579843d523187989da866729411fc8ad"
+  integrity sha512-08yq36Ikn4kx4YU6RD7jWEv27v4V+PUsOGa4n/as8Et3CuODMJQ00ENeAVXAeydX4Z2j1XHZF1K2sX4mGl18fA==
+  dependencies:
+    hey-listen "^1.0.8"
+    tslib "^2.1.0"
+
 sucrase@3.35.0:
   version "3.35.0"
   resolved "https://registry.yarnpkg.com/sucrase/-/sucrase-3.35.0.tgz#57f17a3d7e19b36d8995f06679d121be914ae263"
@@ -10311,6 +11440,69 @@ synckit@^0.8.6:
   dependencies:
     "@pkgr/core" "^0.1.0"
     tslib "^2.6.2"
+
+tabbable@^6.0.0:
+  version "6.2.0"
+  resolved "https://registry.yarnpkg.com/tabbable/-/tabbable-6.2.0.tgz#732fb62bc0175cfcec257330be187dcfba1f3b97"
+  integrity sha512-Cat63mxsVJlzYvN51JmVXIgNoUokrIaT2zLclCXjRd8boZ0004U4KCs/sToJ75C6sdlByWxpYnb5Boif1VSFew==
+
+tamagui@^1.120.2:
+  version "1.120.2"
+  resolved "https://registry.yarnpkg.com/tamagui/-/tamagui-1.120.2.tgz#54259cd7d0300c0c2b53521ee6bef17bd77c37c8"
+  integrity sha512-UhGBFEdTvTdnEKuc/zm5L21jtOion9ZGsGTJHikrU1/SX6iwK2TYIWmSBpB1cPwM9nV6GD2OeAt5CiXiVkzvrg==
+  dependencies:
+    "@tamagui/accordion" "1.120.2"
+    "@tamagui/adapt" "1.120.2"
+    "@tamagui/alert-dialog" "1.120.2"
+    "@tamagui/animate-presence" "1.120.2"
+    "@tamagui/avatar" "1.120.2"
+    "@tamagui/button" "1.120.2"
+    "@tamagui/card" "1.120.2"
+    "@tamagui/checkbox" "1.120.2"
+    "@tamagui/compose-refs" "1.120.2"
+    "@tamagui/constants" "1.120.2"
+    "@tamagui/core" "1.120.2"
+    "@tamagui/create-context" "1.120.2"
+    "@tamagui/dialog" "1.120.2"
+    "@tamagui/elements" "1.120.2"
+    "@tamagui/fake-react-native" "1.120.2"
+    "@tamagui/focusable" "1.120.2"
+    "@tamagui/font-size" "1.120.2"
+    "@tamagui/form" "1.120.2"
+    "@tamagui/get-button-sized" "1.120.2"
+    "@tamagui/get-font-sized" "1.120.2"
+    "@tamagui/get-token" "1.120.2"
+    "@tamagui/group" "1.120.2"
+    "@tamagui/helpers-tamagui" "1.120.2"
+    "@tamagui/image" "1.120.2"
+    "@tamagui/label" "1.120.2"
+    "@tamagui/linear-gradient" "1.120.2"
+    "@tamagui/list-item" "1.120.2"
+    "@tamagui/polyfill-dev" "1.120.2"
+    "@tamagui/popover" "1.120.2"
+    "@tamagui/popper" "1.120.2"
+    "@tamagui/portal" "1.120.2"
+    "@tamagui/progress" "1.120.2"
+    "@tamagui/radio-group" "1.120.2"
+    "@tamagui/react-native-media-driver" "1.120.2"
+    "@tamagui/scroll-view" "1.120.2"
+    "@tamagui/select" "1.120.2"
+    "@tamagui/separator" "1.120.2"
+    "@tamagui/shapes" "1.120.2"
+    "@tamagui/sheet" "1.120.2"
+    "@tamagui/slider" "1.120.2"
+    "@tamagui/stacks" "1.120.2"
+    "@tamagui/switch" "1.120.2"
+    "@tamagui/tabs" "1.120.2"
+    "@tamagui/text" "1.120.2"
+    "@tamagui/theme" "1.120.2"
+    "@tamagui/toggle-group" "1.120.2"
+    "@tamagui/tooltip" "1.120.2"
+    "@tamagui/use-controllable-state" "1.120.2"
+    "@tamagui/use-debounce" "1.120.2"
+    "@tamagui/use-force-update" "1.120.2"
+    "@tamagui/use-window-dimensions" "1.120.2"
+    "@tamagui/visually-hidden" "1.120.2"
 
 tar@^6.1.11, tar@^6.2.1:
   version "6.2.1"
@@ -10535,6 +11727,11 @@ tslib@^2.0.0, tslib@^2.0.1, tslib@^2.1.0, tslib@^2.4.0, tslib@^2.6.2:
   version "2.6.2"
   resolved "https://registry.npmjs.org/tslib/-/tslib-2.6.2.tgz"
   integrity sha512-AEYxH93jGFPn/a2iVAwW87VuUIkR1FVUKB77NwMF7nBTDkDrrT/Hpt/IrCJ0QXhW27jTBDcf5ZY7w6RiqTMw2Q==
+
+tslib@^2.3.1:
+  version "2.8.1"
+  resolved "https://registry.yarnpkg.com/tslib/-/tslib-2.8.1.tgz#612efe4ed235d567e8aba5f2a5fab70280ade83f"
+  integrity sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==
 
 tsutils@^3.21.0:
   version "3.21.0"
@@ -10765,6 +11962,13 @@ use-callback-ref@^1.3.0:
   version "1.3.2"
   resolved "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.2.tgz"
   integrity sha512-elOQwe6Q8gqZgDA8mrh44qRTQqpIHDcZ3hXTLjBe1i4ph8XpNJnO+aQf3NaG+lriLopI4HMx9VjQLfPQ6vhnoA==
+  dependencies:
+    tslib "^2.0.0"
+
+use-callback-ref@^1.3.3:
+  version "1.3.3"
+  resolved "https://registry.yarnpkg.com/use-callback-ref/-/use-callback-ref-1.3.3.tgz#98d9fab067075841c5b2c6852090d5d0feabe2bf"
+  integrity sha512-jQL3lRnocaFtu3V00JToYz/4QkNWswxijDaCVNZRiRTO3HQDLsdu1ZtmIUvV4yPp+rvWm5j0y0TG/S61cuijTg==
   dependencies:
     tslib "^2.0.0"
 
