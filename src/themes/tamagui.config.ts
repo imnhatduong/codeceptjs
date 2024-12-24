@@ -28,4 +28,8 @@ declare module 'tamagui' {
       light: typeof themes.light;
     };
   }
+
+  interface TypeOverride {
+    groupNames(): 'button';
+  }
 }

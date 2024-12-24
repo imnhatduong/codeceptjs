@@ -2,29 +2,10 @@
 
 exports[`Button should render properly 1`] = `
 <View
-  accessibilityState={
-    {
-      "busy": undefined,
-      "checked": undefined,
-      "disabled": undefined,
-      "expanded": undefined,
-      "selected": undefined,
-    }
-  }
-  accessibilityValue={
-    {
-      "max": undefined,
-      "min": undefined,
-      "now": undefined,
-      "text": undefined,
-    }
-  }
-  accessible={true}
-  collapsable={false}
-  focusable={true}
   onBlur={[Function]}
   onClick={[Function]}
   onFocus={[Function]}
+  onLayout={[Function]}
   onResponderGrant={[Function]}
   onResponderMove={[Function]}
   onResponderRelease={[Function]}
@@ -33,18 +14,35 @@ exports[`Button should render properly 1`] = `
   onStartShouldSetResponder={[Function]}
   style={
     {
-      "backgroundColor": "blue",
-      "padding": 10,
+      "alignItems": "center",
+      "backgroundColor": "#FFFFFF",
+      "borderBottomLeftRadius": 12,
+      "borderBottomRightRadius": 12,
+      "borderBottomWidth": 0,
+      "borderLeftWidth": 0,
+      "borderRightWidth": 0,
+      "borderStyle": "solid",
+      "borderTopLeftRadius": 12,
+      "borderTopRightRadius": 12,
+      "borderTopWidth": 0,
+      "flexDirection": "row",
+      "gap": 8,
+      "justifyContent": "center",
+      "minHeight": 44,
+      "width": "100%",
     }
   }
 >
   <Text
     style={
       {
-        "color": "white",
-        "textAlign": "center",
+        "color": "#143D25",
+        "fontFamily": "Manrope-SemiBold",
+        "fontSize": 16,
+        "lineHeight": 24,
       }
     }
+    suppressHighlighting={true}
   >
     Press me
   </Text>

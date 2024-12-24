@@ -1,8 +1,10 @@
 import { PropsWithChildren, ReactElement } from 'react';
 import { render } from '@testing-library/react-native';
+import { TamaguiProvider } from 'tamagui';
+import { config } from '@/themes';
 
 const AllTheProviders = ({ children }: PropsWithChildren) => {
-  return <>{children}</>;
+  return <TamaguiProvider config={config}>{children}</TamaguiProvider>;
 };
 
 const customRender = (

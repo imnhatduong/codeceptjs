@@ -4,6 +4,12 @@ export const darkTheme = {
   dark: {
     background: tokens.color.primary,
     color: tokens.color.secondary,
+
+    /** Border */
+    borderPrimary: tokens.color.green70,
+
+    /** Shadow */
+    shadowPrimary: tokens.color.black10,
   },
 
   /** Text theme */
@@ -15,5 +21,36 @@ export const darkTheme = {
     errorColor: tokens.color.red10,
     placeholderColor: tokens.color.black50,
     inactiveColor: tokens.color.black60,
+  },
+
+  /** Button theme */
+  dark_Button: {
+    /** Primary */
+    primaryBackground: tokens.color.white10,
+    primaryBackgroundPress: tokens.color.black60,
+    primaryBackgroundDisabled: tokens.color.green70,
+
+    /** Secondary */
+    secondaryBackground: tokens.color.green40,
+    secondaryBackgroundPress: tokens.color.green60,
+    secondaryBackgroundDisabled: tokens.color.green70,
+
+    /** Outline */
+    outlineBackground: tokens.color.green80,
+    outlineBackgroundPress: tokens.color.green60,
+    outlineBackgroundDisabled: tokens.color.green70,
+  },
+
+  /** Button Text theme */
+  dark_ButtonText: {
+    /** Primary */
+    primaryColor: tokens.color.green30,
+    primaryColorPress: tokens.color.green60,
+    primaryColorDisabled: tokens.color.black60,
+
+    /** Secondary */
+    secondaryColor: tokens.color.white10,
+    secondaryColorPress: tokens.color.black50,
+    secondaryColorDisabled: tokens.color.black60,
   },
 };
