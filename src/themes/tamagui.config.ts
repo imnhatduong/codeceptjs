@@ -1,10 +1,10 @@
 import { createTamagui } from 'tamagui';
 import { fonts } from './font';
-import { dark } from './darkTheme';
+import { darkTheme } from './darkTheme';
 import { tokens } from './metrics';
 
 export const themes = {
-  dark,
+  ...darkTheme,
   light: {},
 };
 
@@ -18,3 +18,14 @@ export const config = createTamagui({
   fonts,
   tokens,
 });
+
+type Conf = typeof config;
+
+declare module 'tamagui' {
+  interface TamaguiCustomConfig extends Conf {
+    themes: {
+      dark: typeof themes.dark;
+      light: typeof themes.light;
+    };
+  }
+}

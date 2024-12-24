@@ -7,11 +7,26 @@ const whitePallet = {
 };
 
 const blackPallet = {
-  black10: '#000000',
+  black10: '#1A1A1A',
   black20: '#333333',
   black30: '#666666',
   black40: '#999999',
   black50: '#CCCCCC',
+  black60: '#404040',
+};
+
+const greenPallet = {
+  green10: '#12A594',
+  green20: '#20604A',
+  green30: '#143D25',
+  green40: '#052419',
+  green50: '#041B13',
+  green60: '#081712',
+  green70: '#172B24',
+};
+
+const redPallet = {
+  red10: '#FF5757',
 };
 
 export const colors = {
@@ -19,4 +34,6 @@ export const colors = {
   secondary: '#FFFFFF',
   ...blackPallet,
   ...whitePallet,
+  ...greenPallet,
+  ...redPallet,
 } as const;
