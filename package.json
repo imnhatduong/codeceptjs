@@ -13,6 +13,7 @@
     "eslint:fix": "eslint --fix ."
   },
   "dependencies": {
+    "@defi-app/sdk": "^1.0.0-alpha.140",
     "@dynamic-labs/client": "^4.0.0-alpha.48",
     "@dynamic-labs/react-hooks": "^4.0.0-alpha.48",
     "@dynamic-labs/react-native-extension": "^4.0.0-alpha.48",

@@ -10,13 +10,27 @@
 
 ## Getting started
 
-1. **Install dependencies**
+1. **Prerequisites**
+
+   Before installing with `yarn install`, you must set up a Github token to install internal packages:
+
+   - Visit https://github.com/settings/tokens
+
+   - Create a classic token with `read:packages`
+
+   - Inside ~/.npmrc, add
+
+   ```bash
+   //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+   ```
+
+2. **Install dependencies**
 
    ```bash
    yarn install
    ```
 
-2. **Start the app**
+3. **Start the app**
 
    ```bash
     yarn start
