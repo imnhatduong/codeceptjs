@@ -6,12 +6,15 @@ import {
   Manrope_600SemiBold,
   Manrope_700Bold,
 } from '@expo-google-fonts/manrope';
+import * as SplashScreen from 'expo-splash-screen';
 
 // Navigation
 import { Navigation } from './src/navigation';
 
 // Config themes
 import { config } from '@/themes';
+
+SplashScreen.preventAutoHideAsync();
 
 const App = () => {
   const [loaded, error] = useFonts({
@@ -27,7 +30,7 @@ const App = () => {
 
   return (
     <TamaguiProvider config={config}>
-      <Navigation />
+      <Navigation onReady={SplashScreen.hideAsync} />
     </TamaguiProvider>
   );
 };
