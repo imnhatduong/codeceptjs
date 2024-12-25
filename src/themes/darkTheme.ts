@@ -64,4 +64,16 @@ export const darkTheme = {
     /** Error */
     errorBorderColor: tokens.color.red10,
   },
+
+  /** Pin Input theme */
+  dark_PinInput: {
+    dimension: tokens.space['13'],
+    backgroundColor: tokens.color.green80,
+    borderColor: tokens.color.green70,
+    borderColorActive: tokens.color.green20,
+    borderColorError: tokens.color.red10,
+
+    /** Disabled */
+    backgroundColorDisabled: tokens.color.black50,
+  },
 };

@@ -79,8 +79,8 @@ export const Text = styled(TextBase, {
 
     weight: {
       bold: {
-        fontFamily: '$subBody',
-        fontWeight: 'bold',
+        fontFamily: '$heading',
+        fontWeight: '700',
       },
       medium: {
         fontFamily: '$subHeading',
