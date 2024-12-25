@@ -18,6 +18,10 @@ export const Text = styled(TextBase, {
         color: '$primaryColor',
       },
 
+      secondary: {
+        color: '$secondaryColor',
+      },
+
       success: {
         color: '$successColor',
       },

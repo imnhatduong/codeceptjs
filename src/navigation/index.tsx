@@ -2,9 +2,13 @@ import { NavigationContainer } from '@react-navigation/native';
 
 import { AppStackNavigation } from './AppStackNavigation';
 
-export const Navigation = () => {
+interface NavigationProps {
+  onReady: () => void;
+}
+
+export const Navigation = ({ onReady }: NavigationProps) => {
   return (
-    <NavigationContainer>
+    <NavigationContainer onReady={onReady}>
       <AppStackNavigation />
     </NavigationContainer>
   );

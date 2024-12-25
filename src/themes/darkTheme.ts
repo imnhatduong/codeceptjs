@@ -17,6 +17,7 @@ export const darkTheme = {
     color: tokens.color.white10,
     reversalColor: tokens.color.black10,
     primaryColor: tokens.color.green30,
+    secondaryColor: tokens.color.green90,
     successColor: tokens.color.green10,
     errorColor: tokens.color.red10,
     placeholderColor: tokens.color.black50,

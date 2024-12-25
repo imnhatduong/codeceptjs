@@ -1,7 +1,12 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens
-import { LoginScreen, HomeScreen, RegisterScreen } from '@/screens';
+import {
+  LoginScreen,
+  HomeScreen,
+  RegisterScreen,
+  WelcomeScreen,
+} from '@/screens';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -13,7 +18,14 @@ const AppStack = createNativeStackNavigator<AppStackParamList>();
 
 export const AppStackNavigation = () => {
   return (
-    <AppStack.Navigator>
+    <AppStack.Navigator
+      screenOptions={{
+        headerShown: false,
+        animation: 'slide_from_right',
+        orientation: 'portrait_up',
+      }}>
+      <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
+
       <AppStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
       <AppStack.Screen name={SCREENS.HOME} component={HomeScreen} />
       <AppStack.Screen name={SCREENS.REGISTER} component={RegisterScreen} />
