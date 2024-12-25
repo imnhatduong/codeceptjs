@@ -2,73 +2,100 @@
 
 exports[`InputField Snapshot should match the snapshot 1`] = `
 <View
+  onBlur={[Function]}
+  onClick={[Function]}
+  onFocus={[Function]}
+  onResponderGrant={[Function]}
+  onResponderMove={[Function]}
+  onResponderRelease={[Function]}
+  onResponderTerminate={[Function]}
+  onResponderTerminationRequest={[Function]}
+  onStartShouldSetResponder={[Function]}
   style={
     {
       "alignItems": "center",
+      "backgroundColor": "#0D1A16",
+      "borderBottomColor": "#172B24",
+      "borderBottomLeftRadius": 12,
+      "borderBottomRightRadius": 12,
+      "borderBottomWidth": 1,
+      "borderLeftColor": "#172B24",
+      "borderLeftWidth": 1,
+      "borderRightColor": "#172B24",
+      "borderRightWidth": 1,
+      "borderStyle": "solid",
+      "borderTopColor": "#172B24",
+      "borderTopLeftRadius": 12,
+      "borderTopRightRadius": 12,
+      "borderTopWidth": 1,
       "flexDirection": "row",
-      "gap": 5,
+      "gap": 4,
+      "justifyContent": "space-between",
+      "paddingBottom": 12,
+      "paddingLeft": 16,
+      "paddingRight": 16,
+      "paddingTop": 12,
+      "width": "100%",
     }
   }
 >
-  <TextInput
-    onChangeText={[Function]}
-    placeholder="Enter text"
-    style={
-      {
-        "borderBottomColor": "gray",
-        "borderBottomWidth": 1,
-        "flex": 1,
-        "paddingHorizontal": 3,
-        "paddingVertical": 5,
-      }
-    }
-    value=""
-  />
   <View
-    onBlur={[Function]}
-    onClick={[Function]}
-    onFocus={[Function]}
-    onLayout={[Function]}
-    onResponderGrant={[Function]}
-    onResponderMove={[Function]}
-    onResponderRelease={[Function]}
-    onResponderTerminate={[Function]}
-    onResponderTerminationRequest={[Function]}
-    onStartShouldSetResponder={[Function]}
     style={
       {
         "alignItems": "center",
-        "backgroundColor": "#FFFFFF",
-        "borderBottomLeftRadius": 12,
-        "borderBottomRightRadius": 12,
-        "borderBottomWidth": 0,
-        "borderLeftWidth": 0,
-        "borderRightWidth": 0,
-        "borderStyle": "solid",
-        "borderTopLeftRadius": 12,
-        "borderTopRightRadius": 12,
-        "borderTopWidth": 0,
+        "flex": 1,
+        "flexBasis": 0,
         "flexDirection": "row",
         "gap": 8,
-        "justifyContent": "center",
-        "minHeight": 44,
-        "width": "100%",
       }
     }
   >
-    <Text
+    <View
       style={
         {
-          "color": "#143D25",
-          "fontFamily": "Manrope-SemiBold",
-          "fontSize": 16,
-          "lineHeight": 24,
+          "flex": 1,
+          "flexBasis": 0,
+          "flexDirection": "column",
         }
       }
-      suppressHighlighting={true}
     >
-      Submit
-    </Text>
+      <TextInput
+        focusVisibleStyle={{}}
+        focusable={true}
+        onBlur={[Function]}
+        onChangeText={[Function]}
+        onFocus={[Function]}
+        placeholder="Enter text"
+        placeholderTextColor="#CCCCCC"
+        readOnly={false}
+        style={
+          {
+            "backgroundColor": "transparent",
+            "borderBottomColor": "#172B24",
+            "borderBottomLeftRadius": 5,
+            "borderBottomRightRadius": 5,
+            "borderBottomWidth": 0,
+            "borderLeftColor": "#172B24",
+            "borderLeftWidth": 0,
+            "borderRightColor": "#172B24",
+            "borderRightWidth": 0,
+            "borderStyle": "solid",
+            "borderTopColor": "#172B24",
+            "borderTopLeftRadius": 5,
+            "borderTopRightRadius": 5,
+            "borderTopWidth": 0,
+            "color": "#FFFFFF",
+            "fontFamily": "Manrope-Medium",
+            "fontSize": 16,
+            "height": 44,
+            "lineHeight": 24,
+            "minWidth": 0,
+            "paddingLeft": 2,
+            "paddingRight": 2,
+          }
+        }
+      />
+    </View>
   </View>
 </View>
 `;

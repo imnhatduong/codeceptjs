@@ -1,41 +1,162 @@
-import { FC, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
-import { Button } from '../Button';
+import { ComponentProps, forwardRef, useRef } from 'react';
+import {
+  createStyledContext,
+  GetProps,
+  Input,
+  styled,
+  useComposedRefs,
+  XStack,
+  YStack,
+} from 'tamagui';
+import { Text } from '../Text';
 
-export type LoginViewProps = {
-  onSubmit: (text: string) => void;
-  placeholder?: string;
-};
+const InputFieldContext = createStyledContext({ disabled: false, size: null });
 
-export const InputField: FC<LoginViewProps> = ({ onSubmit, placeholder }) => {
-  const [content, setContent] = useState('');
+const StyledInput = styled(Input, {
+  name: 'InputField',
+  context: InputFieldContext,
 
-  return (
-    <View style={styles.section}>
-      <TextInput
-        style={styles.section__input}
-        placeholder={placeholder}
-        onChangeText={setContent}
-        value={content}
-      />
+  color: '$color',
+  backgroundColor: 'transparent',
+  borderWidth: '$0',
+  fontFamily: '$subBody',
+  placeholderTextColor: '$placeholderColor',
 
-      <Button onPress={() => onSubmit(content)}>Submit</Button>
-    </View>
-  );
-};
+  variants: {
+    size: {
+      small: {
+        fontSize: '$3.5',
+        lineHeight: 20,
+        height: '$9',
+      },
 
-const styles = StyleSheet.create({
-  section: {
-    alignItems: 'center',
-    flexDirection: 'row',
-    gap: 5,
-  },
+      medium: {
+        fontSize: '$4',
+        lineHeight: 24,
+        height: '$11',
+      },
 
-  section__input: {
-    flex: 1,
-    borderBottomWidth: 1,
-    borderBottomColor: 'gray',
-    paddingHorizontal: 3,
-    paddingVertical: 5,
+      large: {
+        fontSize: '$4.5',
+        lineHeight: 24,
+        height: '$13',
+      },
+    } as const,
   },
 });
+
+const StyledLabel = styled(Text, {
+  name: 'InputField',
+  context: InputFieldContext,
+
+  weight: 'medium',
+
+  variants: {
+    size: {
+      small: {
+        size: 'tiny',
+      },
+
+      medium: {
+        size: 'small',
+      },
+
+      large: {
+        size: 'medium',
+      },
+    },
+  },
+});
+
+const StyledInputFieldFrame = styled(XStack, {
+  name: 'InputField',
+  context: InputFieldContext,
+
+  borderWidth: '$px',
+  borderColor: '$borderColor',
+  width: '$full',
+  paddingHorizontal: '$4',
+  paddingVertical: '$3',
+  borderRadius: '$xl',
+  backgroundColor: '$backgroundColor',
+  justifyContent: 'space-between',
+  alignItems: 'center',
+  gap: '$1',
+
+  variants: {
+    hasError: {
+      true: {
+        borderColor: '$errorBorderColor',
+      },
+    },
+  },
+});
+
+interface InputFieldProps extends ComponentProps<typeof StyledInput> {
+  label?: string;
+  hintText?: string;
+  errorMessage?: string;
+  leftElement?: JSX.Element;
+  rightElement?: JSX.Element;
+  labelProps?: GetProps<typeof Text>;
+  hintTextProps?: GetProps<typeof Text>;
+  frameProps?: GetProps<typeof XStack>;
+}
+
+export const InputField = forwardRef<Input, InputFieldProps>(
+  (
+    {
+      label,
+      size = 'medium',
+      hintText,
+      errorMessage,
+      leftElement,
+      rightElement,
+      labelProps,
+      hintTextProps,
+      frameProps,
+      ...props
+    },
+    ref,
+  ) => {
+    const inputRef = useRef<Input>(null);
+    const combineRef = useComposedRefs(ref, inputRef);
+
+    const handlePress = () => {
+      if (inputRef.current) {
+        inputRef.current.focus(); // Focus the input when frame or label is pressed
+      }
+    };
+
+    return (
+      <StyledInputFieldFrame
+        {...frameProps}
+        hasError={!!errorMessage}
+        onPress={handlePress}>
+        <XStack flex={1} flexBasis={0} alignItems="center" gap="$2">
+          {!!leftElement && <XStack flexShrink={0}>{leftElement}</XStack>}
+
+          <YStack flex={1} flexBasis={0}>
+            {label && <StyledLabel {...labelProps}>{label}</StyledLabel>}
+
+            <StyledInput {...props} ref={combineRef} size={size} />
+
+            {hintText && (
+              <Text size="small" variant="inactive" {...hintTextProps}>
+                {hintText}
+              </Text>
+            )}
+
+            {errorMessage && (
+              <Text size="small" variant="error">
+                {errorMessage}
+              </Text>
+            )}
+          </YStack>
+        </XStack>
+
+        {!!rightElement && <XStack flexShrink={0}>{rightElement}</XStack>}
+      </StyledInputFieldFrame>
+    );
+  },
+);

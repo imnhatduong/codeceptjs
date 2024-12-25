@@ -53,4 +53,15 @@ export const darkTheme = {
     secondaryColorPress: tokens.color.black50,
     secondaryColorDisabled: tokens.color.black60,
   },
+
+  /** Input Field theme */
+  dark_InputField: {
+    color: tokens.color.white10,
+    placeholderColor: tokens.color.black50,
+    borderColor: tokens.color.green70,
+    backgroundColor: tokens.color.green80,
+
+    /** Error */
+    errorBorderColor: tokens.color.red10,
+  },
 };
