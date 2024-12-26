@@ -1146,9 +1146,9 @@
     chalk "^5.3.0"
 
 "@defi-app/sdk@^1.0.0-alpha.140":
-  version "1.0.0-alpha.140"
-  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.140/b58f1a950477256d0e04d44ab84a2e1cf4359d82#b58f1a950477256d0e04d44ab84a2e1cf4359d82"
-  integrity sha512-EZJvDiDu4IKEulzYmR9LD7RQxxrhagZ+LIAeebyArizccapmoE39wg092E7cjbWXVt6XNNewcDZLR6/hR8aJnQ==
+  version "1.0.0-alpha.143"
+  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.143/14523a3020f321da994cd8bad32976e287b96c9f#14523a3020f321da994cd8bad32976e287b96c9f"
+  integrity sha512-UXONiYUPqVaRUlCJlBh2X1hY31kGLcNvnqx0H75+4KkOURujT7ID/oYtQCQuNMFK1IMpjREzTRWuQhZoBXOoSQ==
   dependencies:
     "@amplitude/analytics-browser" "^2.11.9"
     "@lifi/sdk" "^3.2.1"
@@ -1601,10 +1601,10 @@
     dotenv-expand "~11.0.6"
     getenv "^1.0.0"
 
-"@expo/fingerprint@0.11.4":
-  version "0.11.4"
-  resolved "https://registry.yarnpkg.com/@expo/fingerprint/-/fingerprint-0.11.4.tgz#f40bbc784e10a065b783091e0d060a7428d41a7c"
-  integrity sha512-FfcvHjrWjOJ17wiMfr1iQ1YDyjlj8qfxG+GDce0khrjNSkzRjVdCOIFsMvfVSBPnOPX5NuZlgMRvMkcPUtGClA==
+"@expo/fingerprint@0.11.6":
+  version "0.11.6"
+  resolved "https://registry.yarnpkg.com/@expo/fingerprint/-/fingerprint-0.11.6.tgz#7e01d436c1610c7dc1fc6898b2d90adaa19a39a0"
+  integrity sha512-hlVIfMEJYZIqIFMjeGRN5GhK/h6vJ3M4QVc1ZD8F0Bh7gMeI+jZkEyZdL5XT29jergQrksP638e2qFwgrGTw/w==
   dependencies:
     "@expo/spawn-async" "^1.7.2"
     arg "^5.0.2"
@@ -4140,7 +4140,7 @@
     "@tamagui/use-did-finish-ssr" "1.120.2"
     "@tamagui/use-keyboard-visible" "1.120.2"
 
-"@tamagui/shorthands@1.120.2":
+"@tamagui/shorthands@1.120.2", "@tamagui/shorthands@^1.120.2":
   version "1.120.2"
   resolved "https://registry.yarnpkg.com/@tamagui/shorthands/-/shorthands-1.120.2.tgz#3cbf2dc4ff29ce882388d083966895a720890fcc"
   integrity sha512-Po4CgZ+Iphq6NXKDMoXlVId/9/tdkYGGR3p+Omc1LXHjBSKsKqZ72HhF1/jXfQrFBviS3QgntWi9H5/eNfwdqA==
@@ -7381,15 +7381,15 @@ expo-web-browser@~14.0.1:
   integrity sha512-QM9F3ie+UyIOoBvqFmT6CZojb1vMc2H+7ZlMT5dEu1PL2jtYyOeK2hLfbt/EMt7CBm/w+P29H9W9Y9gdebOkuQ==
 
 expo@^52.0.0:
-  version "52.0.20"
-  resolved "https://registry.yarnpkg.com/expo/-/expo-52.0.20.tgz#db5c26308bbf29ace2215ed9d38ca521df048ce2"
-  integrity sha512-fyjKhd3o4MCSaGUIqZCO8bRSLpv+mR3hR1Nkq4AYs5avmfLOq8TEdLtjKT/gWjdRCDS93cXnpl3paekvIvFXSA==
+  version "52.0.23"
+  resolved "https://registry.yarnpkg.com/expo/-/expo-52.0.23.tgz#68b79da2206afdce9c68f45f519f812bab9a2cfe"
+  integrity sha512-DR36Vkpz/ZLPci4fxDBG/pLk26nGK63vcZ+X4RZJfNBzi14DXZ939loP8YzWGV78Qp23qdPINczpo2727tqLxg==
   dependencies:
     "@babel/runtime" "^7.20.0"
     "@expo/cli" "0.22.7"
     "@expo/config" "~10.0.6"
     "@expo/config-plugins" "~9.0.12"
-    "@expo/fingerprint" "0.11.4"
+    "@expo/fingerprint" "0.11.6"
     "@expo/metro-config" "0.19.8"
     "@expo/vector-icons" "^14.0.0"
     babel-preset-expo "~12.0.4"

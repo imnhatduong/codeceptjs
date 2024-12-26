@@ -1,3 +1,4 @@
+import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
 import {
   useFonts,
@@ -30,6 +31,7 @@ const App = () => {
 
   return (
     <TamaguiProvider config={config}>
+      <StatusBar barStyle="light-content" />
       <Navigation onReady={SplashScreen.hideAsync} />
     </TamaguiProvider>
   );

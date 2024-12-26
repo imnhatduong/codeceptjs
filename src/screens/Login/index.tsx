@@ -26,6 +26,9 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
       <Text>{`We are running on ${process.env.EXPO_PUBLIC_ENVIRONMENT}`}</Text>
       <Button onPress={handleRegister}>Register</Button>
       <Button onPress={handleNavigateHome}>Home</Button>
+      <Button onPress={() => navigation.navigate(SCREENS.SETUP_MFA)}>
+        Setup MFA
+      </Button>
     </View>
   );
 };

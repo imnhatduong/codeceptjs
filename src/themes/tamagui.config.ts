@@ -1,4 +1,5 @@
 import { createTamagui } from 'tamagui';
+import { shorthands } from '@tamagui/shorthands';
 import { fonts } from './font';
 import { darkTheme } from './darkTheme';
 import { tokens } from './metrics';
@@ -12,9 +13,7 @@ export const config = createTamagui({
   defaultFont: 'body',
   defaultTheme: 'dark',
   themes,
-  shorthands: {
-    bg: 'backgroundColor',
-  },
+  shorthands,
   fonts,
   tokens,
 });

@@ -12,7 +12,7 @@ export const MainLayout = ({ children, ...props }: MainLayoutProps) => {
       backgroundColor="$primary"
       flex={1}
       paddingBottom={insets.bottom + 24}
-      paddingTop={insets.top + 36}
+      paddingTop="$6"
       {...props}>
       {children}
     </YStack>
