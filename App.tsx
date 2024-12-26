@@ -1,5 +1,6 @@
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import {
   useFonts,
   Manrope_400Regular,
@@ -17,6 +18,9 @@ import { config } from '@/themes';
 
 SplashScreen.preventAutoHideAsync();
 
+// Create a client
+const queryClient = new QueryClient();
+
 const App = () => {
   const [loaded, error] = useFonts({
     'Manrope-Regular': Manrope_400Regular,
@@ -32,7 +36,9 @@ const App = () => {
   return (
     <TamaguiProvider config={config}>
       <StatusBar barStyle="light-content" />
-      <Navigation onReady={SplashScreen.hideAsync} />
+      <QueryClientProvider client={queryClient}>
+        <Navigation onReady={SplashScreen.hideAsync} />
+      </QueryClientProvider>
     </TamaguiProvider>
   );
 };
