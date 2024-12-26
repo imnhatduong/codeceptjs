@@ -1,44 +1,58 @@
-import { useCallback } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-
-// Components
-import { Button } from '@/components/Button';
-
-// Constants
 import { SCREENS } from '@/constants';
-
-// Interfaces
 import { AppStackScreenProps } from '@/interfaces';
+import { XStack, YStack } from 'tamagui';
+import { Text } from '@/components';
+import { MainLayout } from '@/layouts';
+import { LoginWithEmail } from './LoginWithEmail';
+import { LoginWithSocial } from './LoginWithSocial';
+import { LoginWithExternalWallets } from './LoginWithExternalWallets';
+import { LoginFooter } from './LoginFooter';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Logo } from '@/icons';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
-export const LoginScreen = ({ navigation }: LoginScreenProps) => {
-  const handleRegister = useCallback(() => {
-    navigation.navigate(SCREENS.REGISTER);
-  }, [navigation]);
-
-  const handleNavigateHome = useCallback(() => {
-    navigation.navigate(SCREENS.HOME);
-  }, [navigation]);
+export const LoginScreen = ({}: LoginScreenProps) => {
+  const insets = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <Text>{`We are running on ${process.env.EXPO_PUBLIC_ENVIRONMENT}`}</Text>
-      <Button onPress={handleRegister}>Register</Button>
-      <Button onPress={handleNavigateHome}>Home</Button>
-      <Button onPress={() => navigation.navigate(SCREENS.SETUP_MFA)}>
-        Setup MFA
-      </Button>
-    </View>
+    <MainLayout paddingHorizontal="$6" paddingTop={insets.top + 24}>
+      <YStack flex={1} alignItems="center">
+        <Logo width="$9" height="$9" />
+        <YStack marginTop="$4">
+          <YStack
+            gap="$2"
+            paddingHorizontal="$10"
+            alignItems="center"
+            marginTop="$4"
+            marginBottom="$6">
+            <Text weight="bold" size="extraLarge">
+              Welcome!
+            </Text>
+            <Text textAlign="center" variant="secondary">
+              Enter your email or connect a Web3 wallet to get started.
+            </Text>
+          </YStack>
+
+          <YStack gap="$3">
+            <LoginWithEmail />
+
+            <LoginWithSocial />
+          </YStack>
+
+          <XStack alignItems="center" gap="$6" marginVertical="$6">
+            <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
+            <Text weight="medium" size="small" variant="secondary">
+              OR
+            </Text>
+            <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
+          </XStack>
+
+          <LoginWithExternalWallets />
+        </YStack>
+      </YStack>
+
+      <LoginFooter />
+    </MainLayout>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    gap: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#f5fcff',
-  },
-});

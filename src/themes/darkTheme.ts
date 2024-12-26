@@ -77,4 +77,9 @@ export const darkTheme = {
     /** Disabled */
     backgroundColorDisabled: tokens.color.black50,
   },
+
+  /** Link theme */
+  dark_Link: {
+    color: tokens.color.green90,
+  },
 };

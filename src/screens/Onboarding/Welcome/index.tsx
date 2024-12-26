@@ -1,3 +1,4 @@
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { YStack, Image, XStack, Avatar } from 'tamagui';
 import { Button, Text } from '@/components';
 import { MainLayout } from '@/layouts';
@@ -7,12 +8,14 @@ import { AppStackScreenProps } from '@/interfaces';
 type WelcomeScreenProps = AppStackScreenProps<typeof SCREENS.WELCOME>;
 
 export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
+  const insets = useSafeAreaInsets();
+
   const handleEnterApp = () => {
     navigation.replace(SCREENS.LOGIN);
   };
 
   return (
-    <MainLayout>
+    <MainLayout paddingTop={insets.top + 36}>
       <YStack
         alignItems="center"
         flex={1}

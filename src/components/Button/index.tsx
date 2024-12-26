@@ -172,7 +172,6 @@ const IconWrapper = styled(
   Text,
   {
     name: 'ButtonText',
-    asChild: true,
     context: ButtonContext,
 
     width: '$6',
