@@ -12,8 +12,14 @@ import { Logo } from '@/icons';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
-export const LoginScreen = ({}: LoginScreenProps) => {
+export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
+
+  const handleLoginWithEmailSuccess = (email: string) => {
+    navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
+      email,
+    });
+  };
 
   return (
     <MainLayout paddingHorizontal="$6" paddingTop={insets.top + 24}>
@@ -35,7 +41,7 @@ export const LoginScreen = ({}: LoginScreenProps) => {
           </YStack>
 
           <YStack gap="$3">
-            <LoginWithEmail />
+            <LoginWithEmail onLoginSuccess={handleLoginWithEmailSuccess} />
 
             <LoginWithSocial />
           </YStack>

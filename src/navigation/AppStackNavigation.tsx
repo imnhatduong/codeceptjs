@@ -7,6 +7,7 @@ import {
   RegisterScreen,
   WelcomeScreen,
   SetupMFAScreen,
+  VerifyEmailOTPScreen,
 } from '@/screens';
 
 // Constants
@@ -49,6 +50,15 @@ export const AppStackNavigation = () => {
       <AppStack.Screen name={SCREENS.REGISTER} component={RegisterScreen} />
 
       {/* Onboarding screens */}
+      <AppStack.Screen
+        name={SCREENS.VERIFY_EMAIL_OTP}
+        component={VerifyEmailOTPScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+
       <AppStack.Screen
         name={SCREENS.SETUP_MFA}
         component={SetupMFAScreen}
