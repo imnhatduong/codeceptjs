@@ -1,54 +1,26 @@
 import { MainLayout } from '@/layouts';
+import { SetupMFA } from '@/components';
+import { SCREENS } from '@/constants';
+import { AppStackScreenProps } from '@/interfaces';
 
-import { YStack, Image } from 'tamagui';
-import { Button, Text } from '@/components';
-import { MFAIcon } from '@/icons';
+type Props = AppStackScreenProps<typeof SCREENS.SETUP_MFA>;
 
-export const SetupMFAScreen = () => {
+export const SetupMFAScreen = ({ navigation }: Props) => {
   const handleRemindMeLater = () => {
-    // TODO: Implement remind me later
+    navigation.navigate(SCREENS.DEPOSIT);
   };
 
   const handleOpenMFASetup = () => {
-    // TODO: Implement MFA setup
+    navigation.navigate(SCREENS.SETUP_AUTHENTICATOR);
   };
 
   return (
     <MainLayout>
-      <YStack flex={1} flexBasis={0} justifyContent="space-between">
-        <YStack gap="$2">
-          <Text size="extraLarge" weight="bold">
-            Set up multi-factor authentication
-          </Text>
-          <Text size="small" opacity={0.8}>
-            Add additional security to keep your funds safe.
-          </Text>
-          <YStack
-            alignItems="center"
-            justifyContent="center"
-            width="$full"
-            py="$8"
-            br="$4"
-            bw="$px"
-            borderColor="$green70"
-            bg="$green80"
-            mt="$4">
-            <Image
-              source={require('@/assets/images/bg-grid.png')}
-              position="absolute"
-            />
-            <MFAIcon />
-          </YStack>
-        </YStack>
-        <YStack gap="$2">
-          <Button variant="ghost" onPress={handleRemindMeLater}>
-            Remind me later
-          </Button>
-          <YStack width="$full" flexShrink={0}>
-            <Button onPress={handleOpenMFASetup}>Set up now</Button>
-          </YStack>
-        </YStack>
-      </YStack>
+      <SetupMFA
+        hasRemindButton={true}
+        onRemindMeLater={handleRemindMeLater}
+        onSetup={handleOpenMFASetup}
+      />
     </MainLayout>
   );
 };

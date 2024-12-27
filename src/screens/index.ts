@@ -4,3 +4,6 @@ export * from './Register';
 
 // Onboarding
 export * from './Onboarding';
+
+// Deposit
+export * from './Deposit';

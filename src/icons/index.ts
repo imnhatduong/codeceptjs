@@ -11,3 +11,4 @@ export * from './WalletConnectIcon';
 export * from './WalletMetaMaskIcon';
 export * from './WalletPhantomIcon';
 export * from './WalletRabbyIcon';
+export * from './CopyIcon';

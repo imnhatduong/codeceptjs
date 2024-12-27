@@ -10,6 +10,8 @@ export type AppStackParamList = {
   [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
   [SCREENS.SETUP_MFA]: undefined;
   [SCREENS.SETUP_AUTHENTICATOR]: undefined;
+  [SCREENS.MFA_VERIFICATION]: undefined;
+  [SCREENS.DEPOSIT]: undefined;
 };
 
 // AppStack

@@ -8,6 +8,9 @@ import {
   WelcomeScreen,
   SetupMFAScreen,
   VerifyEmailOTPScreen,
+  SetupAuthenticatorScreen,
+  MFAVerificationScreen,
+  DepositScreen,
 } from '@/screens';
 
 // Constants
@@ -62,6 +65,30 @@ export const AppStackNavigation = () => {
       <AppStack.Screen
         name={SCREENS.SETUP_MFA}
         component={SetupMFAScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.SETUP_AUTHENTICATOR}
+        component={SetupAuthenticatorScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.MFA_VERIFICATION}
+        component={MFAVerificationScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.DEPOSIT}
+        component={DepositScreen}
         options={{
           headerShown: true,
           headerTitle: HeaderTitle,
