@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Button, InputField } from '@/components';
 import { ArrowShortRightIcon } from '@/icons';
+import { useSendOTPEmail } from '@/apis';
 
 interface LoginWithEmail {
   onLoginSuccess: (email: string) => void;
@@ -9,20 +10,25 @@ interface LoginWithEmail {
 export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
   const [value, setValue] = useState<string>('');
 
-  const handleSignUpWithEmail = async () => {
-    // TODO: Integrate login with email later
-    onLoginSuccess(value);
+  const { isPending, error, mutate } = useSendOTPEmail({
+    onSuccess: () => onLoginSuccess(value),
+  });
+
+  const handleLoginWithEmail = () => {
+    mutate(value);
   };
 
   return (
     <InputField
       value={value}
+      disabled={isPending}
       autoCapitalize="none"
       autoCorrect={false}
       keyboardType="email-address"
       placeholder="Enter your email"
       returnKeyType="done"
       textContentType="emailAddress"
+      errorMessage={error}
       rightElement={
         <Button
           fit={true}
@@ -32,12 +38,13 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
           height="$7.5"
           backgroundColor="$green80"
           borderRadius="$circle"
-          onPress={handleSignUpWithEmail}>
+          isLoading={isPending}
+          onPress={handleLoginWithEmail}>
           <ArrowShortRightIcon />
         </Button>
       }
       onChangeText={setValue}
-      onSubmitEditing={handleSignUpWithEmail}
+      onSubmitEditing={handleLoginWithEmail}
     />
   );
 };

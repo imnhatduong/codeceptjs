@@ -13,8 +13,11 @@ import * as SplashScreen from 'expo-splash-screen';
 // Navigation
 import { Navigation } from './src/navigation';
 
-// Config themes
+// Themes
 import { config } from '@/themes';
+
+// Configs
+import { dynamicClient } from '@/services/dynamic/client';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -34,12 +37,16 @@ const App = () => {
   }
 
   return (
-    <TamaguiProvider config={config}>
-      <StatusBar barStyle="light-content" />
-      <QueryClientProvider client={queryClient}>
-        <Navigation onReady={SplashScreen.hideAsync} />
-      </QueryClientProvider>
-    </TamaguiProvider>
+    <>
+      <dynamicClient.reactNative.WebView />
+
+      <TamaguiProvider config={config}>
+        <StatusBar barStyle="light-content" />
+        <QueryClientProvider client={queryClient}>
+          <Navigation onReady={SplashScreen.hideAsync} />
+        </QueryClientProvider>
+      </TamaguiProvider>
+    </>
   );
 };
 
