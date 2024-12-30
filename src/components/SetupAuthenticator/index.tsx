@@ -6,21 +6,23 @@ import { truncateCode } from '@/utils';
 
 // Components
 import { YStack, XStack } from 'tamagui';
-import { Button, Text } from '@/components';
+import { Button } from '../Button';
+import { Text } from '../Text';
 
 // Icons
 import { CopyIcon } from '@/icons';
 
 type Props = {
-  code: string;
+  secret: string;
+  uri: string;
   onPressContinue: () => void;
 };
 
-export const SetupAuthenticator = ({ code, onPressContinue }: Props) => {
-  const truncatedCode = truncateCode(code);
+export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
+  const truncatedCode = truncateCode(secret);
 
   const handleCopyToClipboard = async () => {
-    await Clipboard.setStringAsync(code);
+    await Clipboard.setStringAsync(secret);
   };
 
   return (
@@ -43,8 +45,7 @@ export const SetupAuthenticator = ({ code, onPressContinue }: Props) => {
           borderColor="$green70"
           bg="$green80"
           mt="$4">
-          {/* TODO: replace with actual QR code */}
-          <QRCode size={200} value="http://awesome.link.qr" />
+          <QRCode size={200} value={uri} />
           <XStack
             justifyContent="space-between"
             alignItems="center"
@@ -60,6 +61,10 @@ export const SetupAuthenticator = ({ code, onPressContinue }: Props) => {
             <XStack
               alignItems="center"
               gap="$2"
+              pressStyle={{
+                backgroundColor: '$green70',
+                opacity: 0.5,
+              }}
               onPress={handleCopyToClipboard}>
               <Text size="small" weight="bold">
                 Copy

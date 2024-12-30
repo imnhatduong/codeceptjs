@@ -1,17 +1,44 @@
 import { XStack } from 'tamagui';
-import { Text, VerifyOTP } from '@/components';
-import { MainLayout } from '@/layouts';
 
-export const MFAVerificationScreen = ({}) => {
-  const handleVerifyOTP = () => {
-    // TODO: handle verify OTP
+// Constants
+import { SCREENS } from '@/constants';
+
+// Interfaces
+import { AppStackScreenProps } from '@/interfaces';
+
+// Apis
+import { useVerifyMFA } from '@/apis';
+
+// Components
+import { MainLayout } from '@/layouts';
+import { Text, VerifyOTP } from '@/components';
+
+type Props = AppStackScreenProps<typeof SCREENS.MFA_VERIFICATION>;
+
+export const MFAVerificationScreen = ({
+  navigation,
+  route: {
+    params: { id },
+  },
+}: Props) => {
+  const handleNavigate = () => {
+    navigation.navigate(SCREENS.DEPOSIT);
+  };
+
+  const { mutate: verifyMFA, isPending, error } = useVerifyMFA(handleNavigate);
+  const handleVerifyOTP = (code: string) => {
+    verifyMFA({
+      id,
+      code,
+    });
   };
 
   return (
     <MainLayout>
       <VerifyOTP
         title="Enter code"
-        hasResendOTP={false}
+        isDisabled={isPending}
+        errorMessage={error}
         description={
           <XStack gap="$1" maxWidth="$full" flexWrap="wrap">
             <Text size="small" variant="secondary">

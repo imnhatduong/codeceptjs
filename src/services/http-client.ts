@@ -1,4 +1,5 @@
 import { ENV, ERROR_MESSAGES } from '@/constants';
+import { getToken } from '@/stores';
 
 enum HttpMethod {
   GET = 'GET',
@@ -26,8 +27,8 @@ class HttpService {
     endpoint,
     method,
     body,
-    token,
   }: IApiClient<TPayload>): Promise<TResponse> {
+    const token = await getToken();
     const options: RequestInit = {
       method,
       headers: {
@@ -47,8 +48,7 @@ class HttpService {
         const error = await response.json();
 
         throw new Error(
-          error.error.message ||
-            `Error: ${response.status} - ${response.statusText}`,
+          error.error || `Error: ${response.status} - ${response.statusText}`,
         );
       }
 

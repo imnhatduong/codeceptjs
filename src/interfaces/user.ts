@@ -1,0 +1,42 @@
+export interface VerifiedCredential {
+  address?: string;
+  chain: string;
+  id: string;
+  name_service: Record<string, unknown>;
+  public_identifier: string;
+  wallet_name?: string;
+  wallet_provider?: string;
+  format: string;
+  lastSelectedAt?: string;
+  signInEnabled: boolean;
+  wallet_properties?: {
+    turnkeySubOrganizationId: string;
+    turnkeyHDWalletId: string;
+    isAuthenticatorAttached: boolean;
+    turnkeyUserId: string;
+    isSessionKeyCompatible: boolean;
+    version: string;
+  };
+  email?: string;
+}
+
+export interface User {
+  id: string;
+  projectEnvironmentId: string;
+  verifiedCredentials: VerifiedCredential[];
+  lastVerifiedCredentialId: string;
+  sessionId: string;
+  email: string;
+  firstVisit: string;
+  lastVisit: string;
+  newUser: boolean;
+  metadata: Record<string, unknown>;
+  mfaBackupCodeAcknowledgement: null | string;
+}
+
+export interface Mfa {
+  id: string;
+  secret: string;
+  uri: string;
+  type: string;
+}

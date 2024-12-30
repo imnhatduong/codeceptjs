@@ -1,4 +1,6 @@
-import { Button, PinInput, Text } from '@/components';
+import { Button } from '../Button';
+import { PinInput } from '../PinInput';
+import { Text } from '../Text';
 import { useState } from 'react';
 import { XStack, YStack } from 'tamagui';
 

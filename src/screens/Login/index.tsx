@@ -1,5 +1,5 @@
 import { SCREENS } from '@/constants';
-import { AppStackScreenProps } from '@/interfaces';
+import { AppStackScreenProps, CreateUserResponse } from '@/interfaces';
 import { XStack, YStack } from 'tamagui';
 import { Text } from '@/components';
 import { MainLayout } from '@/layouts';
@@ -15,9 +15,9 @@ type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
 
-  const handleLoginWithEmailSuccess = (email: string) => {
+  const handleLoginWithEmailSuccess = (data: CreateUserResponse) => {
     navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
-      email,
+      ...data,
     });
   };
 

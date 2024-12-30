@@ -1,23 +1,28 @@
+// Interfaces
+import { AppStackScreenProps } from '@/interfaces';
+
+// Constants
+import { SCREENS } from '@/constants';
+
+// Components
 import { MainLayout } from '@/layouts';
 import { SetupAuthenticator } from '@/components';
-import { AppStackScreenProps } from '@/interfaces';
-import { SCREENS } from '@/constants';
 
 type Props = AppStackScreenProps<typeof SCREENS.SETUP_AUTHENTICATOR>;
 
-const MOCK_CODE = '6FAAX2YSZBF63WE264MYNGILLVBUTW3N';
-
-export const SetupAuthenticatorScreen = ({ navigation }: Props) => {
+export const SetupAuthenticatorScreen = ({
+  navigation,
+  route: { params },
+}: Props) => {
   const handlePressContinue = () => {
-    navigation.navigate(SCREENS.MFA_VERIFICATION);
+    navigation.navigate(SCREENS.MFA_VERIFICATION, {
+      id: params.id,
+    });
   };
 
   return (
     <MainLayout>
-      <SetupAuthenticator
-        code={MOCK_CODE}
-        onPressContinue={handlePressContinue}
-      />
+      <SetupAuthenticator {...params} onPressContinue={handlePressContinue} />
     </MainLayout>
   );
 };

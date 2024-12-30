@@ -1,17 +1,33 @@
+// Constants
+import { SCREENS } from '@/constants';
+
+// Interfaces
+import { AppStackScreenProps } from '@/interfaces';
+
+// Apis
+import { useRegisterMFA } from '@/apis';
+
+// Components
 import { MainLayout } from '@/layouts';
 import { SetupMFA } from '@/components';
-import { SCREENS } from '@/constants';
-import { AppStackScreenProps } from '@/interfaces';
 
 type Props = AppStackScreenProps<typeof SCREENS.SETUP_MFA>;
 
 export const SetupMFAScreen = ({ navigation }: Props) => {
+  const { refetch } = useRegisterMFA();
+
   const handleRemindMeLater = () => {
     navigation.navigate(SCREENS.DEPOSIT);
   };
 
-  const handleOpenMFASetup = () => {
-    navigation.navigate(SCREENS.SETUP_AUTHENTICATOR);
+  const handleOpenMFASetup = async () => {
+    const { isSuccess, data } = await refetch();
+
+    if (isSuccess && data) {
+      navigation.navigate(SCREENS.SETUP_AUTHENTICATOR, {
+        ...data,
+      });
+    }
   };
 
   return (

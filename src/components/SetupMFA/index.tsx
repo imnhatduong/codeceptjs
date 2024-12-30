@@ -1,5 +1,6 @@
 import { YStack, Image } from 'tamagui';
-import { Button, Text } from '..';
+import { Button } from '../Button';
+import { Text } from '../Text';
 import { MFAIcon } from '@/icons';
 
 type Props = {
