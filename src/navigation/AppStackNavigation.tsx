@@ -12,6 +12,7 @@ import {
   MFAVerificationScreen,
   DepositTokenSelectionScreen,
   DepositTokenTransferScreen,
+  SetupBiometricScreen,
 } from '@/screens';
 
 // Constants
@@ -98,6 +99,14 @@ export const AppStackNavigation = () => {
       <AppStack.Screen
         name={SCREENS.DEPOSIT_TOKEN_TRANSFER}
         component={DepositTokenTransferScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.SETUP_BIOMETRIC}
+        component={SetupBiometricScreen}
         options={{
           headerShown: true,
           headerTitle: HeaderTitle,

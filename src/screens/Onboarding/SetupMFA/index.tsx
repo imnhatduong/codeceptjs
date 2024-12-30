@@ -17,7 +17,7 @@ export const SetupMFAScreen = ({ navigation }: Props) => {
   const { refetch } = useRegisterMFA();
 
   const handleRemindMeLater = () => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_SELECTION);
+    navigation.navigate(SCREENS.SETUP_BIOMETRIC);
   };
 
   const handleOpenMFASetup = async () => {

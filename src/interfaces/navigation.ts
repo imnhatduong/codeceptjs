@@ -13,6 +13,7 @@ export type AppStackParamList = {
   [SCREENS.MFA_VERIFICATION]: { id: string };
   [SCREENS.DEPOSIT_TOKEN_SELECTION]: undefined;
   [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
+  [SCREENS.SETUP_BIOMETRIC]: undefined;
 };
 
 // AppStack

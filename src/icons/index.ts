@@ -20,3 +20,4 @@ export * from './WalletMetaMaskIcon';
 export * from './WalletPhantomIcon';
 export * from './WalletRabbyIcon';
 export * from './CopyIcon';
+export * from './SuccessIcon';

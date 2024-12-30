@@ -7,9 +7,14 @@ export const SCREENS = {
   // Onboarding
   WELCOME: 'Welcome',
   VERIFY_EMAIL_OTP: 'Verify Email OTP',
+
+  // MFA
   SETUP_MFA: 'Setup MFA',
   SETUP_AUTHENTICATOR: 'Setup Authenticator',
   MFA_VERIFICATION: 'MFA Verification',
+
+  // Biometric
+  SETUP_BIOMETRIC: 'Setup Biometric',
 
   // Deposit
   DEPOSIT_TOKEN_SELECTION: 'Deposit Token Selection',

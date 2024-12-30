@@ -22,7 +22,7 @@ export const MFAVerificationScreen = ({
   },
 }: Props) => {
   const handleNavigate = () => {
-    navigation.navigate(SCREENS.DEPOSIT);
+    navigation.navigate(SCREENS.SETUP_BIOMETRIC);
   };
 
   const { mutate: verifyMFA, isPending, error } = useVerifyMFA(handleNavigate);

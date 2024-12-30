@@ -7,3 +7,5 @@ export * from './Onboarding';
 
 // Deposit
 export * from './Deposit';
+
+export * from './Biometric';
