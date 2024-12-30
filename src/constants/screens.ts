@@ -12,5 +12,6 @@ export const SCREENS = {
   MFA_VERIFICATION: 'MFA Verification',
 
   // Deposit
-  DEPOSIT: 'Deposit',
+  DEPOSIT_TOKEN_SELECTION: 'Deposit Token Selection',
+  DEPOSIT_TOKEN_TRANSFER: 'Deposit Token Transfer',
 } as const;

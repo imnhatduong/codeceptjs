@@ -1,4 +1,5 @@
 export * from './env-vars';
+export * from './chains';
 export * from './external-wallets';
 export * from './footer';
 export * from './otp';

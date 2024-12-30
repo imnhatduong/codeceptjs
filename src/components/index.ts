@@ -7,3 +7,5 @@ export * from './Text';
 export * from './SetupMFA';
 export * from './SetupAuthenticator';
 export * from './VerifyOTP';
+
+export * from './TokenSelection';
