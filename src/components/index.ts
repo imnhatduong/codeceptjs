@@ -1,7 +1,9 @@
 export * from './Button';
+export * from './CopyButton';
 export * from './InputField';
 export * from './Link';
 export * from './PinInput';
+export * from './Sheet';
 export * from './Text';
 
 export * from './SetupMFA';
@@ -9,3 +11,4 @@ export * from './SetupAuthenticator';
 export * from './VerifyOTP';
 
 export * from './TokenSelection';
+export * from './DepositConnectWallet';

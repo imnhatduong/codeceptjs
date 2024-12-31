@@ -1,3 +1,4 @@
+import { arbitrum, base, bsc, mainnet } from 'viem/chains';
 import {
   TokenAllIcon,
   TokenArbitrumOneIcon,
@@ -39,3 +40,8 @@ export const DEFAULT_CHAIN_LIST = [
     chainId: '8453',
   },
 ];
+
+export const SUPPORTED_CHAINS = [mainnet, arbitrum, bsc, base];
+export const SOLANA_CHAIN_ID = '1151111081099710';
+// wallet.connector.getNetwork() returns 'mainnet' for Solana, not a chain ID
+export const SOLANA_WALLET_NETWORK = 'mainnet';

@@ -11,3 +11,49 @@ export interface AssetItem {
   data_provider: string;
   usd_24h_change: number;
 }
+
+export interface AssetMarketData {
+  marketCapUsd: number;
+  totalVolumeUsd: number;
+  circulatingSupply: number;
+  allTimeHighUsd: number;
+  currentPriceUsd: number;
+  priceChange24h: number;
+  priceSparkLineWeek: {
+    price: number[];
+  };
+}
+
+export interface AssetLink {
+  twitter: string;
+  website: string[];
+}
+
+export interface Image {
+  small: string;
+  thumb: string;
+}
+
+export interface AssetAddress {
+  asset_to_chain_id: string;
+  address: string;
+  chainId: string;
+  debankChain: string;
+  coingeckoId: string;
+  symbol: string;
+  image: string;
+  decimals: number;
+  name: string;
+  dataProvider: string;
+  internalCoingeckoId: string;
+}
+
+export interface AssetDetail {
+  marketData: AssetMarketData;
+  symbol: string;
+  links: AssetLink;
+  image: Image;
+  name: string;
+  id: string;
+  addresses: AssetAddress[];
+}

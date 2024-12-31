@@ -12,7 +12,8 @@ export type AppStackParamList = {
   [SCREENS.SETUP_AUTHENTICATOR]: { id: string; secret: string; uri: string };
   [SCREENS.MFA_VERIFICATION]: { id: string };
   [SCREENS.DEPOSIT_TOKEN_SELECTION]: undefined;
-  [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
+  [SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT]: { apiSymbol: string };
+  [SCREENS.DEPOSIT_TOKEN_TRANSFER]: undefined;
   [SCREENS.SETUP_BIOMETRIC]: undefined;
 };
 

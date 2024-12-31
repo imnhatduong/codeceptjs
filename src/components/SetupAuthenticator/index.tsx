@@ -1,4 +1,3 @@
-import * as Clipboard from 'expo-clipboard';
 import QRCode from 'react-native-qrcode-svg';
 
 // Utils
@@ -10,7 +9,7 @@ import { Button } from '../Button';
 import { Text } from '../Text';
 
 // Icons
-import { CopyIcon } from '@/icons';
+import { CopyButton } from '../CopyButton';
 
 type Props = {
   secret: string;
@@ -20,10 +19,6 @@ type Props = {
 
 export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
   const truncatedCode = truncateCode(secret);
-
-  const handleCopyToClipboard = async () => {
-    await Clipboard.setStringAsync(secret);
-  };
 
   return (
     <YStack flex={1} flexBasis={0} justifyContent="space-between" px="$6">
@@ -58,19 +53,7 @@ export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
             <Text size="small" opacity={0.8}>
               {truncatedCode}
             </Text>
-            <XStack
-              alignItems="center"
-              gap="$2"
-              pressStyle={{
-                backgroundColor: '$green70',
-                opacity: 0.5,
-              }}
-              onPress={handleCopyToClipboard}>
-              <Text size="small" weight="bold">
-                Copy
-              </Text>
-              <CopyIcon mt="$2" />
-            </XStack>
+            <CopyButton value={secret} />
           </XStack>
         </YStack>
       </YStack>

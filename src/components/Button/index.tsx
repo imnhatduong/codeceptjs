@@ -273,6 +273,7 @@ interface ButtonProps extends ComponentProps<typeof ButtonBase> {
   isLoading?: boolean;
   startIcon?: JSX.Element;
   endIcon?: JSX.Element;
+  textStyle?: ComponentProps<typeof ButtonText>;
 }
 
 export const Button = forwardRef<typeof ButtonBase, ButtonProps>(
@@ -281,6 +282,7 @@ export const Button = forwardRef<typeof ButtonBase, ButtonProps>(
       variant = 'primary',
       isLoading,
       disabled,
+      textStyle,
       startIcon: StartIcon,
       endIcon: EndIcon,
       children,
@@ -311,7 +313,9 @@ export const Button = forwardRef<typeof ButtonBase, ButtonProps>(
             )}
 
             {/* Primary content */}
-            <ButtonBase.Text disabled={isDisabled}>{children}</ButtonBase.Text>
+            <ButtonBase.Text disabled={isDisabled} {...textStyle}>
+              {children}
+            </ButtonBase.Text>
 
             {/* End Icon */}
             {EndIcon && (

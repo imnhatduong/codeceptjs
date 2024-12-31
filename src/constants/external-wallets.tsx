@@ -3,6 +3,7 @@ import {
   WalletMetaMaskIcon,
   WalletPhantomIcon,
   WalletRabbyIcon,
+  WalletConnectIcon,
 } from '@/icons';
 
 export const DEFAULT_EXTERNAL_WALLETS = [
@@ -23,7 +24,7 @@ export const DEFAULT_EXTERNAL_WALLETS = [
     label: 'Rabby',
   },
   {
-    icon: <WalletCoinbaseIcon />,
+    icon: <WalletConnectIcon />,
     label: 'WalletConnect',
   },
 ];

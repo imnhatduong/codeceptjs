@@ -11,8 +11,8 @@ import {
   SetupAuthenticatorScreen,
   MFAVerificationScreen,
   DepositTokenSelectionScreen,
-  DepositTokenTransferScreen,
   SetupBiometricScreen,
+  DepositTokenConnectWalletScreen,
 } from '@/screens';
 
 // Constants
@@ -97,8 +97,8 @@ export const AppStackNavigation = () => {
         }}
       />
       <AppStack.Screen
-        name={SCREENS.DEPOSIT_TOKEN_TRANSFER}
-        component={DepositTokenTransferScreen}
+        name={SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT}
+        component={DepositTokenConnectWalletScreen}
         options={{
           headerShown: true,
           headerTitle: HeaderTitle,

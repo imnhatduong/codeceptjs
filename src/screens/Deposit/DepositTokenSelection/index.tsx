@@ -16,7 +16,7 @@ export const DepositTokenSelectionScreen = ({
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
 
   const handleSelectToken = (apiSymbol: string) => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_TRANSFER, { apiSymbol });
+    navigation.navigate(SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT, { apiSymbol });
   };
 
   return (

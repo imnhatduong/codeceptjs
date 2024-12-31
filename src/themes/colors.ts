@@ -13,6 +13,7 @@ const blackPallet = {
   black40: '#999999',
   black50: '#CCCCCC',
   black60: '#404040',
+  blackTranslucent: 'rgba(0, 0, 0, 0.502)',
 };
 
 const greenPallet = {

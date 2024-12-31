@@ -1,2 +1,2 @@
 export * from './DepositTokenSelection';
-export * from './DepositTokenTransfer';
+export * from './DepositTokenConnectWallet';

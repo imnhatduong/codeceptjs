@@ -3,6 +3,7 @@ import { shorthands } from '@tamagui/shorthands';
 import { fonts } from './font';
 import { darkTheme } from './darkTheme';
 import { tokens } from './metrics';
+import { animations } from './animations';
 
 export const themes = {
   ...darkTheme,
@@ -16,6 +17,7 @@ export const config = createTamagui({
   shorthands,
   fonts,
   tokens,
+  animations,
 });
 
 type Conf = typeof config;

@@ -3,6 +3,7 @@ import { tokens } from './metrics';
 export const darkTheme = {
   dark: {
     background: tokens.color.primary,
+    backgroundOverlay: tokens.color.blackTranslucent,
     color: tokens.color.secondary,
 
     /** Border */

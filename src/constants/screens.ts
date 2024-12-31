@@ -18,5 +18,6 @@ export const SCREENS = {
 
   // Deposit
   DEPOSIT_TOKEN_SELECTION: 'Deposit Token Selection',
+  DEPOSIT_TOKEN_WALLET_CONNECT: 'Deposit Token Connect Wallet',
   DEPOSIT_TOKEN_TRANSFER: 'Deposit Token Transfer',
 } as const;
