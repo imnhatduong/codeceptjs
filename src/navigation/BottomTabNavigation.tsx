@@ -1,0 +1,189 @@
+import { SCREENS } from '@/constants';
+import { AppStackScreenProps, BottomTabParamList } from '@/interfaces';
+import {
+  DegenArenaScreen,
+  HistoryScreen,
+  HomeScreen,
+  SettingsScreen,
+} from '@/screens';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { YStack, Image, XStack } from 'tamagui';
+import {
+  ArenaIcon,
+  ClockIcon,
+  Logo,
+  UserIcon,
+  ChevronRightIcon,
+  ArrowRightLeftIcon,
+  TrendingUpIcon,
+  CandleStickChartIcon,
+  ArrowShortUpIcon,
+  ArrowShortDownIcon,
+} from '@/icons';
+import { RouteProp } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { Sheet, Text } from '@/components';
+
+const Tab = createBottomTabNavigator<BottomTabParamList>();
+
+const TabBarIconMaps = {
+  [SCREENS.HOME]: ({ color }: { color: string }) => (
+    <Logo width="$6" height="$6" color={color} />
+  ),
+  [SCREENS.DEGEN_ARENA]: ArenaIcon,
+  [SCREENS.SWAP_PLACEHOLDER]: () => (
+    <Image mt="$2" src={require('@/assets/images/bottom-tab-action.png')} />
+  ),
+  [SCREENS.HISTORY]: ClockIcon,
+  [SCREENS.SETTINGS]: UserIcon,
+};
+
+// TODO: Will correct disable flag and destination screen
+const TAB_BAR_MORE_ACTIONS = [
+  {
+    label: 'Swap',
+    description: 'Exchange one asset for another',
+    icon: ArrowRightLeftIcon,
+    destination: SCREENS.SWAP,
+    isComingSoon: true,
+  },
+  {
+    label: 'Earn',
+    description: 'Grow your assets by earning interest',
+    icon: TrendingUpIcon,
+    destination: SCREENS.SWAP,
+    isComingSoon: true,
+  },
+  {
+    label: 'Trade',
+    description: 'Grow your assets by earning interest',
+    icon: CandleStickChartIcon,
+    destination: SCREENS.SWAP,
+    isComingSoon: true,
+  },
+  {
+    label: 'Deposit',
+    description: 'Deposit crypto or cash',
+    icon: ArrowShortDownIcon,
+    destination: SCREENS.DEPOSIT_TOKEN_SELECTION,
+  },
+  {
+    label: 'Withdraw',
+    description: 'Withdraw crypto or cash',
+    icon: ArrowShortUpIcon,
+    isComingSoon: true,
+    destination: SCREENS.SWAP,
+  },
+];
+
+type BottomTabNavigationProps = AppStackScreenProps<typeof SCREENS.ROOT>;
+
+export const BottomTabNavigation = ({
+  navigation,
+}: BottomTabNavigationProps) => {
+  const insets = useSafeAreaInsets();
+  const [isOpenSheet, setIsOpenSheet] = useState(false);
+
+  const screenOptions = ({
+    route,
+  }: {
+    route: RouteProp<BottomTabParamList, keyof BottomTabParamList>;
+  }) => ({
+    tabBarShowLabel: false,
+    tabBarIcon: TabBarIconMaps[route.name],
+    tabBarActiveTintColor: '#FFFFFF',
+    tabBarInactiveTintColor: '#788781',
+    tabBarStyle: {
+      height: 72,
+      paddingTop: 12,
+      paddingBottom: insets.bottom ? 24 : 10,
+      paddingHorizontal: 8,
+      borderTopWidth: 1,
+      elevation: 0,
+      backgroundColor: '#000E0A',
+    },
+  });
+
+  return (
+    <>
+      <Tab.Navigator backBehavior="history" screenOptions={screenOptions}>
+        <Tab.Screen name={SCREENS.HOME} component={HomeScreen} />
+        <Tab.Screen name={SCREENS.DEGEN_ARENA} component={DegenArenaScreen} />
+        <Tab.Screen
+          name={SCREENS.SWAP_PLACEHOLDER}
+          component={YStack}
+          listeners={({}) => ({
+            tabPress: event => {
+              event.preventDefault();
+              setIsOpenSheet(true);
+            },
+          })}
+        />
+        <Tab.Screen name={SCREENS.HISTORY} component={HistoryScreen} />
+        <Tab.Screen name={SCREENS.SETTINGS} component={SettingsScreen} />
+      </Tab.Navigator>
+      <Sheet
+        isOpen={isOpenSheet}
+        hasHandle
+        snapPoints={[60]}
+        onOpenChange={setIsOpenSheet}>
+        {TAB_BAR_MORE_ACTIONS.map(
+          (
+            { label, description, icon: Icon, isComingSoon, destination },
+            index,
+          ) => (
+            <XStack
+              key={label}
+              alignItems="center"
+              justifyContent="space-between"
+              py="$4"
+              onPress={() => {
+                navigation.navigate(destination);
+                setIsOpenSheet(false);
+              }}
+              {...(!!index && {
+                borderTopWidth: '$px',
+                borderTopColor: '$borderPrimary',
+              })}>
+              <XStack alignItems="center" gap="$4">
+                <XStack
+                  width="$8"
+                  height="$8"
+                  backgroundColor="$green30"
+                  borderRadius="$full"
+                  alignItems="center"
+                  justifyContent="center"
+                  opacity={isComingSoon ? 0.5 : 1}>
+                  <Icon />
+                </XStack>
+
+                <YStack gap="$1">
+                  <XStack alignItems="center" gap="$2">
+                    <Text opacity={isComingSoon ? 0.5 : 1}>{label}</Text>
+
+                    {isComingSoon && (
+                      <Text
+                        size="extraTiny"
+                        variant="success"
+                        p="$1"
+                        bg="#13392C80"
+                        borderRadius="$md">
+                        Comming soon
+                      </Text>
+                    )}
+                  </XStack>
+                  <Text size="small" opacity={isComingSoon ? 0.25 : 0.8}>
+                    {description}
+                  </Text>
+                </YStack>
+              </XStack>
+
+              <ChevronRightIcon />
+            </XStack>
+          ),
+        )}
+      </Sheet>
+    </>
+  );
+};

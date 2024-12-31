@@ -5,9 +5,9 @@ import { LineChart } from 'react-native-wagmi-charts';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { BottomTabScreenNavigationProps } from '@/interfaces';
 
-type HomeScreenProps = AppStackScreenProps<typeof SCREENS.HOME>;
+type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
 const data = [
   {

@@ -2,7 +2,14 @@ export const SCREENS = {
   // Auth
   LOGIN: 'Login',
   REGISTER: 'Register',
+
+  // Bottom tab
+  ROOT: 'Root',
   HOME: 'Home',
+  DEGEN_ARENA: 'Degen Arena',
+  SWAP_PLACEHOLDER: 'Swap placeholder',
+  HISTORY: 'History',
+  SETTINGS: 'Settings',
 
   // Onboarding
   WELCOME: 'Welcome',
@@ -21,4 +28,7 @@ export const SCREENS = {
   DEPOSIT_TOKEN_WALLET_CONNECT: 'Deposit Token Connect Wallet',
   DEPOSIT_TOKEN_TRANSFER: 'Deposit Token Transfer',
   DEPOSIT_TOKEN_SUCCESS: 'Deposit Token Success',
+
+  // Swap
+  SWAP: 'Swap',
 } as const;

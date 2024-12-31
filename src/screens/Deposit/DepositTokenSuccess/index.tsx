@@ -13,7 +13,9 @@ export const DepositTokenSuccessScreen = ({
   navigation,
 }: DepositTokenSuccessScreenProps) => {
   const handleConfirm = () => {
-    navigation.navigate(SCREENS.HOME);
+    navigation.navigate(SCREENS.ROOT, {
+      screen: SCREENS.HOME,
+    });
   };
 
   return (

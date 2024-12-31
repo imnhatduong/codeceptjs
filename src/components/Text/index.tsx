@@ -40,6 +40,11 @@ export const Text = styled(TextBase, {
     },
 
     size: {
+      extraTiny: {
+        fontSize: '$2.5',
+        lineHeight: 12,
+      },
+
       tiny: {
         fontSize: '$3',
         lineHeight: 16,

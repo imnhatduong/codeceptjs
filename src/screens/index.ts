@@ -9,3 +9,7 @@ export * from './Onboarding';
 export * from './Deposit';
 
 export * from './Biometric';
+export * from './DegenArena';
+export * from './History';
+export * from './Settings';
+export * from './Swap';

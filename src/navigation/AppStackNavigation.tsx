@@ -3,7 +3,6 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 // Screens
 import {
   LoginScreen,
-  HomeScreen,
   RegisterScreen,
   WelcomeScreen,
   SetupMFAScreen,
@@ -16,6 +15,7 @@ import {
   DepositTokenTransferScreen,
   DepositTokenSuccessScreen,
 } from '@/screens';
+import { BottomTabNavigation } from './BottomTabNavigation';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -56,7 +56,6 @@ export const AppStackNavigation = () => {
       <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
 
       <AppStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
-      <AppStack.Screen name={SCREENS.HOME} component={HomeScreen} />
       <AppStack.Screen name={SCREENS.REGISTER} component={RegisterScreen} />
 
       <AppStack.Screen
@@ -132,6 +131,8 @@ export const AppStackNavigation = () => {
           headerTitle: HeaderTitle,
         }}
       />
+      {/* Bottom tab */}
+      <AppStack.Screen name={SCREENS.ROOT} component={BottomTabNavigation} />
     </AppStack.Navigator>
   );
 };

@@ -1,6 +1,10 @@
 import { ReactNode } from 'react';
 import { LinearGradient } from '@tamagui/linear-gradient';
-import { Sheet as SheetBase, XStack } from 'tamagui';
+import {
+  Sheet as SheetBase,
+  SheetProps as SheetBaseProps,
+  XStack,
+} from 'tamagui';
 
 import { Button } from '../Button';
 import { Text } from '../Text';
@@ -8,12 +12,13 @@ import { InputField } from '../InputField';
 
 import { CloseIcon, MagnifyingGlassIcon } from '@/icons';
 
-interface SheetProps {
+interface SheetProps extends SheetBaseProps {
   isOpen: boolean;
-  label: string;
+  label?: string;
   children: ReactNode;
   searchPlaceholder?: string;
   helperText?: string;
+  hasHandle?: boolean;
   onOpenChange: (isOpen: boolean) => void;
   onSearch?: (search: string) => void;
 }
@@ -24,8 +29,10 @@ export const Sheet = ({
   children,
   searchPlaceholder,
   helperText,
+  hasHandle,
   onOpenChange,
   onSearch,
+  ...props
 }: SheetProps) => {
   const handleCloseSheet = () => {
     onOpenChange(false);
@@ -39,7 +46,8 @@ export const Sheet = ({
       animation="quicker"
       snapPoints={[80]}
       zIndex={1000000}
-      onOpenChange={onOpenChange}>
+      onOpenChange={onOpenChange}
+      {...props}>
       <SheetBase.Overlay
         animation="tooltip"
         enterStyle={{ opacity: 0 }}
@@ -47,6 +55,16 @@ export const Sheet = ({
         backgroundColor="$backgroundOverlay"
         onPress={handleCloseSheet}
       />
+      {hasHandle && (
+        <SheetBase.Handle
+          top="$7"
+          width={120}
+          height="$1.5"
+          alignSelf="center"
+          backgroundColor="$green90"
+        />
+      )}
+
       <SheetBase.Frame borderTopRightRadius="$8" borderTopLeftRadius="$8">
         <LinearGradient
           flex={1}
@@ -55,15 +73,20 @@ export const Sheet = ({
           start={[0, 0]}
           end={[1, 1]}
           colors={['$green40', '$green60']}>
-          <XStack w="$full" alignItems="center" justifyContent="space-between">
-            <XStack w="$10" backgroundColor="transparent" />
-            <Text weight="bold" size="large" textAlign="center">
-              {label}
-            </Text>
-            <Button variant="ghost" fit={true} onPress={handleCloseSheet}>
-              <CloseIcon />
-            </Button>
-          </XStack>
+          {label && (
+            <XStack
+              w="$full"
+              alignItems="center"
+              justifyContent="space-between">
+              <XStack w="$10" backgroundColor="transparent" />
+              <Text weight="bold" size="large" textAlign="center">
+                {label}
+              </Text>
+              <Button variant="ghost" fit={true} onPress={handleCloseSheet}>
+                <CloseIcon />
+              </Button>
+            </XStack>
+          )}
 
           {onSearch && (
             <InputField
