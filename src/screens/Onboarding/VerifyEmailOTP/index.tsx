@@ -9,13 +9,11 @@ import { AppStackScreenProps } from '@/interfaces';
 // Logic
 import { useResendOTPEmail, useVerifyOTPEmail } from '@/apis';
 import { truncateEmailMiddle } from '@/utils';
+import { useAuth } from '@/hooks';
 
 // Components
 import { Text, VerifyOTP } from '@/components';
 import { MainLayout } from '@/layouts';
-import { dynamicClient } from '@/services/dynamic/client';
-import { saveToken, useAuthStore, useUserStore } from '@/stores';
-import { useShallow } from 'zustand/react/shallow';
 
 type VerifyEmailOTPScreenProps = AppStackScreenProps<
   typeof SCREENS.VERIFY_EMAIL_OTP
@@ -27,23 +25,11 @@ export const VerifyEmailOTPScreen = ({
     params: { email },
   },
 }: VerifyEmailOTPScreenProps) => {
-  const [setUser] = useUserStore(useShallow(state => [state.setUser]));
-  const [setIsAuthenticated, setToken] = useAuthStore(
-    useShallow(state => [state.setIsAuthenticated, state.setToken]),
-  );
+  const { onLoginSuccess } = useAuth();
 
-  const handleSuccess = async () => {
-    const token = dynamicClient.auth.token;
-    const user = dynamicClient.auth.authenticatedUser;
-
-    if (token) {
-      setToken(token);
-      setIsAuthenticated(true);
-      if (user) {
-        setUser(user);
-      }
-      navigation.replace(SCREENS.SETUP_MFA);
-    }
+  const handleSuccess = () => {
+    onLoginSuccess();
+    navigation.replace(SCREENS.SETUP_MFA);
   };
 
   const {

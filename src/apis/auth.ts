@@ -1,15 +1,18 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
+import { SocialProvider } from '@dynamic-labs/client';
 
 // Constants
 import { API_ROUTES, ERROR_MESSAGE_MAPPING, QUERY_KEY } from '@/constants';
 
-// Services
-import { dynamicHttpClient } from '@/services/http-client';
-import { getErrorMessage } from '@/utils/get-error-messages';
+// Interfaces
 import { Mfa, VerifyMFAPayload } from '@/interfaces';
 
-// Stores
+// Logic
+import { dynamicHttpClient } from '@/services/http-client';
 import { dynamicClient } from '@/services/dynamic/client';
+import { getErrorMessage } from '@/utils/get-error-messages';
+
+// Stores
 
 export const useVerifyMFA = (onSuccess?: () => void) => {
   const { error, ...rest } = useMutation({
@@ -69,6 +72,19 @@ export const useVerifyOTPEmail = ({
   return {
     ...rest,
     error: ERROR_MESSAGE_MAPPING[error?.message || ''] || '',
+  };
+};
+
+export const useLoginWithSocial = (onSuccess?: () => void) => {
+  const { error, ...rest } = useMutation({
+    mutationFn: async (provider: SocialProvider) =>
+      dynamicClient.auth.social.connect({ provider }),
+    onSuccess,
+  });
+
+  return {
+    ...rest,
+    error: error ? getErrorMessage(error) : undefined,
   };
 };
 

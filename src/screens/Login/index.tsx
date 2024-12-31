@@ -1,5 +1,19 @@
+import { SocialProvider } from '@dynamic-labs/client';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useShallow } from 'zustand/react/shallow';
+
+// Constants
 import { SCREENS } from '@/constants';
-import { AppStackScreenProps, CreateUserResponse } from '@/interfaces';
+
+// Interfaces
+import { AppStackScreenProps } from '@/interfaces';
+
+// Logic
+import { useDynamic } from '@/services/dynamic/client';
+import { useLoginWithSocial } from '@/apis';
+import { saveToken, useAuthStore, useUserStore } from '@/stores';
+
+// Components
 import { XStack, YStack } from 'tamagui';
 import { Text } from '@/components';
 import { MainLayout } from '@/layouts';
@@ -7,18 +21,30 @@ import { LoginWithEmail } from './LoginWithEmail';
 import { LoginWithSocial } from './LoginWithSocial';
 import { LoginWithExternalWallets } from './LoginWithExternalWallets';
 import { LoginFooter } from './LoginFooter';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Logo } from '@/icons';
+import { useAuth } from '@/hooks';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
+  const { onLoginSuccess } = useAuth();
+
+  const handleLoginWithSocialSuccess = () => {
+    onLoginSuccess();
+    navigation.replace(SCREENS.SETUP_MFA);
+  };
+
+  const { mutate } = useLoginWithSocial(handleLoginWithSocialSuccess);
 
   const handleLoginWithEmailSuccess = (email: string) => {
     navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
       email,
     });
+  };
+
+  const handleLoginWithSocial = (provider: SocialProvider) => {
+    mutate(provider);
   };
 
   return (
@@ -43,7 +69,7 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
           <YStack gap="$3">
             <LoginWithEmail onLoginSuccess={handleLoginWithEmailSuccess} />
 
-            <LoginWithSocial />
+            <LoginWithSocial onLogin={handleLoginWithSocial} />
           </YStack>
 
           <XStack alignItems="center" gap="$6" marginVertical="$6">
