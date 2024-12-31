@@ -1,20 +1,17 @@
 import { useState } from 'react';
 import { Button, InputField } from '@/components';
 import { ArrowShortRightIcon } from '@/icons';
-import { useCreateUserWithEmail } from '@/apis';
-import { CreateUserResponse } from '@/interfaces';
+import { useSendOTPEmail } from '@/apis';
 
 interface LoginWithEmail {
-  onLoginSuccess: ({ email, verificationUUID }: CreateUserResponse) => void;
+  onLoginSuccess: (value: string) => void;
 }
 
 export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
   const [value, setValue] = useState<string>('');
 
-  const { isPending, error, mutate } = useCreateUserWithEmail({
-    onSuccess: data => {
-      onLoginSuccess(data);
-    },
+  const { isPending, error, mutate } = useSendOTPEmail({
+    onSuccess: () => onLoginSuccess(value),
   });
 
   const handleLoginWithEmail = () => {

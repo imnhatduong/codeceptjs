@@ -15,9 +15,9 @@ type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
 
-  const handleLoginWithEmailSuccess = (data: CreateUserResponse) => {
+  const handleLoginWithEmailSuccess = (email: string) => {
     navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
-      ...data,
+      email,
     });
   };
 

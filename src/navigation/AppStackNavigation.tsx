@@ -29,6 +29,7 @@ import { Logo } from '@/icons';
 
 // Themes
 import { colors } from '@/themes/colors';
+import { useBootstrap } from '@/hooks/useBootstrap';
 
 const AppStack = createNativeStackNavigator<AppStackParamList>();
 
@@ -39,6 +40,8 @@ const HeaderTitle = () => (
 );
 
 export const AppStackNavigation = () => {
+  useBootstrap();
+
   return (
     <AppStack.Navigator
       screenOptions={{
@@ -56,7 +59,6 @@ export const AppStackNavigation = () => {
       <AppStack.Screen name={SCREENS.HOME} component={HomeScreen} />
       <AppStack.Screen name={SCREENS.REGISTER} component={RegisterScreen} />
 
-      {/* Onboarding screens */}
       <AppStack.Screen
         name={SCREENS.VERIFY_EMAIL_OTP}
         component={VerifyEmailOTPScreen}

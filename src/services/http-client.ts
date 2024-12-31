@@ -1,5 +1,5 @@
 import { ENV, ERROR_MESSAGES } from '@/constants';
-import { getToken } from '@/stores';
+import { useAuthStore } from '@/stores';
 
 enum HttpMethod {
   GET = 'GET',
@@ -28,7 +28,7 @@ class HttpService {
     method,
     body,
   }: IApiClient<TPayload>): Promise<TResponse> {
-    const token = await getToken();
+    const token = useAuthStore.getState().token;
     const options: RequestInit = {
       method,
       headers: {

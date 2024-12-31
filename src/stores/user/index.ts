@@ -4,17 +4,14 @@ import { create } from 'zustand';
 
 import { UserState, UserStore } from './types';
 
-export const INITIAL_USER_STATE: UserState = {
-  isEnabledBiometric: false,
-};
+const INITIAL_STATE: UserState = {};
 
 export const useUserStore = create<UserStore>()(
   persist(
     set => ({
-      ...INITIAL_USER_STATE,
+      ...INITIAL_STATE,
       setUser: user => set({ user }),
       clearUser: () => set({ user: undefined }),
-      setEnabledBiometric: enable => set({ isEnabledBiometric: enable }),
     }),
     { name: 'user', storage: createJSONStorage(() => AsyncStorage) },
   ),

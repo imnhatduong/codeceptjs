@@ -13,6 +13,9 @@ import { truncateEmailMiddle } from '@/utils';
 // Components
 import { Text, VerifyOTP } from '@/components';
 import { MainLayout } from '@/layouts';
+import { dynamicClient } from '@/services/dynamic/client';
+import { saveToken, useAuthStore, useUserStore } from '@/stores';
+import { useShallow } from 'zustand/react/shallow';
 
 type VerifyEmailOTPScreenProps = AppStackScreenProps<
   typeof SCREENS.VERIFY_EMAIL_OTP
@@ -21,26 +24,43 @@ type VerifyEmailOTPScreenProps = AppStackScreenProps<
 export const VerifyEmailOTPScreen = ({
   navigation,
   route: {
-    params: { email, verificationUUID },
+    params: { email },
   },
 }: VerifyEmailOTPScreenProps) => {
-  const handleDirectToSetupMFA = () => {
-    navigation.replace(SCREENS.SETUP_MFA);
+  const [setUser] = useUserStore(useShallow(state => [state.setUser]));
+  const [setIsAuthenticated, setToken] = useAuthStore(
+    useShallow(state => [state.setIsAuthenticated, state.setToken]),
+  );
+
+  const handleSuccess = async () => {
+    const token = dynamicClient.auth.token;
+    const user = dynamicClient.auth.authenticatedUser;
+
+    if (token) {
+      setToken(token);
+      setIsAuthenticated(true);
+      if (user) {
+        setUser(user);
+      }
+      navigation.replace(SCREENS.SETUP_MFA);
+    }
   };
 
   const {
     mutate: verifyOTP,
     isPending,
     error,
-  } = useVerifyOTPEmail(handleDirectToSetupMFA);
+  } = useVerifyOTPEmail({
+    onSuccess: handleSuccess,
+  });
   const { mutate: resendOTP } = useResendOTPEmail();
 
   const handleVerifyOTPWithEmail = (otp: string) => {
-    verifyOTP({ verificationToken: otp, verificationUUID });
+    verifyOTP(otp);
   };
 
   const handleResendOTP = () => {
-    resendOTP({ email, verificationUUID });
+    resendOTP();
   };
 
   return (

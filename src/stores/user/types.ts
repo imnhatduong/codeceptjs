@@ -1,12 +1,10 @@
-import { User } from '@/interfaces';
+import type { UserProfile } from '@dynamic-labs/types';
 
 export type UserState = {
-  user?: User;
-  isEnabledBiometric: boolean;
+  user?: UserProfile;
 };
 
 export type UserStore = UserState & {
-  setUser: (user: User) => void;
+  setUser: (user: UserProfile) => void;
   clearUser: () => void;
-  setEnabledBiometric: (enable: boolean) => void;
 };

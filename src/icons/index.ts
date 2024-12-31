@@ -27,3 +27,4 @@ export * from './WalletRabbyIcon';
 export * from './CopyIcon';
 export * from './SuccessIcon';
 export * from './WarningIcon';
+export * from './LockIcon';

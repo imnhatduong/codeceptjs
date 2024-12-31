@@ -7,7 +7,7 @@ export type AppStackParamList = {
   [SCREENS.LOGIN]: undefined;
   [SCREENS.HOME]: undefined;
   [SCREENS.REGISTER]: undefined;
-  [SCREENS.VERIFY_EMAIL_OTP]: { email: string; verificationUUID: string };
+  [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
   [SCREENS.SETUP_MFA]: undefined;
   [SCREENS.SETUP_AUTHENTICATOR]: { id: string; secret: string; uri: string };
   [SCREENS.MFA_VERIFICATION]: { id: string };

@@ -36,7 +36,7 @@ export const MFAVerificationScreen = ({
   return (
     <MainLayout>
       <VerifyOTP
-        title="Enter code"
+        title="Confirm code"
         isDisabled={isPending}
         errorMessage={error}
         description={
