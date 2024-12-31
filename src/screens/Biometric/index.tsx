@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { YStack } from 'tamagui';
+import { useCallback, useEffect, useState } from 'react';
+import { YStack, Image } from 'tamagui';
+import { useShallow } from 'zustand/react/shallow';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -8,76 +9,73 @@ import { SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
 
 // Logic
-import { useUserStore } from '@/stores';
+import { useAuthStore } from '@/stores';
 import { isIOS } from '@/utils';
 
 // Components
 import { MainLayout } from '@/layouts';
 import { Button, Text } from '@/components';
-import { Fingerprint, ScanFace } from '@tamagui/lucide-icons';
-import { SuccessIcon } from '@/icons';
+import { LockIcon } from '@/icons';
+import { useBiometric } from '@/hooks/useBiometric';
 
 type Props = AppStackScreenProps<typeof SCREENS.SETUP_BIOMETRIC>;
 
 export const SetupBiometricScreen = ({ navigation }: Props) => {
-  const { isEnabledBiometric, setEnabledBiometric } = useUserStore();
   const [isLoading, setIsLoading] = useState(false);
+  const { checkSupportedAuthentication, authenticate } = useBiometric();
+  const [biometricType] = useAuthStore(
+    useShallow(state => [state.biometricType]),
+  );
 
-  const handleNavigate = () => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_SELECTION);
-  };
-
-  const handleSetupBiometric = () => {
-    if (isEnabledBiometric) {
-      handleNavigate();
-    } else {
-      // TODO: Call API to save user's biometric status on server
-      // Using real loading when request api
-      setIsLoading(true);
-
-      setTimeout(() => {
-        setEnabledBiometric(true);
-        setIsLoading(false);
-      }, 1000);
+  useEffect(() => {
+    if (biometricType) {
+      authenticate(biometricType);
     }
-  };
+  }, [biometricType, authenticate]);
+
+  const handleNavigate = useCallback(() => {
+    navigation.navigate(SCREENS.DEPOSIT_TOKEN_SELECTION);
+  }, [navigation]);
+
+  const handleSetupBiometric = useCallback(async () => {
+    // TODO: Call API to save user's biometric status on server
+    // Using real loading when request api
+    setIsLoading(true);
+    await checkSupportedAuthentication();
+    handleNavigate();
+    setIsLoading(false);
+  }, [checkSupportedAuthentication, handleNavigate]);
 
   return (
     <MainLayout>
-      <YStack flex={1} flexBasis={0} justifyContent="space-between">
+      <YStack
+        flex={1}
+        flexBasis={0}
+        justifyContent="space-between"
+        w="$full"
+        px="$6">
         <YStack gap="$2">
           <Text size="extraLarge" weight="bold">
-            Set up biometric authentication
+            {`Enable ${isIOS() ? 'Face ID' : 'Touch ID'}?`}
           </Text>
           <Text size="small" opacity={0.8}>
-            Add additional security to keep your funds safe.
+            Instantly and securely log in to your account.
           </Text>
           <YStack
             alignItems="center"
             justifyContent="center"
             width="$full"
-            h={200}
+            py="$8"
             br="$4"
             bw="$px"
             borderColor="$green70"
-            bg={isEnabledBiometric ? 'transparent' : '$green80'}
+            bg="$green80"
             mt="$4">
-            {isEnabledBiometric ? (
-              <>
-                <SuccessIcon />
-                <Text weight="bold" size="large" mt="$4">
-                  Biometric is enabled
-                </Text>
-              </>
-            ) : (
-              <>
-                {isIOS() ? (
-                  <ScanFace size={80} opacity={0.8} />
-                ) : (
-                  <Fingerprint size={80} opacity={0.8} />
-                )}
-              </>
-            )}
+            <Image
+              source={require('@/assets/images/bg-grid.png')}
+              position="absolute"
+            />
+            <LockIcon />
           </YStack>
         </YStack>
 
@@ -86,7 +84,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
             Remind me later
           </Button>
           <Button isLoading={isLoading} onPress={handleSetupBiometric}>
-            {isEnabledBiometric ? 'Continue' : 'Enable now'}
+            Set up now
           </Button>
         </YStack>
       </YStack>
