@@ -41,7 +41,11 @@ const App = () => {
       <dynamicClient.reactNative.WebView />
 
       <TamaguiProvider config={config}>
-        <StatusBar barStyle="light-content" />
+        <StatusBar
+          barStyle="light-content"
+          backgroundColor="transparent"
+          translucent={true}
+        />
         <QueryClientProvider client={queryClient}>
           <Navigation onReady={SplashScreen.hideAsync} />
         </QueryClientProvider>

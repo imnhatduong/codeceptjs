@@ -24,20 +24,13 @@ import { SCREENS } from '@/constants';
 import { AppStackParamList } from '@/interfaces';
 
 // Components
-import { YStack } from 'tamagui';
-import { Logo } from '@/icons';
+import { HeaderOnboarding } from '@/components';
 
 // Themes
 import { colors } from '@/themes/colors';
 import { useBootstrap } from '@/hooks/useBootstrap';
 
 const AppStack = createNativeStackNavigator<AppStackParamList>();
-
-const HeaderTitle = () => (
-  <YStack justifyContent="center">
-    <Logo />
-  </YStack>
-);
 
 export const AppStackNavigation = () => {
   useBootstrap();
@@ -63,7 +56,7 @@ export const AppStackNavigation = () => {
         component={VerifyEmailOTPScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
 
@@ -72,7 +65,7 @@ export const AppStackNavigation = () => {
         component={SetupMFAScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen
@@ -80,7 +73,7 @@ export const AppStackNavigation = () => {
         component={SetupAuthenticatorScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen
@@ -88,7 +81,7 @@ export const AppStackNavigation = () => {
         component={MFAVerificationScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen
@@ -96,7 +89,7 @@ export const AppStackNavigation = () => {
         component={DepositTokenSelectionScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen
@@ -112,7 +105,7 @@ export const AppStackNavigation = () => {
         component={DepositTokenTransferScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen
@@ -128,7 +121,7 @@ export const AppStackNavigation = () => {
         component={SetupBiometricScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       {/* Bottom tab */}
