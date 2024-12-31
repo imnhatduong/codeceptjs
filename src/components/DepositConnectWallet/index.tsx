@@ -6,12 +6,16 @@ import { AssetDetail } from '@/interfaces';
 
 interface DepositConnectWalletProps {
   asset: AssetDetail;
+  onConnectWallet: () => void;
 }
 
-export const DepositConnectWallet = ({ asset }: DepositConnectWalletProps) => {
+export const DepositConnectWallet = ({
+  asset,
+  onConnectWallet,
+}: DepositConnectWalletProps) => {
   return (
     <YStack gap="$6">
-      <ConnectWallet />
+      <ConnectWallet onConnectWallet={onConnectWallet} />
 
       <XStack alignItems="center" gap="$6">
         <YStack flex={1} height={1} backgroundColor="$borderPrimary" />

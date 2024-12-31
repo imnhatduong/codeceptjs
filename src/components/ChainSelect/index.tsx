@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { ChevronDownIcon } from '@/icons';
-import { XStack, YStack } from 'tamagui';
+import { GetProps, XStack, YStack } from 'tamagui';
 import { AssetAddress } from '@/interfaces';
 import { getChainName, getIconByChainId } from '@/utils';
 import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 
-interface ChainSelectProps {
+interface ChainSelectProps extends GetProps<typeof Button> {
   selectedChain: AssetAddress;
   addresses: AssetAddress[];
   onSelectedChain: (chain: AssetAddress) => void;
@@ -17,6 +17,7 @@ export const ChainSelect = ({
   selectedChain,
   addresses,
   onSelectedChain,
+  ...props
 }: ChainSelectProps) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
@@ -41,7 +42,8 @@ export const ChainSelect = ({
         textStyle={{ flex: 1 }}
         startIcon={getIconByChainId(selectedChain.chainId)}
         endIcon={<ChevronDownIcon />}
-        onPress={handleOpenSheet}>
+        onPress={handleOpenSheet}
+        {...props}>
         {getChainName(selectedChain.chainId)}
       </Button>
 

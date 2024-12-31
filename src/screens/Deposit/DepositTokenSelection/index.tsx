@@ -4,7 +4,7 @@ import { Text, TokenSelection } from '@/components';
 import { useState } from 'react';
 import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
-import { ASSET_MOCK } from './mock';
+import { ASSET_MOCK } from '@/mocks/assets';
 
 type DepositTokenSelectionProps = AppStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_SELECTION

@@ -13,6 +13,8 @@ import {
   DepositTokenSelectionScreen,
   SetupBiometricScreen,
   DepositTokenConnectWalletScreen,
+  DepositTokenTransferScreen,
+  DepositTokenSuccessScreen,
 } from '@/screens';
 
 // Constants
@@ -104,6 +106,22 @@ export const AppStackNavigation = () => {
           headerTitle: HeaderTitle,
         }}
       />
+      <AppStack.Screen
+        name={SCREENS.DEPOSIT_TOKEN_TRANSFER}
+        component={DepositTokenTransferScreen}
+        options={{
+          headerShown: true,
+          headerTitle: HeaderTitle,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.DEPOSIT_TOKEN_SUCCESS}
+        component={DepositTokenSuccessScreen}
+        options={{
+          headerShown: false,
+        }}
+      />
+
       <AppStack.Screen
         name={SCREENS.SETUP_BIOMETRIC}
         component={SetupBiometricScreen}

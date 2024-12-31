@@ -12,3 +12,5 @@ export * from './VerifyOTP';
 
 export * from './TokenSelection';
 export * from './DepositConnectWallet';
+export * from './DepositTransfer';
+export * from './DepositSuccess';

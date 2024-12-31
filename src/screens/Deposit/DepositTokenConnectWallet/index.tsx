@@ -10,12 +10,17 @@ type DepositTokenConnectWalletProps = AppStackScreenProps<
 >;
 
 export const DepositTokenConnectWalletScreen = ({
+  navigation,
   route: {
-    // params: { apiSymbol },
+    params: { apiSymbol },
   },
 }: DepositTokenConnectWalletProps) => {
   // TODO: integrate to get asset detail
   const asset = ASSET_DETAIL_MOCK;
+
+  const handleConnectWallet = () => {
+    navigation.navigate(SCREENS.DEPOSIT_TOKEN_TRANSFER, { apiSymbol });
+  };
 
   return (
     <MainLayout>
@@ -36,7 +41,10 @@ export const DepositTokenConnectWalletScreen = ({
           </Text>
         </YStack>
 
-        <DepositConnectWallet asset={asset} />
+        <DepositConnectWallet
+          asset={asset}
+          onConnectWallet={handleConnectWallet}
+        />
       </YStack>
     </MainLayout>
   );

@@ -4,7 +4,7 @@ import QRCode from 'react-native-qrcode-svg';
 import { Text } from '../Text';
 import { CopyButton } from '../CopyButton';
 import { getChainName, getIconByChainId, truncateCode } from '@/utils';
-import { ChainSelect } from './ChainSelect';
+import { ChainSelect } from '../ChainSelect';
 import { WarningIcon } from '@/icons';
 import { AssetAddress } from '@/interfaces';
 

@@ -294,11 +294,11 @@ export const Button = forwardRef<typeof ButtonBase, ButtonProps>(
 
     return (
       <ButtonBase
-        {...props}
         ref={ref as LegacyRef<TamaguiElement>}
         variant={variant}
         disabled={isDisabled}
-        loading={isLoading}>
+        loading={isLoading}
+        {...props}>
         {isLoading ? (
           <ButtonBase.Icon loading>
             <Spinner size="small" />

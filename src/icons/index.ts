@@ -17,6 +17,7 @@ export * from './TokenBaseIcon';
 export * from './TokenBNBSmartChainIcon';
 export * from './TokenEthereumIcon';
 export * from './TokenSolanaIcon';
+export * from './UnlinkIcon';
 export * from './WalletCoinbaseIcon';
 export * from './WalletConnectIcon';
 export * from './WalletMetaMaskIcon';

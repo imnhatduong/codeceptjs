@@ -6,11 +6,20 @@ import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 
-export const ConnectWallet = () => {
+interface ConnectWalletProps {
+  onConnectWallet: () => void;
+}
+
+export const ConnectWallet = ({ onConnectWallet }: ConnectWalletProps) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const handleOpenSheet = () => {
     setIsSheetOpen(true);
+  };
+
+  const handleConnectWallet = () => {
+    onConnectWallet();
+    setIsSheetOpen(false);
   };
 
   return (
@@ -42,7 +51,7 @@ export const ConnectWallet = () => {
               shadowRadius={4}
               elevationAndroid={4}
               pressStyle={{ bg: '$green50' }}
-              onPress={() => ({})}>
+              onPress={handleConnectWallet}>
               {icon}
               <Text>{label}</Text>
             </XStack>
