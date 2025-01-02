@@ -1,20 +1,35 @@
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { GetProps, YStack } from 'tamagui';
+import { ScrollView, ScrollViewProps } from 'tamagui';
 
-type MainLayoutProps = GetProps<typeof YStack>;
-
-export const MainLayout = ({ children, ...props }: MainLayoutProps) => {
+export const MainLayout = ({
+  children,
+  contentContainerStyle = {},
+  ...props
+}: ScrollViewProps) => {
   const insets = useSafeAreaInsets();
 
   return (
-    <YStack
-      alignItems="center"
-      backgroundColor="$primary"
-      flex={1}
-      paddingBottom={insets.bottom + 24}
-      paddingTop="$6"
-      {...props}>
-      {children}
-    </YStack>
+    <KeyboardAvoidingView
+      enabled={false}
+      style={{ flexGrow: 1 }}
+      behavior={Platform.select({ ios: 'padding', android: 'height' })}
+      keyboardVerticalOffset={insets.bottom + 50}>
+      <ScrollView
+        bounces={false}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        backgroundColor="$primary"
+        contentContainerStyle={{
+          flexGrow: 1,
+          alignItems: 'center',
+          paddingTop: '$6',
+          paddingBottom: insets.bottom + 24,
+          ...(contentContainerStyle === 'unset' ? {} : contentContainerStyle),
+        }}
+        {...props}>
+        {children}
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 };

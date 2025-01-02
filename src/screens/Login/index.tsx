@@ -48,8 +48,12 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   };
 
   return (
-    <MainLayout paddingHorizontal="$6" paddingTop={insets.top + 24}>
-      <YStack flex={1} alignItems="center">
+    <MainLayout
+      contentContainerStyle={{
+        paddingHorizontal: '$6',
+        paddingTop: insets.top + 24,
+      }}>
+      <YStack flex={1} pb="$6" alignItems="center">
         <Logo width="$9" height="$9" />
         <YStack marginTop="$4">
           <YStack

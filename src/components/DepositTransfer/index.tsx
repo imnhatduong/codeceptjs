@@ -40,7 +40,7 @@ export const DepositTransfer = ({
   };
 
   return (
-    <YStack flex={1} justifyContent="space-between">
+    <YStack flex={1} gap="$6" justifyContent="space-between">
       <YStack gap="$4">
         <YStack gap="$2">
           <Text>Wallet</Text>

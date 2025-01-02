@@ -15,7 +15,7 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
   };
 
   return (
-    <MainLayout paddingTop={insets.top + 36}>
+    <MainLayout contentContainerStyle={{ paddingTop: insets.top + 36 }}>
       <YStack
         alignItems="center"
         flex={1}
