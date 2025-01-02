@@ -39,14 +39,10 @@ export const VerifyEmailOTPScreen = ({
   } = useVerifyOTPEmail({
     onSuccess: handleSuccess,
   });
-  const { mutate: resendOTP } = useResendOTPEmail();
+  const { mutateAsync: resendOTP } = useResendOTPEmail();
 
   const handleVerifyOTPWithEmail = (otp: string) => {
     verifyOTP(otp);
-  };
-
-  const handleResendOTP = () => {
-    resendOTP();
   };
 
   return (
@@ -64,7 +60,7 @@ export const VerifyEmailOTPScreen = ({
           </XStack>
         }
         onComplete={handleVerifyOTPWithEmail}
-        onResendOTP={handleResendOTP}
+        onResendOTP={resendOTP}
       />
     </MainLayout>
   );

@@ -1,8 +1,8 @@
-import { Button } from '../Button';
-import { PinInput } from '../PinInput';
-import { Text } from '../Text';
 import { useState } from 'react';
 import { XStack, YStack } from 'tamagui';
+import { PinInput } from '../PinInput';
+import { ResendButton } from '../ResendButton';
+import { Text } from '../Text';
 
 interface VerifyOTPProps {
   title: string;
@@ -10,7 +10,7 @@ interface VerifyOTPProps {
   isDisabled?: boolean;
   errorMessage?: string;
   onComplete: (otp: string) => void;
-  onResendOTP?: () => void;
+  onResendOTP?: () => Promise<void>;
 }
 
 export const VerifyOTP = ({
@@ -43,18 +43,7 @@ export const VerifyOTP = ({
         />
       </XStack>
 
-      {onResendOTP && (
-        <XStack gap="$1">
-          <Text variant="secondary">Didn&#39;t receive your code yet?</Text>
-          <Button
-            minHeight="auto"
-            variant="ghost"
-            fit={true}
-            onPress={onResendOTP}>
-            Re-send code.
-          </Button>
-        </XStack>
-      )}
+      {onResendOTP && <ResendButton onResendOTP={onResendOTP} />}
     </YStack>
   );
 };
