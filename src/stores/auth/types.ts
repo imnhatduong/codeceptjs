@@ -1,10 +1,13 @@
+import { BiometricPermission } from '@/interfaces';
 import * as LocalAuthentication from 'expo-local-authentication';
 
 export type AuthState = {
   token?: string;
   isAuthenticated: boolean;
   isEnabledBiometric: boolean;
+  isPassedBiometric?: boolean;
   biometricType: LocalAuthentication.AuthenticationType | undefined;
+  biometricPermission: BiometricPermission;
 };
 
 export type AuthStore = AuthState & {
@@ -14,4 +17,19 @@ export type AuthStore = AuthState & {
     type: LocalAuthentication.AuthenticationType | undefined,
   ) => void;
   setToken: (token: string) => void;
+  validateBiometric: (
+    type: LocalAuthentication.AuthenticationType,
+  ) => Promise<void>;
+  checkAvailableBiometric: () => Promise<void>;
+  setBiometricPermission: (permission: BiometricPermission) => void;
+  setIsPassedBiometric: (isPassed: boolean) => void;
+};
+
+export type BiometricsInfo = {
+  title: string;
+  desc?: string;
+};
+
+export type BiometricMaps = {
+  [K in LocalAuthentication.AuthenticationType]?: BiometricsInfo;
 };

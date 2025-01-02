@@ -2,11 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens
 import {
-  LoginScreen,
-  RegisterScreen,
-  WelcomeScreen,
   SetupMFAScreen,
-  VerifyEmailOTPScreen,
   SetupAuthenticatorScreen,
   MFAVerificationScreen,
   DepositTokenSelectionScreen,
@@ -14,6 +10,9 @@ import {
   DepositTokenConnectWalletScreen,
   DepositTokenTransferScreen,
   DepositTokenSuccessScreen,
+  WelcomeScreen,
+  LoginScreen,
+  VerifyEmailOTPScreen,
 } from '@/screens';
 import { BottomTabNavigation } from './BottomTabNavigation';
 
@@ -29,11 +28,13 @@ import { HeaderOnboarding } from '@/components';
 // Themes
 import { colors } from '@/themes/colors';
 import { useBootstrap } from '@/hooks/useBootstrap';
+import { useAuthStore } from '@/stores';
 
 const AppStack = createNativeStackNavigator<AppStackParamList>();
 
 export const AppStackNavigation = () => {
   useBootstrap();
+  const { isAuthenticated } = useAuthStore();
 
   return (
     <AppStack.Navigator
@@ -46,20 +47,20 @@ export const AppStackNavigation = () => {
         },
         headerTitleAlign: 'center',
       }}>
-      <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
-
-      <AppStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
-      <AppStack.Screen name={SCREENS.REGISTER} component={RegisterScreen} />
-
-      <AppStack.Screen
-        name={SCREENS.VERIFY_EMAIL_OTP}
-        component={VerifyEmailOTPScreen}
-        options={{
-          headerShown: true,
-          header: HeaderOnboarding,
-        }}
-      />
-
+      {!isAuthenticated && (
+        <>
+          <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
+          <AppStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
+          <AppStack.Screen
+            name={SCREENS.VERIFY_EMAIL_OTP}
+            component={VerifyEmailOTPScreen}
+            options={{
+              headerShown: true,
+              header: HeaderOnboarding,
+            }}
+          />
+        </>
+      )}
       <AppStack.Screen
         name={SCREENS.SETUP_MFA}
         component={SetupMFAScreen}
@@ -97,7 +98,7 @@ export const AppStackNavigation = () => {
         component={DepositTokenConnectWalletScreen}
         options={{
           headerShown: true,
-          headerTitle: HeaderTitle,
+          header: HeaderOnboarding,
         }}
       />
       <AppStack.Screen

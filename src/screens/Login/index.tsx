@@ -1,6 +1,5 @@
 import { SocialProvider } from '@dynamic-labs/client';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useShallow } from 'zustand/react/shallow';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -9,9 +8,8 @@ import { SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
 
 // Logic
-import { useDynamic } from '@/services/dynamic/client';
 import { useLoginWithSocial } from '@/apis';
-import { saveToken, useAuthStore, useUserStore } from '@/stores';
+import { useAuth } from '@/hooks';
 
 // Components
 import { XStack, YStack } from 'tamagui';
@@ -22,7 +20,6 @@ import { LoginWithSocial } from './LoginWithSocial';
 import { LoginWithExternalWallets } from './LoginWithExternalWallets';
 import { LoginFooter } from './LoginFooter';
 import { Logo } from '@/icons';
-import { useAuth } from '@/hooks';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
@@ -60,7 +57,6 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
             gap="$2"
             paddingHorizontal="$10"
             alignItems="center"
-            marginTop="$4"
             marginBottom="$6">
             <Text weight="bold" size="extraLarge">
               Welcome!

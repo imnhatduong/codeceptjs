@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -9,6 +10,7 @@ import {
   Manrope_700Bold,
 } from '@expo-google-fonts/manrope';
 import * as SplashScreen from 'expo-splash-screen';
+import { useShallow } from 'zustand/react/shallow';
 
 // Navigation
 import { Navigation } from './src/navigation';
@@ -16,10 +18,20 @@ import { Navigation } from './src/navigation';
 // Themes
 import { config } from '@/themes';
 
-// Configs
+// Logic
 import { dynamicClient } from '@/services/dynamic/client';
+import { useAuthStore } from '@/stores';
+
+// Interfaces
+import { BiometricPermission } from '@/interfaces';
 
 SplashScreen.preventAutoHideAsync();
+
+// Set the animation options
+SplashScreen.setOptions({
+  duration: 1000,
+  fade: true,
+});
 
 // Create a client
 const queryClient = new QueryClient();
@@ -31,8 +43,51 @@ const App = () => {
     'Manrope-SemiBold': Manrope_600SemiBold,
     'Manrope-Bold': Manrope_700Bold,
   });
+  const [appIsReady, setAppIsReady] = useState(false);
+  const [
+    isAuthenticated,
+    isPassedBiometric,
+    biometricType,
+    biometricPermission,
+    validateBiometric,
+  ] = useAuthStore(
+    useShallow(state => [
+      state.isAuthenticated,
+      state.isPassedBiometric,
+      state.biometricType,
+      state.biometricPermission,
+      state.validateBiometric,
+    ]),
+  );
 
-  if (!loaded && !error) {
+  useEffect(() => {
+    async function prepare() {
+      if (
+        isAuthenticated &&
+        biometricPermission === BiometricPermission.GRANTED &&
+        biometricType
+      ) {
+        await validateBiometric(biometricType);
+      }
+    }
+
+    prepare();
+  }, [
+    biometricPermission,
+    biometricType,
+    isAuthenticated,
+    isPassedBiometric,
+    validateBiometric,
+  ]);
+
+  useEffect(() => {
+    if (isPassedBiometric) {
+      setAppIsReady(true);
+      SplashScreen.hide();
+    }
+  }, [isPassedBiometric, loaded]);
+
+  if (!loaded && !error && !appIsReady) {
     return null;
   }
 

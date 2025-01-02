@@ -19,9 +19,24 @@
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
-      }
+      },
+      "package": "app.defi.app"
     },
-    "plugins": ["expo-font", "expo-secure-store"],
-    "newArchEnabled": true
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      [
+        "expo-local-authentication",
+        {
+          "faceIDPermission": "Allow Defi to use Face ID."
+        }
+      ]
+    ],
+    "newArchEnabled": true,
+    "extra": {
+      "eas": {
+        "projectId": "e93d0a5c-2fe1-4588-bca5-b22ae8aac083"
+      }
+    }
   }
 }

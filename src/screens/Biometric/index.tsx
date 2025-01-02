@@ -6,7 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { AppStackScreenProps, BiometricPermission } from '@/interfaces';
 
 // Logic
 import { useAuthStore } from '@/stores';
@@ -16,35 +16,83 @@ import { isIOS } from '@/utils';
 import { MainLayout } from '@/layouts';
 import { Button, Text } from '@/components';
 import { LockIcon } from '@/icons';
-import { useBiometric } from '@/hooks/useBiometric';
+import { Alert } from 'react-native';
 
 type Props = AppStackScreenProps<typeof SCREENS.SETUP_BIOMETRIC>;
 
 export const SetupBiometricScreen = ({ navigation }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
-  const { checkSupportedAuthentication, authenticate } = useBiometric();
-  const [biometricType] = useAuthStore(
-    useShallow(state => [state.biometricType]),
+  const [
+    biometricType,
+    biometricPermission,
+    checkAvailableBiometric,
+    setEnabledBiometric,
+    setBiometricPermission,
+  ] = useAuthStore(
+    useShallow(state => [
+      state.biometricType,
+      state.biometricPermission,
+      state.checkAvailableBiometric,
+      state.setEnabledBiometric,
+      state.setBiometricPermission,
+    ]),
   );
 
+  const handleAllowBiometric = useCallback(() => {
+    setEnabledBiometric(true);
+    setBiometricPermission(BiometricPermission.GRANTED);
+  }, [setBiometricPermission, setEnabledBiometric]);
+
+  const handleCancelBiometric = useCallback(() => {
+    setBiometricPermission(BiometricPermission.DENIED);
+    setEnabledBiometric(false);
+  }, [setBiometricPermission, setEnabledBiometric]);
+
   useEffect(() => {
-    if (biometricType) {
-      authenticate(biometricType);
+    if (biometricPermission === BiometricPermission.GRANTED) {
+      navigation.replace(SCREENS.DEPOSIT_TOKEN_SELECTION);
     }
-  }, [biometricType, authenticate]);
+  }, [biometricPermission, navigation]);
+
+  useEffect(() => {
+    if (
+      biometricType &&
+      biometricPermission === BiometricPermission.UNDETERMINED
+    ) {
+      Alert.alert(
+        `Do you want to "Defi" to use ${isIOS() ? 'Face ID' : 'Touch ID'}?`,
+        'Defi needs to authenticate',
+        [
+          {
+            text: 'Allow',
+            onPress: handleAllowBiometric,
+          },
+          {
+            text: "Don't Allow",
+            onPress: handleCancelBiometric,
+            style: 'cancel',
+          },
+        ],
+      );
+    }
+  }, [
+    biometricPermission,
+    biometricType,
+    handleAllowBiometric,
+    handleCancelBiometric,
+  ]);
 
   const handleNavigate = useCallback(() => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_SELECTION);
+    navigation.replace(SCREENS.DEPOSIT_TOKEN_SELECTION);
   }, [navigation]);
 
   const handleSetupBiometric = useCallback(async () => {
     // TODO: Call API to save user's biometric status on server
     // Using real loading when request api
     setIsLoading(true);
-    await checkSupportedAuthentication();
-    handleNavigate();
+    await checkAvailableBiometric();
     setIsLoading(false);
-  }, [checkSupportedAuthentication, handleNavigate]);
+  }, [checkAvailableBiometric]);
 
   return (
     <MainLayout>

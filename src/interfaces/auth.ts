@@ -26,3 +26,9 @@ export interface ResendOTPEmailPayload {
   email: string;
   verificationUUID: string;
 }
+
+export enum BiometricPermission {
+  DENIED = 'DENIED',
+  GRANTED = 'GRANTED',
+  UNDETERMINED = 'UNDETERMINED',
+}
