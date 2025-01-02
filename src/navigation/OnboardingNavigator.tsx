@@ -16,6 +16,7 @@ import {
   SetupBiometricScreen,
   SetupMFAScreen,
 } from '@/screens';
+import { DepositNavigator } from '@/navigation/DepositNavigator';
 
 const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 
@@ -39,6 +40,7 @@ export const OnboardingNavigator: React.FC = () => {
         name={SCREENS.SETUP_BIOMETRIC}
         component={SetupBiometricScreen}
       />
+      <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
     </Stack.Navigator>
   );
 };

@@ -30,6 +30,8 @@ const AppStack = createNativeStackNavigator<AppStackParamList>();
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootStackNavigator = () => {
+  const { isAuthenticated, isOnboarding } = useAuthStore();
+
   return (
     <RootStack.Navigator
       screenOptions={{
@@ -41,24 +43,43 @@ export const RootStackNavigator = () => {
         },
         headerTitleAlign: 'center',
       }}>
-      <RootStack.Screen
-        name={SCREENS.ONBOARDING_STACK}
-        component={OnboardingNavigator}
-      />
-      <RootStack.Screen
-        name={SCREENS.DASHBOARD_STACK}
-        component={DashboardNavigator}
-      />
+      {!isAuthenticated ? (
+        <RootStack.Group>
+          <RootStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
+          <RootStack.Screen
+            name={SCREENS.VERIFY_EMAIL_OTP}
+            component={VerifyEmailOTPScreen}
+            options={{
+              headerShown: true,
+              header: HeaderOnboarding,
+            }}
+          />
+        </RootStack.Group>
+      ) : (
+        <RootStack.Group>
+          {isOnboarding ? (
+            <RootStack.Screen
+              name={SCREENS.ONBOARDING_STACK}
+              component={OnboardingNavigator}
+            />
+          ) : (
+            <RootStack.Screen
+              name={SCREENS.DASHBOARD_STACK}
+              component={DashboardNavigator}
+            />
+          )}
+        </RootStack.Group>
+      )}
     </RootStack.Navigator>
   );
 };
 
 export const AppStackNavigation = () => {
   useBootstrap();
-  const { isAuthenticated } = useAuthStore();
 
   return (
     <AppStack.Navigator
+      initialRouteName={SCREENS.WELCOME}
       screenOptions={{
         headerShown: false,
         animation: 'slide_from_right',
@@ -68,20 +89,7 @@ export const AppStackNavigation = () => {
         },
         headerTitleAlign: 'center',
       }}>
-      {!isAuthenticated && (
-        <AppStack.Group>
-          <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
-          <AppStack.Screen name={SCREENS.LOGIN} component={LoginScreen} />
-          <AppStack.Screen
-            name={SCREENS.VERIFY_EMAIL_OTP}
-            component={VerifyEmailOTPScreen}
-            options={{
-              headerShown: true,
-              header: HeaderOnboarding,
-            }}
-          />
-        </AppStack.Group>
-      )}
+      <AppStack.Screen name={SCREENS.WELCOME} component={WelcomeScreen} />
       <AppStack.Screen
         name={SCREENS.ROOT_STACK}
         component={RootStackNavigator}

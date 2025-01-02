@@ -1,4 +1,5 @@
 import { XStack } from 'tamagui';
+import { useCallback } from 'react';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -14,35 +15,21 @@ import { useAuth } from '@/hooks';
 // Components
 import { Text, VerifyOTP } from '@/components';
 import { MainLayout } from '@/layouts';
-import { useDynamic } from '@/services/dynamic/client';
-import { useCallback } from 'react';
 
 type VerifyEmailOTPScreenProps = AppStackScreenProps<
   typeof SCREENS.VERIFY_EMAIL_OTP
 >;
 
 export const VerifyEmailOTPScreen = ({
-  navigation,
   route: {
     params: { email },
   },
 }: VerifyEmailOTPScreenProps) => {
   const { onLoginSuccess } = useAuth();
-  const { auth } = useDynamic();
 
   const handleSuccess = useCallback(() => {
     onLoginSuccess();
-
-    if (auth.authenticatedUser?.newUser) {
-      return navigation.navigate(SCREENS.ROOT_STACK, {
-        screen: SCREENS.ONBOARDING_STACK,
-      });
-    }
-
-    navigation.navigate(SCREENS.ROOT_STACK, {
-      screen: SCREENS.DASHBOARD_STACK,
-    });
-  }, [auth, navigation, onLoginSuccess]);
+  }, [onLoginSuccess]);
 
   const {
     mutate: verifyOTP,

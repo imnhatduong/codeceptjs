@@ -8,6 +8,7 @@ export type AuthState = {
   isPassedBiometric?: boolean;
   biometricType: LocalAuthentication.AuthenticationType | undefined;
   biometricPermission: BiometricPermission;
+  isOnboarding: boolean;
 };
 
 export type AuthStore = AuthState & {
@@ -23,6 +24,8 @@ export type AuthStore = AuthState & {
   checkAvailableBiometric: () => Promise<void>;
   setBiometricPermission: (permission: BiometricPermission) => void;
   setIsPassedBiometric: (isPassed: boolean) => void;
+  signOut: () => void;
+  setIsOnboarding: (isOnboarding: boolean) => void;
 };
 
 export type BiometricsInfo = {

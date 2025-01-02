@@ -14,7 +14,7 @@ export const SCREENS = {
   DEGEN_ARENA: 'DegenArena',
   SWAP_PLACEHOLDER: 'SwapPlaceholder',
   HISTORY: 'History',
-  SETTINGS: 'Settings',
+  SETTINGS: 'Account',
 
   // Onboarding
   WELCOME: 'Welcome',

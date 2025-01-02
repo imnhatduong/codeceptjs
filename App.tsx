@@ -72,13 +72,8 @@ const App = () => {
     }
 
     prepare();
-  }, [
-    biometricPermission,
-    biometricType,
-    isAuthenticated,
-    isPassedBiometric,
-    validateBiometric,
-  ]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated]);
 
   useEffect(() => {
     if (isPassedBiometric) {

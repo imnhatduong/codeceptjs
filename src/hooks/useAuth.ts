@@ -6,9 +6,16 @@ import { useAuthStore, useUserStore } from '@/stores';
 
 export const useAuth = () => {
   const { auth } = useDynamic();
-  const [setUser] = useUserStore(useShallow(state => [state.setUser]));
-  const [setIsAuthenticated, setToken] = useAuthStore(
-    useShallow(state => [state.setIsAuthenticated, state.setToken]),
+  const [setUser, clearUser] = useUserStore(
+    useShallow(state => [state.setUser, state.clearUser]),
+  );
+  const [setIsAuthenticated, setToken, setIsOnboarding, signOut] = useAuthStore(
+    useShallow(state => [
+      state.setIsAuthenticated,
+      state.setToken,
+      state.setIsOnboarding,
+      state.signOut,
+    ]),
   );
 
   const onLoginSuccess = useCallback(() => {
@@ -17,13 +24,28 @@ export const useAuth = () => {
     if (token) {
       setToken(token);
       setIsAuthenticated(true);
+      setIsOnboarding(!!user?.newUser);
       if (user) {
         setUser(user);
       }
     }
-  }, [auth, setIsAuthenticated, setToken, setUser]);
+  }, [
+    auth.authenticatedUser,
+    auth.token,
+    setIsAuthenticated,
+    setIsOnboarding,
+    setToken,
+    setUser,
+  ]);
+
+  const onLogout = useCallback(() => {
+    clearUser();
+    signOut();
+    auth.logout();
+  }, [auth, clearUser, signOut]);
 
   return {
+    onLogout,
     onLoginSuccess,
   };
 };

@@ -15,7 +15,11 @@ const Stack = createNativeStackNavigator<DashboardStackParamList>();
 export const DashboardNavigator = () => {
   return (
     <Stack.Navigator>
-      <Stack.Screen name={SCREENS.BOTTOM_TAB} component={BottomTabNavigation} />
+      <Stack.Screen
+        options={{ headerShown: false }}
+        name={SCREENS.BOTTOM_TAB}
+        component={BottomTabNavigation}
+      />
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
     </Stack.Navigator>
   );

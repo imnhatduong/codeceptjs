@@ -10,7 +10,10 @@ const INITIAL_STATE: AuthState = {
   isEnabledBiometric: false,
   biometricType: undefined,
   isAuthenticated: false,
+  isPassedBiometric: false,
+  token: undefined,
   biometricPermission: BiometricPermission.UNDETERMINED,
+  isOnboarding: false,
 };
 
 export const biometricMaps: BiometricMaps = {
@@ -84,6 +87,10 @@ export const useAuthStore = create<AuthStore>()(
       setBiometricPermission: permission =>
         set({ biometricPermission: permission }),
       setIsPassedBiometric: isPassedBiometric => set({ isPassedBiometric }),
+      signOut: () => {
+        set({ ...INITIAL_STATE });
+      },
+      setIsOnboarding: isOnboarding => set({ isOnboarding }),
     }),
     { name: 'auth', storage: createJSONStorage(() => AsyncStorage) },
   ),

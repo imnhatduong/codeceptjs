@@ -18,7 +18,7 @@ const Stack = createNativeStackNavigator<DepositStackParamList>();
 
 export const DepositNavigator = () => {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator screenOptions={{ headerShown: false }}>
       <Stack.Screen
         name={SCREENS.DEPOSIT_TOKEN_SELECTION}
         component={DepositTokenSelectionScreen}

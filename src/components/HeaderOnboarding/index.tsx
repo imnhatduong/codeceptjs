@@ -8,6 +8,7 @@ import { SCREENS } from '@/constants';
 // Icons
 import { ArrowLeftIcon, Logo } from '@/icons';
 import { Button } from '@/components/Button';
+import { useAuthStore } from '@/stores';
 
 const OnboardingStep = [
   SCREENS.VERIFY_EMAIL_OTP,
@@ -15,21 +16,18 @@ const OnboardingStep = [
   SCREENS.SETUP_AUTHENTICATOR,
   SCREENS.MFA_VERIFICATION,
   SCREENS.SETUP_BIOMETRIC,
-  SCREENS.DEPOSIT_TOKEN_SELECTION,
-  SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT,
-  SCREENS.DEPOSIT_TOKEN_TRANSFER,
+  SCREENS.DEPOSIT_STACK,
 ];
 
 const DISABLE_BACK_BUTTON = [
   SCREENS.VERIFY_EMAIL_OTP,
   SCREENS.SETUP_MFA,
-  SCREENS.SETUP_AUTHENTICATOR,
-  SCREENS.DEPOSIT_TOKEN_SELECTION,
   SCREENS.SETUP_BIOMETRIC,
 ];
 
 export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
+  const { setIsOnboarding } = useAuthStore();
   const { route, navigation } = props;
 
   const currentIndex =
@@ -44,14 +42,11 @@ export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
     route?.name as (typeof DISABLE_BACK_BUTTON)[number],
   );
 
-  const hasSkipButton =
-    route?.name === SCREENS.DEPOSIT_TOKEN_SELECTION ||
-    route?.name === SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT ||
-    route?.name === SCREENS.DEPOSIT_TOKEN_TRANSFER;
+  const hasSkipButton = route?.name === SCREENS.DEPOSIT_STACK;
 
   const handleSkip = () => {
     if (hasSkipButton) {
-      navigation.replace(SCREENS.HOME);
+      setIsOnboarding(false);
     }
   };
 

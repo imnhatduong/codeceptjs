@@ -50,7 +50,9 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
 
   useEffect(() => {
     if (biometricPermission === BiometricPermission.GRANTED) {
-      navigation.replace(SCREENS.DEPOSIT_STACK);
+      navigation.navigate(SCREENS.DEPOSIT_STACK, {
+        screen: SCREENS.DEPOSIT_TOKEN_SELECTION,
+      });
     }
   }, [biometricPermission, navigation]);
 
@@ -83,7 +85,9 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
   ]);
 
   const handleNavigate = useCallback(() => {
-    navigation.replace(SCREENS.DEPOSIT_STACK);
+    navigation.navigate(SCREENS.DEPOSIT_STACK, {
+      screen: SCREENS.DEPOSIT_TOKEN_SELECTION,
+    });
   }, [navigation]);
 
   const handleSetupBiometric = useCallback(async () => {

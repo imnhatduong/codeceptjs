@@ -19,7 +19,7 @@ export type AppStackParamList = {
   [SCREENS.WELCOME]: undefined;
   [SCREENS.LOGIN]: undefined;
   [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
-  [SCREENS.ROOT_STACK]: NavigatorScreenParams<RootStackParamList>;
+  [SCREENS.ROOT_STACK]: NavigatorScreenParams<RootStackParamList> | undefined;
 };
 
 export type RootStackParamList = {
@@ -30,6 +30,8 @@ export type RootStackParamList = {
     | NavigatorScreenParams<DashboardStackParamList>
     | undefined;
   [SCREENS.HOME]: undefined;
+  [SCREENS.LOGIN]: undefined;
+  [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
 };
 
 export type OnboardingStackParamList = {
