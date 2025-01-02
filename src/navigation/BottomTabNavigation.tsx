@@ -24,6 +24,7 @@ import { RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { Sheet, Text } from '@/components';
+import { colors } from '@/themes/colors';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -92,7 +93,7 @@ export const BottomTabNavigation = ({
   }) => ({
     tabBarShowLabel: false,
     tabBarIcon: TabBarIconMaps[route.name],
-    tabBarActiveTintColor: '#FFFFFF',
+    tabBarActiveTintColor: colors.white10,
     tabBarInactiveTintColor: '#788781',
     tabBarStyle: {
       height: 72,
@@ -100,15 +101,22 @@ export const BottomTabNavigation = ({
       paddingBottom: insets.bottom ? 24 : 10,
       paddingHorizontal: 8,
       borderTopWidth: 1,
+      borderTopColor: colors.green70,
       elevation: 0,
-      backgroundColor: '#000E0A',
+      backgroundColor: colors.primary,
     },
   });
 
   return (
     <>
       <Tab.Navigator backBehavior="history" screenOptions={screenOptions}>
-        <Tab.Screen name={SCREENS.HOME} component={HomeScreen} />
+        <Tab.Screen
+          name={SCREENS.HOME}
+          component={HomeScreen}
+          options={{
+            headerShown: false,
+          }}
+        />
         <Tab.Screen name={SCREENS.DEGEN_ARENA} component={DegenArenaScreen} />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}

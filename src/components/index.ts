@@ -5,6 +5,8 @@ export * from './Link';
 export * from './PinInput';
 export * from './Sheet';
 export * from './Text';
+export * from './PriceChange';
+export * from './PriceChart';
 
 export * from './SetupMFA';
 export * from './SetupAuthenticator';

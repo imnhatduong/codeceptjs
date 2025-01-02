@@ -4,6 +4,8 @@ const whitePallet = {
   white30: '#F4F8FB',
   white40: '#EDF2F8',
   white50: '#E4F2FB',
+  white60: '#FFFFFF1A',
+  white70: '#FFFFFF0D',
 };
 
 const blackPallet = {
@@ -32,6 +34,10 @@ const redPallet = {
   red10: '#FF5757',
 };
 
+const orangePallet = {
+  orange10: '#A05920',
+};
+
 export const colors = {
   primary: '#000F0B',
   secondary: '#FFFFFF',
@@ -39,4 +45,5 @@ export const colors = {
   ...whitePallet,
   ...greenPallet,
   ...redPallet,
+  ...orangePallet,
 } as const;
