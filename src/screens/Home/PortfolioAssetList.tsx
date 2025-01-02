@@ -14,7 +14,6 @@ export const PortfolioAssetList = ({ portfolio }: PortfolioAssetListProps) => {
       renderItem={({ item }) => (
         <PortfolioAssetItem {...item} onPress={() => ({})} />
       )}
-      style={{ flex: 1 }}
       estimatedItemSize={103}
     />
   );

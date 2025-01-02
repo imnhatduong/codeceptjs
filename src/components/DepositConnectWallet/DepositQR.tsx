@@ -7,6 +7,7 @@ import { getChainName, getIconByChainId, truncateCode } from '@/utils';
 import { ChainSelect } from '../ChainSelect';
 import { WarningIcon } from '@/icons';
 import { AssetAddress } from '@/interfaces';
+import { CHAINS_ALL } from '@/constants';
 
 interface DepositQRProps {
   addresses: AssetAddress[];
@@ -14,7 +15,12 @@ interface DepositQRProps {
 }
 
 export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
-  const [selectedChain, setSelectedChain] = useState(addresses[0]);
+  const [selectedChain, setSelectedChain] = useState<number | null>(
+    CHAINS_ALL[0],
+  );
+
+  const selectedChainAddress =
+    addresses.find(a => Number(a.chainId) === selectedChain)?.address || '';
 
   return (
     <YStack width="$full" gap="$4">
@@ -27,12 +33,12 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
         alignItems="center"
         overflow="hidden">
         <ChainSelect
-          addresses={addresses}
-          selectedChain={selectedChain}
+          canSelectAll={false}
+          selectedChainId={selectedChain}
           onSelectedChain={setSelectedChain}
         />
 
-        <QRCode size={200} value={selectedChain.address} />
+        <QRCode size={200} value={selectedChainAddress} />
 
         <XStack
           width="$full"
@@ -42,12 +48,12 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
           borderTopWidth="$px"
           borderTopColor="$borderPrimary">
           <XStack alignItems="center" justifyContent="space-between" gap="$2">
-            {getIconByChainId(selectedChain.chainId)}
+            {getIconByChainId(selectedChain)}
             <Text size="small" opacity={0.8}>
-              {truncateCode(selectedChain.address)}
+              {truncateCode(selectedChainAddress)}
             </Text>
           </XStack>
-          <CopyButton value={selectedChain.address} />
+          <CopyButton value={selectedChainAddress} />
         </XStack>
       </YStack>
 
@@ -60,8 +66,8 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
         <WarningIcon />
         <Text size="small" opacity={0.8} flex={1}>
           Only deposit {selectedToken.toUpperCase()} on{' '}
-          {getChainName(selectedChain.chainId)}.  Deposits of other assets or
-          from other networks could be lost.
+          {getChainName(selectedChain)}.  Deposits of other assets or from other
+          networks could be lost.
         </Text>
       </XStack>
     </YStack>

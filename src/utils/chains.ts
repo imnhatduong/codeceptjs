@@ -26,7 +26,11 @@ export const getChainById = (chainId: number) => () => {
   return chainsById[chainId];
 };
 
-export function getChainName(chainId: number | string) {
+export function getChainName(chainId: number | string | null) {
+  if (chainId === null) {
+    return 'All Network';
+  }
+
   if (isSolanaChainId(chainId)) {
     return 'Solana';
   }
@@ -41,7 +45,7 @@ export function getChainName(chainId: number | string) {
   return chain().name;
 }
 
-export const getIconByChainId = (chainId: string) => {
+export const getIconByChainId = (chainId: number | null) => {
   const chain = DEFAULT_CHAIN_LIST.find(c => c.chainId === chainId);
 
   return chain?.icon;

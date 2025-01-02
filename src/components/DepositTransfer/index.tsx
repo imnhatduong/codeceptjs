@@ -24,9 +24,7 @@ export const DepositTransfer = ({
   onSubmit,
 }: DepositTransferProps) => {
   const tokens = ASSET_MOCK;
-  const [selectedChain, setSelectedChain] = useState(
-    ASSET_DETAIL_MOCK.addresses[0],
-  );
+  const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [selectedToken, setSelectedToken] = useState(tokens[0]);
 
@@ -61,12 +59,12 @@ export const DepositTransfer = ({
           <Text>Network</Text>
 
           <ChainSelect
+            canSelectAll={false}
             borderWidth="$px"
             borderColor="$borderPrimary"
             borderRadius="$xl"
             backgroundColor="$green80"
-            selectedChain={selectedChain}
-            addresses={ASSET_DETAIL_MOCK.addresses}
+            selectedChainId={selectedChain}
             onSelectedChain={setSelectedChain}
           />
         </YStack>

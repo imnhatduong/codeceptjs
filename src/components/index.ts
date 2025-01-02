@@ -7,6 +7,7 @@ export * from './Sheet';
 export * from './Text';
 export * from './PriceChange';
 export * from './PriceChart';
+export * from './ChainSelect';
 
 export * from './SetupMFA';
 export * from './SetupAuthenticator';

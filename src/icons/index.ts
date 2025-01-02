@@ -6,6 +6,7 @@ export * from './ArrowShortRightIcon';
 export * from './ArrowShortDownIcon';
 export * from './ArrowShortUpIcon';
 export * from './ArrowUpRightIcon';
+export * from './ArrowUpWideIcon';
 export * from './CandleStickChartIcon';
 export * from './ChevronDownIcon';
 export * from './ChevronRightIcon';

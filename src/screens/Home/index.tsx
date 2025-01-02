@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { XStack, YStack } from 'tamagui';
 
 // Constants
@@ -19,11 +18,12 @@ import {
   PriceChart,
   PriceChange,
   Text,
+  ChainSelect,
 } from '@/components';
 import {
   ArrowDownWideIcon,
+  ArrowUpWideIcon,
   MagnifyingGlassIcon,
-  TokenAllIcon,
   TrendingUpIcon,
 } from '@/icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
@@ -39,13 +39,12 @@ type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 const portfolio = { assets: MOCK_PORTFOLIO_ASSET_DETAILS };
 const portfolioDetails = MOCK_PORTFOLIO_ASSET_DETAILS;
 const portfolioValueChange = MOCK_PORTFOLIO_VALUE_CHANGE;
-const selectedChain = 0;
 
 export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
-  const insets = useSafeAreaInsets();
   const [timeRange, setTimeRange] = useState(TIME_RANGE[2]);
   const [searchTerm, setSearchTerm] = useState<string>('');
-  const [isDescending, setIsDescending] = useState(false);
+  const [selectedChain, setSelectedChain] = useState<number | null>(null);
+  const [isDescending, setIsDescending] = useState(true);
   const debouncedSearchTerm = useDebounce(searchTerm, 300);
 
   const filteredPortfolio = useMemo(() => {
@@ -72,7 +71,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
     return {
       assets: filteredAssets,
     };
-  }, [debouncedSearchTerm, isDescending]);
+  }, [debouncedSearchTerm, isDescending, selectedChain]);
 
   const portfolioPriceHistory = useMemo(() => {
     if (!portfolioValueChange) return [];
@@ -84,8 +83,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
   }, []);
 
   return (
-    <MainLayout
-      contentContainerStyle={{ paddingBottom: 24, paddingTop: insets.top }}>
+    <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
       <YStack flexShrink={0} gap="$4">
         <YStack alignItems="center" gap="$1.5">
           <Text weight="bold" size="megaLarge">
@@ -118,7 +116,13 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
             size="small"
             placeholder="Search your assets"
             leftElement={<MagnifyingGlassIcon />}
-            rightElement={<TokenAllIcon />}
+            rightElement={
+              <ChainSelect
+                showTriggerIconOnly
+                selectedChainId={selectedChain}
+                onSelectedChain={setSelectedChain}
+              />
+            }
             frameProps={{
               borderBottomLeftRadius: '$0',
               borderBottomRightRadius: '$0',
@@ -138,8 +142,9 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
                 px="$3"
                 py="$1.5"
                 minHeight="auto"
-                backgroundColor="$white70">
-                <ArrowDownWideIcon />
+                backgroundColor="$white70"
+                onPress={() => setIsDescending(!isDescending)}>
+                {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
               </Button>
               <XStack h="$4" w="$px" bg="$green90" />
               <Button
@@ -148,9 +153,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
                 px="$3"
                 py="$1.5"
                 minHeight="auto"
-                backgroundColor="$white70"
-                transform={[{ scaleY: isDescending ? -1 : 1 }]}
-                onPress={() => setIsDescending(!isDescending)}>
+                backgroundColor="$white70">
                 <TrendingUpIcon width="$4.5" height="$4.5" color="$white10" />
               </Button>
             </XStack>

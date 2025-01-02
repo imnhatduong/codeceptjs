@@ -25,6 +25,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import { Sheet, Text } from '@/components';
 import { colors } from '@/themes/colors';
+import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -116,7 +117,8 @@ export const BottomTabNavigation = ({
           name={SCREENS.HOME}
           component={HomeScreen}
           options={{
-            headerShown: false,
+            headerShown: true,
+            header: PortfolioHeader,
           }}
         />
         <Tab.Screen name={SCREENS.DEGEN_ARENA} component={DegenArenaScreen} />
@@ -149,6 +151,8 @@ export const BottomTabNavigation = ({
               justifyContent="space-between"
               py="$4"
               onPress={() => {
+                if (isComingSoon) return;
+
                 navigation.navigate(destination);
                 setIsOpenSheet(false);
               }}
@@ -179,7 +183,7 @@ export const BottomTabNavigation = ({
                         p="$1"
                         bg="#13392C80"
                         borderRadius="$md">
-                        Comming soon
+                        Coming soon
                       </Text>
                     )}
                   </XStack>

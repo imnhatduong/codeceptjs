@@ -1,21 +1,23 @@
 import { useState } from 'react';
-import { ChevronDownIcon } from '@/icons';
+import { ChevronDownIcon, TokenAllIcon } from '@/icons';
 import { GetProps, XStack, YStack } from 'tamagui';
-import { AssetAddress } from '@/interfaces';
 import { getChainName, getIconByChainId } from '@/utils';
 import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
+import { CHAINS_ALL } from '@/constants';
 
 interface ChainSelectProps extends GetProps<typeof Button> {
-  selectedChain: AssetAddress;
-  addresses: AssetAddress[];
-  onSelectedChain: (chain: AssetAddress) => void;
+  selectedChainId: number | null;
+  showTriggerIconOnly?: boolean;
+  canSelectAll?: boolean;
+  onSelectedChain: (chainId: number | null) => void;
 }
 
 export const ChainSelect = ({
-  selectedChain,
-  addresses,
+  selectedChainId,
+  showTriggerIconOnly = false,
+  canSelectAll = true,
   onSelectedChain,
   ...props
 }: ChainSelectProps) => {
@@ -25,8 +27,8 @@ export const ChainSelect = ({
     setIsSheetOpen(true);
   };
 
-  const handleSelectChain = (chain: AssetAddress) => {
-    onSelectedChain(chain);
+  const handleSelectChain = (chainId: number | null) => {
+    onSelectedChain(chainId);
     setIsSheetOpen(false);
   };
 
@@ -34,27 +36,32 @@ export const ChainSelect = ({
     <>
       <Button
         variant="ghost"
-        p="$4.5"
         justifyContent="flex-start"
-        borderBottomWidth="$px"
-        borderBottomColor="$borderPrimary"
+        fit={showTriggerIconOnly}
         borderRadius="$0"
-        textStyle={{ flex: 1 }}
-        startIcon={getIconByChainId(selectedChain.chainId)}
-        endIcon={<ChevronDownIcon />}
+        {...(!showTriggerIconOnly && {
+          startIcon: getIconByChainId(selectedChainId),
+          endIcon: <ChevronDownIcon />,
+          borderBottomWidth: '$px',
+          borderBottomColor: '$borderPrimary',
+          p: '$4.5',
+          textStyle: { flex: 1 },
+        })}
         onPress={handleOpenSheet}
         {...props}>
-        {getChainName(selectedChain.chainId)}
+        {showTriggerIconOnly
+          ? getIconByChainId(selectedChainId)
+          : getChainName(selectedChainId)}
       </Button>
 
       <Sheet
         isOpen={isSheetOpen}
         label="Select Network"
+        snapPoints={[60]}
         onOpenChange={setIsSheetOpen}>
         <YStack gap="$4">
-          {addresses.map(chain => (
+          {canSelectAll && (
             <XStack
-              key={chain.chainId}
               px="$4"
               py="$3.5"
               gap="$3"
@@ -68,9 +75,31 @@ export const ChainSelect = ({
               shadowRadius={4}
               elevationAndroid={4}
               pressStyle={{ bg: '$green50' }}
-              onPress={() => handleSelectChain(chain)}>
-              {getIconByChainId(chain.chainId)}
-              <Text>{getChainName(chain.chainId)}</Text>
+              onPress={() => handleSelectChain(null)}>
+              <TokenAllIcon />
+              <Text>All networks</Text>
+            </XStack>
+          )}
+
+          {CHAINS_ALL.map(chainId => (
+            <XStack
+              key={chainId}
+              px="$4"
+              py="$3.5"
+              gap="$3"
+              bg="$green40"
+              borderWidth="$px"
+              borderColor="$borderPrimary"
+              borderRadius="$xl"
+              shadowColor="$shadowPrimary"
+              shadowOffset={{ width: 0, height: 4 }}
+              shadowOpacity={0.25}
+              shadowRadius={4}
+              elevationAndroid={4}
+              pressStyle={{ bg: '$green50' }}
+              onPress={() => handleSelectChain(chainId)}>
+              {getIconByChainId(chainId)}
+              <Text>{getChainName(chainId)}</Text>
             </XStack>
           ))}
         </YStack>

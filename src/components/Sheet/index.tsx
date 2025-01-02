@@ -97,7 +97,11 @@ export const Sheet = ({
             />
           )}
 
-          <SheetBase.ScrollView>{children}</SheetBase.ScrollView>
+          <SheetBase.ScrollView
+            bounces={false}
+            showsVerticalScrollIndicator={false}>
+            {children}
+          </SheetBase.ScrollView>
 
           {helperText && (
             <Text size="tiny" textAlign="center" opacity={0.5}>
