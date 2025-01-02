@@ -44,6 +44,17 @@ export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
     route?.name as (typeof DISABLE_BACK_BUTTON)[number],
   );
 
+  const hasSkipButton =
+    route?.name === SCREENS.DEPOSIT_TOKEN_SELECTION ||
+    route?.name === SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT ||
+    route?.name === SCREENS.DEPOSIT_TOKEN_TRANSFER;
+
+  const handleSkip = () => {
+    if (hasSkipButton) {
+      navigation.replace(SCREENS.HOME);
+    }
+  };
+
   // TODO: Update linear gradient
   return (
     <YStack paddingTop={insets.top} bg="$primary">
@@ -61,12 +72,15 @@ export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
         </Stack>
         <Logo />
         <Stack minWidth="$4">
-          <Button
-            variant="ghost"
-            fit={true}
-            textStyle={{ color: '$white20', fontSize: '$3.5' }}>
-            Skip
-          </Button>
+          {hasSkipButton && (
+            <Button
+              onPress={handleSkip}
+              variant="ghost"
+              fit={true}
+              textStyle={{ color: '$white20', fontSize: '$3.5' }}>
+              Skip
+            </Button>
+          )}
         </Stack>
       </XStack>
       <Progress value={progress} backgroundColor="$black20" borderRadius="$0">
