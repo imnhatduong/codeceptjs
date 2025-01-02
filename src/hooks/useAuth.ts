@@ -1,4 +1,6 @@
+import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
+
 import { useDynamic } from '@/services/dynamic/client';
 import { useAuthStore, useUserStore } from '@/stores';
 
@@ -9,7 +11,7 @@ export const useAuth = () => {
     useShallow(state => [state.setIsAuthenticated, state.setToken]),
   );
 
-  const onLoginSuccess = () => {
+  const onLoginSuccess = useCallback(() => {
     const token = auth.token;
     const user = auth.authenticatedUser;
     if (token) {
@@ -19,7 +21,7 @@ export const useAuth = () => {
         setUser(user);
       }
     }
-  };
+  }, [auth, setIsAuthenticated, setToken, setUser]);
 
   return {
     onLoginSuccess,

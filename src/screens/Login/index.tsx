@@ -20,16 +20,23 @@ import { LoginWithSocial } from './LoginWithSocial';
 import { LoginWithExternalWallets } from './LoginWithExternalWallets';
 import { LoginFooter } from './LoginFooter';
 import { Logo } from '@/icons';
+import { useDynamic } from '@/services/dynamic/client';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
   const { onLoginSuccess } = useAuth();
+  const { auth } = useDynamic();
 
   const handleLoginWithSocialSuccess = () => {
     onLoginSuccess();
-    navigation.replace(SCREENS.SETUP_MFA);
+
+    if (auth.authenticatedUser?.newUser) {
+      return navigation.replace(SCREENS.SETUP_MFA);
+    }
+
+    navigation.replace(SCREENS.HOME);
   };
 
   const { mutate } = useLoginWithSocial(handleLoginWithSocialSuccess);

@@ -13,6 +13,7 @@ import {
   WelcomeScreen,
   LoginScreen,
   VerifyEmailOTPScreen,
+  HomeScreen,
 } from '@/screens';
 import { BottomTabNavigation } from './BottomTabNavigation';
 
@@ -123,6 +124,13 @@ export const AppStackNavigation = () => {
         options={{
           headerShown: true,
           header: HeaderOnboarding,
+        }}
+      />
+      <AppStack.Screen
+        name={SCREENS.HOME}
+        component={HomeScreen}
+        options={{
+          headerShown: true,
         }}
       />
       {/* Bottom tab */}

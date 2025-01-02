@@ -14,6 +14,8 @@ import { useAuth } from '@/hooks';
 // Components
 import { Text, VerifyOTP } from '@/components';
 import { MainLayout } from '@/layouts';
+import { useDynamic } from '@/services/dynamic/client';
+import { useCallback } from 'react';
 
 type VerifyEmailOTPScreenProps = AppStackScreenProps<
   typeof SCREENS.VERIFY_EMAIL_OTP
@@ -26,11 +28,17 @@ export const VerifyEmailOTPScreen = ({
   },
 }: VerifyEmailOTPScreenProps) => {
   const { onLoginSuccess } = useAuth();
+  const { auth } = useDynamic();
 
-  const handleSuccess = () => {
+  const handleSuccess = useCallback(() => {
     onLoginSuccess();
-    navigation.replace(SCREENS.SETUP_MFA);
-  };
+
+    if (auth.authenticatedUser?.newUser) {
+      return navigation.replace(SCREENS.SETUP_MFA);
+    }
+
+    navigation.replace(SCREENS.HOME);
+  }, [auth, navigation, onLoginSuccess]);
 
   const {
     mutate: verifyOTP,

@@ -30,6 +30,7 @@ export type AppStackParamList = {
   [SCREENS.SETUP_BIOMETRIC]: undefined;
   [SCREENS.ROOT]: NavigatorScreenParams<BottomTabParamList>;
   [SCREENS.SWAP]: undefined;
+  [SCREENS.HOME]: undefined;
 };
 
 // AppStack
