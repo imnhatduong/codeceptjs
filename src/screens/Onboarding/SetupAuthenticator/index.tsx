@@ -1,5 +1,5 @@
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { OnboardingStackScreenProps } from '@/interfaces';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -8,7 +8,7 @@ import { SCREENS } from '@/constants';
 import { MainLayout } from '@/layouts';
 import { SetupAuthenticator } from '@/components';
 
-type Props = AppStackScreenProps<typeof SCREENS.SETUP_AUTHENTICATOR>;
+type Props = OnboardingStackScreenProps<typeof SCREENS.SETUP_AUTHENTICATOR>;
 
 export const SetupAuthenticatorScreen = ({
   navigation,

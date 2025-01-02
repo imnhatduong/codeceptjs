@@ -11,7 +11,7 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
   const insets = useSafeAreaInsets();
 
   const handleEnterApp = () => {
-    navigation.replace(SCREENS.LOGIN);
+    navigation.replace(SCREENS.ROOT_STACK, { screen: SCREENS.DASHBOARD_STACK });
   };
 
   return (

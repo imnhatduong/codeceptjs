@@ -3,10 +3,10 @@ import { YStack } from 'tamagui';
 import { Text, TokenSelection } from '@/components';
 import { useState } from 'react';
 import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
-import { AppStackScreenProps } from '@/interfaces';
+import { DepositStackScreenProps } from '@/interfaces';
 import { ASSET_MOCK } from '@/mocks/assets';
 
-type DepositTokenSelectionProps = AppStackScreenProps<
+type DepositTokenSelectionProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_SELECTION
 >;
 

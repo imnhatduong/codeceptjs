@@ -18,28 +18,80 @@ export type BottomTabParamList = {
 export type AppStackParamList = {
   [SCREENS.WELCOME]: undefined;
   [SCREENS.LOGIN]: undefined;
-  [SCREENS.REGISTER]: undefined;
   [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
+  [SCREENS.ROOT_STACK]: NavigatorScreenParams<RootStackParamList>;
+};
+
+export type RootStackParamList = {
+  [SCREENS.ONBOARDING_STACK]:
+    | NavigatorScreenParams<OnboardingStackParamList>
+    | undefined;
+  [SCREENS.DASHBOARD_STACK]:
+    | NavigatorScreenParams<DashboardStackParamList>
+    | undefined;
+  [SCREENS.HOME]: undefined;
+};
+
+export type OnboardingStackParamList = {
   [SCREENS.SETUP_MFA]: undefined;
   [SCREENS.SETUP_AUTHENTICATOR]: { id: string; secret: string; uri: string };
   [SCREENS.MFA_VERIFICATION]: { id: string };
+  [SCREENS.SETUP_BIOMETRIC]: undefined;
+  [SCREENS.DEPOSIT_STACK]:
+    | NavigatorScreenParams<DepositStackParamList>
+    | undefined;
+};
+
+export type DashboardStackParamList = {
+  [SCREENS.BOTTOM_TAB]: NavigatorScreenParams<BottomTabParamList> | undefined;
+  [SCREENS.SWAP]: undefined;
+  [SCREENS.DEPOSIT_STACK]:
+    | NavigatorScreenParams<DepositStackParamList>
+    | undefined;
+};
+
+export type DepositStackParamList = {
   [SCREENS.DEPOSIT_TOKEN_SELECTION]: undefined;
   [SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT]: { apiSymbol: string };
   [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
   [SCREENS.DEPOSIT_TOKEN_SUCCESS]: undefined;
   [SCREENS.SETUP_BIOMETRIC]: undefined;
-  [SCREENS.ROOT]: NavigatorScreenParams<BottomTabParamList>;
-  [SCREENS.SWAP]: undefined;
-  [SCREENS.HOME]: undefined;
 };
 
 // AppStack
 export type AppStackScreenProps<Screen extends keyof AppStackParamList> =
   NativeStackScreenProps<AppStackParamList, Screen>;
 
+// RootStack
+export type RootStackScreenProps<Screen extends keyof RootStackParamList> =
+  NativeStackScreenProps<RootStackParamList, Screen>;
+
+// OnboardingStack
+export type OnboardingStackScreenProps<
+  Screen extends keyof OnboardingStackParamList,
+> = NativeStackScreenProps<OnboardingStackParamList, Screen>;
+
+// DepositStack
+export type DepositStackScreenProps<
+  Screen extends keyof DepositStackParamList,
+> = CompositeScreenProps<
+  NativeStackScreenProps<DepositStackParamList, Screen>,
+  CompositeScreenProps<
+    NativeStackScreenProps<OnboardingStackParamList>,
+    CompositeScreenProps<
+      NativeStackScreenProps<RootStackParamList>,
+      NativeStackScreenProps<AppStackParamList>
+    >
+  >
+>;
+// DashboardStack
+export type DashboardStackScreenProps<
+  Screen extends keyof DashboardStackParamList,
+> = NativeStackScreenProps<DashboardStackParamList, Screen>;
+
 export type BottomTabScreenNavigationProps<
   Screen extends keyof BottomTabParamList,
 > = CompositeScreenProps<
   BottomTabScreenProps<BottomTabParamList, Screen>,
-  NativeStackScreenProps<AppStackParamList>
+  NativeStackScreenProps<DashboardStackParamList>
 >;

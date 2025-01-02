@@ -2,10 +2,10 @@ import { XStack } from 'tamagui';
 import { DepositSuccess, Text } from '@/components';
 import { SCREENS } from '@/constants';
 import { TokenEthereumIcon } from '@/icons';
-import { AppStackScreenProps } from '@/interfaces';
+import { DepositStackScreenProps } from '@/interfaces';
 import { MainLayout } from '@/layouts';
 
-type DepositTokenSuccessScreenProps = AppStackScreenProps<
+type DepositTokenSuccessScreenProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_SUCCESS
 >;
 
@@ -13,9 +13,7 @@ export const DepositTokenSuccessScreen = ({
   navigation,
 }: DepositTokenSuccessScreenProps) => {
   const handleConfirm = () => {
-    navigation.navigate(SCREENS.ROOT, {
-      screen: SCREENS.HOME,
-    });
+    navigation.navigate(SCREENS.DASHBOARD_STACK);
   };
 
   return (

@@ -1,11 +1,11 @@
 import { XStack, YStack, Image } from 'tamagui';
 import { DepositTransfer, Text } from '@/components';
 import { SCREENS } from '@/constants';
-import { AppStackScreenProps } from '@/interfaces';
+import { DepositStackScreenProps } from '@/interfaces';
 import { MainLayout } from '@/layouts';
 import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
 
-type DepositTokenTransferScreenProps = AppStackScreenProps<
+type DepositTokenTransferScreenProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_TRANSFER
 >;
 

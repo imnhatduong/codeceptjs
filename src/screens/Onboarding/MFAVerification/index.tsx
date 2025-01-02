@@ -4,7 +4,7 @@ import { XStack } from 'tamagui';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { OnboardingStackScreenProps } from '@/interfaces';
 
 // Apis
 import { useVerifyMFA } from '@/apis';
@@ -13,7 +13,7 @@ import { useVerifyMFA } from '@/apis';
 import { MainLayout } from '@/layouts';
 import { Text, VerifyOTP } from '@/components';
 
-type Props = AppStackScreenProps<typeof SCREENS.MFA_VERIFICATION>;
+type Props = OnboardingStackScreenProps<typeof SCREENS.MFA_VERIFICATION>;
 
 export const MFAVerificationScreen = ({
   navigation,

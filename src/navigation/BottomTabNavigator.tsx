@@ -1,5 +1,5 @@
 import { SCREENS } from '@/constants';
-import { AppStackScreenProps, BottomTabParamList } from '@/interfaces';
+import { DashboardStackScreenProps, BottomTabParamList } from '@/interfaces';
 import {
   DegenArenaScreen,
   HistoryScreen,
@@ -67,7 +67,7 @@ const TAB_BAR_MORE_ACTIONS = [
     label: 'Deposit',
     description: 'Deposit crypto or cash',
     icon: ArrowShortDownIcon,
-    destination: SCREENS.DEPOSIT_TOKEN_SELECTION,
+    destination: SCREENS.DEPOSIT_STACK,
   },
   {
     label: 'Withdraw',
@@ -78,7 +78,9 @@ const TAB_BAR_MORE_ACTIONS = [
   },
 ];
 
-type BottomTabNavigationProps = AppStackScreenProps<typeof SCREENS.ROOT>;
+type BottomTabNavigationProps = DashboardStackScreenProps<
+  typeof SCREENS.BOTTOM_TAB
+>;
 
 export const BottomTabNavigation = ({
   navigation,

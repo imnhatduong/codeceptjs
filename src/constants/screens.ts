@@ -1,33 +1,38 @@
 export const SCREENS = {
+  // Stack
+  ROOT_STACK: 'RootStack',
+  ONBOARDING_STACK: 'OnboardingStack',
+  DASHBOARD_STACK: 'DashboardStack',
+  DEPOSIT_STACK: 'DepositStack',
+
   // Auth
   LOGIN: 'Login',
-  REGISTER: 'Register',
 
   // Bottom tab
-  ROOT: 'Root',
+  BOTTOM_TAB: 'BottomTab',
   HOME: 'Home',
-  DEGEN_ARENA: 'Degen Arena',
-  SWAP_PLACEHOLDER: 'Swap placeholder',
+  DEGEN_ARENA: 'DegenArena',
+  SWAP_PLACEHOLDER: 'SwapPlaceholder',
   HISTORY: 'History',
   SETTINGS: 'Settings',
 
   // Onboarding
   WELCOME: 'Welcome',
-  VERIFY_EMAIL_OTP: 'Verify Email OTP',
+  VERIFY_EMAIL_OTP: 'VerifyEmailOTP',
 
   // MFA
   SETUP_MFA: 'Setup MFA',
-  SETUP_AUTHENTICATOR: 'Setup Authenticator',
-  MFA_VERIFICATION: 'MFA Verification',
+  SETUP_AUTHENTICATOR: 'SetupAuthenticator',
+  MFA_VERIFICATION: 'MFAVerification',
 
   // Biometric
-  SETUP_BIOMETRIC: 'Setup Biometric',
+  SETUP_BIOMETRIC: 'SetupBiometric',
 
   // Deposit
-  DEPOSIT_TOKEN_SELECTION: 'Deposit Token Selection',
-  DEPOSIT_TOKEN_WALLET_CONNECT: 'Deposit Token Connect Wallet',
-  DEPOSIT_TOKEN_TRANSFER: 'Deposit Token Transfer',
-  DEPOSIT_TOKEN_SUCCESS: 'Deposit Token Success',
+  DEPOSIT_TOKEN_SELECTION: 'DepositTokenSelection',
+  DEPOSIT_TOKEN_WALLET_CONNECT: 'DepositTokenConnectWallet',
+  DEPOSIT_TOKEN_TRANSFER: 'DepositTokenTransfer',
+  DEPOSIT_TOKEN_SUCCESS: 'DepositTokenSuccess',
 
   // Swap
   SWAP: 'Swap',

@@ -1,0 +1,44 @@
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+// Constants
+import { SCREENS } from '@/constants';
+
+// Components
+import { HeaderOnboarding } from '@/components';
+
+// Interfaces
+import { OnboardingStackParamList } from '@/interfaces';
+
+// Screens
+import {
+  MFAVerificationScreen,
+  SetupAuthenticatorScreen,
+  SetupBiometricScreen,
+  SetupMFAScreen,
+} from '@/screens';
+
+const Stack = createNativeStackNavigator<OnboardingStackParamList>();
+
+export const OnboardingNavigator: React.FC = () => {
+  return (
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: true,
+        header: HeaderOnboarding,
+      }}>
+      <Stack.Screen name={SCREENS.SETUP_MFA} component={SetupMFAScreen} />
+      <Stack.Screen
+        name={SCREENS.SETUP_AUTHENTICATOR}
+        component={SetupAuthenticatorScreen}
+      />
+      <Stack.Screen
+        name={SCREENS.MFA_VERIFICATION}
+        component={MFAVerificationScreen}
+      />
+      <Stack.Screen
+        name={SCREENS.SETUP_BIOMETRIC}
+        component={SetupBiometricScreen}
+      />
+    </Stack.Navigator>
+  );
+};

@@ -6,7 +6,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { AppStackScreenProps, BiometricPermission } from '@/interfaces';
+import { OnboardingStackScreenProps, BiometricPermission } from '@/interfaces';
 
 // Logic
 import { useAuthStore } from '@/stores';
@@ -18,7 +18,7 @@ import { Button, Text } from '@/components';
 import { LockIcon } from '@/icons';
 import { Alert } from 'react-native';
 
-type Props = AppStackScreenProps<typeof SCREENS.SETUP_BIOMETRIC>;
+type Props = OnboardingStackScreenProps<typeof SCREENS.SETUP_BIOMETRIC>;
 
 export const SetupBiometricScreen = ({ navigation }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
@@ -50,7 +50,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
 
   useEffect(() => {
     if (biometricPermission === BiometricPermission.GRANTED) {
-      navigation.replace(SCREENS.DEPOSIT_TOKEN_SELECTION);
+      navigation.replace(SCREENS.DEPOSIT_STACK);
     }
   }, [biometricPermission, navigation]);
 
@@ -83,7 +83,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
   ]);
 
   const handleNavigate = useCallback(() => {
-    navigation.replace(SCREENS.DEPOSIT_TOKEN_SELECTION);
+    navigation.replace(SCREENS.DEPOSIT_STACK);
   }, [navigation]);
 
   const handleSetupBiometric = useCallback(async () => {

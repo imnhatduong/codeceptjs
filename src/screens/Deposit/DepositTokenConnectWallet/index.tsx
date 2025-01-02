@@ -2,10 +2,10 @@ import { Image, XStack, YStack } from 'tamagui';
 import { MainLayout } from '@/layouts';
 import { DepositConnectWallet, Text } from '@/components';
 import { SCREENS } from '@/constants';
-import { AppStackScreenProps } from '@/interfaces';
+import { DepositStackScreenProps } from '@/interfaces';
 import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
 
-type DepositTokenConnectWalletProps = AppStackScreenProps<
+type DepositTokenConnectWalletProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT
 >;
 

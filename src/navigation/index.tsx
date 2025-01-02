@@ -1,6 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 
-import { AppStackNavigation } from './AppStackNavigation';
+import { AppStackNavigation } from './AppStackNavigator';
 
 interface NavigationProps {
   onReady: () => void;

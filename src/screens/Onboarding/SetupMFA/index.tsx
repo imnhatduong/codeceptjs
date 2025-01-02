@@ -2,7 +2,7 @@
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { AppStackScreenProps } from '@/interfaces';
+import { OnboardingStackScreenProps } from '@/interfaces';
 
 // Apis
 import { useRegisterMFA } from '@/apis';
@@ -11,7 +11,7 @@ import { useRegisterMFA } from '@/apis';
 import { MainLayout } from '@/layouts';
 import { SetupMFA } from '@/components';
 
-type Props = AppStackScreenProps<typeof SCREENS.SETUP_MFA>;
+type Props = OnboardingStackScreenProps<typeof SCREENS.SETUP_MFA>;
 
 export const SetupMFAScreen = ({ navigation }: Props) => {
   const { refetch } = useRegisterMFA();

@@ -34,10 +34,14 @@ export const VerifyEmailOTPScreen = ({
     onLoginSuccess();
 
     if (auth.authenticatedUser?.newUser) {
-      return navigation.replace(SCREENS.SETUP_MFA);
+      return navigation.navigate(SCREENS.ROOT_STACK, {
+        screen: SCREENS.ONBOARDING_STACK,
+      });
     }
 
-    navigation.replace(SCREENS.HOME);
+    navigation.navigate(SCREENS.ROOT_STACK, {
+      screen: SCREENS.DASHBOARD_STACK,
+    });
   }, [auth, navigation, onLoginSuccess]);
 
   const {
