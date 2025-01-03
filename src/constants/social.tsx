@@ -4,9 +4,10 @@ import {
   SocialGoogleIcon,
   SocialTwitterIcon,
 } from '@/icons';
+import { isAndroid } from '@/utils';
 import { SocialProvider } from '@dynamic-labs/client';
 
-export const SOCIAL_LOGIN_METHODS: {
+const SOCIAL_LOGIN_METHODS_BASE: {
   icon: JSX.Element;
   provider: SocialProvider;
 }[] = [
@@ -15,3 +16,10 @@ export const SOCIAL_LOGIN_METHODS: {
   { icon: <SocialDiscordIcon />, provider: 'discord' },
   { icon: <SocialTwitterIcon />, provider: 'twitter' },
 ];
+
+export const SOCIAL_LOGIN_METHODS: {
+  icon: JSX.Element;
+  provider: SocialProvider;
+}[] = isAndroid()
+  ? SOCIAL_LOGIN_METHODS_BASE.filter(({ provider }) => provider !== 'apple')
+  : SOCIAL_LOGIN_METHODS_BASE;
