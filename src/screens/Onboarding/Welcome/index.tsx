@@ -27,7 +27,7 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
             <Image
               pos="absolute"
               w={SCREEN_WIDTH}
-              top={0}
+              objectFit="contain"
               source={require('@/assets/images/welcome-background.png')}
             />
           </View>

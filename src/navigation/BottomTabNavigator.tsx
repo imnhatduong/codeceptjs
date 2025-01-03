@@ -35,7 +35,12 @@ const TabBarIconMaps = {
   ),
   [SCREENS.DEGEN_ARENA]: ArenaIcon,
   [SCREENS.SWAP_PLACEHOLDER]: () => (
-    <Image mt="$2" src={require('@/assets/images/bottom-tab-action.png')} />
+    <Image
+      mt="$2"
+      w="$15"
+      h="$15"
+      src={require('@/assets/images/bottom-tab-action.png')}
+    />
   ),
   [SCREENS.HISTORY]: ClockIcon,
   [SCREENS.SETTINGS]: UserIcon,
