@@ -1,3 +1,4 @@
+import { useShallow } from 'zustand/react/shallow';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens
@@ -30,7 +31,9 @@ const AppStack = createNativeStackNavigator<AppStackParamList>();
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootStackNavigator = () => {
-  const { isAuthenticated, isOnboarding } = useAuthStore();
+  const [isAuthenticated, isOnboarding] = useAuthStore(
+    useShallow(state => [state.isAuthenticated, state.isOnboarding]),
+  );
 
   return (
     <RootStack.Navigator

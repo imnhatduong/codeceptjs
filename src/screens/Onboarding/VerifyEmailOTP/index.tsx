@@ -1,5 +1,5 @@
 import { XStack } from 'tamagui';
-import { useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -8,6 +8,7 @@ import { SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
 
 // Logic
+import { dynamicClient } from '@/services/dynamic/client';
 import { useResendOTPEmail, useVerifyOTPEmail } from '@/apis';
 import { truncateEmailMiddle } from '@/utils';
 import { useAuth } from '@/hooks';
@@ -29,6 +30,10 @@ export const VerifyEmailOTPScreen = ({
 
   const handleSuccess = useCallback(() => {
     onLoginSuccess();
+  }, [onLoginSuccess]);
+
+  useEffect(() => {
+    dynamicClient.auth.on('authSuccess', onLoginSuccess);
   }, [onLoginSuccess]);
 
   const {

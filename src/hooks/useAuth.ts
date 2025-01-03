@@ -3,6 +3,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 import { useDynamic } from '@/services/dynamic/client';
 import { useAuthStore, useUserStore } from '@/stores';
+import { UserProfile } from '@dynamic-labs/types';
 
 export const useAuth = () => {
   const { auth } = useDynamic();
@@ -18,25 +19,30 @@ export const useAuth = () => {
     ]),
   );
 
-  const onLoginSuccess = useCallback(() => {
-    const token = auth.token;
-    const user = auth.authenticatedUser;
-    if (token) {
-      setToken(token);
-      setIsAuthenticated(true);
-      setIsOnboarding(!!user?.newUser);
-      if (user) {
-        setUser(user);
+  const onLoginSuccess = useCallback(
+    (user?: UserProfile) => {
+      const token = auth.token;
+      const currentUser = user || auth.authenticatedUser;
+
+      if (token) {
+        setToken(token);
       }
-    }
-  }, [
-    auth.authenticatedUser,
-    auth.token,
-    setIsAuthenticated,
-    setIsOnboarding,
-    setToken,
-    setUser,
-  ]);
+
+      if (currentUser) {
+        setIsAuthenticated(true);
+        setIsOnboarding(!!currentUser.newUser);
+        setUser(currentUser);
+      }
+    },
+    [
+      auth.authenticatedUser,
+      auth.token,
+      setIsAuthenticated,
+      setIsOnboarding,
+      setToken,
+      setUser,
+    ],
+  );
 
   const onLogout = useCallback(() => {
     clearUser();
