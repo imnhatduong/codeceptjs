@@ -3,7 +3,8 @@ export const SCREENS = {
   ROOT_STACK: 'RootStack',
   ONBOARDING_STACK: 'OnboardingStack',
   DASHBOARD_STACK: 'DashboardStack',
-  DEPOSIT_STACK: 'DepositStack',
+  MFA_STACK: 'MfaStack',
+  DEPOSIT_STACK: 'Deposit',
 
   // Auth
   LOGIN: 'Login',
@@ -11,7 +12,7 @@ export const SCREENS = {
   // Bottom tab
   BOTTOM_TAB: 'BottomTab',
   HOME: 'Home',
-  DEGEN_ARENA: 'DegenArena',
+  DEGEN_ARENA: 'Degen Arena',
   SWAP_PLACEHOLDER: 'SwapPlaceholder',
   HISTORY: 'History',
   SETTINGS: 'Account',

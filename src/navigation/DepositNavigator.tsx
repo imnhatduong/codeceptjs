@@ -13,12 +13,19 @@ import {
   DepositTokenSuccessScreen,
   DepositTokenTransferScreen,
 } from '@/screens';
+import { HeaderOnboarding } from '@/components';
+import { useAuthStore } from '@/stores';
 
 const Stack = createNativeStackNavigator<DepositStackParamList>();
 
 export const DepositNavigator = () => {
+  const { isOnboarding } = useAuthStore();
   return (
-    <Stack.Navigator screenOptions={{ headerShown: false }}>
+    <Stack.Navigator
+      screenOptions={{
+        headerShown: isOnboarding,
+        header: HeaderOnboarding,
+      }}>
       <Stack.Screen
         name={SCREENS.DEPOSIT_TOKEN_SELECTION}
         component={DepositTokenSelectionScreen}
@@ -34,6 +41,7 @@ export const DepositNavigator = () => {
       <Stack.Screen
         name={SCREENS.DEPOSIT_TOKEN_SUCCESS}
         component={DepositTokenSuccessScreen}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );

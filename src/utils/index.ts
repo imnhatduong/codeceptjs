@@ -6,3 +6,4 @@ export * from './platform';
 export * from './formatting';
 export * from './common';
 export * from './assets';
+export * from './onboarding';

@@ -1,5 +1,5 @@
-import { Text } from '@/components';
+import { MainLayout } from '@/layouts';
 
 export const DegenArenaScreen = () => {
-  return <Text>Degen Arena</Text>;
+  return <MainLayout />;
 };

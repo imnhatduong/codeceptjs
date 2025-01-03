@@ -10,11 +10,18 @@ import { DashboardStackParamList } from '@/interfaces';
 import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 
+import { colors } from '@/themes/colors';
+
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
 export const DashboardNavigator = () => {
   return (
-    <Stack.Navigator>
+    <Stack.Navigator
+      screenOptions={{
+        headerStyle: { backgroundColor: colors.primary },
+        headerTitleStyle: { color: 'white' },
+        headerBackVisible: false,
+      }}>
       <Stack.Screen
         options={{ headerShown: false }}
         name={SCREENS.BOTTOM_TAB}

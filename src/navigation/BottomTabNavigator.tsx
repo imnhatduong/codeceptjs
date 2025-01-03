@@ -115,6 +115,16 @@ export const BottomTabNavigation = ({
     },
   });
 
+  const options = {
+    headerShown: true,
+    headerStyle: {
+      backgroundColor: colors.primary,
+    },
+    headerTitleStyle: {
+      color: 'white',
+    },
+  };
+
   return (
     <>
       <Tab.Navigator backBehavior="history" screenOptions={screenOptions}>
@@ -122,11 +132,15 @@ export const BottomTabNavigation = ({
           name={SCREENS.HOME}
           component={HomeScreen}
           options={{
-            headerShown: true,
             header: PortfolioHeader,
+            ...options,
           }}
         />
-        <Tab.Screen name={SCREENS.DEGEN_ARENA} component={DegenArenaScreen} />
+        <Tab.Screen
+          name={SCREENS.DEGEN_ARENA}
+          component={DegenArenaScreen}
+          options={options}
+        />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}
           component={YStack}
@@ -137,8 +151,16 @@ export const BottomTabNavigation = ({
             },
           })}
         />
-        <Tab.Screen name={SCREENS.HISTORY} component={HistoryScreen} />
-        <Tab.Screen name={SCREENS.SETTINGS} component={SettingsScreen} />
+        <Tab.Screen
+          name={SCREENS.HISTORY}
+          component={HistoryScreen}
+          options={options}
+        />
+        <Tab.Screen
+          name={SCREENS.SETTINGS}
+          component={SettingsScreen}
+          options={options}
+        />
       </Tab.Navigator>
       <Sheet
         isOpen={isOpenSheet}

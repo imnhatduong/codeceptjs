@@ -1,5 +1,5 @@
-import { Text } from '@/components';
+import { MainLayout } from '@/layouts';
 
 export const SwapScreen = () => {
-  return <Text>Swap</Text>;
+  return <MainLayout />;
 };

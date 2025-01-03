@@ -1,26 +1,12 @@
 import { Image, XStack, YStack } from 'tamagui';
 import { MainLayout } from '@/layouts';
-import { DepositConnectWallet, Text } from '@/components';
-import { SCREENS } from '@/constants';
-import { DepositStackScreenProps } from '@/interfaces';
+import { Text } from '@/components';
 import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
+import { DepositQR } from '@/components/DepositConnectWallet/DepositQR';
 
-type DepositTokenConnectWalletProps = DepositStackScreenProps<
-  typeof SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT
->;
-
-export const DepositTokenConnectWalletScreen = ({
-  navigation,
-  route: {
-    params: { apiSymbol },
-  },
-}: DepositTokenConnectWalletProps) => {
+export const DepositTokenConnectWalletScreen = () => {
   // TODO: integrate to get asset detail
   const asset = ASSET_DETAIL_MOCK;
-
-  const handleConnectWallet = () => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_TRANSFER, { apiSymbol });
-  };
 
   return (
     <MainLayout>
@@ -41,10 +27,7 @@ export const DepositTokenConnectWalletScreen = ({
           </Text>
         </YStack>
 
-        <DepositConnectWallet
-          asset={asset}
-          onConnectWallet={handleConnectWallet}
-        />
+        <DepositQR addresses={asset.addresses} selectedToken={asset.symbol} />
       </YStack>
     </MainLayout>
   );

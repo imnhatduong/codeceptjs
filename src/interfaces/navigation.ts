@@ -39,6 +39,7 @@ export type OnboardingStackParamList = {
   [SCREENS.SETUP_AUTHENTICATOR]: { id: string; secret: string; uri: string };
   [SCREENS.MFA_VERIFICATION]: { id: string };
   [SCREENS.SETUP_BIOMETRIC]: undefined;
+  [SCREENS.MFA_STACK]: undefined;
   [SCREENS.DEPOSIT_STACK]:
     | NavigatorScreenParams<DepositStackParamList>
     | undefined;

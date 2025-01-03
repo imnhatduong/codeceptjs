@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Progress, Stack, XStack, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
@@ -8,40 +9,47 @@ import { SCREENS } from '@/constants';
 // Icons
 import { ArrowLeftIcon, Logo } from '@/icons';
 import { Button } from '@/components/Button';
-import { useAuthStore } from '@/stores';
 
-const OnboardingStep: string[][] = [
-  [SCREENS.SETUP_MFA, SCREENS.SETUP_AUTHENTICATOR, SCREENS.MFA_VERIFICATION],
-  [SCREENS.SETUP_BIOMETRIC],
-  [SCREENS.DEPOSIT_STACK],
+// Logic
+import { useAuthStore } from '@/stores';
+import { getOnboardingProgress } from '@/utils';
+
+const DISABLE_BACK_BUTTON = [
+  SCREENS.SETUP_MFA,
+  SCREENS.SETUP_BIOMETRIC,
+  SCREENS.DEPOSIT_TOKEN_SELECTION,
 ];
 
-const DISABLE_BACK_BUTTON = [SCREENS.SETUP_MFA, SCREENS.SETUP_BIOMETRIC];
+const SHOW_SKIP_BUTTON = [
+  SCREENS.DEPOSIT_TOKEN_SELECTION,
+  SCREENS.DEPOSIT_TOKEN_TRANSFER,
+  SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT,
+];
 
 export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
   const { setIsOnboarding } = useAuthStore();
+
   const { route, navigation } = props;
-
-  const currentStepIndex = OnboardingStep.findIndex(step =>
-    step.includes(route?.name as string),
-  );
-  const currentIndex = currentStepIndex !== -1 ? currentStepIndex : 0;
-
-  // Calculate progress and convert to integer
-  const progress = Math.round((currentIndex * 100) / OnboardingStep.length);
 
   const disableBackButton = DISABLE_BACK_BUTTON.includes(
     route?.name as (typeof DISABLE_BACK_BUTTON)[number],
   );
 
-  const hasSkipButton = route?.name === SCREENS.DEPOSIT_STACK;
+  const hasSkipButton = SHOW_SKIP_BUTTON.includes(
+    route?.name as (typeof SHOW_SKIP_BUTTON)[number],
+  );
 
   const handleSkip = () => {
     if (hasSkipButton) {
       setIsOnboarding(false);
     }
   };
+
+  const progress = useMemo(
+    () => getOnboardingProgress(route?.name),
+    [route?.name],
+  );
 
   // TODO: Update linear gradient
   return (

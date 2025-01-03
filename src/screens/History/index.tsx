@@ -1,5 +1,5 @@
-import { Text } from '@/components';
+import { MainLayout } from '@/layouts';
 
 export const HistoryScreen = () => {
-  return <Text>Hisotry</Text>;
+  return <MainLayout />;
 };
