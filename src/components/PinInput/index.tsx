@@ -20,7 +20,8 @@ interface PinInputProps {
 const StyledCell = styled(XStack, {
   name: 'PinInput',
 
-  width: '$dimension',
+  flex: 1,
+  maxWidth: '$dimension',
   height: '$dimension',
 
   alignItems: 'center',
@@ -122,7 +123,7 @@ export const PinInput = ({
 
   return (
     <YStack gap="$2" width="$full">
-      <XStack alignItems="center" justifyContent="space-between">
+      <XStack alignItems="center" justifyContent="space-between" gap="$1.5">
         {[...Array(OTP_FIELD_NUMBER)].map((_, indx) => renderCell(indx))}
       </XStack>
 
