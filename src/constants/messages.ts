@@ -1,7 +1,7 @@
 export const ERROR_MESSAGES = {
   DEFAULT: 'Something went wrong. Please try again later.',
   INVALID_OTP: 'Verification failed. Please try again.',
-  INVALID_EMAIL: 'Email is not valid. Please try again.',
+  INVALID_EMAIL: 'Invalid email address',
 
   // Dynamic client error
   DYNAMIC_INVALID_EMAIL: 'Email is not valid',

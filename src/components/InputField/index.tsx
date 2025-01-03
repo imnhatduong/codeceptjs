@@ -87,6 +87,7 @@ const StyledInputFieldFrame = styled(XStack, {
     hasError: {
       true: {
         borderColor: '$errorBorderColor',
+        backgroundColor: '$errorBackgroundColor',
       },
     },
   },
@@ -129,34 +130,36 @@ export const InputField = forwardRef<Input, InputFieldProps>(
     };
 
     return (
-      <StyledInputFieldFrame
-        {...frameProps}
-        hasError={!!errorMessage}
-        onPress={handlePress}>
-        <XStack flex={1} flexBasis={0} alignItems="center" gap="$2">
-          {!!leftElement && <XStack flexShrink={0}>{leftElement}</XStack>}
+      <YStack gap="$1">
+        <StyledInputFieldFrame
+          {...frameProps}
+          hasError={!!errorMessage}
+          onPress={handlePress}>
+          <XStack flex={1} flexBasis={0} alignItems="center" gap="$2">
+            {!!leftElement && <XStack flexShrink={0}>{leftElement}</XStack>}
 
-          <YStack flex={1} flexBasis={0}>
-            {label && <StyledLabel {...labelProps}>{label}</StyledLabel>}
+            <YStack flex={1} flexBasis={0}>
+              {label && <StyledLabel {...labelProps}>{label}</StyledLabel>}
 
-            <StyledInput {...props} ref={combineRef} size={size} />
+              <StyledInput {...props} ref={combineRef} size={size} />
 
-            {hintText && (
-              <Text size="small" variant="inactive" {...hintTextProps}>
-                {hintText}
-              </Text>
-            )}
+              {hintText && (
+                <Text size="small" variant="inactive" {...hintTextProps}>
+                  {hintText}
+                </Text>
+              )}
+            </YStack>
+          </XStack>
 
-            {errorMessage && (
-              <Text size="small" variant="error">
-                {errorMessage}
-              </Text>
-            )}
-          </YStack>
-        </XStack>
+          {!!rightElement && <XStack flexShrink={0}>{rightElement}</XStack>}
+        </StyledInputFieldFrame>
 
-        {!!rightElement && <XStack flexShrink={0}>{rightElement}</XStack>}
-      </StyledInputFieldFrame>
+        {errorMessage && (
+          <Text size="small" variant="error">
+            {errorMessage}
+          </Text>
+        )}
+      </YStack>
     );
   },
 );

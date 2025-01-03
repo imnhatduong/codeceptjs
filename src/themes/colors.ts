@@ -32,6 +32,8 @@ const greenPallet = {
 
 const redPallet = {
   red10: '#FF5757',
+  red20: '#D65C60',
+  red30: '#321815',
 };
 
 const orangePallet = {

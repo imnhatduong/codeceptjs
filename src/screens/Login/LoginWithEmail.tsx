@@ -36,7 +36,7 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
           variant="secondary"
           width="$7.5"
           height="$7.5"
-          backgroundColor="$green80"
+          backgroundColor="$white70"
           borderRadius="$circle"
           isLoading={isPending}
           onPress={handleLoginWithEmail}>

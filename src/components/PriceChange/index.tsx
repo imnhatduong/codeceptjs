@@ -18,7 +18,7 @@ export const PriceChange = ({ changePercent }: PriceChangeProps) => {
         <ArrowUpRightIcon width="$3.5" height="$3.5" />
       )}
 
-      <Text size="small" variant={isNegative ? 'error' : 'success'}>
+      <Text size="small" color={isNegative ? '$red10' : '$green10'}>
         {formatPercent(changePercent)}
       </Text>
     </XStack>

@@ -20,7 +20,7 @@ export const darkTheme = {
     primaryColor: tokens.color.green30,
     secondaryColor: tokens.color.green90,
     successColor: tokens.color.green10,
-    errorColor: tokens.color.red10,
+    errorColor: tokens.color.red20,
     placeholderColor: tokens.color.black50,
     inactiveColor: tokens.color.black60,
   },
@@ -64,7 +64,8 @@ export const darkTheme = {
     backgroundColor: tokens.color.green80,
 
     /** Error */
-    errorBorderColor: tokens.color.red10,
+    errorBorderColor: tokens.color.red20,
+    errorBackgroundColor: tokens.color.red30,
   },
 
   /** Pin Input theme */
@@ -73,10 +74,13 @@ export const darkTheme = {
     backgroundColor: tokens.color.green80,
     borderColor: tokens.color.green70,
     borderColorActive: tokens.color.green20,
-    borderColorError: tokens.color.red10,
 
     /** Disabled */
     backgroundColorDisabled: tokens.color.black50,
+
+    /** Error */
+    errorBorderColor: tokens.color.red20,
+    errorBackgroundColor: tokens.color.red30,
   },
 
   /** Link theme */

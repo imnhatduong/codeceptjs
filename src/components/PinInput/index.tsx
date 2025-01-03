@@ -48,7 +48,8 @@ const StyledCell = styled(XStack, {
     },
     hasError: {
       true: {
-        borderColor: '$borderColorError',
+        borderColor: '$errorBorderColor',
+        backgroundColor: '$errorBackgroundColor',
       },
     },
   },
