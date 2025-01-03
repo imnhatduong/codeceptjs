@@ -52,7 +52,7 @@ export const VerifyEmailOTPScreen = ({
   return (
     <MainLayout>
       <VerifyOTP
-        title="Confirm code"
+        title="Welcome!"
         isDisabled={isPending}
         errorMessage={error}
         description={

@@ -66,13 +66,13 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
         'Defi needs to authenticate',
         [
           {
-            text: 'Allow',
-            onPress: handleAllowBiometric,
-          },
-          {
             text: "Don't Allow",
             onPress: handleCancelBiometric,
             style: 'cancel',
+          },
+          {
+            text: 'Allow',
+            onPress: handleAllowBiometric,
           },
         ],
       );

@@ -10,33 +10,26 @@ import { ArrowLeftIcon, Logo } from '@/icons';
 import { Button } from '@/components/Button';
 import { useAuthStore } from '@/stores';
 
-const OnboardingStep = [
-  SCREENS.VERIFY_EMAIL_OTP,
-  SCREENS.SETUP_MFA,
-  SCREENS.SETUP_AUTHENTICATOR,
-  SCREENS.MFA_VERIFICATION,
-  SCREENS.SETUP_BIOMETRIC,
-  SCREENS.DEPOSIT_STACK,
+const OnboardingStep: string[][] = [
+  [SCREENS.SETUP_MFA, SCREENS.SETUP_AUTHENTICATOR, SCREENS.MFA_VERIFICATION],
+  [SCREENS.SETUP_BIOMETRIC],
+  [SCREENS.DEPOSIT_STACK],
 ];
 
-const DISABLE_BACK_BUTTON = [
-  SCREENS.VERIFY_EMAIL_OTP,
-  SCREENS.SETUP_MFA,
-  SCREENS.SETUP_BIOMETRIC,
-];
+const DISABLE_BACK_BUTTON = [SCREENS.SETUP_MFA, SCREENS.SETUP_BIOMETRIC];
 
 export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
   const { setIsOnboarding } = useAuthStore();
   const { route, navigation } = props;
 
-  const currentIndex =
-    OnboardingStep.indexOf(route?.name as (typeof OnboardingStep)[number]) || 0;
+  const currentStepIndex = OnboardingStep.findIndex(step =>
+    step.includes(route?.name as string),
+  );
+  const currentIndex = currentStepIndex !== -1 ? currentStepIndex : 0;
 
   // Calculate progress and convert to integer
-  const progress = Math.round(
-    ((currentIndex + 1) * 100) / OnboardingStep.length,
-  );
+  const progress = Math.round((currentIndex * 100) / OnboardingStep.length);
 
   const disableBackButton = DISABLE_BACK_BUTTON.includes(
     route?.name as (typeof DISABLE_BACK_BUTTON)[number],

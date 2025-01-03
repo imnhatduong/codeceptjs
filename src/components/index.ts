@@ -19,3 +19,4 @@ export * from './DepositTransfer';
 export * from './DepositSuccess';
 
 export * from './HeaderOnboarding';
+export * from './HeaderBase';
