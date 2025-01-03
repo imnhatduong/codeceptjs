@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Platform, StyleSheet } from 'react-native';
 import { Input, styled, XStack, YStack } from 'tamagui';
+
 import { OTP_FIELD_NUMBER } from '@/constants';
 import { Text } from '../Text';
 import { InputSelection } from './InputSelection';
@@ -138,7 +139,9 @@ export const PinInput = ({
         keyboardType="number-pad"
         maxLength={OTP_FIELD_NUMBER}
         numberOfLines={1}
-        opacity={0}
+        h="$full"
+        opacity={0.011}
+        borderWidth="$0"
         returnKeyType="done"
         selectTextOnFocus
         selection={{
