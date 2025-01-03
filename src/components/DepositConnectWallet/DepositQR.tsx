@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { XStack, YStack } from 'tamagui';
+import { View, XStack, YStack } from 'tamagui';
 import QRCode from 'react-native-qrcode-svg';
 import { Text } from '../Text';
 import { CopyButton } from '../CopyButton';
@@ -31,7 +31,8 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
         borderRadius="$5"
         gap="$6"
         alignItems="center"
-        overflow="hidden">
+        overflow="hidden"
+        bg="$white70">
         <ChainSelect
           canSelectAll={false}
           selectedChainId={selectedChain}
@@ -62,11 +63,14 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
         borderWidth="$px"
         borderColor="$borderPrimary"
         borderRadius="$5"
-        gap="$3">
-        <WarningIcon />
+        gap="$3"
+        bg="$white70">
+        <View mt="$0.5">
+          <WarningIcon />
+        </View>
         <Text size="small" opacity={0.8} flex={1}>
           Only deposit {selectedToken.toUpperCase()} on{' '}
-          {getChainName(selectedChain)}.  Deposits of other assets or from other
+          {getChainName(selectedChain)}. Deposits of other assets or from other
           networks could be lost.
         </Text>
       </XStack>
