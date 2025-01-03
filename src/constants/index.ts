@@ -10,3 +10,4 @@ export * from './query-key';
 export * from './social';
 export * from './timing';
 export * from './urls';
+export * from './assets';

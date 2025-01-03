@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import { Image, Spinner, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
 
@@ -8,6 +9,8 @@ import { ChevronRightIcon, MagnifyingGlassIcon } from '@/icons';
 import { InputField } from '../InputField';
 import { Button } from '../Button';
 import { Text } from '../Text';
+
+import { debounce } from '@/utils';
 
 interface TokenSelectionProps {
   selectedChain: string;
@@ -29,6 +32,8 @@ export const TokenSelection = ({
   onSelectToken,
 }: TokenSelectionProps) => {
   const keyExtractor = ({ id }: AssetItem) => id;
+
+  const debouncedSearch = useCallback(debounce(onSearch, 500), []);
 
   const renderItem = ({
     item: { name, symbol, thumb, api_symbol },
@@ -73,7 +78,7 @@ export const TokenSelection = ({
         size="small"
         placeholder="Search tokens..."
         leftElement={<MagnifyingGlassIcon />}
-        onChangeText={onSearch}
+        onChangeText={debouncedSearch}
       />
 
       <XStack gap="$2">
@@ -88,7 +93,9 @@ export const TokenSelection = ({
             backgroundColor="$green80"
             borderRadius="$2xl"
             padding="$2"
-            onPress={() => onSelectChain(chain)}>
+            onPress={() => onSelectChain(chain)}
+            borderWidth={selectedChain === chain.name ? '$0.5' : '$0'}
+            borderColor="$black60">
             {chain.icon}
           </Button>
         ))}

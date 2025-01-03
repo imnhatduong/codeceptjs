@@ -16,7 +16,9 @@ import {
   SetupBiometricScreen,
   SetupMFAScreen,
 } from '@/screens';
-import { DepositNavigator } from '@/navigation/DepositNavigator';
+
+// Navigators
+import { DepositNavigator } from './DepositNavigator';
 
 const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 

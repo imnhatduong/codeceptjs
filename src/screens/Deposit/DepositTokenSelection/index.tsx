@@ -1,10 +1,21 @@
-import { MainLayout } from '@/layouts';
+import { useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
+
+// Component
+import { MainLayout } from '@/layouts';
 import { Text, TokenSelection } from '@/components';
-import { useState } from 'react';
+
+// Constants
 import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
+
+// Interfaces
 import { DepositStackScreenProps } from '@/interfaces';
-import { ASSET_MOCK } from '@/mocks/assets';
+
+// API calls
+import { useSearchAssetTokens } from '@/apis';
+
+// Utils
+import { sortByPopularAssetIds } from '@/utils';
 
 type DepositTokenSelectionProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_SELECTION
@@ -14,6 +25,14 @@ export const DepositTokenSelectionScreen = ({
   navigation,
 }: DepositTokenSelectionProps) => {
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
+  const [query, setQuery] = useState('');
+
+  const { data = [], isPending } = useSearchAssetTokens(
+    query || '',
+    selectedChain?.chainId || '',
+  );
+
+  const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
 
   const handleSelectToken = (apiSymbol: string) => {
     navigation.navigate(SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT, { apiSymbol });
@@ -33,8 +52,9 @@ export const DepositTokenSelectionScreen = ({
 
         <TokenSelection
           selectedChain={selectedChain.name}
-          tokens={ASSET_MOCK} // TODO: Will replace with data from API
-          onSearch={() => ({})}
+          tokens={dataTransformed}
+          onSearch={setQuery}
+          isLoading={isPending}
           onSelectChain={setSelectedChain}
           onSelectToken={handleSelectToken}
         />
