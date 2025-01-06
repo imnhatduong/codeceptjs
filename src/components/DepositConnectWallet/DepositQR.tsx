@@ -1,26 +1,67 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { View, XStack, YStack } from 'tamagui';
 import QRCode from 'react-native-qrcode-svg';
+
+// Components
 import { Text } from '../Text';
 import { CopyButton } from '../CopyButton';
-import { getChainName, getIconByChainId, truncateCode } from '@/utils';
 import { ChainSelect } from '../ChainSelect';
 import { WarningIcon } from '@/icons';
-import { AssetAddress } from '@/interfaces';
-import { CHAINS_ALL } from '@/constants';
+
+// Constants
+import { AssetAddress, Wallet } from '@/interfaces';
+import { CHAINS_ALL, ChainSymbol, SUPPORTED_CHAINS } from '@/constants';
+
+// Utils
+import {
+  getChainName,
+  getIconByChainId,
+  isSolanaChainId,
+  truncateCode,
+} from '@/utils';
 
 interface DepositQRProps {
   addresses: AssetAddress[];
   selectedToken: string;
+  depositAddresses: Wallet[];
+  defaultChainId: number | null;
 }
 
-export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
+export const DepositQR = ({
+  addresses,
+  selectedToken,
+  depositAddresses,
+  defaultChainId,
+}: DepositQRProps) => {
   const [selectedChain, setSelectedChain] = useState<number | null>(
-    CHAINS_ALL[0],
+    defaultChainId,
+  );
+
+  const supportedChains = useMemo((): string[] => {
+    if (!addresses) return [];
+
+    const availableChainIds = new Set(
+      SUPPORTED_CHAINS.map(chain => chain.id.toString()),
+    );
+    const assetChainIds = addresses.map(address => address.chainId);
+
+    const filteredChainIds = assetChainIds.filter(
+      chainId => availableChainIds.has(chainId) || isSolanaChainId(chainId),
+    );
+
+    return filteredChainIds;
+  }, [addresses]);
+
+  const availableChainIds = CHAINS_ALL.filter(chainId =>
+    supportedChains.includes(chainId.toString()),
   );
 
   const selectedChainAddress =
-    addresses.find(a => Number(a.chainId) === selectedChain)?.address || '';
+    depositAddresses.find(a =>
+      isSolanaChainId(selectedChain || '')
+        ? a.chainType === ChainSymbol.Solana
+        : a.chainType === ChainSymbol.EVM,
+    )?.publicAddress || '';
 
   return (
     <YStack width="$full" gap="$4">
@@ -35,11 +76,14 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
         bg="$white70">
         <ChainSelect
           canSelectAll={false}
+          supportedChains={availableChainIds}
           selectedChainId={selectedChain}
           onSelectedChain={setSelectedChain}
         />
 
-        <QRCode size={200} value={selectedChainAddress} />
+        {selectedChainAddress && (
+          <QRCode size={200} value={selectedChainAddress} />
+        )}
 
         <XStack
           width="$full"
@@ -69,7 +113,7 @@ export const DepositQR = ({ addresses, selectedToken }: DepositQRProps) => {
           <WarningIcon />
         </View>
         <Text size="small" opacity={0.8} flex={1}>
-          Only deposit {selectedToken.toUpperCase()} on{' '}
+          Only deposit {selectedToken?.toUpperCase()} on{' '}
           {getChainName(selectedChain)}. Deposits of other assets or from other
           networks could be lost.
         </Text>

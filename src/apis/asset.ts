@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_ROUTES, QUERY_KEY } from '@/constants';
-import { AssetItem } from '@/interfaces';
+import { AssetDetail, AssetItem } from '@/interfaces';
 import { httpClient } from '@/services/http-client';
 
 export const useSearchAssetTokens = (query?: string, chainId?: string) =>
@@ -10,4 +10,11 @@ export const useSearchAssetTokens = (query?: string, chainId?: string) =>
       await httpClient.get<AssetItem[]>(
         API_ROUTES.GET_ASSET_TOKENS(query, chainId),
       ),
+  });
+
+export const useTokenDetails = (token: string) =>
+  useQuery({
+    queryKey: [QUERY_KEY.TOKEN_DETAILS, token],
+    queryFn: async () =>
+      await httpClient.get<AssetDetail>(API_ROUTES.GET_TOKEN_DETAILS(token)),
   });

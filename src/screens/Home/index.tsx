@@ -23,6 +23,8 @@ import {
 import { PortfolioAssetList } from './PortfolioAssetList';
 import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
+import { useDetailPortfolio, useGetWallets } from '@/apis';
+import { formatAccountWallets } from '@/utils';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
@@ -38,6 +40,16 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
   const [isDescending, setIsDescending] = useState(true);
   const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
+
+  const { data: wallets } = useGetWallets();
+
+  const accounts = formatAccountWallets(wallets || []);
+
+  const { data: detailPortfolio } = useDetailPortfolio({
+    evmAddress: accounts.evmAddress || '',
+    solanaAddress: accounts.solanaAddress || '',
+    refetchInterval: 5000,
+  });
 
   const filteredPortfolio = useMemo(() => {
     const lowercasedSearchTerm = debouncedSearchTerm.toLowerCase();
@@ -78,8 +90,8 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
       <PriceChart
         data={portfolioPriceHistory}
-        priceChange={portfolioValueChange.usd_24h_change}
-        priceChangePercent={portfolioValueChange.percent_24h_change}
+        priceChange={detailPortfolio?.[0]?.usd_24h_change ?? 0}
+        priceChangePercent={detailPortfolio?.[0]?.usd_24h_change ?? 0}
         timeRange={timeRange}
         onSetTimeRange={setTimeRange}
       />

@@ -57,9 +57,12 @@ export type DashboardStackParamList = {
 export type DepositStackParamList = {
   [SCREENS.FUNDING]: undefined;
   [SCREENS.DEPOSIT_TOKEN_SELECTION]: undefined;
-  [SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT]: { apiSymbol: string };
+  [SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT]: {
+    apiSymbol: string;
+    chainId: number | null;
+  };
   [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
-  [SCREENS.DEPOSIT_TOKEN_SUCCESS]: undefined;
+  [SCREENS.DEPOSIT_TOKEN_SUCCESS]: { token: string; amount: string };
   [SCREENS.SETUP_BIOMETRIC]: undefined;
 };
 

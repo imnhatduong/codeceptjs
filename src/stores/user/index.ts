@@ -13,6 +13,7 @@ export const useUserStore = create<UserStore>()(
       setUser: user => set({ user }),
       setDefiUser: defiUser => set({ defiUser }),
       clearUser: () => set({ user: undefined, defiUser: undefined }),
+      setDefiWallets: wallets => set({ defiWallets: wallets }),
     }),
     { name: 'user', storage: createJSONStorage(() => AsyncStorage) },
   ),

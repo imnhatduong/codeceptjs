@@ -2,4 +2,8 @@ export const QUERY_KEY = {
   MFA: 'mfa',
   MFA_LIST: 'mfa-list',
   ASSET_TOKENS: 'asset-tokens',
+  TOKEN_DETAILS: 'token-details',
+  ACCOUNT_PORTFOLIO: 'account-portfolio',
+  DETAIL_PORTFOLIO: 'detail-portfolio',
+  GET_WALLETS: 'get-wallets',
 };

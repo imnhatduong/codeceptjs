@@ -20,4 +20,12 @@ export const API_ROUTES = {
 
   // User
   CREATE_USER: '/user',
+  GET_TOKEN_DETAILS: (token: string) => `/assets/${token}`,
+  ACCOUNT_PORTFOLIO: (evmAddress: string, solanaAddress: string) =>
+    `/portfolio?evm_address=${evmAddress}&solana_address=${solanaAddress}`,
+  DETAIL_PORTFOLIO: (evmAddress: string, solanaAddress: string) =>
+    `/portfolio/details?evm_address=${evmAddress}&solana_address=${solanaAddress}`,
+
+  // Wallets
+  GET_WALLETS: `/user/wallets`,
 };

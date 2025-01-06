@@ -17,6 +17,7 @@ export * from './TokenSelection';
 export * from './DepositConnectWallet';
 export * from './DepositTransfer';
 export * from './DepositSuccess';
+export * from './DepositConnectWallet/DepositQR';
 
 export * from './HeaderOnboarding';
 export * from './HeaderBase';

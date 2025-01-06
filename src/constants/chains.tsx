@@ -49,3 +49,13 @@ export const CHAINS_ALL = [
   Number(SOLANA_CHAIN_ID),
   ...SUPPORTED_CHAINS.map(chain => chain.id),
 ];
+
+export enum ChainClassification {
+  EVM = 'EVM',
+  Solana = 'Solana',
+}
+
+export enum ChainSymbol {
+  EVM = 'evm',
+  Solana = 'svm',
+}

@@ -11,6 +11,7 @@ interface ChainSelectProps extends GetProps<typeof Button> {
   selectedChainId: number | null;
   showTriggerIconOnly?: boolean;
   canSelectAll?: boolean;
+  supportedChains?: number[];
   onSelectedChain: (chainId: number | null) => void;
 }
 
@@ -18,6 +19,7 @@ export const ChainSelect = ({
   selectedChainId,
   showTriggerIconOnly = false,
   canSelectAll = true,
+  supportedChains = [],
   onSelectedChain,
   ...props
 }: ChainSelectProps) => {
@@ -81,7 +83,7 @@ export const ChainSelect = ({
             </XStack>
           )}
 
-          {CHAINS_ALL.map(chainId => (
+          {supportedChains.map(chainId => (
             <XStack
               key={chainId}
               px="$4"

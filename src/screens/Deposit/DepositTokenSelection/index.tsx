@@ -29,13 +29,16 @@ export const DepositTokenSelectionScreen = ({
 
   const { data = [], isPending } = useSearchAssetTokens(
     query || '',
-    selectedChain?.chainId || '',
+    selectedChain?.chainId?.toString() || '',
   );
 
   const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
 
   const handleSelectToken = (apiSymbol: string) => {
-    navigation.navigate(SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT, { apiSymbol });
+    navigation.navigate(SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT, {
+      apiSymbol,
+      chainId: selectedChain.chainId,
+    });
   };
 
   return (

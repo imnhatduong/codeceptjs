@@ -1,3 +1,7 @@
+import { BaseWallet } from '@dynamic-labs/types';
+import { ChainSymbol } from '../constants';
+import { Wallet } from '@/interfaces';
+
 const getFractionDigits = (amount: number) => {
   if (amount === 0) return 0;
   if (Math.abs(amount) >= 1) return 2;
@@ -51,3 +55,10 @@ export const formatQuantity = (amount: number | string) => {
     maximumFractionDigits: fractionDigits,
   }).format(amountNumber);
 };
+
+export const formatAccountWallets = (wallets: Wallet[]) => ({
+  solanaAddress: wallets.find(wallet => wallet.chainType === ChainSymbol.Solana)
+    ?.publicAddress,
+  evmAddress: wallets.find(wallet => wallet.chainType === ChainSymbol.EVM)
+    ?.publicAddress,
+});
