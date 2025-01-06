@@ -28,7 +28,7 @@
       [
         "expo-local-authentication",
         {
-          "faceIDPermission": "Allow Defi to use Face ID."
+          "faceIDPermission": "Allow Defi to use Face recognition."
         }
       ],
       [

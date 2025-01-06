@@ -15,11 +15,11 @@
     "eslint:fix": "eslint --fix ."
   },
   "dependencies": {
-    "@dynamic-labs/client": "^4.0.0-alpha.50",
-    "@dynamic-labs/react-hooks": "^4.0.0-alpha.50",
-    "@dynamic-labs/react-native-extension": "^4.0.0-alpha.50",
-    "@dynamic-labs/utils": "^4.0.0-alpha.50",
-    "@dynamic-labs/viem-extension": "^4.0.0-alpha.50",
+    "@dynamic-labs/client": "^4.0.0-alpha.52",
+    "@dynamic-labs/react-hooks": "^4.0.0-alpha.52",
+    "@dynamic-labs/react-native-extension": "^4.0.0-alpha.52",
+    "@dynamic-labs/utils": "^4.0.0-alpha.52",
+    "@dynamic-labs/viem-extension": "^4.0.0-alpha.52",
     "@expo-google-fonts/manrope": "^0.2.3",
     "@expo/vector-icons": "^14.0.2",
     "@react-native-async-storage/async-storage": "1.23.1",

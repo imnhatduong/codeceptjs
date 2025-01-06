@@ -1055,57 +1055,57 @@
     "@types/conventional-commits-parser" "^5.0.0"
     chalk "^5.3.0"
 
-"@dynamic-labs/assert-package-version@4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/assert-package-version/-/assert-package-version-4.0.0-alpha.50.tgz#a5ba0755e730c0b3bfdd97472226ec36e9ffac1f"
-  integrity sha512-ALCk7WYdprSLRKjfqniFOAHRzF4BMAYVk8TMhBAk9OYWfd/fSUmK8IXESj1ewWJ9flMmsPP8tPkn/u2Xrj+/hg==
+"@dynamic-labs/assert-package-version@4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/assert-package-version/-/assert-package-version-4.0.0-alpha.52.tgz#2304271021455f3b9255102da3aaebf00b54ceff"
+  integrity sha512-GVIRo2a0gcZu5CeqHXdi/m8WgC60U0Sxs+ajXvZLOeKLAtlS/Xh7JuGNAjw/78R0fkxzTtJUy7cU8wfeApOQeQ==
   dependencies:
-    "@dynamic-labs/logger" "4.0.0-alpha.50"
+    "@dynamic-labs/logger" "4.0.0-alpha.52"
 
-"@dynamic-labs/client@4.0.0-alpha.50", "@dynamic-labs/client@^4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/client/-/client-4.0.0-alpha.50.tgz#4c814edf0583bbdbae63244cff5ea4e45ff28abf"
-  integrity sha512-XPy7Q5I0zTjMrXhLAOR3UwonQwuVoMwIcX+OAyyja3SjI4Zeg4sMrHdY6xuBrC0YtPXIOV54f/nsVvLP8adJsw==
+"@dynamic-labs/client@4.0.0-alpha.52", "@dynamic-labs/client@^4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/client/-/client-4.0.0-alpha.52.tgz#5c79410f3af028cf3f68cb2482bd9279d35ab2d6"
+  integrity sha512-WMoAuYZLv5DZZQjF/fhwAEi+jNO4P4UW3SM59fkBHhOBiGfFmzJYKgJ3c3g1xZdw6Oh4gXYSDFWEtvoawybcGg==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
-    "@dynamic-labs/logger" "4.0.0-alpha.50"
-    "@dynamic-labs/message-transport" "4.0.0-alpha.50"
-    "@dynamic-labs/types" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
+    "@dynamic-labs/logger" "4.0.0-alpha.52"
+    "@dynamic-labs/message-transport" "4.0.0-alpha.52"
+    "@dynamic-labs/types" "4.0.0-alpha.52"
     "@vue/reactivity" "^3.4.21"
     eventemitter3 "5.0.1"
 
-"@dynamic-labs/logger@4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/logger/-/logger-4.0.0-alpha.50.tgz#80fc7136fd8d843a91755d1532a1a4d3e7c111db"
-  integrity sha512-ObZNNj89S083y9wI7gzpsBvibLSPWCnBJ4/tut4PvFi7vb3nxC7c+yryrcCtc5hBPXKsxZHDyRJtqmyLzGdlEQ==
+"@dynamic-labs/logger@4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/logger/-/logger-4.0.0-alpha.52.tgz#b595c86103631f20ffe93087983fc21bb153733c"
+  integrity sha512-omfsBUPtBAN1euiM3yImd3eZ0p1SG2gt2naTiGYa5VNrESMqT5eSHi2SZ/MyyJrZCgSVB8IBF24aKlRN/bEW+Q==
 
-"@dynamic-labs/message-transport@4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/message-transport/-/message-transport-4.0.0-alpha.50.tgz#15472ba35b87287bb182ed43fb00d40e0f77fd9b"
-  integrity sha512-8NMHsMRUp/gZYsMAzDGf3Y+VSaCrEqQtoCac6cpK3gUx+S4GT1quyxA2Uzv18szRL43GMl3bC4Z/oRjs+ugXtA==
+"@dynamic-labs/message-transport@4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/message-transport/-/message-transport-4.0.0-alpha.52.tgz#d15fac7783073ae59423b66def783dc8e405069e"
+  integrity sha512-IkZndcMP6J7Fn7Pl0hR5+Yh/DsYh57N/nJ8V7i8pOheCvlTa262x0FTOklYXK3FGBJWKtt2lkKMMrqeVEK4Rsg==
   dependencies:
     "@dynamic-labs/sdk-api-core" "0.0.578"
-    "@dynamic-labs/types" "4.0.0-alpha.50"
+    "@dynamic-labs/types" "4.0.0-alpha.52"
     "@vue/reactivity" "^3.4.21"
     eventemitter3 "5.0.1"
 
-"@dynamic-labs/react-hooks@^4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-hooks/-/react-hooks-4.0.0-alpha.50.tgz#ae8170783e326bbf198487f735668311db715b99"
-  integrity sha512-T6QUoNihuZbTFcqOmvzClcVWX4JjnMqqUFoO3sQCr2HegmZr+lrJrd99xTe0U+G4E7sOyLj8qzuUToGd8m/0/g==
+"@dynamic-labs/react-hooks@^4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-hooks/-/react-hooks-4.0.0-alpha.52.tgz#8a58f9446429177cb1211ea839aa4d166adb1c02"
+  integrity sha512-LuBqnk64pKSt775jnCLJbkKU2U5H9ypl/FNKEqA0nxy7k+haKv//jTRQqCV4WswiADDrOzUFTGJClUVbDQ6y2g==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
     "@vue/reactivity" "^3.4.21"
 
-"@dynamic-labs/react-native-extension@^4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-native-extension/-/react-native-extension-4.0.0-alpha.50.tgz#700714b43f8504f2bfd89109f9d0a4b9763278dd"
-  integrity sha512-jRU7+IYsJCibIR/rMh3dDYPsvaRBu19SB7DbY5mIhUWJTAkF1kt182wYMTCQ6+DA9CxLAMQ7qsMtjUTTyNJqCA==
+"@dynamic-labs/react-native-extension@^4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-native-extension/-/react-native-extension-4.0.0-alpha.52.tgz#cb3e6829d00873d60b4217f3114b86edede4264d"
+  integrity sha512-EMco3o1prL6E/I/N1pucsVjKFDAGDh4Yrm483jycF0YKw8FbGMZhJBT61XMDhYRQ/ZohhBhHn9lKlbgcB+poQw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
-    "@dynamic-labs/client" "4.0.0-alpha.50"
-    "@dynamic-labs/logger" "4.0.0-alpha.50"
-    "@dynamic-labs/message-transport" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
+    "@dynamic-labs/client" "4.0.0-alpha.52"
+    "@dynamic-labs/logger" "4.0.0-alpha.52"
+    "@dynamic-labs/message-transport" "4.0.0-alpha.52"
     "@turnkey/react-native-passkey-stamper" "0.2.15"
 
 "@dynamic-labs/sdk-api-core@0.0.578":
@@ -1113,36 +1113,36 @@
   resolved "https://registry.yarnpkg.com/@dynamic-labs/sdk-api-core/-/sdk-api-core-0.0.578.tgz#56a1a43535b76e2d98c5cfadfa20d7370b7317d3"
   integrity sha512-WiYWf2fxzggpUcrXiIICnZ9m1ocVbkMfHELHAn23FdRY5AyjZbe7RTWZXMbP5iAHnQsCawm4qPt76V6DVsJwrg==
 
-"@dynamic-labs/types@4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/types/-/types-4.0.0-alpha.50.tgz#6726777cbe6d8fe7f0d4658642503ef83f4c56c5"
-  integrity sha512-Pw/R15Hw1+/rOpYxvb4QjkTnxHdCjFXS8Zucmx8R7Cyq2YzyaY1EaCfSvor5jxMWAs2OnARjW/uYLjpgtb2vrw==
+"@dynamic-labs/types@4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/types/-/types-4.0.0-alpha.52.tgz#9233f6b9d83b36753e134efd6b93412be59c8b6b"
+  integrity sha512-XFRrXkfOi7I/jt4/TsJsaq2kDwXymaJq61Hca9mzayZR0RDbVIFs4P+LTMqMmU+9Wy6+ePNDUGE08809b7PuTw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
     "@dynamic-labs/sdk-api-core" "0.0.578"
 
-"@dynamic-labs/utils@^4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/utils/-/utils-4.0.0-alpha.50.tgz#1fa79e13a9da69bde20262b57392933a8753b484"
-  integrity sha512-9aN4E/ukNu41ivLNvK0Kz5AqlVjAt+4/5YDD7Bk2yeDW3vY+3eSQulvIljsakbSyYNVyuxZSdqXjpEq5kHeMCg==
+"@dynamic-labs/utils@^4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/utils/-/utils-4.0.0-alpha.52.tgz#c585a7ac9011a4288170dcf468bd86dc83371160"
+  integrity sha512-j4Pv7i7kHo38FKnWGTqOcl28FmZjq6HTkdI4yTpf0NIMUh5dOlq+yJ/Xva8r+H37mabiR9K5sJLdupDRcfDWFw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
-    "@dynamic-labs/logger" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
+    "@dynamic-labs/logger" "4.0.0-alpha.52"
     "@dynamic-labs/sdk-api-core" "0.0.578"
-    "@dynamic-labs/types" "4.0.0-alpha.50"
+    "@dynamic-labs/types" "4.0.0-alpha.52"
     buffer "6.0.3"
     eventemitter3 "5.0.1"
     tldts "6.0.16"
 
-"@dynamic-labs/viem-extension@^4.0.0-alpha.50":
-  version "4.0.0-alpha.50"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/viem-extension/-/viem-extension-4.0.0-alpha.50.tgz#24d44e8c8ddd3688a3d0951c7b73caa72daba220"
-  integrity sha512-5H4CQlJ120saAOZD7YgVk+a5C49Jhrrg9Kx/aMAG+PhmdICkFGXVAR9gMcTg29qSLXswOuNR7af1YjBVQF/kQQ==
+"@dynamic-labs/viem-extension@^4.0.0-alpha.52":
+  version "4.0.0-alpha.52"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/viem-extension/-/viem-extension-4.0.0-alpha.52.tgz#e56ebc25df97c7782d187037fac530f005c4d1e5"
+  integrity sha512-bircBZdJl6eeQfjiQ+jdA+ru2WjWoIUqd/gcs5szql97phLoxOZ5plCv4iOrzHvfUz1O4zyJ/V7GVuYBueVdRw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.0.0-alpha.50"
-    "@dynamic-labs/client" "4.0.0-alpha.50"
-    "@dynamic-labs/message-transport" "4.0.0-alpha.50"
-    "@dynamic-labs/types" "4.0.0-alpha.50"
+    "@dynamic-labs/assert-package-version" "4.0.0-alpha.52"
+    "@dynamic-labs/client" "4.0.0-alpha.52"
+    "@dynamic-labs/message-transport" "4.0.0-alpha.52"
+    "@dynamic-labs/types" "4.0.0-alpha.52"
 
 "@egjs/hammerjs@^2.0.17":
   version "2.0.17"

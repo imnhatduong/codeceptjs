@@ -12,6 +12,7 @@ import {
   DepositTokenSelectionScreen,
   DepositTokenSuccessScreen,
   DepositTokenTransferScreen,
+  FundingScreen,
 } from '@/screens';
 import { HeaderOnboarding } from '@/components';
 import { useAuthStore } from '@/stores';
@@ -26,6 +27,9 @@ export const DepositNavigator = () => {
         headerShown: isOnboarding,
         header: HeaderOnboarding,
       }}>
+      {isOnboarding && (
+        <Stack.Screen name={SCREENS.FUNDING} component={FundingScreen} />
+      )}
       <Stack.Screen
         name={SCREENS.DEPOSIT_TOKEN_SELECTION}
         component={DepositTokenSelectionScreen}

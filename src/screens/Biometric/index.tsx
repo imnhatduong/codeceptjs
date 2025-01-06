@@ -51,7 +51,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
   useEffect(() => {
     if (biometricPermission === BiometricPermission.GRANTED) {
       navigation.navigate(SCREENS.DEPOSIT_STACK, {
-        screen: SCREENS.DEPOSIT_TOKEN_SELECTION,
+        screen: SCREENS.FUNDING,
       });
     }
   }, [biometricPermission, navigation]);
@@ -62,7 +62,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
       biometricPermission === BiometricPermission.UNDETERMINED
     ) {
       Alert.alert(
-        `Do you want to "Defi" to use ${isIOS() ? 'Face ID' : 'Touch ID'}?`,
+        `Do you want to "Defi" to use ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`,
         'Defi needs to authenticate',
         [
           {
@@ -86,7 +86,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
 
   const handleNavigate = useCallback(() => {
     navigation.navigate(SCREENS.DEPOSIT_STACK, {
-      screen: SCREENS.DEPOSIT_TOKEN_SELECTION,
+      screen: SCREENS.FUNDING,
     });
   }, [navigation]);
 
@@ -108,7 +108,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
         px="$6">
         <YStack gap="$2">
           <Text size="extraLarge" weight="bold">
-            {`Enable ${isIOS() ? 'Face ID' : 'Touch ID'}?`}
+            {`Enable ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`}
           </Text>
           <Text size="small" opacity={0.8}>
             Instantly and securely log in to your account.

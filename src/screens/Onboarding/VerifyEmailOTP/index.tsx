@@ -34,6 +34,8 @@ export const VerifyEmailOTPScreen = ({
 
   useEffect(() => {
     dynamicClient.auth.on('authSuccess', onLoginSuccess);
+
+    return dynamicClient.auth.off('authSuccess', onLoginSuccess);
   }, [onLoginSuccess]);
 
   const {

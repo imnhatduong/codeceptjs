@@ -11,7 +11,8 @@ export const useUserStore = create<UserStore>()(
     set => ({
       ...INITIAL_STATE,
       setUser: user => set({ user }),
-      clearUser: () => set({ user: undefined }),
+      setDefiUser: defiUser => set({ defiUser }),
+      clearUser: () => set({ user: undefined, defiUser: undefined }),
     }),
     { name: 'user', storage: createJSONStorage(() => AsyncStorage) },
   ),

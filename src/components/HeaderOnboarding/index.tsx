@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
-import { Progress, Stack, XStack, YStack } from 'tamagui';
+import { Stack, XStack, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
+import { LinearGradient } from 'tamagui/linear-gradient';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -17,10 +18,11 @@ import { getOnboardingProgress } from '@/utils';
 const DISABLE_BACK_BUTTON = [
   SCREENS.SETUP_MFA,
   SCREENS.SETUP_BIOMETRIC,
-  SCREENS.DEPOSIT_TOKEN_SELECTION,
+  SCREENS.FUNDING,
 ];
 
 const SHOW_SKIP_BUTTON = [
+  SCREENS.FUNDING,
   SCREENS.DEPOSIT_TOKEN_SELECTION,
   SCREENS.DEPOSIT_TOKEN_TRANSFER,
   SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT,
@@ -51,7 +53,6 @@ export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
     [route?.name],
   );
 
-  // TODO: Update linear gradient
   return (
     <YStack paddingTop={insets.top} bg="$primary">
       <XStack
@@ -67,21 +68,48 @@ export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
           )}
         </Stack>
         <Logo />
-        <Stack minWidth="$4">
+        <YStack minWidth="$4">
           {hasSkipButton && (
             <Button
               onPress={handleSkip}
               variant="ghost"
+              h="$6"
               fit={true}
               textStyle={{ color: '$white20', fontSize: '$3.5' }}>
               Skip
             </Button>
           )}
-        </Stack>
+        </YStack>
       </XStack>
-      <Progress value={progress} backgroundColor="$black20" borderRadius="$0">
-        <Progress.Indicator backgroundColor="#00FFD0" />
-      </Progress>
+
+      <Stack height="$2" bg="$black20" borderRadius="$0">
+        <LinearGradient
+          width={`${progress}%`}
+          height="$2"
+          borderTopRightRadius="$4"
+          borderBottomRightRadius="$4"
+          colors={['rgb(32, 223, 124)', 'rgb(0, 255, 208)']}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+        />
+        {progress > 0 && (
+          <LinearGradient
+            position="absolute"
+            zIndex={100}
+            left={`${progress}%`}
+            width={70}
+            transform={[{ translateX: '-50%' }]}
+            height="$2"
+            colors={[
+              'rgba(0, 255, 208, 0.8)',
+              'rgba(0, 255, 208, 0.4)',
+              'rgba(0, 0, 0, 0)',
+            ]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 0 }}
+          />
+        )}
+      </Stack>
     </YStack>
   );
 };

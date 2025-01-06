@@ -40,3 +40,10 @@ export interface Mfa {
   uri: string;
   type: string;
 }
+
+export interface DefiUser {
+  slippage: number | null;
+  dustThreshold: number;
+  referralCode: string;
+  solanaTxMode: string;
+}

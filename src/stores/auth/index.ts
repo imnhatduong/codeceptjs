@@ -18,10 +18,10 @@ const INITIAL_STATE: AuthState = {
 
 export const biometricMaps: BiometricMaps = {
   [LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION]: {
-    title: 'Defi needs to use Face ID to unlock the app.',
+    title: 'Defi needs to use Face recognition to unlock the app.',
   },
   [LocalAuthentication.AuthenticationType.FINGERPRINT]: {
-    title: 'Defi needs to use Touch ID to unlock the app.',
+    title: 'Defi needs to use Fingerprint to unlock the app.',
   },
 };
 

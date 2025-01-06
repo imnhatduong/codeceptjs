@@ -19,6 +19,7 @@ const blackPallet = {
 };
 
 const greenPallet = {
+  green: '#40BF94',
   green10: '#12A594',
   green20: '#20604A',
   green30: '#143D25',

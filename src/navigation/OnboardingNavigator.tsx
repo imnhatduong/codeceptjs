@@ -11,6 +11,7 @@ import { OnboardingStackParamList } from '@/interfaces';
 
 // Screens
 import {
+  FundingScreen,
   MFAVerificationScreen,
   SetupAuthenticatorScreen,
   SetupBiometricScreen,

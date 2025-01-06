@@ -30,6 +30,9 @@ export const SCREENS = {
   // Biometric
   SETUP_BIOMETRIC: 'SetupBiometric',
 
+  // Funding
+  FUNDING: 'Funding',
+
   // Deposit
   DEPOSIT_TOKEN_SELECTION: 'DepositTokenSelection',
   DEPOSIT_TOKEN_WALLET_CONNECT: 'DepositTokenConnectWallet',

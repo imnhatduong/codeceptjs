@@ -14,4 +14,10 @@ export const API_ROUTES = {
   // Assets
   GET_ASSET_TOKENS: (query?: string, chainId?: string) =>
     `/assets/search?query=${query}${chainId && `&chainId=${chainId}`}`,
+
+  // Wallets
+  CREATE_EMBEDDED_WALLETS: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users/embeddedWallets`,
+
+  // User
+  CREATE_USER: '/user',
 };

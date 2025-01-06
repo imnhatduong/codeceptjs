@@ -4,9 +4,10 @@ import { useShallow } from 'zustand/react/shallow';
 import { useDynamic } from '@/services/dynamic/client';
 import { useAuthStore, useUserStore } from '@/stores';
 import { UserProfile } from '@dynamic-labs/types';
+import { useCreateDefiUser } from '@/apis';
 
 export const useAuth = () => {
-  const { auth } = useDynamic();
+  const { auth, wallets } = useDynamic();
   const [setUser, clearUser] = useUserStore(
     useShallow(state => [state.setUser, state.clearUser]),
   );
@@ -18,9 +19,10 @@ export const useAuth = () => {
       state.signOut,
     ]),
   );
+  const { mutate: createDefiUser } = useCreateDefiUser();
 
   const onLoginSuccess = useCallback(
-    (user?: UserProfile) => {
+    async (user?: UserProfile) => {
       const token = auth.token;
       const currentUser = user || auth.authenticatedUser;
 
@@ -30,18 +32,21 @@ export const useAuth = () => {
 
       if (currentUser) {
         setIsAuthenticated(true);
-        setIsOnboarding(!!currentUser.newUser);
-        setUser(currentUser);
+
+        if (currentUser.newUser && wallets.userWallets.length === 0) {
+          await wallets.embedded.createWallet();
+          setUser(currentUser);
+
+          setIsOnboarding(!!currentUser.newUser);
+          createDefiUser();
+        } else {
+          setIsOnboarding(!!currentUser.newUser);
+          setUser(currentUser);
+        }
       }
     },
-    [
-      auth.authenticatedUser,
-      auth.token,
-      setIsAuthenticated,
-      setIsOnboarding,
-      setToken,
-      setUser,
-    ],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [auth.authenticatedUser, auth.token, wallets.userWallets.length],
   );
 
   const onLogout = useCallback(() => {
