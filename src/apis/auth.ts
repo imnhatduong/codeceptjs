@@ -61,14 +61,9 @@ export const useSendOTPEmail = ({ onSuccess }: { onSuccess?: () => void }) => {
   };
 };
 
-export const useVerifyOTPEmail = ({
-  onSuccess,
-}: {
-  onSuccess?: () => void;
-}) => {
+export const useVerifyOTPEmail = () => {
   const { error, ...rest } = useMutation({
     mutationFn: (otp: string) => dynamicClient.auth.email.verifyOTP(otp),
-    onSuccess,
   });
 
   return {

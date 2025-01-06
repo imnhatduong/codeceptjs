@@ -33,16 +33,18 @@ export const useAuth = () => {
       if (currentUser) {
         setIsAuthenticated(true);
 
-        if (currentUser.newUser && wallets.userWallets.length === 0) {
-          await wallets.embedded.createWallet();
-          setUser(currentUser);
-
-          setIsOnboarding(!!currentUser.newUser);
-          createDefiUser();
+        if (!currentUser.newUser) {
+          setIsOnboarding(false);
         } else {
-          setIsOnboarding(!!currentUser.newUser);
-          setUser(currentUser);
+          if (wallets.userWallets.length === 0) {
+            setIsOnboarding(true);
+            await wallets.embedded.createWallet();
+
+            createDefiUser();
+          }
         }
+
+        setUser(currentUser);
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
