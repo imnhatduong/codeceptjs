@@ -9,6 +9,7 @@ import { DashboardStackParamList } from '@/interfaces';
 // Navigation
 import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
+import { AssetNavigator } from './AssetNavigator';
 
 import { colors } from '@/themes/colors';
 
@@ -28,6 +29,13 @@ export const DashboardNavigator = () => {
         component={BottomTabNavigation}
       />
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
+      <Stack.Screen
+        name={SCREENS.ASSET_STACK}
+        component={AssetNavigator}
+        options={{
+          headerShown: false,
+        }}
+      />
     </Stack.Navigator>
   );
 };

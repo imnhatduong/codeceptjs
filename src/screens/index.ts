@@ -12,3 +12,4 @@ export * from './DegenArena';
 export * from './History';
 export * from './Settings';
 export * from './Swap';
+export * from './Asset';

@@ -5,6 +5,7 @@ export const SCREENS = {
   DASHBOARD_STACK: 'DashboardStack',
   MFA_STACK: 'MfaStack',
   DEPOSIT_STACK: 'Deposit',
+  ASSET_STACK: 'AssetStack',
 
   // Auth
   LOGIN: 'Login',
@@ -37,4 +38,7 @@ export const SCREENS = {
 
   // Swap
   SWAP: 'Swap',
+
+  // Asset
+  ASSET_SEARCH: 'AssetSearch',
 } as const;

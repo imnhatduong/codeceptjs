@@ -1,13 +1,13 @@
 import { Text } from '../Text';
 import { ArrowUpRightIcon, ArrowDownRightIcon } from '@/icons';
 import { formatPercent } from '@/utils';
-import { XStack } from 'tamagui';
+import { GetProps, XStack } from 'tamagui';
 
-interface PriceChangeProps {
+interface PriceChangeProps extends GetProps<typeof Text> {
   changePercent: number;
 }
 
-export const PriceChange = ({ changePercent }: PriceChangeProps) => {
+export const PriceChange = ({ changePercent, ...props }: PriceChangeProps) => {
   const isNegative = changePercent < 0;
 
   return (
@@ -18,7 +18,7 @@ export const PriceChange = ({ changePercent }: PriceChangeProps) => {
         <ArrowUpRightIcon width="$3.5" height="$3.5" />
       )}
 
-      <Text size="small" color={isNegative ? '$red10' : '$green10'}>
+      <Text size="small" color={isNegative ? '$red10' : '$green10'} {...props}>
         {formatPercent(changePercent)}
       </Text>
     </XStack>

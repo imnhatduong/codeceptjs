@@ -2,8 +2,10 @@ import { XStack } from 'tamagui';
 import { Text } from '@/components';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MagnifyingGlassIcon } from '@/icons';
+import { SCREENS } from '@/constants';
+import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 
-export const PortfolioHeader = () => {
+export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
   const insets = useSafeAreaInsets();
 
   return (
@@ -14,7 +16,12 @@ export const PortfolioHeader = () => {
       pt={insets.top}
       px="$6"
       pb="$4.5">
-      <XStack>
+      <XStack
+        onPress={() => {
+          navigation.navigate(SCREENS.ASSET_STACK, {
+            screen: SCREENS.ASSET_SEARCH,
+          });
+        }}>
         <MagnifyingGlassIcon width="$6" height="$6" />
       </XStack>
 

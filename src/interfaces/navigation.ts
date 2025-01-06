@@ -51,6 +51,7 @@ export type DashboardStackParamList = {
   [SCREENS.DEPOSIT_STACK]:
     | NavigatorScreenParams<DepositStackParamList>
     | undefined;
+  [SCREENS.ASSET_STACK]: NavigatorScreenParams<AssetStackParamList> | undefined;
 };
 
 export type DepositStackParamList = {
@@ -59,6 +60,10 @@ export type DepositStackParamList = {
   [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
   [SCREENS.DEPOSIT_TOKEN_SUCCESS]: undefined;
   [SCREENS.SETUP_BIOMETRIC]: undefined;
+};
+
+export type AssetStackParamList = {
+  [SCREENS.ASSET_SEARCH]: undefined;
 };
 
 // AppStack
@@ -87,6 +92,14 @@ export type DepositStackScreenProps<
     >
   >
 >;
+
+// AssetStack
+export type AssetStackScreenProps<Screen extends keyof AssetStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<AssetStackParamList, Screen>,
+    NativeStackScreenProps<DashboardStackParamList>
+  >;
+
 // DashboardStack
 export type DashboardStackScreenProps<
   Screen extends keyof DashboardStackParamList,
