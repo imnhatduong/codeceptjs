@@ -11,6 +11,7 @@ import {
 } from '@expo-google-fonts/manrope';
 import * as SplashScreen from 'expo-splash-screen';
 import { useShallow } from 'zustand/react/shallow';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 // Navigation
 import { Navigation } from './src/navigation';
@@ -97,7 +98,9 @@ const App = () => {
           translucent={true}
         />
         <QueryClientProvider client={queryClient}>
-          <Navigation onReady={SplashScreen.hideAsync} />
+          <GestureHandlerRootView>
+            <Navigation onReady={SplashScreen.hideAsync} />
+          </GestureHandlerRootView>
         </QueryClientProvider>
       </TamaguiProvider>
     </>

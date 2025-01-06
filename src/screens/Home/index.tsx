@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { XStack, YStack } from 'tamagui';
+import { useDebounceValue, XStack, YStack } from 'tamagui';
 
 // Constants
 import { SCREENS, TIME_RANGE } from '@/constants';
@@ -12,14 +12,7 @@ import {
 import { BottomTabScreenNavigationProps } from '@/interfaces';
 
 // Components
-import {
-  Button,
-  InputField,
-  PriceChart,
-  PriceChange,
-  Text,
-  ChainSelect,
-} from '@/components';
+import { Button, InputField, PriceChart, ChainSelect } from '@/components';
 import {
   ArrowDownWideIcon,
   ArrowUpWideIcon,
@@ -28,10 +21,6 @@ import {
 } from '@/icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
 import { MainLayout } from '@/layouts';
-
-// Utils
-import { formatCurrency } from '@/utils';
-import { useDebounce } from '@/hooks';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
@@ -45,7 +34,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [isDescending, setIsDescending] = useState(true);
-  const debouncedSearchTerm = useDebounce(searchTerm, 300);
+  const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
 
   const filteredPortfolio = useMemo(() => {
     const lowercasedSearchTerm = debouncedSearchTerm.toLowerCase();
@@ -84,27 +73,13 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
-      <YStack flexShrink={0} gap="$4">
-        <YStack alignItems="center" gap="$1.5">
-          <Text weight="bold" size="megaLarge">
-            {formatCurrency(portfolioValueChange.usd_24h_change, 'USD')}
-          </Text>
-          <XStack gap="$1" alignItems="center">
-            <PriceChange
-              changePercent={portfolioValueChange.percent_24h_change}
-            />
-            <Text size="small" opacity={0.8}>
-              past {timeRange.unit}
-            </Text>
-          </XStack>
-        </YStack>
-
-        <PriceChart
-          data={portfolioPriceHistory}
-          timeRange={timeRange}
-          onSetTimeRange={setTimeRange}
-        />
-      </YStack>
+      <PriceChart
+        data={portfolioPriceHistory}
+        priceChange={portfolioValueChange.usd_24h_change}
+        priceChangePercent={portfolioValueChange.percent_24h_change}
+        timeRange={timeRange}
+        onSetTimeRange={setTimeRange}
+      />
 
       <XStack px="$6">
         <YStack

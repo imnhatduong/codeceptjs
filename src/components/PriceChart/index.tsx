@@ -2,12 +2,17 @@ import { Fragment } from 'react';
 import { Stop } from 'react-native-svg';
 import { LineChart, TLineChartDataProp } from 'react-native-wagmi-charts';
 import { XStack, YStack } from 'tamagui';
-import { Text } from '../Text';
+
 import { TIME_RANGE } from '@/constants';
 import { colors } from '@/themes/colors';
 
+import { Text } from '../Text';
+import { PriceText } from './PriceText';
+
 interface PriceChartProps {
   data: TLineChartDataProp;
+  priceChange: number;
+  priceChangePercent: number;
   color?: string;
   timeRange: { label: string; unit: string };
   onSetTimeRange: (time: { label: string; unit: string }) => void;
@@ -15,6 +20,8 @@ interface PriceChartProps {
 
 export const PriceChart = ({
   data,
+  priceChange,
+  priceChangePercent,
   color = colors.orange10,
   timeRange,
   onSetTimeRange,
@@ -22,6 +29,12 @@ export const PriceChart = ({
   return (
     <YStack pos="relative" alignItems="center">
       <LineChart.Provider data={data}>
+        <PriceText
+          priceChange={priceChange}
+          priceChangePercent={priceChangePercent}
+          timeRangeUnit={timeRange.unit}
+        />
+
         <LineChart height={230}>
           <LineChart.Path color={color}>
             <LineChart.Gradient>
@@ -30,6 +43,8 @@ export const PriceChart = ({
               <Stop offset="80%" stopColor={color} stopOpacity={0.04} />
             </LineChart.Gradient>
           </LineChart.Path>
+          <LineChart.CursorCrosshair color={color} />
+          <LineChart.CursorLine color={color} />
         </LineChart>
       </LineChart.Provider>
 
