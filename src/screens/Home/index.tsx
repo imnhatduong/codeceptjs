@@ -16,10 +16,12 @@ import { Button, InputField, PriceChart, ChainSelect } from '@/components';
 import {
   ArrowDownWideIcon,
   ArrowUpWideIcon,
+  LineChartIcon,
   MagnifyingGlassIcon,
-  TrendingUpIcon,
+  PieChartIcon,
 } from '@/icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
+import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
@@ -34,6 +36,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [isDescending, setIsDescending] = useState(true);
+  const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
 
   const filteredPortfolio = useMemo(() => {
@@ -122,15 +125,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
                 {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
               </Button>
               <XStack h="$4" w="$px" bg="$green90" />
-              <Button
-                fit
-                variant="secondary"
-                px="$3"
-                py="$1.5"
-                minHeight="auto"
-                backgroundColor="$white70">
-                <TrendingUpIcon width="$4.5" height="$4.5" color="$white10" />
-              </Button>
+              <PortfolioThresholdAmount />
             </XStack>
 
             <Button
@@ -140,13 +135,16 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
               py="$1.5"
               minHeight="auto"
               backgroundColor="$white70"
-              textStyle={{ size: 'tiny', weight: 'medium' }}>
-              Hide &lt; $0.10
+              onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
+              {isShowMarketValue ? <LineChartIcon /> : <PieChartIcon />}
             </Button>
           </XStack>
 
           <YStack height="auto">
-            <PortfolioAssetList portfolio={filteredPortfolio} />
+            <PortfolioAssetList
+              isShowMarketValue={isShowMarketValue}
+              portfolio={filteredPortfolio}
+            />
           </YStack>
         </YStack>
       </XStack>

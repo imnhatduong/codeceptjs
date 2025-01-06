@@ -1,23 +1,34 @@
 import { XStack, YStack, Image } from 'tamagui';
 import { ChevronRightIcon } from '@/icons';
-import { Text, PriceChange } from '@/components';
-import { PortfolioAsset } from '@/interfaces';
-import { formatCurrency, formatQuantity } from '@/utils';
+import { Text } from '@/components';
+import { formatCurrency, formatPercent, formatQuantity } from '@/utils';
 
-interface PortfolioAssetItemProps extends PortfolioAsset {
+interface PortfolioAssetItemProps {
+  isShowMarketValue: boolean;
+  name: string;
+  thumb: string;
+  symbol: string;
+  usd24hChange: number;
+  price: number;
+  amount: string;
+  usdAmount: number;
   onPress: () => void;
 }
 
 export const PortfolioAssetItem = ({
+  isShowMarketValue,
   name,
   thumb,
   symbol,
-  usd_24h_change,
+  usd24hChange,
   price,
   amount,
-  usd_amount,
+  usdAmount,
   onPress,
 }: PortfolioAssetItemProps) => {
+  const isNegativeChange = usd24hChange < 0;
+  const priceMarketChange = price - price / (1 + usd24hChange);
+
   return (
     <XStack
       borderTopWidth="$px"
@@ -29,30 +40,30 @@ export const PortfolioAssetItem = ({
       <Image src={thumb} width="$7" height="$7" />
       <XStack flex={1} justifyContent="space-between">
         <YStack gap="$0.5">
-          <XStack gap="$1" alignItems="center">
-            <Text size="small" weight="medium">
-              {name}
-            </Text>
-            <PriceChange changePercent={usd_24h_change} />
-          </XStack>
+          <Text size="small" weight="medium">
+            {name}
+          </Text>
 
-          <XStack gap="$1" alignItems="center">
-            <Text size="tiny" opacity={0.8}>
-              {symbol}
-            </Text>
-            <XStack h="$3" w="$px" bg="$green90" />
-            <Text size="tiny" opacity={0.8}>
-              {formatCurrency(price, 'USD')}
-            </Text>
-          </XStack>
+          <Text size="tiny" opacity={0.8}>
+            {isShowMarketValue ? symbol : formatQuantity(amount)}
+          </Text>
         </YStack>
 
         <YStack gap="$0.5" alignItems="flex-end">
           <Text size="small" weight="medium">
-            {formatQuantity(amount)}
+            {formatCurrency(isShowMarketValue ? price : usdAmount)}
           </Text>
-          <Text size="tiny" opacity={0.5}>
-            {formatCurrency(usd_amount, 'USD')}
+
+          <Text size="tiny" variant={isNegativeChange ? 'error' : 'success'}>
+            {isNegativeChange ? '-' : '+'}
+            {formatCurrency(
+              Math.abs(
+                isShowMarketValue
+                  ? priceMarketChange
+                  : priceMarketChange * Number(amount),
+              ),
+            )}{' '}
+            ({formatPercent(Math.abs(usd24hChange))})
           </Text>
         </YStack>
       </XStack>
