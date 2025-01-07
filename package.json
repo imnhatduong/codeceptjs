@@ -8,6 +8,7 @@
     "start:ios": "expo start --ios",
     "build:android": "expo run:android",
     "build:ios": "expo run:ios",
+    "build:apk": "cd android && ./gradlew assembleRelease",
     "test": "jest",
     "test:coverage": "jest --coverage",
     "prepare": "husky",

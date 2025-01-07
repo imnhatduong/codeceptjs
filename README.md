@@ -5,36 +5,40 @@
 - [Getting Started](#getting-started)
 - [Features](#features)
 - [Folder Structure](#folder-structure)
-- [Usage](#usage)
+- [Testing](#testing)
+- [Debugging](#debugging)
+- [Build Instructions](#build-instructions)
 - [Learn more](#learn-more)
 
 ## Getting started
 
-1. **Prerequisites**
+### 📦 Prerequisites
 
-   Before installing with `yarn install`, you must set up a Github token to install internal packages:
+Make sure you install packages with correct version below:
 
-   - Visit https://github.com/settings/tokens
+- Node.js (>=18 recommended)
+- Yarn 1.22.22
 
-   - Create a classic token with `read:packages`
+### 📥 Get source code
 
-   - Inside ~/.npmrc, add
+- `git clone git@github.com:defi-app/defi-app-mobile.git`
 
-   ```bash
-   //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
-   ```
+### 🛠️ Set up environment variables
 
-2. **Install dependencies**
+- Copy `.env.template` to `.env` in the root directory then update these files with appropriate values
 
-   ```bash
-   yarn install
-   ```
+### ⚙️ Build and Run app
 
-3. **Start the app**
-
-   ```bash
-    yarn start
-   ```
+| Command                | Action                            |
+| :--------------------- | :-------------------------------- |
+| `$ yarn install`       | Install packages dependencies     |
+| `$ yarn start:ios`     | Run application on iOs device     |
+| `$ yarn start:android` | Run application on Android device |
+| `$ yarn build:android` | Build Android folder              |
+| `$ yarn build:ios`     | Build ios folder                  |
+| `$ yarn build:apk`     | Create apk file                   |
+| `$ yarn test`          | Run unit testing                  |
+| `$ yarn test:coverage` | Run jest testing coverage         |
 
 In the output, you'll find options to open the app in a
 
@@ -52,18 +56,23 @@ In the output, you'll find options to open the app in a
 ## Folder Structure
 
 ```
-react-native-expo-boilerplate
 ├── .storybook             # Storybook configuration
 ├── src
+│   ├── apis               # API services
 │   ├── assets             # Assets (images, fonts, etc.)
 │   ├── components         # Reusable components with unit tests and storybook
 │   ├── configs            # Configuration files for various services and settings
 │   ├── constants          # Constant values used throughout the app
 │   ├── hooks              # Custom hooks
+│   ├── icons              # Icons components
 │   ├── interfaces         # TypeScript interfaces and types
+│   ├── layouts            # Common layout of screens
+│   ├── mocks              # Mock data
 │   ├── navigation         # Navigation configuration
 │   ├── screens            # Screen components
-│   ├── services           # API services
+│   ├── services           # Setting HTTPS and Dynamic
+│   ├── stores             # Zustand stores
+│   ├── themes             # Tamagui themes setting
 │   └── utils              # Utility functions
 ├── .eslintrc.js           # ESLint configuration
 ├── .prettierrc.js         # Prettier configuration
@@ -77,50 +86,17 @@ react-native-expo-boilerplate
 └── tsconfig.json          # TypeScript configuration file
 ```
 
-## Usage
-
-### Running on Android
-
-```bash
-yarn android
-```
-
-### Running on iOS
-
-```bash
-yarn ios
-```
-
-To run on specific simulator
-
-1. Start the simulator.
-2. Start the app
-   ```bash
-   yarn start
-   ```
-3. Press `i` to run the app on the opened simulator
-
-### Running Storybook
-
-- Change the `EXPO_PUBLIC_ENABLE_STORYBOOK` to `true` in the `.env` file.
-- Start the app
-  ```bash
-  yarn start
-  ```
-
-### Environment
-
-- Create an `.env` file in the root directory with environment values.
-
-### Unit test
+## Testing
 
 - The project is configured with `@testing-library/react-native` for unit testing.
 - A custom render function is set up in the `test-utils.tsx` file.
 - If you add a new provider to the project, include it in the customRender function to make it available for unit tests.
 
-### Debugging
+## Debugging
 
 - From React Native `v0.74.0` onwards, Flipper has been removed from the default React Native template. This change means that developers will need to adopt alternative tools for debugging and performance monitoring. Recommended alternatives include: [Reactotron](https://docs.infinite.red/reactotron/), [React Devtools](https://reactnative.dev/docs/react-devtools), [Native Debuggers](https://reactnative.dev/docs/native-debugging)
+
+## Build Instructions
 
 ### Building for Development
 

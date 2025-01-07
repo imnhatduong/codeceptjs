@@ -49,7 +49,7 @@ export const DepositTokenSuccessScreen = ({
               {' '}
               {token}
             </Text>
-            <Text size="small" opacity={0.8}>
+            <Text size="small" opacity={0.8} textAlign="center">
               was deposited into your account
             </Text>
           </XStack>
