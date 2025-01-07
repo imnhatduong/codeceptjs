@@ -6,7 +6,10 @@ import {
   HomeScreen,
   SettingsScreen,
 } from '@/screens';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import {
+  BottomTabNavigationOptions,
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
 import { YStack, Image, XStack } from 'tamagui';
 import {
   ArenaIcon,
@@ -114,7 +117,7 @@ export const BottomTabNavigation = ({
     },
   });
 
-  const options = {
+  const options: BottomTabNavigationOptions = {
     headerShown: true,
     headerStyle: {
       backgroundColor: colors.primary,
@@ -122,6 +125,7 @@ export const BottomTabNavigation = ({
     headerTitleStyle: {
       color: 'white',
     },
+    headerTitleAlign: 'center',
   };
 
   return (

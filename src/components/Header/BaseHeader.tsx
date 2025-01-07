@@ -5,12 +5,12 @@ import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 // Icons
 import { ArrowLeftIcon, Logo } from '@/icons';
 
-export const HeaderBase = (props: NativeStackHeaderProps) => {
+export const BaseHeader = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
   const { navigation } = props;
 
   return (
-    <YStack paddingTop={insets.top} bg="$primary">
+    <YStack marginTop={insets.top} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"

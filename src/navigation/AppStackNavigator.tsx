@@ -11,7 +11,7 @@ import { SCREENS } from '@/constants';
 import { AppStackParamList, RootStackParamList } from '@/interfaces';
 
 // Components
-import { HeaderBase } from '@/components';
+import { BaseHeader } from '@/components';
 
 // Themes
 import { colors } from '@/themes/colors';
@@ -54,7 +54,7 @@ export const RootStackNavigator = () => {
             component={VerifyEmailOTPScreen}
             options={{
               headerShown: true,
-              header: HeaderBase,
+              header: BaseHeader,
             }}
           />
         </RootStack.Group>

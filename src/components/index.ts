@@ -20,7 +20,6 @@ export * from './DepositTransfer';
 export * from './DepositSuccess';
 export * from './DepositConnectWallet/DepositQR';
 
-export * from './HeaderOnboarding';
-export * from './HeaderBase';
-
-export * from './SwapItem/SwapItem';
+export * from './Header/OnboardingHeader';
+export * from './Header/BaseHeader';
+export * from './Header/DashboardHeader';

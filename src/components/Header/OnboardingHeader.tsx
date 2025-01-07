@@ -28,7 +28,7 @@ const SHOW_SKIP_BUTTON = [
   SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT,
 ];
 
-export const HeaderOnboarding = (props: NativeStackHeaderProps) => {
+export const OnboardingHeader = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
   const { setIsOnboarding } = useAuthStore();
 

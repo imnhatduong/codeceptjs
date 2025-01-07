@@ -14,7 +14,7 @@ import {
   DepositTokenTransferScreen,
   FundingScreen,
 } from '@/screens';
-import { HeaderOnboarding } from '@/components';
+import { DashboardHeader, OnboardingHeader } from '@/components';
 import { useAuthStore } from '@/stores';
 
 const Stack = createNativeStackNavigator<DepositStackParamList>();
@@ -24,8 +24,13 @@ export const DepositNavigator = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: isOnboarding,
-        header: HeaderOnboarding,
+        headerShown: true,
+        header: props =>
+          isOnboarding ? (
+            <OnboardingHeader {...props} />
+          ) : (
+            <DashboardHeader {...props} title="Deposit" />
+          ),
       }}>
       {isOnboarding && (
         <Stack.Screen name={SCREENS.FUNDING} component={FundingScreen} />

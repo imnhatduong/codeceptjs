@@ -7,7 +7,7 @@ import { SCREENS } from '@/constants';
 import { AssetStackParamList } from '@/interfaces';
 
 // Screens
-import { HeaderBase } from '@/components';
+import { BaseHeader } from '@/components';
 import { AssetSearchScreen } from '@/screens';
 
 const Stack = createNativeStackNavigator<AssetStackParamList>();
@@ -18,7 +18,7 @@ export const AssetNavigator = () => {
       <Stack.Screen
         name={SCREENS.ASSET_SEARCH}
         component={AssetSearchScreen}
-        options={{ headerShown: true, header: HeaderBase }}
+        options={{ headerShown: true, header: BaseHeader }}
       />
     </Stack.Navigator>
   );

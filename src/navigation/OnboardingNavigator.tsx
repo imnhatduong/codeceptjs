@@ -4,7 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { SCREENS } from '@/constants';
 
 // Components
-import { HeaderOnboarding } from '@/components';
+import { OnboardingHeader } from '@/components';
 
 // Interfaces
 import { OnboardingStackParamList } from '@/interfaces';
@@ -27,7 +27,7 @@ const MfaNavigator: React.FC = () => (
   <Stack.Navigator
     screenOptions={{
       headerShown: true,
-      header: HeaderOnboarding,
+      header: OnboardingHeader,
     }}>
     <Stack.Screen name={SCREENS.SETUP_MFA} component={SetupMFAScreen} />
     <Stack.Screen
@@ -49,7 +49,7 @@ export const OnboardingNavigator: React.FC = () => {
       <Stack.Screen
         name={SCREENS.SETUP_BIOMETRIC}
         component={SetupBiometricScreen}
-        options={{ headerShown: true, header: HeaderOnboarding }}
+        options={{ headerShown: true, header: OnboardingHeader }}
       />
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
     </Stack.Navigator>
