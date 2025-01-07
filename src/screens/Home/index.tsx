@@ -23,7 +23,11 @@ import {
 import { PortfolioAssetList } from './PortfolioAssetList';
 import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
+
+// APIs
 import { useDetailPortfolio, useGetWallets } from '@/apis';
+
+// Utils
 import { formatAccountWallets } from '@/utils';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
@@ -33,7 +37,7 @@ const portfolio = { assets: MOCK_PORTFOLIO_ASSET_DETAILS };
 const portfolioDetails = MOCK_PORTFOLIO_ASSET_DETAILS;
 const portfolioValueChange = MOCK_PORTFOLIO_VALUE_CHANGE;
 
-export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
+export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const [timeRange, setTimeRange] = useState(TIME_RANGE[2]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
@@ -85,6 +89,15 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
       value: v.usd_value,
     }));
   }, []);
+
+  const handleNavigateAssetDetails = (id: string) => {
+    navigation.navigate(SCREENS.ASSET_STACK, {
+      screen: SCREENS.ASSET_DETAILS,
+      params: {
+        apiSymbol: id,
+      },
+    });
+  };
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
@@ -156,6 +169,7 @@ export const HomeScreen = ({ navigation: _navigation }: HomeScreenProps) => {
             <PortfolioAssetList
               isShowMarketValue={isShowMarketValue}
               portfolio={filteredPortfolio}
+              onPressAsset={handleNavigateAssetDetails}
             />
           </YStack>
         </YStack>

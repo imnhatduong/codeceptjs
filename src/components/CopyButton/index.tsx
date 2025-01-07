@@ -1,14 +1,22 @@
-import { XStack } from 'tamagui';
+import { ReactNode } from 'react';
+import { XStack, XStackProps } from 'tamagui';
 import { setStringAsync } from 'expo-clipboard';
 
 import { Text } from '../Text';
-import { CopyIcon } from '@/icons';
+import { CopyIcon, SvgFactoryProps } from '@/icons';
 
-interface CopyButtonProps {
+interface CopyButtonProps extends XStackProps {
   value: string;
+  children?: ReactNode;
+  iconProps?: SvgFactoryProps;
 }
 
-export const CopyButton = ({ value }: CopyButtonProps) => {
+export const CopyButton = ({
+  value,
+  children,
+  iconProps,
+  ...props
+}: CopyButtonProps) => {
   const handleCopyToClipboard = async () => {
     await setStringAsync(value);
   };
@@ -21,11 +29,16 @@ export const CopyButton = ({ value }: CopyButtonProps) => {
         backgroundColor: '$green70',
         opacity: 0.5,
       }}
-      onPress={handleCopyToClipboard}>
-      <Text size="small" weight="bold">
-        Copy
-      </Text>
-      <CopyIcon mt="$2" />
+      onPress={handleCopyToClipboard}
+      {...props}>
+      {children ? (
+        children
+      ) : (
+        <Text size="small" weight="bold">
+          Copy
+        </Text>
+      )}
+      <CopyIcon mt="$2" {...iconProps} />
     </XStack>
   );
 };

@@ -1,5 +1,7 @@
+import { GetThemeValueForKey } from 'tamagui';
 import { keyBy } from './object';
 import {
+  CHAIN_LIST_CUSTOM_SIZE,
   DEFAULT_CHAIN_LIST,
   SOLANA_CHAIN_ID,
   SOLANA_WALLET_NETWORK,
@@ -45,8 +47,12 @@ export function getChainName(chainId: number | string | null) {
   return chain().name;
 }
 
-export const getIconByChainId = (chainId: number | null) => {
-  const chain = DEFAULT_CHAIN_LIST.find(c => c.chainId === chainId);
+export const getIconByChainId = (
+  chainId: number | null,
+  size?: number | GetThemeValueForKey<'width'>,
+) => {
+  const chainList = size ? CHAIN_LIST_CUSTOM_SIZE(size) : DEFAULT_CHAIN_LIST;
+  const chain = chainList.find(c => c.chainId === chainId);
 
   return chain?.icon;
 };

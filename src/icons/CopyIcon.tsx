@@ -2,7 +2,7 @@ import { G, Path, Defs, ClipPath } from 'react-native-svg';
 import SvgFactory, { SvgFactoryProps } from './SvgFactory';
 
 export const CopyIcon = (props: SvgFactoryProps) => (
-  <SvgFactory width={24} height={24} fill="none" {...props}>
+  <SvgFactory viewBox="0 0 24 24" width={24} height={24} fill="none" {...props}>
     <G
       stroke="#fff"
       strokeLinecap="round"

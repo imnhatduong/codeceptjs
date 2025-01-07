@@ -68,6 +68,10 @@ export type DepositStackParamList = {
 
 export type AssetStackParamList = {
   [SCREENS.ASSET_SEARCH]: undefined;
+  [SCREENS.ASSET_DETAILS]: {
+    isShowCandleStickChart?: boolean;
+    apiSymbol: string;
+  };
 };
 
 // AppStack

@@ -24,7 +24,6 @@ export const DashboardNavigator = () => {
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
       <Stack.Screen name={SCREENS.ASSET_STACK} component={AssetNavigator} />
       <Stack.Screen name={SCREENS.SWAP} component={SwapTokensScreen} />
-      <Stack.Screen name={SCREENS.ASSET_STACK} component={AssetNavigator} />
     </Stack.Navigator>
   );
 };

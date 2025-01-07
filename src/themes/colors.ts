@@ -41,6 +41,10 @@ const orangePallet = {
   orange10: '#A05920',
 };
 
+const bluePallet = {
+  blue10: '#627EEA',
+};
+
 export const colors = {
   primary: '#000F0B',
   secondary: '#FFFFFF',
@@ -49,4 +53,5 @@ export const colors = {
   ...greenPallet,
   ...redPallet,
   ...orangePallet,
+  ...bluePallet,
 } as const;

@@ -35,7 +35,7 @@ type AssetSearchScreenProps = AssetStackScreenProps<
   typeof SCREENS.ASSET_SEARCH
 >;
 
-export const AssetSearchScreen = ({}: AssetSearchScreenProps) => {
+export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   const insets = useSafeAreaInsets();
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
@@ -66,15 +66,24 @@ export const AssetSearchScreen = ({}: AssetSearchScreenProps) => {
             data={filterDataByCategory(tokens, category)}
             keyExtractor={item => item.id}
             renderItem={({
-              item: { name, symbol, thumb, price, usd_24h_change },
+              item: {
+                name,
+                symbol,
+                thumb,
+                price,
+                usd_24h_change: usd24hChange,
+                api_symbol: apiSymbol,
+              },
             }) => (
               <TokenItem
                 name={name}
                 symbol={symbol}
                 thumb={thumb}
                 price={price}
-                usd24hChange={usd_24h_change}
-                onPress={() => ({})} // TODO: Navigate into asset detail
+                usd24hChange={usd24hChange}
+                onPress={() => {
+                  navigation.navigate(SCREENS.ASSET_DETAILS, { apiSymbol });
+                }}
               />
             )}
             estimatedItemSize={40}

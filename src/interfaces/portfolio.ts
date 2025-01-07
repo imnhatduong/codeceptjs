@@ -14,6 +14,10 @@ export type PortfolioAsset = {
   amount: string;
   data_provider: AssetDataProvider;
   usd_amount: number;
+  pnl?: {
+    totalPnlPercentage: number;
+    totalPnlUsd: number;
+  };
 };
 
 export type PortfolioAssetDetails = PortfolioAsset & {

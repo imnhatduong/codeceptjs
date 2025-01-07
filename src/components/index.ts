@@ -9,6 +9,7 @@ export * from './PriceChange';
 export * from './PriceChart';
 export * from './ChainSelect';
 export * from './Switch';
+export * from './Tabs';
 
 export * from './SetupMFA';
 export * from './SetupAuthenticator';

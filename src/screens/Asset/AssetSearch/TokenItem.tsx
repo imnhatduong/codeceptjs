@@ -17,6 +17,7 @@ export const TokenItem = ({
   thumb,
   price,
   usd24hChange,
+  onPress,
 }: TokenItemProps) => {
   return (
     <XStack
@@ -26,7 +27,8 @@ export const TokenItem = ({
       py="$3.5"
       borderRadius="$xl"
       borderBottomWidth="$px"
-      borderBottomColor="$borderPrimary">
+      borderBottomColor="$borderPrimary"
+      onPress={onPress}>
       <XStack gap="$3" alignItems="center">
         <XStack
           w="$7"

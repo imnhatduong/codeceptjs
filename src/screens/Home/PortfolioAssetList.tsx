@@ -5,11 +5,13 @@ import { Portfolio } from '@/interfaces';
 interface PortfolioAssetListProps {
   portfolio: Portfolio;
   isShowMarketValue: boolean;
+  onPressAsset: (id: string) => void;
 }
 
 export const PortfolioAssetList = ({
   portfolio,
   isShowMarketValue,
+  onPressAsset,
 }: PortfolioAssetListProps) => {
   return (
     <FlashList
@@ -18,13 +20,14 @@ export const PortfolioAssetList = ({
       keyExtractor={item => item.id}
       renderItem={({
         item: {
+          id,
           name,
           thumb,
           symbol,
           usd_24h_change: usd24hChange,
           price,
           amount,
-          usd_amount,
+          usd_amount: usdAmount,
         },
         extraData,
       }) => (
@@ -36,8 +39,8 @@ export const PortfolioAssetList = ({
           usd24hChange={usd24hChange}
           price={price}
           amount={amount}
-          usdAmount={usd_amount}
-          onPress={() => ({})} // TODO: will navigate to asset detail
+          usdAmount={usdAmount}
+          onPress={() => onPressAsset(id)}
         />
       )}
       estimatedItemSize={103}

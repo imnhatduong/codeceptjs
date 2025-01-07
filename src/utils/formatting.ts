@@ -1,4 +1,3 @@
-import { BaseWallet } from '@dynamic-labs/types';
 import { ChainSymbol } from '../constants';
 import { Wallet } from '@/interfaces';
 
@@ -62,3 +61,41 @@ export const formatAccountWallets = (wallets: Wallet[]) => ({
   evmAddress: wallets.find(wallet => wallet.chainType === ChainSymbol.EVM)
     ?.publicAddress,
 });
+
+export const formatUsdShort = (amount: number) => {
+  const isNegative = amount < 0;
+  const absNumber = Math.abs(amount);
+  const units = ['', 'K', 'M', 'B', 'T'];
+  let unitIndex = 0;
+  let num = absNumber;
+
+  while (num >= 1000 && unitIndex < units.length - 1) {
+    num /= 1000;
+    unitIndex++;
+  }
+
+  const formattedNumber = num.toLocaleString('en-US', {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  });
+
+  const formattedCurrency = new Intl.NumberFormat('en-US', {
+    style: 'currency',
+    currency: 'USD',
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(Number(formattedNumber));
+
+  return `${isNegative ? '-' : ''}${formattedCurrency}${units[unitIndex]}`;
+};
+
+export const formatTwitter = (link: string) => {
+  return `@${link.replace(/^@|^https?:\/\/(twitter|x)\.com\//i, '')}`;
+};
+
+export const formatUrl = (url: string) => {
+  return url
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/\/$/, '');
+};

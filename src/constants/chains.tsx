@@ -7,6 +7,7 @@ import {
   TokenEthereumIcon,
   TokenSolanaIcon,
 } from '@/icons';
+import { GetThemeValueForKey } from 'tamagui';
 
 export const DEFAULT_CHAIN_LIST = [
   {
@@ -36,6 +37,51 @@ export const DEFAULT_CHAIN_LIST = [
   },
   {
     icon: <TokenBaseIcon />,
+    name: 'Base',
+    chainId: 8453,
+  },
+];
+
+export const CHAIN_LIST_CUSTOM_SIZE = (
+  size?: number | GetThemeValueForKey<'width'>,
+) => [
+  {
+    icon: (
+      <TokenAllIcon
+        width="$8"
+        height="$8"
+        {...(!!size && { width: size, height: size })}
+      />
+    ),
+    name: 'All',
+    chainId: null,
+  },
+  {
+    icon: <TokenSolanaIcon {...(!!size && { width: size, height: size })} />,
+    name: 'Solana',
+    chainId: 1151111081099710,
+  },
+  {
+    icon: (
+      <TokenArbitrumOneIcon {...(!!size && { width: size, height: size })} />
+    ),
+    name: 'Arbitrum One',
+    chainId: 42161,
+  },
+  {
+    icon: <TokenEthereumIcon {...(!!size && { width: size, height: size })} />,
+    name: 'Ethereum',
+    chainId: 1,
+  },
+  {
+    icon: (
+      <TokenBNBSmartChainIcon {...(!!size && { width: size, height: size })} />
+    ),
+    name: 'BNB Smart Chain',
+    chainId: 56,
+  },
+  {
+    icon: <TokenBaseIcon {...(!!size && { width: size, height: size })} />,
     name: 'Base',
     chainId: 8453,
   },
