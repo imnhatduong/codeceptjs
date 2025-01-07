@@ -53,7 +53,6 @@ const TAB_BAR_MORE_ACTIONS = [
     description: 'Exchange one asset for another',
     icon: ArrowRightLeftIcon,
     destination: SCREENS.SWAP,
-    isComingSoon: true,
   },
   {
     label: 'Earn',

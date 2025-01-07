@@ -21,3 +21,5 @@ export * from './DepositConnectWallet/DepositQR';
 
 export * from './HeaderOnboarding';
 export * from './HeaderBase';
+
+export * from './SwapItem/SwapItem';

@@ -10,6 +10,7 @@ import { DashboardStackParamList } from '@/interfaces';
 import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { AssetNavigator } from './AssetNavigator';
+import { SwapTokensScreen } from '@/screens';
 
 import { colors } from '@/themes/colors';
 
@@ -34,6 +35,13 @@ export const DashboardNavigator = () => {
         component={AssetNavigator}
         options={{
           headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.SWAP}
+        component={SwapTokensScreen}
+        options={{
+          headerShown: true,
         }}
       />
     </Stack.Navigator>
