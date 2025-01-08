@@ -14,10 +14,18 @@
 
 ### 📦 Prerequisites
 
-Make sure you install packages with correct version below:
+- Make sure you install packages with correct version below:
 
-- Node.js (>=18 recommended)
-- Yarn 1.22.22
+  - Node.js (>=18 recommended)
+  - Yarn 1.22.22
+
+- Create Github token to install internal packages:
+
+  - Visit https://github.com/settings/tokens
+
+  - Create a classic token with `read:packages`
+
+  - Inside ~/.npmrc, add: `//npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN`
 
 ### 📥 Get source code
 
@@ -29,16 +37,15 @@ Make sure you install packages with correct version below:
 
 ### ⚙️ Build and Run app
 
-| Command                | Action                            |
-| :--------------------- | :-------------------------------- |
-| `$ yarn install`       | Install packages dependencies     |
-| `$ yarn start:ios`     | Run application on iOs device     |
-| `$ yarn start:android` | Run application on Android device |
-| `$ yarn build:android` | Build Android folder              |
-| `$ yarn build:ios`     | Build ios folder                  |
-| `$ yarn build:apk`     | Create apk file                   |
-| `$ yarn test`          | Run unit testing                  |
-| `$ yarn test:coverage` | Run jest testing coverage         |
+| Command                | Action                        |
+| :--------------------- | :---------------------------- |
+| `$ yarn install`       | Install packages dependencies |
+| `$ yarn prebuild`      | Build ios and android folder  |
+| `$ yarn android`       | Run application on Android    |
+| `$ yarn ios`           | Run application on iOS        |
+| `$ yarn build:apk`     | Create apk file               |
+| `$ yarn test`          | Run unit testing              |
+| `$ yarn test:coverage` | Run jest testing coverage     |
 
 In the output, you'll find options to open the app in a
 

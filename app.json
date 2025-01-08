@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "defi-app",
+    "name": "Defi",
     "slug": "defi-app",
     "scheme": "defi-app",
     "version": "1.0.0",
@@ -13,14 +13,19 @@
       "backgroundColor": "#000F0B"
     },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "app.defi.app"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#000F0B"
       },
-      "package": "app.defi.app"
+      "package": "app.defi.app",
+      "permissions": [
+        "android.permission.USE_BIOMETRIC",
+        "android.permission.USE_FINGERPRINT"
+      ]
     },
     "plugins": [
       "expo-font",
