@@ -47,11 +47,11 @@ export type OnboardingStackParamList = {
 
 export type DashboardStackParamList = {
   [SCREENS.BOTTOM_TAB]: NavigatorScreenParams<BottomTabParamList> | undefined;
-  [SCREENS.SWAP]: undefined;
   [SCREENS.DEPOSIT_STACK]:
     | NavigatorScreenParams<DepositStackParamList>
     | undefined;
   [SCREENS.ASSET_STACK]: NavigatorScreenParams<AssetStackParamList> | undefined;
+  [SCREENS.SWAP_STACK]: NavigatorScreenParams<SwapStackParamList> | undefined;
   [SCREENS.WALLETS]: undefined;
 };
 
@@ -73,6 +73,11 @@ export type AssetStackParamList = {
     isShowCandleStickChart?: boolean;
     apiSymbol: string;
   };
+};
+
+export type SwapStackParamList = {
+  [SCREENS.SWAP_TOKEN]: undefined;
+  [SCREENS.SWAP_IN_PROGRESS]: undefined;
 };
 
 // AppStack
@@ -106,6 +111,13 @@ export type DepositStackScreenProps<
 export type AssetStackScreenProps<Screen extends keyof AssetStackParamList> =
   CompositeScreenProps<
     NativeStackScreenProps<AssetStackParamList, Screen>,
+    NativeStackScreenProps<DashboardStackParamList>
+  >;
+
+// SwapStack
+export type SwapStackScreenProps<Screen extends keyof SwapStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<SwapStackParamList, Screen>,
     NativeStackScreenProps<DashboardStackParamList>
   >;
 

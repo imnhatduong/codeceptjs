@@ -55,20 +55,20 @@ const TAB_BAR_MORE_ACTIONS = [
     label: 'Swap',
     description: 'Exchange one asset for another',
     icon: ArrowRightLeftIcon,
-    destination: SCREENS.SWAP,
+    destination: SCREENS.SWAP_STACK,
   },
   {
     label: 'Earn',
     description: 'Grow your assets by earning interest',
     icon: TrendingUpIcon,
-    destination: SCREENS.SWAP,
+    destination: SCREENS.SWAP_STACK,
     isComingSoon: true,
   },
   {
     label: 'Trade',
     description: 'Grow your assets by earning interest',
     icon: CandleStickChartIcon,
-    destination: SCREENS.SWAP,
+    destination: SCREENS.SWAP_STACK,
     isComingSoon: true,
   },
   {
@@ -82,7 +82,7 @@ const TAB_BAR_MORE_ACTIONS = [
     description: 'Withdraw crypto or cash',
     icon: ArrowShortUpIcon,
     isComingSoon: true,
-    destination: SCREENS.SWAP,
+    destination: SCREENS.SWAP_STACK,
   },
 ];
 

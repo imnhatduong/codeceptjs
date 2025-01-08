@@ -6,6 +6,7 @@ export const SCREENS = {
   MFA_STACK: 'MfaStack',
   DEPOSIT_STACK: 'Deposit',
   ASSET_STACK: 'AssetStack',
+  SWAP_STACK: 'SwapStack',
 
   // Auth
   LOGIN: 'Login',
@@ -40,7 +41,8 @@ export const SCREENS = {
   DEPOSIT_TOKEN_SUCCESS: 'DepositTokenSuccess',
 
   // Swap
-  SWAP: 'Swap',
+  SWAP_TOKEN: 'SwapToken',
+  SWAP_IN_PROGRESS: 'SwapInProgress',
 
   // Asset
   ASSET_SEARCH: 'AssetSearch',

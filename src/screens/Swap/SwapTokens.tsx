@@ -1,10 +1,14 @@
 import { SwapItem } from '@/components';
+import { SCREENS } from '@/constants';
+import { SwapStackScreenProps } from '@/interfaces';
 import { MainLayout } from '@/layouts';
-import { Stack, XStack, YStack } from 'tamagui';
-import { ArrowDownUp } from '@tamagui/lucide-icons';
 import { SwapSetting } from '@/screens/Swap/SwapSetting';
+import { ArrowDownUp } from '@tamagui/lucide-icons';
+import { Stack, XStack, YStack } from 'tamagui';
 
-export const SwapTokensScreen = () => {
+type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
+
+export const SwapTokensScreen = ({}: SwapTokensScreenProps) => {
   // TODO: handle swap tokens
 
   return (

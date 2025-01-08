@@ -146,3 +146,15 @@ export const formatDateShort = (timestamp: string) => {
     day: 'numeric',
   });
 };
+
+export function limitDecimals(amount: string | number, decimals = 10) {
+  const amountStr = typeof amount === 'number' ? amount.toString() : amount;
+  const [integer, fractional] = amountStr.split('.');
+
+  if (fractional) {
+    const trimmedFractional = fractional.slice(0, decimals).replace(/0+$/, '');
+    return trimmedFractional ? `${integer}.${trimmedFractional}` : integer;
+  }
+
+  return integer;
+}
