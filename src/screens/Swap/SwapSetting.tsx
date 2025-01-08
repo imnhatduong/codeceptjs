@@ -9,6 +9,7 @@ import {
   SwapPercentBox,
   SwapSettingItem,
   Text,
+  SegmentedControl,
 } from '@/components';
 import { Settings2 } from '@tamagui/lucide-icons';
 
@@ -42,13 +43,21 @@ export const SwapSetting = () => {
       </XStack>
       <Sheet
         snapPoints={[55]}
+        hasHandle
         isOpen={showSetting}
         onOpenChange={setShowSetting}>
         <YStack py="$8" gap="$4">
-          <SwapSettingItem
-            title="Enable Jito bundling"
-            description="Get MEV protection on Solana swaps with Jito bundles."
-          />
+          <YStack bw="$px" borderColor="$green35" p="$4" br="$4" gap="$4">
+            <YStack flex={1} pr="$4">
+              <Text weight="medium">Solana Transaction Mode</Text>
+              <Text size="small" opacity={0.8} mt="$2">
+                Choose your preferred transaction mode for Solana swaps.
+              </Text>
+            </YStack>
+
+            <SegmentedControl options={['Auto', 'Jito', 'Classic']} />
+          </YStack>
+
           <SwapSettingItem
             title="Automatic slippage"
             description="Get the best slippage tolerance for your quote."

@@ -11,6 +11,7 @@ export * from './Radio';
 export * from './PriceChange';
 export * from './PriceChart';
 export * from './ChainSelect';
+export * from './SegmentControl';
 export * from './Switch';
 export * from './Tabs';
 export * from './TransactionItem';
