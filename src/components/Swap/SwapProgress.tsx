@@ -21,6 +21,7 @@ export const SwapProgress = ({ isOpen, onOpenChange }: Props) => {
     <Sheet
       snapPoints={[92]}
       isOpen={isOpen}
+      hasHandle
       sheetStyle={{
         p: 0,
       }}

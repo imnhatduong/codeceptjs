@@ -9,8 +9,14 @@ import { Stack, XStack, YStack } from 'tamagui';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
-export const SwapTokensScreen = ({}: SwapTokensScreenProps) => {
+export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   // TODO: handle swap tokens
+
+  const handleSelectToken = () => {};
+
+  const handleSwap = () => {
+    navigation.navigate(SCREENS.SWAP_IN_PROGRESS);
+  };
 
   return (
     <MainLayout>
@@ -21,7 +27,7 @@ export const SwapTokensScreen = ({}: SwapTokensScreenProps) => {
         px="$6"
         justifyContent="space-between">
         <YStack>
-          <SwapItem />
+          <SwapItem hasSwapUSD onSelectToken={handleSelectToken} />
           <YStack justifyContent="center" alignItems="center">
             <XStack
               w="$10"
@@ -37,13 +43,15 @@ export const SwapTokensScreen = ({}: SwapTokensScreenProps) => {
             </XStack>
           </YStack>
           <Stack mt="$4">
-            <SwapItem />
+            <SwapItem onSelectToken={handleSelectToken} />
           </Stack>
         </YStack>
         <YStack gap="$4">
           <SwapRouting />
           <YStack alignContent="center" justifyContent="center">
-            <Button textStyle={{ color: '$black10' }}>Swap SOL for ETH</Button>
+            <Button onPress={handleSwap} textStyle={{ color: '$black10' }}>
+              Swap SOL for ETH
+            </Button>
             <XStack
               gap="$1"
               borderLeftWidth="$px"

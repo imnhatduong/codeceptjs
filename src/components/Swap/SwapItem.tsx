@@ -15,9 +15,16 @@ import { InputField } from '../InputField';
 import { TokenSelection } from '../TokenSelection';
 import { Text } from '../Text';
 import { Sheet } from '../Sheet';
+import { ArrowLeftRight } from '@tamagui/lucide-icons';
+import { Button } from '@/components/Button';
+
+type Props = {
+  hasSwapUSD?: boolean;
+  onSelectToken: (apiSymbol: string) => void;
+};
 
 // TODO: Handle to use real data
-export const SwapItem = () => {
+export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
   const [query, setQuery] = useState('');
@@ -34,6 +41,8 @@ export const SwapItem = () => {
   };
 
   const handleSelectToken = (apiSymbol: string) => {
+    onSelectToken(apiSymbol);
+
     // TODO handle select token
     setIsSheetOpen(false);
   };
@@ -79,14 +88,14 @@ export const SwapItem = () => {
       <XStack
         justifyContent="space-between"
         mt="$0.5"
-        pb="$4"
+        pb="$2"
         borderBottomLeftRadius="$4"
         borderBottomRightRadius="$4"
         bg="$green50">
         <YStack flex={1}>
           <InputField
             size="large"
-            hintText="111"
+            hintText="-"
             fontFamily="$heading"
             hintTextProps={{
               weight: 'medium',
@@ -104,14 +113,23 @@ export const SwapItem = () => {
             placeholder="0"
           />
         </YStack>
-        <XStack minWidth="$15" p="$4">
-          <Text color="white" opacity={0.8} size="small">
-            Max:
-          </Text>
-          <Text color="white" size="small">
-            11.22
-          </Text>
-        </XStack>
+        {hasSwapUSD && (
+          <XStack h={44} p="$4">
+            <Button
+              borderColor="$green25"
+              bw={1}
+              bg="#0F241D"
+              variant="ghost"
+              py="$2"
+              fit
+              borderRadius="$8">
+              <XStack alignItems="center" gap="$1" px="$4">
+                <ArrowLeftRight size={14} />
+                <Text weight="medium">USD</Text>
+              </XStack>
+            </Button>
+          </XStack>
+        )}
       </XStack>
     </YStack>
   );

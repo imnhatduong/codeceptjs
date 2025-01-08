@@ -42,7 +42,7 @@ export const SwapSetting = () => {
         <Settings2 size={20} onPress={handleShowSetting} />
       </XStack>
       <Sheet
-        snapPoints={[55]}
+        snapPoints={[60]}
         hasHandle
         isOpen={showSetting}
         onOpenChange={setShowSetting}>
