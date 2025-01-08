@@ -1,4 +1,5 @@
-import { Button, Text } from '@/components';
+import { Button } from '../Button';
+import { Text } from '../Text';
 
 type Props = {
   value: string;

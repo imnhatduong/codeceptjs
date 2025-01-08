@@ -22,6 +22,7 @@ const greenPallet = {
   green: '#40BF94',
   green10: '#12A594',
   green20: '#20604A',
+  green25: '#142E26',
   green30: '#143D25',
   green35: '#25312D',
   green40: '#052419',

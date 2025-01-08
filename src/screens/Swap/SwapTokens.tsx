@@ -1,9 +1,10 @@
-import { SwapItem } from '@/components';
+import { Button, SwapItem } from '@/components';
 import { SCREENS } from '@/constants';
 import { SwapStackScreenProps } from '@/interfaces';
 import { MainLayout } from '@/layouts';
-import { SwapSetting } from '@/screens/Swap/SwapSetting';
-import { ArrowDownUp } from '@tamagui/lucide-icons';
+import { SwapRouting } from './SwapRouting';
+import { SwapSetting } from './SwapSetting';
+import { ArrowDownUp, Settings2 } from '@tamagui/lucide-icons';
 import { Stack, XStack, YStack } from 'tamagui';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
@@ -39,7 +40,23 @@ export const SwapTokensScreen = ({}: SwapTokensScreenProps) => {
             <SwapItem />
           </Stack>
         </YStack>
-        <SwapSetting />
+        <YStack gap="$4">
+          <SwapRouting />
+          <YStack alignContent="center" justifyContent="center">
+            <Button textStyle={{ color: '$black10' }}>Swap SOL for ETH</Button>
+            <XStack
+              gap="$1"
+              borderLeftWidth="$px"
+              borderLeftColor="$green85"
+              right="$4"
+              zIndex={1}
+              pl="$4"
+              position="absolute">
+              <Settings2 size={20} color="$black10" />
+            </XStack>
+          </YStack>
+          <SwapSetting />
+        </YStack>
       </YStack>
     </MainLayout>
   );

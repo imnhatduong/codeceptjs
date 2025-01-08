@@ -20,5 +20,5 @@ export const getOnboardingProgress = (routeName: string) => {
   const currentIndex = currentStepIndex !== -1 ? currentStepIndex : 0;
 
   // Calculate progress and convert to integer
-  return Math.round((currentIndex * 100) / ONBOARDING_STEPS.length);
+  return Math.round(((currentIndex + 1) * 100) / ONBOARDING_STEPS.length);
 };

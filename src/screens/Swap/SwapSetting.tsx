@@ -25,8 +25,10 @@ export const SwapSetting = () => {
 
   return (
     <YStack justifyContent="center">
-      <Button bg="$green70" textStyle={{ color: '$green85' }}>
-        Select a token
+      <Button disabled>
+        <Text weight="bold" color="$green85">
+          Select a token
+        </Text>
       </Button>
       <XStack
         gap="$1"

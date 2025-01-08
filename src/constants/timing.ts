@@ -9,3 +9,5 @@ export const TIME_RANGE = [
   { label: '1M', unit: 'month' },
   { label: '1Y', unit: 'year' },
 ];
+
+export const MAX_COUNTDOWN_TIME = 60;

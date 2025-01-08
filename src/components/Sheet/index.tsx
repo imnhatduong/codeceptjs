@@ -1,8 +1,12 @@
 import { ReactNode } from 'react';
-import { LinearGradient } from '@tamagui/linear-gradient';
+import {
+  LinearGradient,
+  LinearGradientExtraProps,
+} from '@tamagui/linear-gradient';
 import {
   Sheet as SheetBase,
   SheetProps as SheetBaseProps,
+  StackProps,
   XStack,
 } from 'tamagui';
 
@@ -19,6 +23,7 @@ interface SheetProps extends SheetBaseProps {
   searchPlaceholder?: string;
   helperText?: string;
   hasHandle?: boolean;
+  sheetStyle?: StackProps;
   onOpenChange: (isOpen: boolean) => void;
   onSearch?: (search: string) => void;
 }
@@ -30,6 +35,7 @@ export const Sheet = ({
   searchPlaceholder,
   helperText,
   hasHandle,
+  sheetStyle,
   onOpenChange,
   onSearch,
   ...props
@@ -72,7 +78,8 @@ export const Sheet = ({
           gap="$4"
           start={[0, 0]}
           end={[1, 1]}
-          colors={['$green40', '$green60']}>
+          colors={['$green40', '$green60']}
+          {...sheetStyle}>
           {label && (
             <XStack
               w="$full"

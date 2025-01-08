@@ -49,3 +49,5 @@ export * from './WarningIcon';
 export * from './LockIcon';
 export * from './ArrowLeftIcon';
 export * from './ShieldIcon';
+export * from './TokenNetworkIcon';
+export * from './DashedIcon';
