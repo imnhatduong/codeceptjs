@@ -61,7 +61,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
   };
 
   const handleNavigateSwap = () => {
-    // TODO: Will navigate into swap stack
+    navigation.navigate(SCREENS.SWAP_STACK);
   };
 
   const handleNavigateWithdraw = () => {

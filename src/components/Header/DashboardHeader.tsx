@@ -11,8 +11,8 @@ import { Text } from '../Text';
 export const DashboardHeader = (
   props: (NativeStackHeaderProps | BottomTabHeaderProps) & {
     title?: string;
-    haveBack?: boolean;
-    haveCloseIcon?: boolean;
+    hasBack?: boolean;
+    hasCloseIcon?: boolean;
   },
 ) => {
   const insets = useSafeAreaInsets();
@@ -20,8 +20,8 @@ export const DashboardHeader = (
     navigation,
     route,
     title,
-    haveBack = true,
-    haveCloseIcon = false,
+    hasBack = true,
+    hasCloseIcon = false,
   } = props;
 
   return (
@@ -32,7 +32,7 @@ export const DashboardHeader = (
         paddingHorizontal="$6"
         marginBottom="$4.5">
         <Stack minWidth="$4">
-          {haveBack && (
+          {hasBack && (
             <Stack onPress={navigation.goBack}>
               <ArrowLeftIcon />
             </Stack>
@@ -42,7 +42,7 @@ export const DashboardHeader = (
           {title || route.name}
         </Text>
         <Stack minWidth="$4">
-          {haveCloseIcon && (
+          {hasCloseIcon && (
             <Stack onPress={navigation.goBack}>
               <CloseIcon />
             </Stack>

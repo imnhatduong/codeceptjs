@@ -13,7 +13,7 @@ import { SwapTokensScreen, SwapInProgressScreen } from '@/screens';
 const Stack = createNativeStackNavigator<SwapStackParamList>();
 
 const SwapHeader = (props: any) => (
-  <DashboardHeader {...props} title="Swap" haveBack={false} />
+  <DashboardHeader {...props} title="Swap" hasBack={false} hasCloseIcon />
 );
 
 export const SwapNavigator = () => {

@@ -96,7 +96,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
         icon: <PurchaseIcon />,
         value: (
           <Text size="small" opacity={0.8}>
-            {formatCurrency(avgPurchasePrice)}
+            {formatUsdShort(avgPurchasePrice)}
           </Text>
         ),
       },

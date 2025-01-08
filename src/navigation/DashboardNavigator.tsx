@@ -24,9 +24,8 @@ export const DashboardNavigator = () => {
       }}>
       <Stack.Screen name={SCREENS.BOTTOM_TAB} component={BottomTabNavigation} />
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
-      <Stack.Screen name={SCREENS.WALLETS} component={WalletsScreen} />
+      <Stack.Screen name={SCREENS.ASSET_STACK} component={AssetNavigator} />
       <Stack.Screen name={SCREENS.SWAP_STACK} component={SwapNavigator} />
-      
 
       {/* SETTINGS GROUP */}
       <Stack.Screen
