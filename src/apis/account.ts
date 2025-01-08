@@ -1,6 +1,10 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_ROUTES, QUERY_KEY } from '@/constants';
-import { PortfolioAsset } from '@/interfaces';
+import {
+  HistoricUsdValue,
+  PortfolioAsset,
+  PortfolioDetails,
+} from '@/interfaces';
 import { httpClient } from '@/services/http-client';
 
 export const useAccountPortfolio = ({
@@ -40,11 +44,28 @@ export const useDetailPortfolio = ({
   return useQuery({
     queryKey: [QUERY_KEY.DETAIL_PORTFOLIO],
     queryFn: async () =>
-      await httpClient.get<PortfolioAsset[]>(
+      await httpClient.get<PortfolioDetails>(
         API_ROUTES.DETAIL_PORTFOLIO(evmAddress, solanaAddress),
       ),
     enabled: enabled && (!!evmAddress || !!solanaAddress),
 
     refetchInterval,
+  });
+};
+
+export const useValueChangePortfolio = ({
+  evmAddress,
+  solanaAddress,
+}: {
+  evmAddress: string;
+  solanaAddress: string;
+}) => {
+  return useQuery({
+    queryKey: [QUERY_KEY.CHART_PORTFOLIO],
+    queryFn: async () =>
+      await httpClient.get<HistoricUsdValue[]>(
+        API_ROUTES.CHART_PORTFOLIO(evmAddress, solanaAddress),
+      ),
+    enabled: !!evmAddress || !!solanaAddress,
   });
 };

@@ -8,7 +8,6 @@ import { useAccountPortfolio, useGetWallets, useTokenDetails } from '@/apis';
 import { PortfolioAsset } from '@/interfaces';
 import {
   formatAccountWallets,
-  formatCurrency,
   formatNumberShort,
   formatPercent,
   formatQuantity,
@@ -68,7 +67,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
               {assetDetail.symbol.toUpperCase()}
             </Text>
             <Text size="small" opacity={0.5}>
-              ({formatCurrency(portfolioDict[assetId].usd_amount)})
+              ({formatUsdShort(portfolioDict[assetId].usd_amount)})
             </Text>
           </XStack>
         ),
@@ -102,7 +101,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
               value: (
                 <XStack gap="$1">
                   <Text size="small" variant="success">
-                    {formatCurrency(portfolioDict[assetId].pnl.totalPnlUsd)}
+                    {formatUsdShort(portfolioDict[assetId].pnl.totalPnlUsd)}
                   </Text>
                   <Text size="small" opacity={0.5}>
                     (

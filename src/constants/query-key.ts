@@ -5,5 +5,6 @@ export const QUERY_KEY = {
   TOKEN_DETAILS: 'token-details',
   ACCOUNT_PORTFOLIO: 'account-portfolio',
   DETAIL_PORTFOLIO: 'detail-portfolio',
+  CHART_PORTFOLIO: 'chart-portfolio',
   GET_WALLETS: 'get-wallets',
 };

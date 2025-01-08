@@ -26,9 +26,22 @@ export const PriceChart = ({
   timeRange,
   onSetTimeRange,
 }: PriceChartProps) => {
+  const generateEmptyData = () => {
+    // Generate synthetic data for the last 24 hours with placeholder values
+    const now = Date.now();
+    const oneHour = 60 * 60 * 1000; // in microseconds
+
+    return Array.from({ length: 24 }, (_, i) => ({
+      timestamp: (now - (23 - i) * oneHour) * 1000,
+      value: 0,
+    }));
+  };
+
+  const lineChartData = data.length ? data : generateEmptyData();
+
   return (
     <YStack pos="relative" alignItems="center">
-      <LineChart.Provider data={data}>
+      <LineChart.Provider data={lineChartData}>
         <PriceText
           priceChange={priceChange}
           priceChangePercent={priceChangePercent}

@@ -1,12 +1,8 @@
 import { useMemo, useState } from 'react';
-import { useDebounceValue, XStack, YStack } from 'tamagui';
+import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 
 // Constants
 import { SCREENS, TIME_RANGE } from '@/constants';
-import {
-  MOCK_PORTFOLIO_ASSET_DETAILS,
-  MOCK_PORTFOLIO_VALUE_CHANGE,
-} from '@/mocks/portfolio';
 
 // Interfaces
 import { BottomTabScreenNavigationProps } from '@/interfaces';
@@ -25,20 +21,20 @@ import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
 
 // APIs
-import { useDetailPortfolio, useGetWallets } from '@/apis';
+import {
+  useAccountPortfolio,
+  useDetailPortfolio,
+  useGetWallets,
+  useValueChangePortfolio,
+} from '@/apis';
 
 // Utils
 import { formatAccountWallets } from '@/utils';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
-// TODO: Will integration to get these data
-const portfolio = { assets: MOCK_PORTFOLIO_ASSET_DETAILS };
-const portfolioDetails = MOCK_PORTFOLIO_ASSET_DETAILS;
-const portfolioValueChange = MOCK_PORTFOLIO_VALUE_CHANGE;
-
 export const HomeScreen = ({ navigation }: HomeScreenProps) => {
-  const [timeRange, setTimeRange] = useState(TIME_RANGE[2]);
+  const [timeRange, setTimeRange] = useState(TIME_RANGE[1]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [isDescending, setIsDescending] = useState(true);
@@ -50,15 +46,48 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
 
   const accounts = formatAccountWallets(wallets || []);
 
-  const { data: detailPortfolio } = useDetailPortfolio({
+  const { data: portfolio = [], isLoading: isLoadingPortfolio } =
+    useAccountPortfolio({
+      evmAddress: accounts.evmAddress || '',
+      solanaAddress: accounts.solanaAddress || '',
+      enabled: isFocusedScreen,
+    });
+  const { data: portfolioDetails = [], isLoading: isLoadingDetailPortfolio } =
+    useDetailPortfolio({
+      evmAddress: accounts.evmAddress || '',
+      solanaAddress: accounts.solanaAddress || '',
+      enabled: isFocusedScreen,
+    });
+  const {
+    data: portfolioValueChange = [],
+    isLoading: isLoadingChartPortfolio,
+  } = useValueChangePortfolio({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
-    refetchInterval: 5000,
-    enabled: isFocusedScreen,
   });
+
+  const isLoading =
+    isLoadingPortfolio || isLoadingDetailPortfolio || isLoadingChartPortfolio;
+
+  const usd24hChange =
+    (portfolioValueChange.at(-1) ?? { usd_value: 0 })!.usd_value -
+    (portfolioValueChange[0] ?? { usd_value: 0 }).usd_value;
+
+  const percent24hChange =
+    usd24hChange / (portfolioValueChange[0] ?? { usd_value: 0 }).usd_value;
+
+  const portfolioValue = useMemo(
+    () =>
+      portfolio.reduce((acc, current) => {
+        return acc + current.usd_amount;
+      }, 0),
+    [portfolio],
+  );
 
   const filteredPortfolio = useMemo(() => {
     const lowercasedSearchTerm = debouncedSearchTerm.toLowerCase();
+
+    if (!portfolio) return { assets: [] };
 
     const portfolioByChain = {
       assets: portfolioDetails.filter(
@@ -66,7 +95,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
       ),
     };
 
-    const portfolioToFilter = selectedChain ? portfolioByChain : portfolio;
+    const portfolioToFilter = selectedChain
+      ? portfolioByChain
+      : { assets: portfolio };
 
     const filteredBySearchTerm = portfolioToFilter.assets.filter(
       asset =>
@@ -81,16 +112,22 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     return {
       assets: filteredAssets,
     };
-  }, [debouncedSearchTerm, isDescending, selectedChain]);
+  }, [
+    debouncedSearchTerm,
+    isDescending,
+    portfolio,
+    portfolioDetails,
+    selectedChain,
+  ]);
 
   const portfolioPriceHistory = useMemo(() => {
     if (!portfolioValueChange) return [];
 
-    return portfolioValueChange.historic_value_change.map(v => ({
-      timestamp: v.timestamp * 1000,
+    return portfolioValueChange.map(v => ({
+      timestamp: v.timestamp * 1000_000,
       value: v.usd_value,
     }));
-  }, []);
+  }, [portfolioValueChange]);
 
   const handleNavigateAssetDetails = (id: string) => {
     navigation.navigate(SCREENS.ASSET_STACK, {
@@ -103,79 +140,85 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
-      <PriceChart
-        data={portfolioPriceHistory}
-        priceChange={detailPortfolio?.[0]?.usd_24h_change ?? 0}
-        priceChangePercent={detailPortfolio?.[0]?.usd_24h_change ?? 0}
-        timeRange={timeRange}
-        onSetTimeRange={setTimeRange}
-      />
-
-      <XStack px="$6">
-        <YStack
-          borderRadius="$6"
-          overflow="hidden"
-          borderWidth="$px"
-          borderColor="$borderPrimary">
-          <InputField
-            size="small"
-            placeholder="Search your assets"
-            leftElement={<MagnifyingGlassIcon />}
-            rightElement={
-              <ChainSelect
-                showTriggerIconOnly
-                selectedChainId={selectedChain}
-                onSelectedChain={setSelectedChain}
-              />
-            }
-            frameProps={{
-              borderBottomLeftRadius: '$0',
-              borderBottomRightRadius: '$0',
-            }}
-            onChangeText={setSearchTerm}
+      {isLoading ? (
+        <Spinner />
+      ) : (
+        <>
+          <PriceChart
+            data={portfolioPriceHistory}
+            priceChange={portfolioValue}
+            priceChangePercent={percent24hChange}
+            timeRange={timeRange}
+            onSetTimeRange={setTimeRange}
           />
 
-          <XStack
-            px="$4"
-            py="$3"
-            alignItems="center"
-            justifyContent="space-between">
-            <XStack gap="$2" alignItems="center">
-              <Button
-                fit
-                variant="secondary"
-                px="$3"
-                py="$1.5"
-                minHeight="auto"
-                backgroundColor="$white70"
-                onPress={() => setIsDescending(!isDescending)}>
-                {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
-              </Button>
-              <XStack h="$4" w="$px" bg="$green90" />
-              <PortfolioThresholdAmount />
-            </XStack>
+          <XStack px="$6">
+            <YStack
+              borderRadius="$6"
+              overflow="hidden"
+              borderWidth="$px"
+              borderColor="$borderPrimary">
+              <InputField
+                size="small"
+                placeholder="Search your assets"
+                leftElement={<MagnifyingGlassIcon />}
+                rightElement={
+                  <ChainSelect
+                    showTriggerIconOnly
+                    selectedChainId={selectedChain}
+                    onSelectedChain={setSelectedChain}
+                  />
+                }
+                frameProps={{
+                  borderBottomLeftRadius: '$0',
+                  borderBottomRightRadius: '$0',
+                }}
+                onChangeText={setSearchTerm}
+              />
 
-            <Button
-              fit
-              variant="secondary"
-              px="$3"
-              py="$1.5"
-              minHeight="auto"
-              backgroundColor="$white70"
-              onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
-              {isShowMarketValue ? <LineChartIcon /> : <PieChartIcon />}
-            </Button>
+              <XStack
+                px="$4"
+                py="$3"
+                alignItems="center"
+                justifyContent="space-between">
+                <XStack gap="$2" alignItems="center">
+                  <Button
+                    fit
+                    variant="secondary"
+                    px="$3"
+                    py="$1.5"
+                    minHeight="auto"
+                    backgroundColor="$white70"
+                    onPress={() => setIsDescending(!isDescending)}>
+                    {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
+                  </Button>
+                  <XStack h="$4" w="$px" bg="$green90" />
+                  <PortfolioThresholdAmount />
+                </XStack>
+
+                <Button
+                  fit
+                  variant="secondary"
+                  px="$3"
+                  py="$1.5"
+                  minHeight="auto"
+                  backgroundColor="$white70"
+                  onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
+                  {isShowMarketValue ? <LineChartIcon /> : <PieChartIcon />}
+                </Button>
+              </XStack>
+
+              <YStack height="auto">
+                <PortfolioAssetList
+                  isShowMarketValue={isShowMarketValue}
+                  portfolio={filteredPortfolio}
+                  onPressAsset={handleNavigateAssetDetails}
+                />
+              </YStack>
+            </YStack>
           </XStack>
-
-          <YStack height="auto">
-            <PortfolioAssetList
-              isShowMarketValue={isShowMarketValue}
-              portfolio={filteredPortfolio}
-              onPressAsset={handleNavigateAssetDetails}
-            />
-          </YStack>
-        </YStack>
-      </XStack>
+        </>
+      )}
     </MainLayout>
   );
 };
