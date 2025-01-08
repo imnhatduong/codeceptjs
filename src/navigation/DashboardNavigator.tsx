@@ -7,11 +7,12 @@ import { SCREENS } from '@/constants';
 import { DashboardStackParamList } from '@/interfaces';
 
 // Navigation
-import { WalletsScreen } from '@/screens';
 import { AssetNavigator } from './AssetNavigator';
 import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { SwapNavigator } from './SwapNavigator';
+import { AccountDetailsScreen, WalletsScreen } from '@/screens';
+import { DashboardHeader } from '@/components';
 
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
@@ -25,6 +26,27 @@ export const DashboardNavigator = () => {
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
       <Stack.Screen name={SCREENS.WALLETS} component={WalletsScreen} />
       <Stack.Screen name={SCREENS.SWAP_STACK} component={SwapNavigator} />
+      
+
+      {/* SETTINGS GROUP */}
+      <Stack.Screen
+        name={SCREENS.WALLETS}
+        component={WalletsScreen}
+        options={{
+          headerShown: true,
+          header: props => <DashboardHeader {...props} title="Wallets" />,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.ACCOUNT_DETAILS}
+        component={AccountDetailsScreen}
+        options={{
+          headerShown: true,
+          header: props => (
+            <DashboardHeader {...props} title="Account Details" />
+          ),
+        }}
+      />
     </Stack.Navigator>
   );
 };

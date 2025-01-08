@@ -1,16 +1,26 @@
+import { RouteProp } from '@react-navigation/native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import {
+  BottomTabNavigationOptions,
+  createBottomTabNavigator,
+} from '@react-navigation/bottom-tabs';
+import { YStack, Image, XStack } from 'tamagui';
+
+// Constants
 import { SCREENS } from '@/constants';
 import { DashboardStackScreenProps, BottomTabParamList } from '@/interfaces';
+import { colors } from '@/themes/colors';
+
+// Component
 import {
   DegenArenaScreen,
   HistoryScreen,
   HomeScreen,
   SettingsScreen,
 } from '@/screens';
-import {
-  BottomTabNavigationOptions,
-  createBottomTabNavigator,
-} from '@react-navigation/bottom-tabs';
-import { YStack, Image, XStack } from 'tamagui';
+import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
+import { Sheet, Text } from '@/components';
 import {
   ArenaIcon,
   ClockIcon,
@@ -23,12 +33,6 @@ import {
   ArrowShortUpIcon,
   ArrowShortDownIcon,
 } from '@/icons';
-import { RouteProp } from '@react-navigation/native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useState } from 'react';
-import { Sheet, Text } from '@/components';
-import { colors } from '@/themes/colors';
-import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 

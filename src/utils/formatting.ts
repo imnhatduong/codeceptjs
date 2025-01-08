@@ -158,3 +158,8 @@ export function limitDecimals(amount: string | number, decimals = 10) {
 
   return integer;
 }
+// Convert firstVisit to month and year
+export const formatDateToMonthYear = (dateString: string): string => {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+};

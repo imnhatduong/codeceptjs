@@ -27,6 +27,7 @@ export const API_ROUTES = {
     `/portfolio/details?evm_address=${evmAddress}&solana_address=${solanaAddress}`,
   CHART_PORTFOLIO: (evmAddress: string, solanaAddress: string) =>
     `/portfolio/chart?evm_address=${evmAddress}&solana_address=${solanaAddress}`,
+  USER_PROFILE: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users`,
 
   // Wallets
   GET_WALLETS: `/user/wallets`,

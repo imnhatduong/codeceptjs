@@ -34,6 +34,15 @@ export interface User {
   mfaBackupCodeAcknowledgement: null | string;
 }
 
+// TODO: Add more fields if needed
+export interface UserProfileResponse extends User {
+  country?: string;
+  username?: string;
+  phoneNumber?: string;
+  missingFields: object[];
+  lists?: string[];
+}
+
 export interface Mfa {
   id: string;
   secret: string;

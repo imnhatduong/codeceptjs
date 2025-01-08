@@ -46,7 +46,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
     {
       icon: <UserIcon />,
       title: 'Account details',
-      onPress: handleNavigateWallets,
+      onPress: () => navigation.navigate(SCREENS.ACCOUNT_DETAILS),
     },
     {
       icon: <ShieldIcon />,
@@ -110,12 +110,6 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
               );
             })}
           </YStack>
-          <Button
-            onPress={handleNavigateWallets}
-            variant="secondary"
-            startIcon={<WalletIcon color="$white10" />}>
-            Manage wallets
-          </Button>
         </YStack>
 
         <YStack mt="$4.5">

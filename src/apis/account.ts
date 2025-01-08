@@ -4,8 +4,9 @@ import {
   HistoricUsdValue,
   PortfolioAsset,
   PortfolioDetails,
+  UserProfileResponse,
 } from '@/interfaces';
-import { httpClient } from '@/services/http-client';
+import { dynamicHttpClient, httpClient } from '@/services/http-client';
 
 export const useAccountPortfolio = ({
   evmAddress,
@@ -69,3 +70,9 @@ export const useValueChangePortfolio = ({
     enabled: !!evmAddress || !!solanaAddress,
   });
 };
+export const useGetUserProfile = () =>
+  useQuery({
+    queryKey: [QUERY_KEY.USER_PROFILE],
+    queryFn: async () =>
+      await dynamicHttpClient.get<UserProfileResponse>(API_ROUTES.USER_PROFILE),
+  });

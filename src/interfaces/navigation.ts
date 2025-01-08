@@ -52,7 +52,10 @@ export type DashboardStackParamList = {
     | undefined;
   [SCREENS.ASSET_STACK]: NavigatorScreenParams<AssetStackParamList> | undefined;
   [SCREENS.SWAP_STACK]: NavigatorScreenParams<SwapStackParamList> | undefined;
+
+  // SETTINGS GROUP
   [SCREENS.WALLETS]: undefined;
+  [SCREENS.ACCOUNT_DETAILS]: undefined;
 };
 
 export type DepositStackParamList = {

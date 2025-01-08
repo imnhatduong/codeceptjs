@@ -7,4 +7,5 @@ export const QUERY_KEY = {
   DETAIL_PORTFOLIO: 'detail-portfolio',
   CHART_PORTFOLIO: 'chart-portfolio',
   GET_WALLETS: 'get-wallets',
+  USER_PROFILE: 'user-profile',
 };

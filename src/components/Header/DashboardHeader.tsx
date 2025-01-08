@@ -12,14 +12,20 @@ export const DashboardHeader = (
   props: (NativeStackHeaderProps | BottomTabHeaderProps) & {
     title?: string;
     haveBack?: boolean;
-    iconRight?: React.ReactNode;
+    haveCloseIcon?: boolean;
   },
 ) => {
   const insets = useSafeAreaInsets();
-  const { navigation, route, title, haveBack = true, iconRight } = props;
+  const {
+    navigation,
+    route,
+    title,
+    haveBack = true,
+    haveCloseIcon = false,
+  } = props;
 
   return (
-    <YStack pt={insets.top} bg="$primary">
+    <YStack pt={insets.top + 24} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"
@@ -36,9 +42,7 @@ export const DashboardHeader = (
           {title || route.name}
         </Text>
         <Stack minWidth="$4">
-          {iconRight ? (
-            iconRight
-          ) : (
+          {haveCloseIcon && (
             <Stack onPress={navigation.goBack}>
               <CloseIcon />
             </Stack>
