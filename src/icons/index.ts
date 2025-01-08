@@ -48,3 +48,4 @@ export * from './SuccessIcon';
 export * from './WarningIcon';
 export * from './LockIcon';
 export * from './ArrowLeftIcon';
+export * from './ShieldIcon';

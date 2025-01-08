@@ -52,6 +52,7 @@ export type DashboardStackParamList = {
     | NavigatorScreenParams<DepositStackParamList>
     | undefined;
   [SCREENS.ASSET_STACK]: NavigatorScreenParams<AssetStackParamList> | undefined;
+  [SCREENS.WALLETS]: undefined;
 };
 
 export type DepositStackParamList = {

@@ -44,6 +44,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const [isDescending, setIsDescending] = useState(true);
   const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
+  const isFocusedScreen = navigation.isFocused();
 
   const { data: wallets } = useGetWallets();
 
@@ -53,6 +54,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
     refetchInterval: 5000,
+    enabled: isFocusedScreen,
   });
 
   const filteredPortfolio = useMemo(() => {

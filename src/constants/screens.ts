@@ -45,4 +45,9 @@ export const SCREENS = {
   // Asset
   ASSET_SEARCH: 'AssetSearch',
   ASSET_DETAILS: 'AssetDetails',
+
+  // Settings
+  WALLETS: 'Wallets',
+  SECURITY: 'Security',
+  ACCOUNT_DETAILS: 'AccountDetails',
 } as const;

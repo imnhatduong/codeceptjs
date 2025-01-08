@@ -6,7 +6,7 @@ import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 // Icons
 import { ArrowLeftIcon, CloseIcon } from '@/icons';
 
-import { Text } from '../';
+import { Text } from '../Text';
 
 export const DashboardHeader = (
   props: (NativeStackHeaderProps | BottomTabHeaderProps) & {
