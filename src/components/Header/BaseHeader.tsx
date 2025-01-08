@@ -10,7 +10,7 @@ export const BaseHeader = (props: NativeStackHeaderProps) => {
   const { navigation } = props;
 
   return (
-    <YStack marginTop={insets.top} bg="$primary">
+    <YStack pt={insets.top} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"
