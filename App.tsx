@@ -26,6 +26,19 @@ import { useAuthStore } from '@/stores';
 // Interfaces
 import { BiometricPermission } from '@/interfaces';
 
+import { ENV } from '@/constants';
+import { DefiAppSDK } from '@defi-app/sdk';
+
+// Temporary test import
+export const defiSdk = new DefiAppSDK({
+  apiUrl: ENV.API_ENDPOINT,
+  environment: 'dev',
+  rpId: '', // Not relevant
+});
+
+// To demo it working
+defiSdk.getSupportedChains().then(console.log);
+
 SplashScreen.preventAutoHideAsync();
 
 // Set the animation options
