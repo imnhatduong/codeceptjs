@@ -15,10 +15,14 @@ import {
   formatUrl,
   formatUsdShort,
 } from '@/utils';
+import { TRANSACTIONS_MOCK } from '@/mocks/transactions';
 
 interface AssetDetailOverviewProps {
   assetId: string;
 }
+
+// TODO: Will integrate to replace this mock
+const transactions = TRANSACTIONS_MOCK;
 
 export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
   const { data: assetDetail, isLoading } = useTokenDetails(assetId);
@@ -30,6 +34,21 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
   });
+
+  const avgPurchasePrice = useMemo(() => {
+    const buyTransactions = transactions.filter(
+      asset => asset.destinationAsset?.id === assetId && asset.type === 'SWAP',
+    );
+
+    const totalPurchaseAmount = buyTransactions.reduce(
+      (acc, curr) =>
+        acc +
+        (curr.destinationAsset?.usdValue || 0) / curr.destinationAsset?.amount,
+      0,
+    );
+
+    return totalPurchaseAmount / buyTransactions.length;
+  }, [assetId]);
 
   const portfolioStats = useMemo(() => {
     if (!portfolioAssetDetail || !assetDetail) return [];
@@ -76,9 +95,8 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
         label: 'Avg. purchase price',
         icon: <PurchaseIcon />,
         value: (
-          // TODO: will integrate get all transaction for this value
           <Text size="small" opacity={0.8}>
-            $2,345.23
+            {formatCurrency(avgPurchasePrice)}
           </Text>
         ),
       },
@@ -116,7 +134,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
           ]
         : []),
     ];
-  }, [assetDetail, assetId, portfolioAssetDetail]);
+  }, [assetDetail, assetId, avgPurchasePrice, portfolioAssetDetail]);
 
   const marketStats = useMemo(
     () => [

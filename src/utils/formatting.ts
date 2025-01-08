@@ -99,3 +99,50 @@ export const formatUrl = (url: string) => {
     .replace(/^www\./, '')
     .replace(/\/$/, '');
 };
+
+export const formatCapitalize = (text: string) => {
+  if (text.length === 0) return '';
+
+  return text[0].toUpperCase() + text.slice(1).toLowerCase();
+};
+
+export const formatTimeShort = (timestamp: string) => {
+  const date = new Date(timestamp);
+  let hours = date.getHours();
+  const minutes = date.getMinutes();
+
+  const isPM = hours >= 12;
+  hours = hours % 12 || 12; // Convert 0 to 12 for midnight
+
+  const roundedMinutes = Math.round(minutes / 15) * 15;
+  const formattedMinutes = roundedMinutes === 60 ? 0 : roundedMinutes;
+
+  if (roundedMinutes === 60) hours = (hours % 12) + 1;
+
+  return `${hours}:${formattedMinutes.toString().padStart(2, '0')} ${isPM ? 'PM' : 'AM'}`;
+};
+
+export const formatDateShort = (timestamp: string) => {
+  const date = new Date(timestamp);
+  const today = new Date();
+
+  // Get the date for yesterday
+  const yesterday = new Date(today);
+  yesterday.setDate(today.getDate() - 1);
+
+  // Check if the timestamp is yesterday
+  const isYesterday =
+    date.getDate() === yesterday.getDate() &&
+    date.getMonth() === yesterday.getMonth() &&
+    date.getFullYear() === yesterday.getFullYear();
+
+  if (isYesterday) {
+    return 'Yesterday';
+  }
+
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+  });
+};

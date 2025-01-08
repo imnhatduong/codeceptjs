@@ -1,0 +1,170 @@
+import { ArrowRightLeftIcon, ChevronRightIcon } from '@/icons';
+import { XStack, YStack, Image } from 'tamagui';
+import { Text } from '../Text';
+import { Download, Upload } from '@tamagui/lucide-icons';
+import {
+  formatCapitalize,
+  formatQuantity,
+  formatTimeShort,
+  formatUsdShort,
+} from '@/utils';
+import { TransactionAsset } from '@/interfaces';
+
+interface TransactionItemProps {
+  type: string;
+  date: string;
+  status: string;
+  hasTopBorder?: boolean;
+  sourceAsset: TransactionAsset;
+  destinationAsset: TransactionAsset;
+}
+
+export const TransactionItem = ({
+  type,
+  date,
+  status,
+  hasTopBorder,
+  sourceAsset,
+  destinationAsset,
+}: TransactionItemProps) => {
+  const isFailed = status === 'FAILED';
+  const isDeposit = type === 'DEPOSIT';
+
+  const generateTransactionContent = () => {
+    switch (type) {
+      case 'DEPOSIT':
+        return {
+          icon: <Download size={16} />,
+          rightContent: (
+            <XStack gap="$2" alignItems="center">
+              <Image
+                w="$3.5"
+                h="$3.5"
+                borderRadius="$full"
+                src={destinationAsset.image}
+              />
+              <Text
+                size="tiny"
+                opacity={0.8}
+                borderBottomWidth="$px"
+                borderBottomColor="$borderPrimary"
+                borderStyle="dashed">
+                +{formatQuantity(destinationAsset.amount)}{' '}
+                {destinationAsset.symbol} (
+                {formatUsdShort(destinationAsset.usdValue ?? 0)})
+              </Text>
+            </XStack>
+          ),
+        };
+
+      case 'WITHDRAW':
+        return {
+          icon: <Upload size={16} />,
+          rightContent: (
+            <XStack gap="$2" alignItems="center">
+              <Image
+                w="$3.5"
+                h="$3.5"
+                borderRadius="$full"
+                src={sourceAsset.image}
+              />
+              <Text
+                size="tiny"
+                opacity={0.8}
+                borderBottomWidth="$px"
+                borderBottomColor="$borderPrimary"
+                borderStyle="dashed">
+                -{formatQuantity(sourceAsset.amount)} {sourceAsset.symbol} (
+                {formatUsdShort(sourceAsset.usdValue ?? 0)})
+              </Text>
+            </XStack>
+          ),
+        };
+
+      case 'SWAP':
+        return {
+          icon: <ArrowRightLeftIcon width="$4" height="$4" />,
+          rightContent: (
+            <YStack gap="$1">
+              <XStack gap="$2" alignItems="center">
+                <Image
+                  w="$3.5"
+                  h="$3.5"
+                  borderRadius="$full"
+                  src={sourceAsset.image}
+                />
+                <Text
+                  size="tiny"
+                  opacity={0.8}
+                  borderBottomWidth="$px"
+                  borderBottomColor="$borderPrimary"
+                  borderStyle="dashed">
+                  -{formatQuantity(sourceAsset.amount)} {sourceAsset.symbol} (
+                  {formatUsdShort(sourceAsset.usdValue ?? 0)})
+                </Text>
+              </XStack>
+              <XStack gap="$2" alignItems="center">
+                <Image
+                  w="$3.5"
+                  h="$3.5"
+                  borderRadius="$full"
+                  src={destinationAsset.image}
+                />
+                <Text
+                  size="tiny"
+                  opacity={0.8}
+                  borderBottomWidth="$px"
+                  borderBottomColor="$borderPrimary"
+                  borderStyle="dashed">
+                  +{formatQuantity(destinationAsset.amount)}{' '}
+                  {destinationAsset.symbol} (
+                  {formatUsdShort(destinationAsset.usdValue ?? 0)})
+                </Text>
+              </XStack>
+            </YStack>
+          ),
+        };
+
+      default:
+        return { icon: null, rightContent: null };
+    }
+  };
+
+  return (
+    <XStack
+      p="$4"
+      alignItems="center"
+      justifyContent="space-between"
+      borderLeftWidth="$px"
+      borderLeftColor={isFailed ? '$red10' : 'transparent'}
+      {...(hasTopBorder && {
+        borderTopWidth: '$px',
+        borderTopColor: '$borderPrimary',
+      })}>
+      <XStack gap="$3" alignItems="center">
+        <XStack
+          p="$2"
+          borderRadius="$full"
+          bg="$white60"
+          alignItems="center"
+          justifyContent="center">
+          {generateTransactionContent().icon}
+        </XStack>
+        <YStack gap="$0.5" w={70}>
+          <Text size="small" weight="medium">
+            {formatCapitalize(type)}
+          </Text>
+          <Text size="tiny" opacity={0.8}>
+            {formatTimeShort(date)}
+          </Text>
+        </YStack>
+      </XStack>
+
+      <XStack flex={1} px="$2" opacity={isFailed ? 0.2 : 1}>
+        {generateTransactionContent().rightContent}
+      </XStack>
+
+      {!isDeposit && !isFailed && <ChevronRightIcon />}
+    </XStack>
+  );
+};
