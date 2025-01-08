@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider } from '@tanstack/react-query';
 import {
   useFonts,
   Manrope_400Regular,
@@ -28,6 +28,7 @@ import { BiometricPermission } from '@/interfaces';
 
 import { ENV } from '@/constants';
 import { DefiAppSDK } from '@defi-app/sdk';
+import { queryClient } from '@/configs';
 
 // Temporary test import
 export const defiSdk = new DefiAppSDK({
@@ -47,8 +48,9 @@ SplashScreen.setOptions({
   fade: true,
 });
 
-// Create a client
-const queryClient = new QueryClient();
+if (ENV.ENVIRONMENT === 'development') {
+  require('./ReactotronConfig');
+}
 
 const App = () => {
   const [loaded, error] = useFonts({
