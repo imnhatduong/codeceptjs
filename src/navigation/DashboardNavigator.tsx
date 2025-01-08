@@ -37,7 +37,6 @@ export const DashboardNavigator = () => {
           header: DefaultHeader,
         }}
       />
-      <Stack.Screen name={SCREENS.ASSET_STACK} component={AssetNavigator} />
     </Stack.Navigator>
   );
 };
