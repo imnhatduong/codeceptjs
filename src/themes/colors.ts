@@ -23,11 +23,13 @@ const greenPallet = {
   green10: '#12A594',
   green20: '#20604A',
   green30: '#143D25',
+  green35: '#25312D',
   green40: '#052419',
   green50: '#041B13',
   green60: '#081712',
   green70: '#172B24',
   green80: '#0D1A16',
+  green85: '#788781',
   green90: '#AEBCB0',
 };
 

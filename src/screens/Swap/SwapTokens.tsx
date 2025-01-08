@@ -2,13 +2,19 @@ import { SwapItem } from '@/components';
 import { MainLayout } from '@/layouts';
 import { Stack, XStack, YStack } from 'tamagui';
 import { ArrowDownUp } from '@tamagui/lucide-icons';
+import { SwapSetting } from '@/screens/Swap/SwapSetting';
 
 export const SwapTokensScreen = () => {
   // TODO: handle swap tokens
 
   return (
     <MainLayout>
-      <YStack flex={1} flexBasis={0} w="$full" px="$6">
+      <YStack
+        flex={1}
+        flexBasis={0}
+        w="$full"
+        px="$6"
+        justifyContent="space-between">
         <YStack>
           <SwapItem />
           <YStack justifyContent="center" alignItems="center">
@@ -29,6 +35,7 @@ export const SwapTokensScreen = () => {
             <SwapItem />
           </Stack>
         </YStack>
+        <SwapSetting />
       </YStack>
     </MainLayout>
   );

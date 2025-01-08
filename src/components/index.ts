@@ -24,3 +24,7 @@ export * from './DepositConnectWallet/DepositQR';
 export * from './Header/OnboardingHeader';
 export * from './Header/BaseHeader';
 export * from './Header/DashboardHeader';
+
+export * from './Swap/SwapItem';
+export * from './Swap/SwapSettingItem';
+export * from './Swap/SwapPercentBox';

@@ -1,5 +1,3 @@
-import { memo } from 'react';
-
 import { ImageSourcePropType, Pressable } from 'react-native';
 import { XStack, YStack, Image } from 'tamagui';
 import { Text } from '../Text';
@@ -12,7 +10,7 @@ type Props = {
   onPress?: () => void;
 };
 
-const FundingMethodBase = ({
+export const FundingMethod = ({
   name,
   description,
   isComingSoon,
@@ -80,5 +78,3 @@ const FundingMethodBase = ({
     </XStack>
   </Pressable>
 );
-
-export const FundingMethod = memo(FundingMethodBase);

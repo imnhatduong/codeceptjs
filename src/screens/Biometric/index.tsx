@@ -62,7 +62,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
       biometricPermission === BiometricPermission.UNDETERMINED
     ) {
       Alert.alert(
-        `Do you want to "Defi" to use ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`,
+        `Do you want to allow "Defi" to use ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`,
         'Defi needs to authenticate',
         [
           {

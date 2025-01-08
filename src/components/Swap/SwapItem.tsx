@@ -10,8 +10,11 @@ import { DEFAULT_CHAIN_LIST } from '@/constants';
 
 // Components
 import { XStack, YStack } from 'tamagui';
-import { InputField, Sheet, Text, TokenSelection } from '@/components';
 import { ChevronDownIcon } from '@/icons';
+import { InputField } from '../InputField';
+import { TokenSelection } from '../TokenSelection';
+import { Text } from '../Text';
+import { Sheet } from '../Sheet';
 
 // TODO: Handle to use real data
 export const SwapItem = () => {
@@ -35,6 +38,10 @@ export const SwapItem = () => {
     setIsSheetOpen(false);
   };
 
+  const handleClearSearch = () => {
+    setQuery('');
+  };
+
   return (
     <YStack flex={1}>
       {isSheetOpen && (
@@ -47,8 +54,11 @@ export const SwapItem = () => {
             tokens={dataTransformed}
             onSearch={setQuery}
             isLoading={isPending}
+            value={query}
+            hideChainList
             onSelectChain={setSelectedChain}
             onSelectToken={handleSelectToken}
+            onClearSearch={handleClearSearch}
           />
         </Sheet>
       )}

@@ -1,11 +1,11 @@
-import { useCallback } from 'react';
+import { useState } from 'react';
 import { Image, Spinner, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
 
 import { DEFAULT_CHAIN_LIST } from '@/constants';
 import { AssetItem, ChainItem } from '@/interfaces';
 
-import { ChevronRightIcon, MagnifyingGlassIcon } from '@/icons';
+import { ChevronRightIcon, CloseIcon, MagnifyingGlassIcon } from '@/icons';
 import { InputField } from '../InputField';
 import { Button } from '../Button';
 import { Text } from '../Text';
@@ -17,9 +17,12 @@ interface TokenSelectionProps {
   tokens: AssetItem[];
   chainList?: ChainItem[];
   isLoading?: boolean;
+  hideChainList?: boolean;
+  value?: string;
   onSearch: (query: string) => void;
   onSelectChain: (chain: ChainItem) => void;
   onSelectToken: (apiSymbol: string) => void;
+  onClearSearch?: () => void;
 }
 
 export const TokenSelection = ({
@@ -27,13 +30,26 @@ export const TokenSelection = ({
   tokens,
   chainList = DEFAULT_CHAIN_LIST,
   isLoading,
+  hideChainList = false,
   onSearch,
   onSelectChain,
   onSelectToken,
+  onClearSearch,
 }: TokenSelectionProps) => {
+  const [value, setValue] = useState('');
   const keyExtractor = ({ id }: AssetItem) => id;
 
-  const debouncedSearch = useCallback(debounce(onSearch, 500), []);
+  const debouncedSearch = debounce(onSearch, 500);
+
+  const handleChangeValue = (text: string) => {
+    setValue(text);
+    debouncedSearch(text);
+  };
+
+  const handleClearSearch = () => {
+    setValue('');
+    onClearSearch?.();
+  };
 
   const renderItem = ({
     item: { name, symbol, thumb, api_symbol },
@@ -77,34 +93,41 @@ export const TokenSelection = ({
       <InputField
         size="small"
         placeholder="Search tokens..."
+        value={value}
         leftElement={<MagnifyingGlassIcon />}
-        onChangeText={debouncedSearch}
+        rightElement={
+          onClearSearch && <CloseIcon onPress={handleClearSearch} />
+        }
+        onChangeText={handleChangeValue}
       />
 
-      <XStack gap="$2">
-        {chainList.map(chain => (
-          <Button
-            key={chain.name}
-            fit={true}
-            minHeight="auto"
-            variant="secondary"
-            width="$12"
-            height="$12"
-            backgroundColor="$green80"
-            borderRadius="$2xl"
-            padding="$2"
-            onPress={() => onSelectChain(chain)}
-            borderWidth={selectedChain === chain.name ? '$0.5' : '$0'}
-            borderColor="$black60">
-            {chain.icon}
-          </Button>
-        ))}
-      </XStack>
+      {!hideChainList && (
+        <>
+          <XStack gap="$2">
+            {chainList.map(chain => (
+              <Button
+                key={chain.name}
+                fit={true}
+                minHeight="auto"
+                variant="secondary"
+                width="$12"
+                height="$12"
+                backgroundColor="$green80"
+                borderRadius="$2xl"
+                padding="$2"
+                onPress={() => onSelectChain(chain)}
+                borderWidth={selectedChain === chain.name ? '$0.5' : '$0'}
+                borderColor="$black60">
+                {chain.icon}
+              </Button>
+            ))}
+          </XStack>
 
-      <Text weight="medium" opacity={0.5}>
-        {selectedChain} tokens
-      </Text>
-
+          <Text weight="medium" opacity={0.5}>
+            {selectedChain} tokens
+          </Text>
+        </>
+      )}
       {isLoading ? (
         <Spinner />
       ) : (
