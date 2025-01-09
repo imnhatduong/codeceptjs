@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Image, Spinner, XStack, YStack } from 'tamagui';
+import { Image, ScrollView, Spinner, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
 
 import { DEFAULT_CHAIN_LIST } from '@/constants';
@@ -103,7 +103,13 @@ export const TokenSelection = ({
 
       {!hideChainList && (
         <>
-          <XStack gap="$2">
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={{
+              flexGrow: 1,
+              gap: '$2',
+            }}>
             {chainList.map(chain => (
               <Button
                 key={chain.name}
@@ -121,7 +127,7 @@ export const TokenSelection = ({
                 {chain.icon}
               </Button>
             ))}
-          </XStack>
+          </ScrollView>
 
           <Text weight="medium" opacity={0.5}>
             {selectedChain} tokens
