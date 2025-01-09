@@ -10,12 +10,12 @@ import { Text } from '../Text';
 import { PriceText } from './PriceText';
 
 interface PriceChartProps {
-  data: TLineChartDataProp;
-  priceChange: number;
-  priceChangePercent: number;
   color?: string;
-  timeRange: { label: string; unit: string };
-  onSetTimeRange: (time: { label: string; unit: string }) => void;
+  timeRange?: { label: string; unit: string };
+  onSetTimeRange?: (time: { label: string; unit: string }) => void;
+  priceChangePercent: number;
+  priceChange: number;
+  data: TLineChartDataProp;
 }
 
 export const PriceChart = ({
@@ -45,7 +45,7 @@ export const PriceChart = ({
         <PriceText
           priceChange={priceChange}
           priceChangePercent={priceChangePercent}
-          timeRangeUnit={timeRange.unit}
+          timeRangeUnit={timeRange?.unit}
         />
 
         <LineChart height={230}>
@@ -61,37 +61,39 @@ export const PriceChart = ({
         </LineChart>
       </LineChart.Provider>
 
-      <XStack px="$6" pos="absolute" bottom="$4.5">
-        <XStack
-          w="$full"
-          bg="$green80"
-          borderWidth="$px"
-          borderColor="$borderPrimary"
-          borderRadius="$xl"
-          alignItems="center"
-          justifyContent="space-between"
-          gap="$1"
-          p="$1">
-          {TIME_RANGE.map((time, index) => (
-            <Fragment key={time.label}>
-              {!!index && <XStack h="$3.5" w="$px" bg="$green90" />}
-              <Text
-                flex={1}
-                textAlign="center"
-                weight="medium"
-                size="small"
-                borderRadius="$md"
-                py="$1"
-                {...(time.unit === timeRange.unit && {
-                  bg: '$white60',
-                })}
-                onPress={() => onSetTimeRange(time)}>
-                {time.label}
-              </Text>
-            </Fragment>
-          ))}
+      {timeRange && onSetTimeRange && (
+        <XStack px="$6" pos="absolute" bottom="$4.5">
+          <XStack
+            w="$full"
+            bg="$green80"
+            borderWidth="$px"
+            borderColor="$borderPrimary"
+            borderRadius="$xl"
+            alignItems="center"
+            justifyContent="space-between"
+            gap="$1"
+            p="$1">
+            {TIME_RANGE.map((time, index) => (
+              <Fragment key={time.label}>
+                {!!index && <XStack h="$3.5" w="$px" bg="$green90" />}
+                <Text
+                  flex={1}
+                  textAlign="center"
+                  weight="medium"
+                  size="small"
+                  borderRadius="$md"
+                  py="$1"
+                  {...(time.unit === timeRange.unit && {
+                    bg: '$white60',
+                  })}
+                  onPress={() => onSetTimeRange(time)}>
+                  {time.label}
+                </Text>
+              </Fragment>
+            ))}
+          </XStack>
         </XStack>
-      </XStack>
+      )}
     </YStack>
   );
 };

@@ -9,9 +9,9 @@ import { Text } from '../Text';
 import { PriceChange } from '../PriceChange';
 
 interface PriceTextProps {
+  timeRangeUnit?: string;
   priceChange: number;
   priceChangePercent: number;
-  timeRangeUnit: string;
 }
 
 export const PriceText = ({
@@ -24,6 +24,10 @@ export const PriceText = ({
 
   const [price, setPrice] = useState<number>();
   const [timestamp, setTimestamp] = useState<number>();
+
+  const priceTimeRange = timeRangeUnit
+    ? `past ${timeRangeUnit}`
+    : 'in the last 24h';
 
   useAnimatedReaction(
     () => priceChart.value.value,
@@ -59,7 +63,7 @@ export const PriceText = ({
         <XStack gap="$1" alignItems="center">
           <PriceChange changePercent={priceChangePercent} />
           <Text size="small" opacity={0.8}>
-            past {timeRangeUnit}
+            {priceTimeRange}
           </Text>
         </XStack>
       )}

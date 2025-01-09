@@ -1,8 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { XStack, YStack, Image, Spinner } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SCREENS, TIME_RANGE } from '@/constants';
+import { SCREENS } from '@/constants';
 import { AssetStackScreenProps } from '@/interfaces';
 
 import { colors } from '@/themes/colors';
@@ -25,7 +25,6 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
     route: { params },
   } = props;
   const insets = useSafeAreaInsets();
-  const [timeRange, setTimeRange] = useState(TIME_RANGE[1]);
 
   const { data: assetDetail, isLoading } = useTokenDetails(params.apiSymbol);
 
@@ -101,8 +100,6 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
         data={marketData}
         priceChange={assetDetail?.marketData.currentPriceUsd || 0}
         priceChangePercent={assetDetail?.marketData.priceChange24h || 0}
-        timeRange={timeRange}
-        onSetTimeRange={setTimeRange}
       />
 
       <YStack w="$full" px="$6">

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 
 // Constants
-import { SCREENS, TIME_RANGE } from '@/constants';
+import { SCREENS } from '@/constants';
 
 // Interfaces
 import { BottomTabScreenNavigationProps } from '@/interfaces';
@@ -34,7 +34,6 @@ import { formatAccountWallets } from '@/utils';
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
 export const HomeScreen = ({ navigation }: HomeScreenProps) => {
-  const [timeRange, setTimeRange] = useState(TIME_RANGE[1]);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [isDescending, setIsDescending] = useState(true);
@@ -147,12 +146,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
         <Spinner />
       ) : (
         <>
+          {/* Adding time range and set time range function to display time range on chart */}
           <PriceChart
             data={portfolioPriceHistory}
             priceChange={portfolioValue}
             priceChangePercent={percent24hChange}
-            timeRange={timeRange}
-            onSetTimeRange={setTimeRange}
           />
 
           <XStack px="$6">
