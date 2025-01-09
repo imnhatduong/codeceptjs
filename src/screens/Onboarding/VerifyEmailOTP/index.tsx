@@ -8,7 +8,7 @@ import { SCREENS } from '@/constants';
 import { AppStackScreenProps } from '@/interfaces';
 
 // Logic
-import { dynamicClient } from '@/services/dynamic/client';
+import { dynamicClient } from '@/services';
 import { useResendOTPEmail, useVerifyOTPEmail } from '@/apis';
 import { truncateEmailMiddle } from '@/utils';
 import { useAuth } from '@/hooks';

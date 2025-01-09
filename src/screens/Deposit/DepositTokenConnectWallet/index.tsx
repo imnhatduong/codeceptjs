@@ -15,7 +15,6 @@ import {
 
 // APIs
 import { useTokenDetails, useAccountPortfolio, useGetWallets } from '@/apis';
-import { useDynamic } from '@/services/dynamic/client';
 
 // Utils
 import { formatAccountWallets } from '@/utils';
@@ -71,7 +70,7 @@ export const DepositTokenConnectWalletScreen = ({
     } else {
       setInitialAssets(portfolio);
     }
-  }, [apiSymbol, portfolio, initialAssets]);
+  }, [apiSymbol, portfolio, initialAssets, navigation]);
 
   return (
     <MainLayout>

@@ -20,25 +20,13 @@ import { Navigation } from './src/navigation';
 import { config } from '@/themes';
 
 // Logic
-import { dynamicClient } from '@/services/dynamic/client';
+import { dynamicClient } from '@/services';
 import { useAuthStore } from '@/stores';
+import { queryClient } from '@/configs';
 
 // Interfaces
 import { BiometricPermission } from '@/interfaces';
-
 import { ENV } from '@/constants';
-import { DefiAppSDK } from '@defi-app/sdk';
-import { queryClient } from '@/configs';
-
-// Temporary test import
-export const defiSdk = new DefiAppSDK({
-  apiUrl: ENV.API_ENDPOINT,
-  environment: 'dev',
-  rpId: '', // Not relevant
-});
-
-// To demo it working
-defiSdk.getSupportedChains().then(console.log);
 
 SplashScreen.preventAutoHideAsync();
 

@@ -1,10 +1,11 @@
 import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useDynamic } from '@/services/dynamic/client';
+import { useDynamic } from '@/services';
 import { useAuthStore, useUserStore } from '@/stores';
 import { UserProfile } from '@dynamic-labs/types';
 import { useCreateDefiUser } from '@/apis';
+import { defiSdk } from '@/configs';
 
 export const useAuth = () => {
   const { auth, wallets } = useDynamic();
@@ -28,6 +29,7 @@ export const useAuth = () => {
 
       if (token) {
         setToken(token);
+        defiSdk.setJwt(token);
       }
 
       if (currentUser) {

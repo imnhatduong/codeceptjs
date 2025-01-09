@@ -9,8 +9,7 @@ import { API_ROUTES, ERROR_MESSAGE_MAPPING, QUERY_KEY } from '@/constants';
 import { DefiUser, Mfa, VerifyMFAPayload } from '@/interfaces';
 
 // Logic
-import { dynamicHttpClient, httpClient } from '@/services/http-client';
-import { dynamicClient } from '@/services/dynamic/client';
+import { dynamicHttpClient, httpClient, dynamicClient } from '@/services';
 import { getErrorMessage } from '@/utils/get-error-messages';
 
 // Stores
