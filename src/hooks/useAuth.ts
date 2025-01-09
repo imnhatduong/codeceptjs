@@ -6,6 +6,7 @@ import { useAuthStore, useUserStore } from '@/stores';
 import { UserProfile } from '@dynamic-labs/types';
 import { useCreateDefiUser } from '@/apis';
 import { defiSdk } from '@/configs';
+import { queryClient } from '@/configs';
 
 export const useAuth = () => {
   const { auth, wallets } = useDynamic();
@@ -56,6 +57,8 @@ export const useAuth = () => {
   const onLogout = useCallback(() => {
     clearUser();
     signOut();
+    // There is a slight delay so existing entries don't get re-cached
+    setTimeout(() => queryClient.clear(), 10);
     auth.logout();
   }, [auth, clearUser, signOut]);
 

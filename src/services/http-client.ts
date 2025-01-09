@@ -19,7 +19,7 @@ interface IApiClient<T> {
 class HttpService {
   private readonly apiUrl: string;
 
-  constructor(apiUrl: string = ENV.API_ENDPOINT || '') {
+  constructor(apiUrl: string = `${ENV.API_ENDPOINT}/api` || '') {
     this.apiUrl = apiUrl;
   }
 

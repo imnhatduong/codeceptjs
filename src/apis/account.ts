@@ -20,7 +20,7 @@ export const useAccountPortfolio = ({
   enabled?: boolean;
 }) => {
   return useQuery({
-    queryKey: [QUERY_KEY.ACCOUNT_PORTFOLIO],
+    queryKey: [QUERY_KEY.ACCOUNT_PORTFOLIO, evmAddress, solanaAddress],
     queryFn: async () =>
       await httpClient.get<PortfolioAsset[]>(
         API_ROUTES.ACCOUNT_PORTFOLIO(evmAddress, solanaAddress),
@@ -43,7 +43,7 @@ export const useDetailPortfolio = ({
   enabled?: boolean;
 }) => {
   return useQuery({
-    queryKey: [QUERY_KEY.DETAIL_PORTFOLIO],
+    queryKey: [QUERY_KEY.DETAIL_PORTFOLIO, evmAddress, solanaAddress],
     queryFn: async () =>
       await httpClient.get<PortfolioDetails>(
         API_ROUTES.DETAIL_PORTFOLIO(evmAddress, solanaAddress),
@@ -62,7 +62,7 @@ export const useValueChangePortfolio = ({
   solanaAddress: string;
 }) => {
   return useQuery({
-    queryKey: [QUERY_KEY.CHART_PORTFOLIO],
+    queryKey: [QUERY_KEY.CHART_PORTFOLIO, evmAddress, solanaAddress],
     queryFn: async () =>
       await httpClient.get<HistoricUsdValue[]>(
         API_ROUTES.CHART_PORTFOLIO(evmAddress, solanaAddress),
