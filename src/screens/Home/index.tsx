@@ -73,8 +73,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     (portfolioValueChange.at(-1) ?? { usd_value: 0 })!.usd_value -
     (portfolioValueChange[0] ?? { usd_value: 0 }).usd_value;
 
-  const percent24hChange =
-    usd24hChange / (portfolioValueChange[0] ?? { usd_value: 0 }).usd_value;
+  const percent24hChange = isNaN(
+    usd24hChange / (portfolioValueChange[0]?.usd_value ?? 0),
+  )
+    ? 0
+    : usd24hChange / (portfolioValueChange[0]?.usd_value ?? 0);
 
   const portfolioValue = useMemo(
     () =>

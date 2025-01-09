@@ -11,7 +11,7 @@ const getFractionDigits = (amount: number) => {
 };
 
 export const formatCurrency = (
-  amount: number,
+  amount: number = 0,
   currency = 'USD',
   { fractionDigits: providedFractionDigits }: { fractionDigits?: number } = {},
 ) => {
@@ -25,13 +25,13 @@ export const formatCurrency = (
   }).format(amount);
 };
 
-export const formatPercent = (percent: number) =>
+export const formatPercent = (percent: number = 0) =>
   new Intl.NumberFormat('en-US', {
     style: 'percent',
     maximumFractionDigits: 2,
   }).format(percent);
 
-export function formatNumberShort(amount: number) {
+export function formatNumberShort(amount: number = 0) {
   return new Intl.NumberFormat('en-US', {
     notation: 'compact',
     minimumFractionDigits: 0,
@@ -39,7 +39,7 @@ export function formatNumberShort(amount: number) {
   }).format(amount);
 }
 
-export const formatQuantity = (amount: number | string) => {
+export const formatQuantity = (amount: number | string = 0) => {
   const amountNumber =
     typeof amount === 'string' ? Number.parseFloat(amount) : amount;
 
