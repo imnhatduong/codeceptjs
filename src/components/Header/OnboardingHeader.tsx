@@ -5,7 +5,7 @@ import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Icons
 import { ArrowLeftIcon, Logo } from '@/icons';
@@ -54,7 +54,7 @@ export const OnboardingHeader = (props: NativeStackHeaderProps) => {
   );
 
   return (
-    <YStack paddingTop={insets.top} bg="$primary">
+    <YStack paddingTop={insets.top + STATUS_BAR_SPACE} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"

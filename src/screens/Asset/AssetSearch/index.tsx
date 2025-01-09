@@ -4,7 +4,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 
 import { useSearchAssetTokens } from '@/apis';
-import { ASSET_CATEGORIES, HEADER_HEIGHT, SCREENS } from '@/constants';
+import {
+  ASSET_CATEGORIES,
+  HEADER_HEIGHT,
+  SCREENS,
+  STATUS_BAR_SPACE,
+} from '@/constants';
 import { AssetItem, AssetStackScreenProps } from '@/interfaces';
 import { SCREEN_HEIGHT } from '@/utils';
 
@@ -95,7 +100,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   return (
     <MainLayout
       contentContainerStyle={{
-        height: SCREEN_HEIGHT - HEADER_HEIGHT - insets.top,
+        height: SCREEN_HEIGHT - HEADER_HEIGHT - insets.top - STATUS_BAR_SPACE,
       }}>
       <YStack flex={1} w="$full" px="$6" gap="$4">
         <InputField

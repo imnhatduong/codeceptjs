@@ -1,9 +1,13 @@
 import { XStack } from 'tamagui';
 import { Text } from '@/components';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { MagnifyingGlassIcon } from '@/icons';
-import { SCREENS } from '@/constants';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
+
+// Constants
+import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
+
+// Icons
+import { MagnifyingGlassIcon } from '@/icons';
 
 export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
   const insets = useSafeAreaInsets();
@@ -13,7 +17,7 @@ export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
       bg="$primary"
       justifyContent="space-between"
       alignItems="center"
-      pt={insets.top}
+      pt={insets.top + STATUS_BAR_SPACE}
       px="$6"
       pb="$4.5">
       <XStack

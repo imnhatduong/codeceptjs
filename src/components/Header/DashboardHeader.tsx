@@ -3,9 +3,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 
+// Constants
+import { STATUS_BAR_SPACE } from '@/constants';
+
 // Icons
 import { ArrowLeftIcon, CloseIcon } from '@/icons';
 
+// Components
 import { Text } from '../Text';
 
 export const DashboardHeader = (
@@ -25,7 +29,7 @@ export const DashboardHeader = (
   } = props;
 
   return (
-    <YStack pt={insets.top + 24} bg="$primary">
+    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"

@@ -2,7 +2,7 @@ import { SocialProvider } from '@dynamic-labs/client';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Interfaces
 import { AppStackScreenProps } from '@/interfaces';
@@ -47,7 +47,7 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
     <MainLayout
       contentContainerStyle={{
         paddingHorizontal: '$6',
-        paddingTop: insets.top + 24,
+        paddingTop: insets.top + STATUS_BAR_SPACE,
       }}>
       <YStack flex={1} pb="$6" alignItems="center">
         <Logo width="$9" height="$9" />

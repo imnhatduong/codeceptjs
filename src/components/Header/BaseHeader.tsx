@@ -2,6 +2,9 @@ import { Stack, XStack, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 
+// Constants
+import { STATUS_BAR_SPACE } from '@/constants';
+
 // Icons
 import { ArrowLeftIcon, Logo } from '@/icons';
 
@@ -10,7 +13,7 @@ export const BaseHeader = (props: NativeStackHeaderProps) => {
   const { navigation } = props;
 
   return (
-    <YStack pt={insets.top} bg="$primary">
+    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary">
       <XStack
         justifyContent="space-between"
         alignItems="center"
