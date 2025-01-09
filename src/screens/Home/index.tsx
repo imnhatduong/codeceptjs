@@ -24,6 +24,7 @@ import { MainLayout } from '@/layouts';
 import {
   useAccountPortfolio,
   useDetailPortfolio,
+  useGetUserDefiProfile,
   useGetWallets,
   useValueChangePortfolio,
 } from '@/apis';
@@ -64,9 +65,14 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
   });
+  const { data: user, isLoading: isLoadingUserDefiProfile } =
+    useGetUserDefiProfile();
 
   const isLoading =
-    isLoadingPortfolio || isLoadingDetailPortfolio || isLoadingChartPortfolio;
+    isLoadingPortfolio ||
+    isLoadingDetailPortfolio ||
+    isLoadingChartPortfolio ||
+    isLoadingUserDefiProfile;
 
   const usd24hChange =
     (portfolioValueChange.at(-1) ?? { usd_value: 0 })!.usd_value -
@@ -194,7 +200,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                     {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
                   </Button>
                   <XStack h="$4" w="$px" bg="$green90" />
-                  <PortfolioThresholdAmount />
+                  <PortfolioThresholdAmount
+                    threshold={user?.dustThreshold ?? 1}
+                  />
                 </XStack>
 
                 <Button

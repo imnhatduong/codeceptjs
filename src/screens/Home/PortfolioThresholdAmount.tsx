@@ -1,13 +1,69 @@
-import { Button, InputField, Sheet, Text } from '@/components';
-import { useState } from 'react';
 import { YStack } from 'tamagui';
+import { useQueryClient } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
 
-export const PortfolioThresholdAmount = () => {
+import { Button, InputField, Sheet, Text } from '@/components';
+import { QUERY_KEY } from '@/constants';
+import { DefiUser } from '@/interfaces';
+import { formatUsdShort } from '@/utils';
+import { useUpdateUserDustThreshold } from '@/apis';
+
+interface PortfolioThresholdAmountProps {
+  threshold: number;
+}
+
+export const PortfolioThresholdAmount = ({
+  threshold,
+}: PortfolioThresholdAmountProps) => {
+  const queryClient = useQueryClient();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [value, setValue] = useState(threshold.toString());
+
+  const { mutate: updateDustThreshold, isPending } =
+    useUpdateUserDustThreshold();
+
+  const isDisabledSubmit = value === threshold.toString() || isPending;
 
   const handleOpenSheet = () => {
     setIsSheetOpen(true);
   };
+
+  const handleSubmitSuccess = ({
+    dustThreshold,
+  }: {
+    dustThreshold: number | null;
+  }) => {
+    setIsSheetOpen(false);
+    queryClient.invalidateQueries({
+      queryKey: [QUERY_KEY.ACCOUNT_PORTFOLIO],
+    });
+    queryClient.invalidateQueries({
+      queryKey: [QUERY_KEY.DETAIL_PORTFOLIO],
+    });
+    queryClient.setQueryData(
+      [QUERY_KEY.USER_DEFI_PROFILE],
+      (oldData: DefiUser) => ({
+        ...oldData,
+        dustThreshold,
+      }),
+    );
+  };
+
+  const handleSubmit = () => {
+    updateDustThreshold(
+      { dustThreshold: value ? Number(value) : null },
+      {
+        onSuccess: handleSubmitSuccess,
+      },
+    );
+  };
+
+  useEffect(() => {
+    // Reset the init value if close the sheet
+    if (!isSheetOpen) {
+      setValue(threshold.toString());
+    }
+  }, [isSheetOpen, threshold]);
 
   return (
     <>
@@ -20,7 +76,7 @@ export const PortfolioThresholdAmount = () => {
         backgroundColor="$white70"
         textStyle={{ size: 'tiny', weight: 'medium' }}
         onPress={handleOpenSheet}>
-        Hide &lt; $0.10
+        Hide &lt; {formatUsdShort(threshold)}
       </Button>
       <Sheet
         isOpen={isSheetOpen}
@@ -46,8 +102,16 @@ export const PortfolioThresholdAmount = () => {
                 $
               </Text>
             }
+            value={value}
+            onSubmitEditing={handleSubmit}
+            onChangeText={setValue}
           />
-          <Button disabled>Save</Button>
+          <Button
+            disabled={isDisabledSubmit}
+            isLoading={isPending}
+            onPress={handleSubmit}>
+            Save
+          </Button>
         </YStack>
       </Sheet>
     </>

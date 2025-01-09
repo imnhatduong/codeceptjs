@@ -1,6 +1,7 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { API_ROUTES, QUERY_KEY } from '@/constants';
 import {
+  DefiUser,
   HistoricUsdValue,
   PortfolioAsset,
   PortfolioDetails,
@@ -70,9 +71,27 @@ export const useValueChangePortfolio = ({
     enabled: !!evmAddress || !!solanaAddress,
   });
 };
+
 export const useGetUserProfile = () =>
   useQuery({
     queryKey: [QUERY_KEY.USER_PROFILE],
     queryFn: async () =>
       await dynamicHttpClient.get<UserProfileResponse>(API_ROUTES.USER_PROFILE),
+  });
+
+export const useGetUserDefiProfile = () =>
+  useQuery({
+    queryKey: [QUERY_KEY.USER_DEFI_PROFILE],
+    queryFn: async () =>
+      await httpClient.get<DefiUser>(API_ROUTES.USER_DEFI_PROFILE),
+  });
+
+export const useUpdateUserDustThreshold = () =>
+  useMutation<
+    { dustThreshold: number | null },
+    Error,
+    { dustThreshold: number | null }
+  >({
+    mutationFn: payload =>
+      httpClient.put(API_ROUTES.USER_DUST_THRESHOLD, payload),
   });
