@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { CHAINS_ALL, SCREENS } from '@/constants';
 
 // Interfaces
 import { BottomTabScreenNavigationProps } from '@/interfaces';
@@ -172,6 +172,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                 rightElement={
                   <ChainSelect
                     showTriggerIconOnly
+                    supportedChains={CHAINS_ALL}
                     selectedChainId={selectedChain}
                     onSelectedChain={setSelectedChain}
                   />

@@ -6,6 +6,7 @@ import { FlashList } from '@shopify/flash-list';
 import { useSearchAssetTokens } from '@/apis';
 import {
   ASSET_CATEGORIES,
+  CHAINS_ALL,
   HEADER_HEIGHT,
   SCREENS,
   STATUS_BAR_SPACE,
@@ -110,6 +111,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
           rightElement={
             <ChainSelect
               showTriggerIconOnly
+              supportedChains={CHAINS_ALL}
               selectedChainId={selectedChain}
               onSelectedChain={setSelectedChain}
             />

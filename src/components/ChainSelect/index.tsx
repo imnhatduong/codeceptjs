@@ -5,7 +5,6 @@ import { getChainName, getIconByChainId } from '@/utils';
 import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
-import { CHAINS_ALL } from '@/constants';
 
 interface ChainSelectProps extends GetProps<typeof Button> {
   selectedChainId: number | null;

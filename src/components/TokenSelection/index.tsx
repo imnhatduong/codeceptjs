@@ -102,7 +102,7 @@ export const TokenSelection = ({
       />
 
       {!hideChainList && (
-        <>
+        <YStack gap="$6">
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
@@ -132,7 +132,7 @@ export const TokenSelection = ({
           <Text weight="medium" opacity={0.5}>
             {selectedChain} tokens
           </Text>
-        </>
+        </YStack>
       )}
       {isLoading ? (
         <Spinner />
