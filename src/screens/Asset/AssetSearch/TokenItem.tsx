@@ -29,7 +29,7 @@ export const TokenItem = ({
       borderBottomWidth="$px"
       borderBottomColor="$borderPrimary"
       onPress={onPress}>
-      <XStack gap="$3" alignItems="center">
+      <XStack flex={1} gap="$3" alignItems="center">
         <XStack
           w="$7"
           h="$7"
@@ -39,8 +39,12 @@ export const TokenItem = ({
           justifyContent="center">
           <Image source={{ uri: thumb }} w="$6" h="$6" borderRadius="$full" />
         </XStack>
-        <YStack>
-          <Text size="small" weight="medium">
+        <YStack flex={1}>
+          <Text
+            size="small"
+            weight="medium"
+            numberOfLines={1}
+            ellipsizeMode="tail">
             {name}
           </Text>
           <Text size="tiny" opacity={0.8}>
