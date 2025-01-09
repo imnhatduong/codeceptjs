@@ -81,7 +81,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
         />
       }
       contentContainerStyle={{
-        paddingBottom: 80 + insets.bottom,
+        paddingBottom: 104 + insets.bottom,
       }}>
       <XStack alignItems="center" gap="$1" pb="$1.5">
         <Image
