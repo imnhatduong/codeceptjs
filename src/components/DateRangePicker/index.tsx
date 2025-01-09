@@ -26,12 +26,14 @@ export const DateRangePicker = ({
     } else {
       setIsOpenCustomDateRange(false);
       onSetDuration(value);
+      setIsOpenDateRangePicker(false);
     }
   };
 
   const handleApplyDateRange = (value: [Date | null, Date | null]) => {
     onSetDuration(FILTER_TIME.CUSTOM);
     setIsOpenCustomDateRange(false);
+    setIsOpenDateRangePicker(false);
     onSetDateRange(value);
   };
 
@@ -40,7 +42,7 @@ export const DateRangePicker = ({
       <Button
         fit
         variant="secondary"
-        bg="$white70"
+        bg={duration === FILTER_TIME.ALL_TIME ? '$white70' : '$white60'}
         minHeight="auto"
         py="$1.5"
         px="$5"

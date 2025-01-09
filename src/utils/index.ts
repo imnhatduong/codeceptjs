@@ -1,4 +1,5 @@
 export * from './chains';
+export * from './date';
 export * from './email';
 export * from './string';
 export * from './get-error-messages';

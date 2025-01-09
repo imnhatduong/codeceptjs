@@ -60,6 +60,6 @@ export const TRANSACTION_FILTER_TYPE = [
   },
   {
     icon: <ArrowShortUpIcon width="$4.5" height="$4.5" />,
-    value: 'WITHDRAW',
+    value: 'TRANSFER',
   },
 ];

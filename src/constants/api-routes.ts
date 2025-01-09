@@ -1,4 +1,10 @@
 import { ENV } from './env-vars';
+import qs from 'qs';
+
+type QueryParam = Record<string, string | boolean | number | undefined>;
+
+const getQueryParams = (queryParam: QueryParam) =>
+  qs.stringify(queryParam, { addQueryPrefix: true, skipNulls: true });
 
 export const API_ROUTES = {
   // Auth
@@ -28,6 +34,21 @@ export const API_ROUTES = {
   CHART_PORTFOLIO: (evmAddress: string, solanaAddress: string) =>
     `/portfolio/chart?evm_address=${evmAddress}&solana_address=${solanaAddress}`,
   USER_PROFILE: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users`,
+  USER_DEFI_PROFILE: '/user/profile',
+  USER_TRANSACTIONS: ({
+    assets,
+    wallets,
+    actionTypes,
+    ...params
+  }: {
+    startDate?: string;
+    endDate?: string;
+    actionTypes?: string[];
+    assets?: string[];
+    wallets?: string[];
+  }) =>
+    `/user/actions${getQueryParams({ asset: assets?.join(','), wallets: wallets?.join(','), actionTypes: actionTypes?.join(','), ...params })}`,
+  USER_DUST_THRESHOLD: 'user/dust-threshold/',
 
   // Wallets
   GET_WALLETS: `/user/wallets`,

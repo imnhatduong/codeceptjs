@@ -1,13 +1,12 @@
+import { useMemo, useState } from 'react';
+import { Spinner, View, XStack, YStack } from 'tamagui';
+import { FlashList } from '@shopify/flash-list';
+
 import { Button, DateRangePicker, Text, TransactionItem } from '@/components';
 import { FILTER_TIME, TRANSACTION_FILTER_TYPE } from '@/constants';
 import { Transaction } from '@/interfaces';
-import { TRANSACTIONS_MOCK } from '@/mocks/transactions';
-import { formatDateShort } from '@/utils';
-import { FlashList } from '@shopify/flash-list';
-import { useMemo, useState } from 'react';
-import { View, XStack, YStack } from 'tamagui';
-
-const transactions = TRANSACTIONS_MOCK;
+import { formatDateShort, generateDateRange } from '@/utils';
+import { useGetTransaction } from '@/apis';
 
 export const AssetDetailHistory = () => {
   const [filteredType, setFilteredType] = useState<string[]>([]);
@@ -16,6 +15,12 @@ export const AssetDetailHistory = () => {
     null,
     null,
   ]);
+
+  const { data: transactions = [], isFetching: isLoadingTransactions } =
+    useGetTransaction({
+      actionTypes: filteredType,
+      ...generateDateRange(duration, dateRange),
+    });
 
   const transactionsByDate = useMemo(() => {
     const result: Record<string, Transaction[]> = {};
@@ -30,8 +35,10 @@ export const AssetDetailHistory = () => {
       result[key].push(transaction);
     }
 
-    return result;
-  }, []);
+    return Object.entries(result).sort(
+      ([a], [b]) => new Date(a).getTime() - new Date(b).getTime(),
+    );
+  }, [transactions]);
 
   const handleSelectFilterType = (value: string) => {
     setFilteredType(currentFilteredType => {
@@ -86,54 +93,57 @@ export const AssetDetailHistory = () => {
         />
       </XStack>
 
-      <FlashList
-        data={Object.entries(transactionsByDate).sort(
-          ([a], [b]) => new Date(a).getTime() - new Date(b).getTime(),
-        )}
-        estimatedItemSize={10}
-        keyExtractor={item => item[0]}
-        ItemSeparatorComponent={() => <View h="$6" />}
-        renderItem={({ item: [date, dateTransactions] }) => {
-          return (
-            <YStack gap="$3">
-              <Text weight="medium" opacity={0.8}>
-                {formatDateShort(date)}
-              </Text>
+      {isLoadingTransactions ? (
+        <Spinner />
+      ) : (
+        <FlashList
+          bounces={false}
+          data={transactionsByDate}
+          estimatedItemSize={10}
+          keyExtractor={item => item[0]}
+          ItemSeparatorComponent={() => <View h="$6" />}
+          renderItem={({ item: [date, dateTransactions] }) => {
+            return (
+              <YStack gap="$3">
+                <Text weight="medium" opacity={0.8}>
+                  {formatDateShort(date)}
+                </Text>
 
-              <YStack
-                borderWidth="$px"
-                borderColor="$borderPrimary"
-                bg="$white70"
-                borderRadius="$xl"
-                overflow="hidden">
-                {dateTransactions.map(
-                  (
-                    {
-                      id,
-                      type,
-                      status,
-                      date: transactionDate,
-                      sourceAsset,
-                      destinationAsset,
-                    },
-                    index,
-                  ) => (
-                    <TransactionItem
-                      key={id}
-                      hasTopBorder={!!index}
-                      type={type}
-                      status={status}
-                      date={transactionDate}
-                      sourceAsset={sourceAsset}
-                      destinationAsset={destinationAsset}
-                    />
-                  ),
-                )}
+                <YStack
+                  borderWidth="$px"
+                  borderColor="$borderPrimary"
+                  bg="$white70"
+                  borderRadius="$xl"
+                  overflow="hidden">
+                  {dateTransactions.map(
+                    (
+                      {
+                        id,
+                        type,
+                        status,
+                        date: transactionDate,
+                        sourceAsset,
+                        destinationAsset,
+                      },
+                      index,
+                    ) => (
+                      <TransactionItem
+                        key={id}
+                        hasTopBorder={!!index}
+                        type={type}
+                        status={status}
+                        date={transactionDate}
+                        sourceAsset={sourceAsset}
+                        destinationAsset={destinationAsset}
+                      />
+                    ),
+                  )}
+                </YStack>
               </YStack>
-            </YStack>
-          );
-        }}
-      />
+            );
+          }}
+        />
+      )}
     </YStack>
   );
 };

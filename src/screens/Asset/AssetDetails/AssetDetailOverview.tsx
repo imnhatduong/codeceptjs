@@ -4,7 +4,12 @@ import { XStack, YStack } from 'tamagui';
 import { Link, PriceChange, Text } from '@/components';
 import { HoldingsIcon, PNLIcon, PercentIcon, PurchaseIcon } from '@/icons';
 
-import { useAccountPortfolio, useGetWallets, useTokenDetails } from '@/apis';
+import {
+  useAccountPortfolio,
+  useGetTransaction,
+  useGetWallets,
+  useTokenDetails,
+} from '@/apis';
 import { PortfolioAsset } from '@/interfaces';
 import {
   formatAccountWallets,
@@ -15,25 +20,28 @@ import {
   formatUrl,
   formatUsdShort,
 } from '@/utils';
-import { TRANSACTIONS_MOCK } from '@/mocks/transactions';
 
 interface AssetDetailOverviewProps {
   assetId: string;
 }
 
-// TODO: Will integrate to replace this mock
-const transactions = TRANSACTIONS_MOCK;
-
 export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
-  const { data: assetDetail, isLoading } = useTokenDetails(assetId);
+  const { data: assetDetail, isLoading: isLoadingToken } =
+    useTokenDetails(assetId);
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
 
-  const { data: portfolioAssetDetail } = useAccountPortfolio({
-    evmAddress: accounts.evmAddress || '',
-    solanaAddress: accounts.solanaAddress || '',
-  });
+  const { data: portfolioAssetDetail, isLoading: isLoadingPortfolio } =
+    useAccountPortfolio({
+      evmAddress: accounts.evmAddress || '',
+      solanaAddress: accounts.solanaAddress || '',
+    });
+  const { data: transactions = [], isFetching: isLoadingTransactions } =
+    useGetTransaction({});
+
+  const isLoading =
+    isLoadingToken || isLoadingPortfolio || isLoadingTransactions;
 
   const avgPurchasePrice = useMemo(() => {
     const buyTransactions = transactions.filter(
@@ -47,8 +55,10 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
       0,
     );
 
-    return totalPurchaseAmount / buyTransactions.length;
-  }, [assetId]);
+    const averagePrice = totalPurchaseAmount / buyTransactions.length;
+
+    return Number.isNaN(averagePrice) ? 0 : averagePrice;
+  }, [assetId, transactions]);
 
   const portfolioStats = useMemo(() => {
     if (!portfolioAssetDetail || !assetDetail) return [];
