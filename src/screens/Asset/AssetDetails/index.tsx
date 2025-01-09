@@ -51,7 +51,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
     {
       label: 'History',
       value: 'history',
-      content: <AssetDetailHistory />,
+      content: <AssetDetailHistory assetId={params.apiSymbol} />,
     },
   ];
 

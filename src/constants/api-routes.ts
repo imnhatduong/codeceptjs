@@ -47,7 +47,7 @@ export const API_ROUTES = {
     assets?: string[];
     wallets?: string[];
   }) =>
-    `/user/actions${getQueryParams({ asset: assets?.join(','), wallets: wallets?.join(','), actionTypes: actionTypes?.join(','), ...params })}`,
+    `/user/actions${getQueryParams({ assets: assets?.join(','), wallets: wallets?.join(','), actionTypes: actionTypes?.join(','), ...params })}`,
   USER_DUST_THRESHOLD: '/user/dust-threshold/',
 
   // Wallets

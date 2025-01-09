@@ -8,7 +8,11 @@ import { Transaction } from '@/interfaces';
 import { formatDateShort, generateDateRange } from '@/utils';
 import { useGetTransaction } from '@/apis';
 
-export const AssetDetailHistory = () => {
+interface AssetDetailHistoryProps {
+  assetId: string;
+}
+
+export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
   const [filteredType, setFilteredType] = useState<string[]>([]);
   const [duration, setDuration] = useState<string>(FILTER_TIME.ALL_TIME);
   const [dateRange, setDateRange] = useState<[Date | null, Date | null]>([
@@ -18,6 +22,7 @@ export const AssetDetailHistory = () => {
 
   const { data: transactions = [], isFetching: isLoadingTransactions } =
     useGetTransaction({
+      assets: [assetId],
       actionTypes: filteredType,
       ...generateDateRange(duration, dateRange),
     });
