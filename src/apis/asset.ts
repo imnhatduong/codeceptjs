@@ -1,7 +1,8 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import { API_ROUTES, QUERY_KEY } from '@/constants';
 import { AssetDetail, AssetItem } from '@/interfaces';
 import { httpClient } from '@/services/http-client';
+import { getErrorMessage } from '@/utils';
 
 export const useSearchAssetTokens = (query?: string, chainId?: string) =>
   useQuery({
@@ -18,3 +19,16 @@ export const useTokenDetails = (token: string) =>
     queryFn: async () =>
       await httpClient.get<AssetDetail>(API_ROUTES.GET_TOKEN_DETAILS(token)),
   });
+
+export const useGetTokenById = (onSuccess?: (data: AssetDetail) => void) => {
+  const { error, ...rest } = useMutation({
+    mutationFn: async (token: string) =>
+      await httpClient.get<AssetDetail>(API_ROUTES.GET_TOKEN_DETAILS(token)),
+    onSuccess,
+  });
+
+  return {
+    ...rest,
+    error: error ? getErrorMessage(error) : undefined,
+  };
+};

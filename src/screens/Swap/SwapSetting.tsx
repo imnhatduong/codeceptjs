@@ -13,7 +13,9 @@ import {
 } from '@/components';
 import { Settings2 } from '@tamagui/lucide-icons';
 
-export const SwapSetting = () => {
+type Props = { isPending?: boolean };
+
+export const SwapSetting = ({ isPending = false }: Props) => {
   const [showSetting, setShowSetting] = useState(false);
 
   const handleShowSetting = () => {
@@ -26,7 +28,7 @@ export const SwapSetting = () => {
 
   return (
     <YStack justifyContent="center">
-      <Button disabled>
+      <Button disabled isLoading={isPending}>
         <Text weight="bold" color="$green85">
           Select a token
         </Text>

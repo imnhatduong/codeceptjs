@@ -10,13 +10,15 @@ import { Text } from '../Text';
 import { RoutingItem } from './RoutingItem';
 import { Sheet } from '../Sheet';
 import { SwapInfoItem } from './SwapInfoItem';
+import { SwapDetails } from '@/interfaces';
 
 type Props = {
   isOpen: boolean;
+  swapDetail: SwapDetails;
   onOpenChange: (value: boolean) => void;
 };
 
-export const SwapProgress = ({ isOpen, onOpenChange }: Props) => {
+export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
   return (
     <Sheet
       snapPoints={[92]}

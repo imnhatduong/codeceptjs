@@ -52,4 +52,7 @@ export const API_ROUTES = {
 
   // Wallets
   GET_WALLETS: `/user/wallets`,
+
+  // Swap
+  SWAP: '/quote/swap',
 };

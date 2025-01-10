@@ -6,3 +6,4 @@ export * from './portfolio';
 export * from './transaction';
 export * from './user';
 export * from './wallets';
+export * from './swap';

@@ -1,55 +1,112 @@
-import { useMemo, useState } from 'react';
-import { Pressable } from 'react-native';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 // Logic
 import { useSearchAssetTokens } from '@/apis';
 import { sortByPopularAssetIds } from '@/utils';
+import { getHintValue, getReadOnlyValue } from '@/utils/swap';
 
 // Constants
 import { DEFAULT_CHAIN_LIST } from '@/constants';
 
 // Components
-import { XStack, YStack } from 'tamagui';
+import { XStack, YStack, Image, debounce } from 'tamagui';
+import { TouchableOpacity } from 'react-native';
 import { ChevronDownIcon } from '@/icons';
 import { InputField } from '../InputField';
 import { TokenSelection } from '../TokenSelection';
 import { Text } from '../Text';
 import { Sheet } from '../Sheet';
 import { ArrowLeftRight } from '@tamagui/lucide-icons';
-import { Button } from '@/components/Button';
+import { Button } from '../Button';
+
+// Interfaces
+import { AssetDetail, SwapDetails } from '@/interfaces';
 
 type Props = {
+  inputAmount?: number;
   hasSwapUSD?: boolean;
-  onSelectToken: (apiSymbol: string) => void;
+  readOnly?: boolean;
+  isPending?: boolean;
+  selectedToken?: AssetDetail;
+  swapDetail?: SwapDetails | null;
+  onSelectToken: (tokenId: string) => void;
+  onValueChange?: (value: number) => void;
 };
 
-// TODO: Handle to use real data
-export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
+export const SwapItem = ({
+  hasSwapUSD = false,
+  readOnly = false,
+  selectedToken,
+  swapDetail,
+  inputAmount,
+  onValueChange,
+  onSelectToken,
+}: Props) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
   const [query, setQuery] = useState('');
+  const [inputValue, setInputValue] = useState<string | number>('');
+  const [showUSD, setShowUSD] = useState(false);
 
   const { data = [], isPending } = useSearchAssetTokens(
-    query || '',
+    query,
     selectedChain?.chainId?.toString() || '',
   );
 
+  useEffect(() => {
+    if (inputAmount === 0) {
+      setInputValue('');
+    }
+  }, [inputAmount]);
+
   const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
 
-  const handleOpenSelectToken = () => {
-    setIsSheetOpen(true);
+  const debouncedChangeInput = useMemo(
+    () => (onValueChange ? debounce(onValueChange, 500) : null),
+    [onValueChange],
+  );
+
+  const handleInputValueChange = (value: string) => {
+    setInputValue(value);
+    debouncedChangeInput?.(Number(value) || 0);
   };
 
-  const handleSelectToken = (apiSymbol: string) => {
-    onSelectToken(apiSymbol);
+  const toggleUSD = useCallback(() => setShowUSD(prev => !prev), []);
 
-    // TODO handle select token
-    setIsSheetOpen(false);
-  };
+  const handleOpenSelectToken = useCallback(() => setIsSheetOpen(true), []);
 
-  const handleClearSearch = () => {
-    setQuery('');
-  };
+  const handleCloseSheet = useCallback(() => setIsSheetOpen(false), []);
+
+  const handleSelectToken = useCallback(
+    (tokenId: string) => {
+      onSelectToken(tokenId);
+      handleCloseSheet();
+    },
+    [onSelectToken, handleCloseSheet],
+  );
+
+  const handleClearSearch = useCallback(() => setQuery(''), []);
+
+  const readOnlyValue = useMemo(
+    () => (swapDetail ? getReadOnlyValue(swapDetail) : 0),
+    [swapDetail],
+  );
+
+  // TODO: refactor for easy reading and add more comments for each cases
+  const hintValue = useMemo(() => {
+    const hint = getHintValue({
+      inputValue,
+      readOnly,
+      selectedToken,
+      swapDetail,
+    });
+
+    return hint === 0
+      ? ''
+      : readOnly
+        ? `$${Number(hint || 0).toFixed(2)}`
+        : `${!showUSD ? `$${Number(hint || 0).toFixed(2)}` : Number(hint || 0).toFixed(2)}`;
+  }, [inputValue, readOnly, selectedToken, showUSD, swapDetail]);
 
   return (
     <YStack flex={1}>
@@ -71,7 +128,7 @@ export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
           />
         </Sheet>
       )}
-      <Pressable onPress={handleOpenSelectToken}>
+      <TouchableOpacity onPress={handleOpenSelectToken}>
         <XStack
           alignItems="center"
           justifyContent="space-between"
@@ -80,10 +137,32 @@ export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
           borderTopLeftRadius="$4"
           borderTopRightRadius="$4"
           bg="$green50">
-          <Text>Select token</Text>
+          {selectedToken ? (
+            <XStack gap="$3" alignItems="center" flex={1}>
+              <YStack
+                justifyContent="space-between"
+                alignItems="center"
+                bg="$green70"
+                w="$6"
+                h="$6"
+                br="$circle">
+                <Image
+                  source={{ uri: selectedToken.image.small }}
+                  w="$6"
+                  h="$6"
+                  borderRadius="$full"
+                />
+              </YStack>
+              <Text weight="medium" textTransform="uppercase">
+                {selectedToken.symbol}
+              </Text>
+            </XStack>
+          ) : (
+            <Text>Select token</Text>
+          )}
           <ChevronDownIcon color="white" />
         </XStack>
-      </Pressable>
+      </TouchableOpacity>
 
       <XStack
         justifyContent="space-between"
@@ -95,7 +174,7 @@ export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
         <YStack flex={1}>
           <InputField
             size="large"
-            hintText="-"
+            disabled={readOnly}
             fontFamily="$heading"
             hintTextProps={{
               weight: 'medium',
@@ -111,6 +190,14 @@ export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
             inputMode="decimal"
             returnKeyType="done"
             placeholder="0"
+            // TODO: refactor for easy reading and add more comments later
+            value={`${
+              readOnly
+                ? readOnlyValue
+                : `${showUSD ? `$${Number(hintValue || 0).toFixed(2)}` : inputValue}`
+            }`}
+            hintText={hintValue || ''}
+            onChangeText={handleInputValueChange}
           />
         </YStack>
         {hasSwapUSD && (
@@ -122,7 +209,8 @@ export const SwapItem = ({ hasSwapUSD = false, onSelectToken }: Props) => {
               variant="ghost"
               py="$2"
               fit
-              borderRadius="$8">
+              borderRadius="$8"
+              onPress={toggleUSD}>
               <XStack alignItems="center" gap="$1" px="$4">
                 <ArrowLeftRight size={14} />
                 <Text weight="medium">USD</Text>

@@ -9,8 +9,13 @@ import { MAX_COUNTDOWN_TIME } from '@/constants';
 // Components
 import { YStack } from 'tamagui';
 import { RouteButton, SwapProgress } from '@/components';
+import { SwapDetails } from '@/interfaces';
 
-export const SwapRouting = () => {
+type Props = {
+  swapDetail: SwapDetails;
+};
+
+export const SwapRouting = ({ swapDetail }: Props) => {
   const [showRouting, setShowRouting] = useState(false);
   const { countdown, startCountdown } = useCountdown(MAX_COUNTDOWN_TIME);
 
@@ -25,8 +30,16 @@ export const SwapRouting = () => {
 
   return (
     <YStack justifyContent="center">
-      <RouteButton timeLeft={countdown} onPress={handleShowRouting} />
-      <SwapProgress isOpen={showRouting} onOpenChange={setShowRouting} />
+      <RouteButton
+        timeLeft={countdown}
+        swapDetail={swapDetail}
+        onPress={handleShowRouting}
+      />
+      <SwapProgress
+        isOpen={showRouting}
+        swapDetail={swapDetail}
+        onOpenChange={setShowRouting}
+      />
     </YStack>
   );
 };
