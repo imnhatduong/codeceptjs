@@ -1,10 +1,17 @@
 import { useState } from 'react';
-import { ChevronDownIcon, TokenAllIcon } from '@/icons';
+import { Keyboard } from 'react-native';
 import { GetProps, XStack, YStack } from 'tamagui';
-import { getChainName, getIconByChainId } from '@/utils';
+
+// Components
 import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
+
+// Icons
+import { ChevronDownIcon, TokenAllIcon } from '@/icons';
+
+// Utils
+import { getChainName, getIconByChainId } from '@/utils';
 
 interface ChainSelectProps extends GetProps<typeof Button> {
   selectedChainId: number | null;
@@ -25,6 +32,7 @@ export const ChainSelect = ({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const handleOpenSheet = () => {
+    Keyboard.dismiss();
     setIsSheetOpen(true);
   };
 
