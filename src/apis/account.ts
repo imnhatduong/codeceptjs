@@ -1,4 +1,4 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { API_ROUTES, QUERY_KEY } from '@/constants';
 import {
   DefiUser,
@@ -8,6 +8,7 @@ import {
   UserProfileResponse,
 } from '@/interfaces';
 import { dynamicHttpClient, httpClient } from '@/services/http-client';
+import { defiSdk } from '@/configs';
 
 export const useAccountPortfolio = ({
   evmAddress,
@@ -82,16 +83,28 @@ export const useGetUserProfile = () =>
 export const useGetUserDefiProfile = () =>
   useQuery({
     queryKey: [QUERY_KEY.USER_DEFI_PROFILE],
-    queryFn: async () =>
-      await httpClient.get<DefiUser>(API_ROUTES.USER_DEFI_PROFILE),
+    queryFn: async () => defiSdk.accounts.getUserProfile(),
   });
 
 export const useUpdateUserDustThreshold = () =>
-  useMutation<
-    { dustThreshold: number | null },
-    Error,
-    { dustThreshold: number | null }
-  >({
-    mutationFn: payload =>
-      httpClient.put(API_ROUTES.USER_DUST_THRESHOLD, payload),
+  useMutation<void, Error, number | null>({
+    mutationFn: dustThreshold =>
+      defiSdk.accounts.setUserDustThreshold(dustThreshold),
   });
+
+export const useUpdateUserSlippage = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation<void, Error, number | null>({
+    mutationFn: slippage => defiSdk.accounts.setUserSlippage(slippage),
+    onSuccess: (_, slippage) => {
+      queryClient.setQueryData(
+        [QUERY_KEY.USER_DEFI_PROFILE],
+        (oldData: DefiUser) => ({
+          ...oldData,
+          slippage,
+        }),
+      );
+    },
+  });
+};

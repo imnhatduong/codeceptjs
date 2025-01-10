@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 import { useDynamic } from '@/services';
-import { useAuthStore, useUserStore } from '@/stores';
+import { useAuthStore, useSwapStore, useUserStore } from '@/stores';
 import { UserProfile } from '@dynamic-labs/types';
 import { useCreateDefiUser } from '@/apis';
 import { defiSdk } from '@/configs';
@@ -21,6 +21,7 @@ export const useAuth = () => {
       state.signOut,
     ]),
   );
+  const clearSolanaTxMode = useSwapStore(state => state.clearSolanaTxMode);
   const { mutate: createDefiUser } = useCreateDefiUser();
 
   const onLoginSuccess = useCallback(
@@ -57,10 +58,11 @@ export const useAuth = () => {
   const onLogout = useCallback(() => {
     clearUser();
     signOut();
+    clearSolanaTxMode();
     // There is a slight delay so existing entries don't get re-cached
     setTimeout(() => queryClient.clear(), 10);
     auth.logout();
-  }, [auth, clearUser, signOut]);
+  }, [auth, clearSolanaTxMode, clearUser, signOut]);
 
   return {
     onLogout,

@@ -3,14 +3,14 @@ import { XStack } from 'tamagui';
 import { Button } from '../Button';
 
 interface SegmentedControlProps {
-  options: string[];
+  options: { label: string; value: string }[];
   defaultValue?: string;
   onChange?: (selected: string) => void;
 }
 
 export const SegmentedControl = ({
   options,
-  defaultValue = options[0],
+  defaultValue = options[0].value,
   onChange,
 }: SegmentedControlProps) => {
   const [selected, setSelected] = useState<string>(defaultValue);
@@ -29,12 +29,12 @@ export const SegmentedControl = ({
       borderRadius="$8"
       borderWidth="$px"
       borderColor="$borderPrimary">
-      {options.map(option => {
-        const isSelected = selected === option;
+      {options.map(({ label, value }) => {
+        const isSelected = selected === value;
 
         return (
           <Button
-            key={option}
+            key={value}
             fit
             minHeight="auto"
             px="$4"
@@ -46,8 +46,8 @@ export const SegmentedControl = ({
               color: isSelected ? '$black10' : '$white10',
               opacity: isSelected ? 1 : 0.8,
             }}
-            onPress={() => handleSelect(option)}>
-            {option}
+            onPress={() => handleSelect(value)}>
+            {label}
           </Button>
         );
       })}

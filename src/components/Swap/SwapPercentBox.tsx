@@ -1,18 +1,26 @@
+import { formatPercent } from '@/utils';
 import { Button } from '../Button';
-import { Text } from '../Text';
 
 type Props = {
-  value: string;
+  value: number;
+  isSelected?: boolean;
+  disabled?: boolean;
   onPress: (value: number) => void;
 };
 
-export const SwapPercentBox = ({ value, onPress }: Props) => {
+export const SwapPercentBox = ({
+  value,
+  isSelected,
+  disabled,
+  onPress,
+}: Props) => {
   const handlePress = () => {
-    onPress(parseFloat(value));
+    onPress(value);
   };
 
   return (
     <Button
+      disabled={disabled}
       w={68}
       minHeight={40}
       variant="ghost"
@@ -24,11 +32,12 @@ export const SwapPercentBox = ({ value, onPress }: Props) => {
       shadowOffset={{ width: 0, height: 3 }}
       shadowOpacity={0.5}
       shadowRadius={1}
-      backgroundColor="$green35"
+      backgroundColor={isSelected ? '$white70' : '$green35'}
       elevationAndroid={5}
       alignItems="center"
+      textStyle={{ size: 'small' }}
       onPress={handlePress}>
-      <Text size="small">{value}%</Text>
+      {formatPercent(value)}
     </Button>
   );
 };

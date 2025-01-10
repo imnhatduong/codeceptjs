@@ -30,6 +30,10 @@ export const Text = styled(TextBase, {
         color: '$errorColor',
       },
 
+      warning: {
+        color: '$warningColor',
+      },
+
       placeholder: {
         color: '$placeholderColor',
       },

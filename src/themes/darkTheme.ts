@@ -21,6 +21,7 @@ export const darkTheme = {
     secondaryColor: tokens.color.green90,
     successColor: tokens.color.green10,
     errorColor: tokens.color.red20,
+    warningColor: tokens.color.orange20,
     placeholderColor: tokens.color.black50,
     inactiveColor: tokens.color.black60,
   },

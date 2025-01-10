@@ -5,12 +5,17 @@ import { Switch } from '@/components/Switch';
 type Props = {
   title: string;
   description: string;
+  defaultChecked?: boolean;
   footerContent?: JSX.Element;
+  onToggle: (value: boolean) => void;
 };
+
 export const SwapSettingItem = ({
   title,
   description,
+  defaultChecked,
   footerContent,
+  onToggle,
 }: Props) => {
   return (
     <YStack bw="$px" borderColor="$green35" p="$4" br="$4">
@@ -22,7 +27,7 @@ export const SwapSettingItem = ({
           </Text>
         </YStack>
         <XStack h="$6">
-          <Switch />
+          <Switch defaultChecked={defaultChecked} onChange={onToggle} />
         </XStack>
       </XStack>
       {footerContent && (

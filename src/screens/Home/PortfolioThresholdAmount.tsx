@@ -28,11 +28,7 @@ export const PortfolioThresholdAmount = ({
     setIsSheetOpen(true);
   };
 
-  const handleSubmitSuccess = ({
-    dustThreshold,
-  }: {
-    dustThreshold: number | null;
-  }) => {
+  const handleSubmitSuccess = (_: unknown, dustThreshold: number | null) => {
     setIsSheetOpen(false);
     queryClient.invalidateQueries({
       queryKey: [QUERY_KEY.ACCOUNT_PORTFOLIO],
@@ -50,12 +46,9 @@ export const PortfolioThresholdAmount = ({
   };
 
   const handleSubmit = () => {
-    updateDustThreshold(
-      { dustThreshold: value ? Number(value) : null },
-      {
-        onSuccess: handleSubmitSuccess,
-      },
-    );
+    updateDustThreshold(value ? Number(value) : null, {
+      onSuccess: handleSubmitSuccess,
+    });
   };
 
   useEffect(() => {
