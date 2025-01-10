@@ -7,7 +7,11 @@ import {
   useGetWallets,
   useSearchAssetTokens,
 } from '@/apis';
-import { formatAccountWallets, sortByPopularAssetIds } from '@/utils';
+import {
+  formatAccountWallets,
+  formatCurrency,
+  sortByPopularAssetIds,
+} from '@/utils';
 
 // Constants
 import { DEFAULT_CHAIN_LIST } from '@/constants';
@@ -79,11 +83,25 @@ export const SwapItem = ({
   );
 
   const handleInputValueChange = (value: string) => {
+    const tokenAmount = showUSD
+      ? Number(inputValue) / (selectedToken?.marketData.currentPriceUsd ?? 0)
+      : Number(value);
+
     setInputValue(value);
-    debouncedChangeInput?.(Number(value) || 0);
+    debouncedChangeInput?.(Number.isNaN(tokenAmount) ? 0 : tokenAmount);
   };
 
-  const toggleUSD = useCallback(() => setShowUSD(prev => !prev), []);
+  const handleToggleUSD = () => {
+    const isShowUSD = !showUSD;
+    const convertedInputValue = isShowUSD
+      ? Number(inputValue) * (selectedToken?.marketData.currentPriceUsd ?? 0)
+      : Number(inputValue) / (selectedToken?.marketData.currentPriceUsd ?? 0);
+
+    setShowUSD(isShowUSD);
+    setInputValue(
+      Number.isNaN(convertedInputValue) ? '' : convertedInputValue.toString(),
+    );
+  };
 
   const handleOpenSelectToken = useCallback(() => setIsSheetOpen(true), []);
 
@@ -104,20 +122,24 @@ export const SwapItem = ({
     [swapDetail],
   );
 
-  // TODO: refactor for easy reading and add more comments for each cases
   const hintValue = useMemo(() => {
     const hint = getHintValue({
+      showUSD,
       inputValue,
       readOnly,
       selectedToken,
       swapDetail,
     });
 
-    return hint === 0
-      ? ''
-      : readOnly
-        ? `$${Number(hint || 0).toFixed(2)}`
-        : `${!showUSD ? `$${Number(hint || 0).toFixed(2)}` : Number(hint || 0).toFixed(2)}`;
+    if (!hint) {
+      return '--';
+    }
+
+    if (readOnly) {
+      formatCurrency(Number(hint));
+    }
+
+    return !showUSD ? formatCurrency(Number(hint)) : hint;
   }, [inputValue, readOnly, selectedToken, showUSD, swapDetail]);
 
   return (
@@ -203,13 +225,15 @@ export const SwapItem = ({
             inputMode="decimal"
             returnKeyType="done"
             placeholder="0"
-            // TODO: refactor for easy reading and add more comments later
-            value={`${
-              readOnly
-                ? readOnlyValue
-                : `${showUSD ? `$${Number(hintValue || 0).toFixed(2)}` : inputValue}`
-            }`}
-            hintText={hintValue || ''}
+            value={readOnly ? readOnlyValue.toString() : inputValue.toString()}
+            {...(showUSD && {
+              leftElement: (
+                <Text mt={-22} ml={-2} weight="bold" pos="absolute">
+                  $
+                </Text>
+              ),
+            })}
+            hintText={hintValue.toString() || ''}
             onChangeText={handleInputValueChange}
           />
         </YStack>
@@ -223,7 +247,8 @@ export const SwapItem = ({
               py="$2"
               fit
               borderRadius="$8"
-              onPress={toggleUSD}>
+              disabled={!selectedToken}
+              onPress={handleToggleUSD}>
               <XStack alignItems="center" gap="$1" px="$4">
                 <ArrowLeftRight size={14} />
                 <Text weight="medium">USD</Text>

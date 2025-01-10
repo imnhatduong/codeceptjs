@@ -27,11 +27,13 @@ export const getReadOnlyValue = (swapDetail?: ApiQuote | null) => {
 };
 
 export const getHintValue = ({
+  showUSD,
   inputValue,
   readOnly,
   selectedToken,
   swapDetail,
 }: {
+  showUSD: boolean;
   inputValue: string | number;
   readOnly: boolean;
   selectedToken?: AssetDetail;
@@ -45,9 +47,9 @@ export const getHintValue = ({
   }
 
   if (Number(inputValue) > 0) {
-    return (
-      (selectedToken?.marketData.currentPriceUsd || 0) * Number(inputValue)
-    );
+    return showUSD
+      ? Number(inputValue) / (selectedToken?.marketData.currentPriceUsd ?? 0)
+      : Number(inputValue) * (selectedToken?.marketData.currentPriceUsd ?? 0);
   }
 
   return 0;
