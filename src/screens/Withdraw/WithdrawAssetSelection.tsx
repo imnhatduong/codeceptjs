@@ -55,7 +55,7 @@ export const WithdrawAssetSelection = ({
 
   return (
     <MainLayout>
-      <YStack flex={1} px="$6">
+      <YStack flex={1} width="$full" px="$6">
         <TokenSelection
           hideSelectedChain
           portfolioAssetDetail={portfolioAssetDetail}
