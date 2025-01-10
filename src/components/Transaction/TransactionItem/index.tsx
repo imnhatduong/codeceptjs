@@ -1,6 +1,6 @@
-import { ArrowRightLeftIcon, ChevronRightIcon } from '@/icons';
+import { ArrowRightLeftIcon, ChevronRightIcon, CloseIcon } from '@/icons';
 import { XStack, YStack, Image } from 'tamagui';
-import { Text } from '../Text';
+import { Text } from '../../Text';
 import { Download, Upload } from '@tamagui/lucide-icons';
 import {
   formatCapitalize,
@@ -132,23 +132,31 @@ export const TransactionItem = ({
 
   return (
     <XStack
-      p="$4"
+      py="$4"
+      pr="$4"
       alignItems="center"
       justifyContent="space-between"
-      borderLeftWidth="$px"
-      borderLeftColor={isFailed ? '$red10' : 'transparent'}
       {...(hasTopBorder && {
         borderTopWidth: '$px',
         borderTopColor: '$borderPrimary',
       })}>
-      <XStack gap="$3" alignItems="center">
+      <XStack
+        gap="$3"
+        alignItems="center"
+        pl="$4"
+        borderLeftWidth="$0.5"
+        borderLeftColor={isFailed ? '$red15' : 'transparent'}>
         <XStack
           p="$2"
           borderRadius="$full"
-          bg="$white60"
+          bg={isFailed ? '$red25' : '$white60'}
           alignItems="center"
           justifyContent="center">
-          {generateTransactionContent().icon}
+          {isFailed ? (
+            <CloseIcon width="$4" height="$4" color="$red15" />
+          ) : (
+            generateTransactionContent().icon
+          )}
         </XStack>
         <YStack gap="$0.5" w={70}>
           <Text size="small" weight="medium">

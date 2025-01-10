@@ -14,7 +14,10 @@ export * from './ChainSelect';
 export * from './SegmentControl';
 export * from './Switch';
 export * from './Tabs';
-export * from './TransactionItem';
+
+export * from './Transaction/TransactionItem';
+export * from './Transaction/TransactionDayGroup';
+export * from './Transaction/TransactionFilterTypes';
 
 export * from './SetupMFA';
 export * from './SetupAuthenticator';
