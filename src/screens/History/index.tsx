@@ -1,5 +1,190 @@
+import { useMemo, useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FlashList } from '@shopify/flash-list';
+import { Search } from '@tamagui/lucide-icons';
+import { Spinner, useDebounceValue, View, XStack, YStack } from 'tamagui';
+
+// Constants
+import {
+  BOTTOM_TAB_HEIGHT,
+  DEFAULT_CHAIN_LIST,
+  HEADER_HEIGHT,
+  STATUS_BAR_SPACE,
+} from '@/constants';
+
+// Utils
+import {
+  convertDateOnly,
+  formatCapitalize,
+  groupTransactionByDate,
+  SCREEN_HEIGHT,
+  sortByPopularAssetIds,
+} from '@/utils';
+
+// Components
+import {
+  Text,
+  DateInputWithLabel,
+  TransactionDayGroup,
+  TransactionFilterTypes,
+  TokenSelection,
+  Sheet,
+} from '@/components';
 import { MainLayout } from '@/layouts';
 
+// APIs
+import { useGetTransaction, useSearchAssetTokens } from '@/apis';
+
 export const HistoryScreen = () => {
-  return <MainLayout />;
+  const insets = useSafeAreaInsets();
+
+  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
+  const [selectedAsset, setSelectedAsset] = useState<string>('');
+  const [filteredType, setFilteredType] = useState<string[]>([]);
+  const [startDate, setStartDate] = useState<Date | null>(null);
+  const [endDate, setEndDate] = useState<Date | null>(null);
+  const [query, setQuery] = useState('');
+
+  const debounceQuery = useDebounceValue(query, 300);
+
+  const { data: transactions = [], isFetching: isLoadingTransactions } =
+    useGetTransaction({
+      assets: [selectedAsset],
+      actionTypes: filteredType,
+      startDate: startDate ? convertDateOnly(startDate) : undefined,
+      endDate: endDate ? convertDateOnly(endDate) : undefined,
+    });
+
+  const { data = [], isPending } = useSearchAssetTokens(
+    debounceQuery || '',
+    selectedChain.chainId?.toString() || '',
+  );
+
+  const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
+
+  const transactionsByDate = useMemo(
+    () => groupTransactionByDate(transactions),
+    [transactions],
+  );
+
+  const handleSelectToken = (value: string) => {
+    setSelectedAsset(value);
+    setIsSheetOpen(false);
+  };
+
+  const renderContent = () => {
+    if (isLoadingTransactions) {
+      return <Spinner />;
+    }
+
+    if (!transactions.length) {
+      return (
+        <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
+          You have no transaction history{'\n'}Your trading activity will appear
+          here
+        </Text>
+      );
+    }
+
+    return (
+      <FlashList
+        bounces={false}
+        data={transactionsByDate}
+        showsVerticalScrollIndicator={false}
+        estimatedItemSize={10}
+        keyExtractor={item => item[0]}
+        ItemSeparatorComponent={() => <View h="$6" />}
+        renderItem={({ item: [date, dateTransactions] }) => (
+          <TransactionDayGroup date={date} transactions={dateTransactions} />
+        )}
+      />
+    );
+  };
+
+  return (
+    <MainLayout
+      contentContainerStyle={{
+        height:
+          SCREEN_HEIGHT -
+          HEADER_HEIGHT -
+          BOTTOM_TAB_HEIGHT -
+          insets.top -
+          STATUS_BAR_SPACE,
+      }}>
+      <YStack flex={1} w="$full" px="$6" gap="$4">
+        <YStack bg="$white70" br="$5" bw="$px" borderColor="$borderPrimary">
+          <XStack
+            px="$4"
+            py="$3"
+            borderBottomWidth="$px"
+            borderBottomColor="$borderPrimary"
+            alignItems="center"
+            justifyContent="space-between"
+            onPress={() => setIsSheetOpen(true)}>
+            <YStack gap="$1">
+              <Text size="tiny">Assets</Text>
+              <Text size="small" opacity={selectedAsset ? 1 : 0.25}>
+                {selectedAsset
+                  ? formatCapitalize(selectedAsset)
+                  : 'Search Assets'}
+              </Text>
+            </YStack>
+
+            <View
+              w="$8"
+              h="$8"
+              alignItems="center"
+              justifyContent="center"
+              br="$full"
+              bg="$white60">
+              <Search size={16} />
+            </View>
+          </XStack>
+
+          <XStack w="$full" gap="$4" alignItems="center" px="$4" py="$3">
+            <DateInputWithLabel
+              label="Start date"
+              placeholder="Add dates"
+              selectedDate={startDate}
+              onDateChange={setStartDate}
+            />
+            <View h="$6" w="$px" bg="$borderPrimary" />
+            <DateInputWithLabel
+              label="End date"
+              placeholder="Add dates"
+              selectedDate={endDate}
+              onDateChange={setEndDate}
+            />
+          </XStack>
+        </YStack>
+
+        <XStack>
+          <TransactionFilterTypes
+            selectedTypes={filteredType}
+            onSelectTypes={setFilteredType}
+          />
+        </XStack>
+
+        {renderContent()}
+
+        <Sheet
+          hasHandle
+          isOpen={isSheetOpen}
+          snapPoints={[92]}
+          onOpenChange={setIsSheetOpen}>
+          <TokenSelection
+            tokens={dataTransformed}
+            value={query}
+            isLoading={isPending}
+            hideChainList
+            selectedChain={selectedChain.name}
+            onSelectChain={setSelectedChain}
+            onSelectToken={handleSelectToken}
+            onSearch={setQuery}
+          />
+        </Sheet>
+      </YStack>
+    </MainLayout>
+  );
 };

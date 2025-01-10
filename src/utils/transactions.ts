@@ -14,6 +14,6 @@ export const groupTransactionByDate = (transactions: Transaction[]) => {
   }
 
   return Object.entries(result).sort(
-    ([a], [b]) => new Date(a).getTime() - new Date(b).getTime(),
+    ([a], [b]) => new Date(b).getTime() - new Date(a).getTime(),
   );
 };

@@ -2,6 +2,7 @@ export * from './AccordionList';
 export * from './Button';
 export * from './CopyButton';
 export * from './DateInput';
+export * from './DateInputWithLabel';
 export * from './DateRangePicker';
 export * from './InputField';
 export * from './Link';
