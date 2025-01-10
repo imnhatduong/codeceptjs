@@ -2,12 +2,7 @@ import { ArrowRightLeftIcon, ChevronRightIcon, CloseIcon } from '@/icons';
 import { XStack, YStack, Image } from 'tamagui';
 import { Text } from '../../Text';
 import { Download, Upload } from '@tamagui/lucide-icons';
-import {
-  formatCapitalize,
-  formatQuantity,
-  formatTimeShort,
-  formatUsdShort,
-} from '@/utils';
+import { formatQuantity, formatTimeShort, formatUsdShort } from '@/utils';
 import { TransactionAsset } from '@/interfaces';
 
 interface TransactionItemProps {
@@ -55,9 +50,10 @@ export const TransactionItem = ({
               </Text>
             </XStack>
           ),
+          title: 'Deposit',
         };
 
-      case 'WITHDRAW':
+      case 'TRANSFER':
         return {
           icon: <Upload size={16} />,
           rightContent: (
@@ -79,6 +75,7 @@ export const TransactionItem = ({
               </Text>
             </XStack>
           ),
+          title: 'Withdraw',
         };
 
       case 'SWAP':
@@ -123,6 +120,7 @@ export const TransactionItem = ({
               </XStack>
             </YStack>
           ),
+          title: 'Swap',
         };
 
       default:
@@ -160,7 +158,7 @@ export const TransactionItem = ({
         </XStack>
         <YStack gap="$0.5" w={70}>
           <Text size="small" weight="medium">
-            {formatCapitalize(type)}
+            {generateTransactionContent().title}
           </Text>
           <Text size="tiny" opacity={0.8}>
             {formatTimeShort(date)}

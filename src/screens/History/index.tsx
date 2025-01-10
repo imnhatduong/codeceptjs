@@ -45,6 +45,7 @@ export const HistoryScreen = () => {
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [query, setQuery] = useState('');
+  const [dateError, setDateError] = useState(false);
 
   const debounceQuery = useDebounceValue(query, 300);
 
@@ -68,9 +69,28 @@ export const HistoryScreen = () => {
     [transactions],
   );
 
+  // Add this function to validate dates
+  const validateDates = (start: Date | null, end: Date | null) => {
+    if (start && end && start > end) {
+      return setDateError(true);
+    }
+
+    return setDateError(false);
+  };
+
   const handleSelectToken = (value: string) => {
     setSelectedAsset(value);
     setIsSheetOpen(false);
+  };
+
+  const handleStartDateChange = (date: Date | null) => {
+    setStartDate(date);
+    validateDates(date, endDate);
+  };
+
+  const handleEndDateChange = (date: Date | null) => {
+    setEndDate(date);
+    validateDates(startDate, date);
   };
 
   const renderContent = () => {
@@ -78,11 +98,19 @@ export const HistoryScreen = () => {
       return <Spinner />;
     }
 
-    if (!transactions.length) {
+    if (!transactions.length && !dateError) {
       return (
         <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
           You have no transaction history{'\n'}Your trading activity will appear
           here
+        </Text>
+      );
+    }
+
+    if (dateError) {
+      return (
+        <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
+          Start date must be before end date
         </Text>
       );
     }
@@ -147,14 +175,14 @@ export const HistoryScreen = () => {
               label="Start date"
               placeholder="Add dates"
               selectedDate={startDate}
-              onDateChange={setStartDate}
+              onDateChange={handleStartDateChange}
             />
             <View h="$6" w="$px" bg="$borderPrimary" />
             <DateInputWithLabel
               label="End date"
               placeholder="Add dates"
               selectedDate={endDate}
-              onDateChange={setEndDate}
+              onDateChange={handleEndDateChange}
             />
           </XStack>
         </YStack>

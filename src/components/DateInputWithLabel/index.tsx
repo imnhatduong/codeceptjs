@@ -2,6 +2,7 @@ import DatePicker from 'react-native-date-picker';
 import { useState } from 'react';
 import { YStack } from 'tamagui';
 import { Text } from '../Text';
+import { formatSelectedDate } from '@/utils';
 
 interface DateInputWithLabelProps {
   label: string;
@@ -23,7 +24,7 @@ export const DateInputWithLabel = ({
       <YStack gap="$1" flex={1} onPress={() => setIsOpen(true)}>
         <Text size="tiny">{label}</Text>
         <Text size="small" opacity={selectedDate ? 1 : 0.25}>
-          {selectedDate ? selectedDate.toLocaleDateString() : placeholder}
+          {selectedDate ? formatSelectedDate(selectedDate) : placeholder}
         </Text>
       </YStack>
       <DatePicker

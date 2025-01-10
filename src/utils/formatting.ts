@@ -122,14 +122,9 @@ export const formatTimeShort = (timestamp: string) => {
   const minutes = date.getMinutes();
 
   const isPM = hours >= 12;
-  hours = hours % 12 || 12; // Convert 0 to 12 for midnight
+  hours = hours % 12 || 12;
 
-  const roundedMinutes = Math.round(minutes / 15) * 15;
-  const formattedMinutes = roundedMinutes === 60 ? 0 : roundedMinutes;
-
-  if (roundedMinutes === 60) hours = (hours % 12) + 1;
-
-  return `${hours}:${formattedMinutes.toString().padStart(2, '0')} ${isPM ? 'PM' : 'AM'}`;
+  return `${hours}:${minutes.toString().padStart(2, '0')} ${isPM ? 'PM' : 'AM'}`;
 };
 
 export const formatDateShort = (timestamp: string) => {
@@ -154,6 +149,15 @@ export const formatDateShort = (timestamp: string) => {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
+  });
+};
+
+export const formatSelectedDate = (date: Date | null) => {
+  if (!date) return '';
+  return date.toLocaleDateString('en-US', {
+    month: '2-digit',
+    day: '2-digit',
+    year: 'numeric',
   });
 };
 
