@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 // Logic
-import { useSearchAssetTokens } from '@/apis';
-import { sortByPopularAssetIds } from '@/utils';
 import { getHintValue, getReadOnlyValue } from '@/utils/swap';
+import {
+  useAccountPortfolio,
+  useGetWallets,
+  useSearchAssetTokens,
+} from '@/apis';
+import { formatAccountWallets, sortByPopularAssetIds } from '@/utils';
 
 // Constants
 import { DEFAULT_CHAIN_LIST } from '@/constants';
@@ -47,6 +51,13 @@ export const SwapItem = ({
   const [query, setQuery] = useState('');
   const [inputValue, setInputValue] = useState<string | number>('');
   const [showUSD, setShowUSD] = useState(false);
+
+  const { data: wallets } = useGetWallets();
+  const accounts = formatAccountWallets(wallets || []);
+  const { data: portfolio = [] } = useAccountPortfolio({
+    evmAddress: accounts.evmAddress || '',
+    solanaAddress: accounts.solanaAddress || '',
+  });
 
   const { data = [], isPending } = useSearchAssetTokens(
     query,
@@ -118,6 +129,7 @@ export const SwapItem = ({
           <TokenSelection
             selectedChain={selectedChain.name}
             tokens={dataTransformed}
+            portfolioAssetDetail={portfolio}
             onSearch={setQuery}
             isLoading={isPending}
             value={query}
