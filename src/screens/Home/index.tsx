@@ -180,6 +180,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                 frameProps={{
                   borderBottomLeftRadius: '$0',
                   borderBottomRightRadius: '$0',
+                  borderWidth: '$0',
+                  borderBottomWidth: '$px',
                 }}
                 onChangeText={setSearchTerm}
               />

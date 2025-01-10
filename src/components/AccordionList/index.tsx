@@ -16,13 +16,17 @@ interface AccordionListProps {
 export const AccordionList = ({ items }: AccordionListProps) => (
   <Accordion width="$full" type="multiple" paddingVertical="$6">
     {items.map((item, index) => (
-      <Accordion.Item key={item.title} value={item.title}>
+      <Accordion.Item
+        key={item.title}
+        value={item.title}
+        mb="$px"
+        borderBottomWidth={index === items.length - 1 ? 0 : '$px'}
+        borderBottomColor="$borderPrimary">
         <Accordion.Trigger
           flexDirection="row"
           justifyContent="space-between"
           alignItems="center"
-          borderBottomWidth={index === items.length - 1 ? 0 : '$px'}
-          borderBottomColor="$borderPrimary"
+          borderWidth="$0"
           paddingVertical="$4">
           {({ open }: { open: boolean }) => (
             <>

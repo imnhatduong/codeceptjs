@@ -19,6 +19,7 @@ import {
 
 // Utils
 import { formatAccountWallets, sortByPopularAssetIds } from '@/utils';
+import { YStack } from 'tamagui';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -54,16 +55,18 @@ export const WithdrawAssetSelection = ({
 
   return (
     <MainLayout>
-      <TokenSelection
-        hideSelectedChain
-        portfolioAssetDetail={portfolioAssetDetail}
-        selectedChain={selectedChain.name}
-        tokens={dataTransformed}
-        onSearch={setQuery}
-        isLoading={isPending}
-        onSelectChain={setSelectedChain}
-        onSelectToken={handleSelectToken}
-      />
+      <YStack flex={1} px="$6">
+        <TokenSelection
+          hideSelectedChain
+          portfolioAssetDetail={portfolioAssetDetail}
+          selectedChain={selectedChain.name}
+          tokens={dataTransformed}
+          onSearch={setQuery}
+          isLoading={isPending}
+          onSelectChain={setSelectedChain}
+          onSelectToken={handleSelectToken}
+        />
+      </YStack>
     </MainLayout>
   );
 };

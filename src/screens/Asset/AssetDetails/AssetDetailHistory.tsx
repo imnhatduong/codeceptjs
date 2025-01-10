@@ -2,13 +2,21 @@ import { useMemo, useState } from 'react';
 import { Spinner, View, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
 
+// Constants
+import { FILTER_TIME } from '@/constants';
+
+// Components
 import {
   DateRangePicker,
+  Text,
   TransactionDayGroup,
   TransactionFilterTypes,
 } from '@/components';
-import { FILTER_TIME } from '@/constants';
+
+// Utils
 import { generateDateRange, groupTransactionByDate } from '@/utils';
+
+// APIs
 import { useGetTransaction } from '@/apis';
 
 interface AssetDetailHistoryProps {
@@ -35,6 +43,37 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
     [transactions],
   );
 
+  const renderContent = () => {
+    switch (true) {
+      case isLoadingTransactions:
+        return <Spinner />;
+      case !transactions.length:
+        return (
+          <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
+            You have no transaction history{'\n'}Your trading activity will
+            appear here
+          </Text>
+        );
+      default:
+        return (
+          <FlashList
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            data={transactionsByDate}
+            estimatedItemSize={10}
+            keyExtractor={item => item[0]}
+            ItemSeparatorComponent={() => <View h="$6" />}
+            renderItem={({ item: [date, dateTransactions] }) => (
+              <TransactionDayGroup
+                date={date}
+                transactions={dateTransactions}
+              />
+            )}
+          />
+        );
+    }
+  };
+
   return (
     <YStack gap="$6">
       <XStack w="$full" gap="$2" alignItems="center">
@@ -52,21 +91,7 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
         />
       </XStack>
 
-      {isLoadingTransactions ? (
-        <Spinner />
-      ) : (
-        <FlashList
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-          data={transactionsByDate}
-          estimatedItemSize={10}
-          keyExtractor={item => item[0]}
-          ItemSeparatorComponent={() => <View h="$6" />}
-          renderItem={({ item: [date, dateTransactions] }) => (
-            <TransactionDayGroup date={date} transactions={dateTransactions} />
-          )}
-        />
-      )}
+      {renderContent()}
     </YStack>
   );
 };
