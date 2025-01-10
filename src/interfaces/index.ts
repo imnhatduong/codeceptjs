@@ -7,3 +7,4 @@ export * from './transaction';
 export * from './user';
 export * from './wallets';
 export * from './swap';
+export * from './accordion';

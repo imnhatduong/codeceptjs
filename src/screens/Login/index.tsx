@@ -2,7 +2,18 @@ import { SocialProvider } from '@dynamic-labs/client';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Constants
-import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
+import { FAQ_ITEMS, SCREENS, STATUS_BAR_SPACE } from '@/constants';
+
+// Components
+import { XStack, YStack } from 'tamagui';
+import { Text, AccordionList } from '@/components';
+import { MainLayout } from '@/layouts';
+import { LoginWithEmail } from './LoginWithEmail';
+import { LoginWithSocial } from './LoginWithSocial';
+import { LoginFooter } from './LoginFooter';
+
+// Icons
+import { Logo } from '@/icons';
 
 // Interfaces
 import { AppStackScreenProps } from '@/interfaces';
@@ -10,16 +21,6 @@ import { AppStackScreenProps } from '@/interfaces';
 // Logic
 import { useLoginWithSocial } from '@/apis';
 import { useAuth } from '@/hooks';
-
-// Components
-import { XStack, YStack } from 'tamagui';
-import { Text } from '@/components';
-import { MainLayout } from '@/layouts';
-import { LoginWithEmail } from './LoginWithEmail';
-import { LoginWithSocial } from './LoginWithSocial';
-import { LoginWithExternalWallets } from './LoginWithExternalWallets';
-import { LoginFooter } from './LoginFooter';
-import { Logo } from '@/icons';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
@@ -64,13 +65,10 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
               Enter your email or connect a Web3 wallet to get started.
             </Text>
           </YStack>
-
           <YStack gap="$3">
             <LoginWithEmail onLoginSuccess={handleLoginWithEmailSuccess} />
-
             <LoginWithSocial onLogin={handleLoginWithSocial} />
           </YStack>
-
           <XStack alignItems="center" gap="$6" marginVertical="$6">
             <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
             <Text weight="medium" size="small" variant="secondary">
@@ -78,11 +76,9 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
             </Text>
             <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
           </XStack>
-
-          <LoginWithExternalWallets />
         </YStack>
       </YStack>
-
+      <AccordionList items={FAQ_ITEMS} />
       <LoginFooter />
     </MainLayout>
   );

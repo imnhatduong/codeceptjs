@@ -14,3 +14,4 @@ export * from './swap';
 export * from './timing';
 export * from './transactions';
 export * from './urls';
+export * from './faq';
