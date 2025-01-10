@@ -55,4 +55,6 @@ export const API_ROUTES = {
 
   // Swap
   SWAP: '/quote/swap',
+  GET_ROUTE_DETAIL: (routeId: string) => `/quote/${routeId}`,
+  CACHE_ROUTE_DETAIL: (routeId: string) => `/quote/${routeId}/cache`,
 };

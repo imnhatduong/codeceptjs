@@ -35,6 +35,7 @@ export interface Image {
 }
 
 export interface AssetAddress {
+  id: string;
   asset_to_chain_id: string;
   address: string;
   chainId: string;
@@ -46,6 +47,7 @@ export interface AssetAddress {
   name: string;
   dataProvider: string;
   internalCoingeckoId: string;
+  amount: number;
 }
 
 export interface AssetDetail {

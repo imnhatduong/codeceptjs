@@ -3,6 +3,7 @@ import { TouchableOpacity } from 'react-native';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
+import { ExtendedCompletedRoute, RouteResponseSelection } from '@defi-app/sdk';
 
 // Logic
 import {
@@ -10,6 +11,7 @@ import {
   useGetTokenById,
   useGetWallets,
   useGetDefiUser,
+  useGetRouteDetail,
 } from '@/apis';
 import { formatAccountWallets } from '@/utils';
 
@@ -33,6 +35,9 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetDefiUser();
+  const [routeStatuses, setRouteStatuses] = useState<
+    ExtendedCompletedRoute[] | undefined
+  >();
 
   const handleGetTokenSuccess = (data: AssetDetail) => {
     if (data.id === inputTokenId) {
@@ -42,12 +47,30 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     }
   };
 
+  const handleGetRouteDetailSuccess = (data: ExtendedCompletedRoute[]) => {
+    setRouteStatuses(data);
+  };
+
+  const { mutate: getRoute, isPending: isPendingGetRoute } = useGetRouteDetail(
+    handleGetRouteDetailSuccess,
+  );
+  const handlePrefetchSwapSuccess = ({
+    best,
+    fastest,
+    cheapest,
+  }: RouteResponseSelection) => {
+    const id = best?.id || fastest?.id || cheapest?.id;
+    if (id) {
+      getRoute(id);
+    }
+  };
+
   const { mutate: getToken } = useGetTokenById(handleGetTokenSuccess);
   const {
     data: swapDetail,
     mutate: createPreSwap,
-    isPending,
-  } = useCreateSwap();
+    isPending: isPendingCreateSwap,
+  } = useCreateSwap(handlePrefetchSwapSuccess);
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
@@ -160,16 +183,19 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
               inputAmount={inputValue}
               selectedToken={outputToken}
               readOnly
-              isPending={isPending}
+              isPending={isPendingCreateSwap || isPendingGetRoute}
               swapDetail={currentSwap}
               onSelectToken={handleSelectOutputToken}
             />
           </Stack>
         </YStack>
         <YStack gap="$4">
-          {currentSwap ? (
+          {routeStatuses && currentSwap ? (
             <>
-              <SwapRouting swapDetail={currentSwap} />
+              <SwapRouting
+                routeStatuses={routeStatuses}
+                swapDetail={currentSwap}
+              />
               <YStack alignContent="center" justifyContent="center">
                 <Button onPress={handleSwap} textStyle={{ color: '$black10' }}>
                   Swap
@@ -187,7 +213,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
               </YStack>
             </>
           ) : (
-            <SwapSetting isPending={isPending} />
+            <SwapSetting isPending={isPendingCreateSwap || isPendingGetRoute} />
           )}
         </YStack>
       </YStack>

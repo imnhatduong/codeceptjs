@@ -14,3 +14,19 @@ export const debounce = <T extends (...args: any[]) => void>(
     }, delay);
   };
 };
+
+export function uniq<T>(arr: T[]): T[] {
+  return Array.from(new Set(arr));
+}
+
+export function uniqBy<T, V>(arr: T[], fn: (item: T) => V): T[] {
+  const seen = new Set<V>();
+  return arr.filter(item => {
+    const key = fn(item);
+    if (seen.has(key)) {
+      return false;
+    }
+    seen.add(key);
+    return true;
+  });
+}

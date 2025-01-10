@@ -6,13 +6,12 @@ import { CountDownCircle } from '@/icons/CountDownCircle';
 
 import { MAX_COUNTDOWN_TIME } from '@/constants';
 
-import { SwapDetails } from '@/interfaces';
-
 import { getIconByChainId } from '@/utils';
+import { ApiQuote } from '@defi-app/sdk';
 
 type Props = {
   timeLeft: number;
-  swapDetail: SwapDetails;
+  swapDetail: ApiQuote;
   onPress: () => void;
 };
 
@@ -42,18 +41,12 @@ export const RouteButton = ({ timeLeft, swapDetail, onPress }: Props) => (
           {timeLeft}s
         </Text>
       </XStack>
-      <XStack
-        w="$20"
-        alignItems="center"
-        bg="$white60"
-        px="$2"
-        py="$1"
-        br="$full">
+      <XStack alignItems="center" bg="$white60" px="$4" py="$1" br="$full">
         <Text size="tiny">ETA: {swapDetail.totalExecutionDuration}s</Text>
         <XStack ml="$1">
           <XStack w={10} h={10}>
             {getIconByChainId(swapDetail.executionChainIds[0], '$3')}
-            <XStack ml={-3}>
+            <XStack ml={-5}>
               {getIconByChainId(swapDetail.destinationChainIds[0], '$3')}
             </XStack>
           </XStack>

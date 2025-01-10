@@ -1,35 +1,4 @@
-export interface SwapProvider {
-  name: string;
-  feeUsd: string;
-}
-
-export interface SwapDetails {
-  sourceAssetId: string;
-  sourceAmount: string;
-  sourceAmountUsd: number;
-  destinationAssetId: string;
-  destinationAmountBeforeFee: string;
-  destinationAmountBeforeFeeUsd: number;
-  destinationAmountMinBeforeFee: string;
-  destinationAmountMinBeforeFeeUsd: number;
-  feeInSourceToken: string;
-  feeInDestinationToken: string;
-  feeInUsd: number;
-  providerFeeUsd: number;
-  destinationAmountAfterFee: string;
-  destinationAmountAfterFeeUsd: number;
-  destinationAmountMinAfterFee: string;
-  totalExecutionDuration: number;
-  timestamp: number;
-  validUntil: number;
-  status: string;
-  sourceChainIds: number[];
-  destinationChainIds: number[];
-  executionChainIds: number[];
-  providers: SwapProvider[];
-  swapPoints: number;
-  id: string;
-}
+import { AssetAddress } from './assets';
 
 export interface CreateSwapPayload {
   evmAddress: string;
@@ -40,8 +9,25 @@ export interface CreateSwapPayload {
   slippage: number;
 }
 
-export interface CreateSwapResponse {
-  best: SwapDetails | null;
-  fastest: SwapDetails | null;
-  cheapest: SwapDetails | null;
+export interface Step {
+  stepId: string;
+  tool: string;
+  action: string;
+  sourceAsset: AssetAddress;
+  destinationAsset: AssetAddress;
+  chainId: string;
+  status: string;
+}
+
+export interface RouteDetail {
+  routeId: string;
+  routeType: string;
+  sourceChainId: string;
+  sourceAsset: AssetAddress;
+  sourceAddress: string;
+  destinationChainId: string;
+  destinationAsset: AssetAddress;
+  destinationAddress: string;
+  status: string;
+  steps: Step[];
 }

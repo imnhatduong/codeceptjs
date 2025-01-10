@@ -24,7 +24,8 @@ import { ArrowLeftRight } from '@tamagui/lucide-icons';
 import { Button } from '../Button';
 
 // Interfaces
-import { AssetDetail, SwapDetails } from '@/interfaces';
+import { AssetDetail } from '@/interfaces';
+import { ApiQuote } from '@defi-app/sdk';
 
 type Props = {
   inputAmount?: number;
@@ -32,7 +33,7 @@ type Props = {
   readOnly?: boolean;
   isPending?: boolean;
   selectedToken?: AssetDetail;
-  swapDetail?: SwapDetails | null;
+  swapDetail?: ApiQuote | null;
   onSelectToken: (tokenId: string) => void;
   onValueChange?: (value: number) => void;
 };

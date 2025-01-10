@@ -106,6 +106,16 @@ export const formatCapitalize = (text: string) => {
   return text[0].toUpperCase() + text.slice(1).toLowerCase();
 };
 
+export function formatTextList(
+  list: string[],
+  conjunction: 'and' | 'or' = 'and',
+) {
+  if (list.length === 0) return '';
+  if (list.length === 1) return list[0];
+  if (list.length === 2) return list.join(` ${conjunction} `);
+  return `${list.slice(0, -1).join(', ')}, ${conjunction} ${list.at(-1)}`;
+}
+
 export const formatTimeShort = (timestamp: string) => {
   const date = new Date(timestamp);
   let hours = date.getHours();

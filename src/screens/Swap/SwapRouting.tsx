@@ -9,13 +9,14 @@ import { MAX_COUNTDOWN_TIME } from '@/constants';
 // Components
 import { YStack } from 'tamagui';
 import { RouteButton, SwapProgress } from '@/components';
-import { SwapDetails } from '@/interfaces';
+import { ExtendedCompletedRoute, ApiQuote } from '@defi-app/sdk/';
 
 type Props = {
-  swapDetail: SwapDetails;
+  routeStatuses: ExtendedCompletedRoute[];
+  swapDetail: ApiQuote;
 };
 
-export const SwapRouting = ({ swapDetail }: Props) => {
+export const SwapRouting = ({ routeStatuses, swapDetail }: Props) => {
   const [showRouting, setShowRouting] = useState(false);
   const { countdown, startCountdown } = useCountdown(MAX_COUNTDOWN_TIME);
 
@@ -38,6 +39,7 @@ export const SwapRouting = ({ swapDetail }: Props) => {
       <SwapProgress
         isOpen={showRouting}
         swapDetail={swapDetail}
+        routeStatuses={routeStatuses}
         onOpenChange={setShowRouting}
       />
     </YStack>

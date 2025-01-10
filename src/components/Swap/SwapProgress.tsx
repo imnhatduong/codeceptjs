@@ -10,15 +10,58 @@ import { Text } from '../Text';
 import { RoutingItem } from './RoutingItem';
 import { Sheet } from '../Sheet';
 import { SwapInfoItem } from './SwapInfoItem';
-import { SwapDetails } from '@/interfaces';
+import { RouteDetail } from '@/interfaces';
+import { getIconByChainId, uniq } from '@/utils';
+import { memo, useMemo } from 'react';
+import {
+  getCurrentRouteStatus,
+  getReadOnlyValue,
+  getRouteFees,
+  getRouteProviders,
+  getStepStatus,
+} from '@/utils/swap';
+import { ExtendedCompletedRoute, ApiQuote } from '@defi-app/sdk';
 
 type Props = {
   isOpen: boolean;
-  swapDetail: SwapDetails;
+  swapDetail: ApiQuote;
+  routeStatuses: ExtendedCompletedRoute[];
   onOpenChange: (value: boolean) => void;
 };
 
-export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
+const SwapProgressBase = ({
+  isOpen,
+  swapDetail,
+  routeStatuses,
+  onOpenChange,
+}: Props) => {
+  const nonFeeRouteStatus = routeStatuses.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+  const { steps, sourceAsset, destinationAsset } = nonFeeRouteStatus;
+  const stepStatus = getStepStatus(sourceAsset.amount, steps[0]);
+  const { textRange } = getRouteFees(swapDetail);
+  const {
+    providers,
+    sourceAmount,
+    destinationAmountAfterFeeUsd,
+    destinationAmountMinAfterFee,
+    totalExecutionDuration,
+  } = swapDetail;
+
+  const chains = useMemo(
+    () =>
+      uniq(
+        routeStatuses.map(routeStatus => routeStatus.steps[0]?.chainId),
+      ).filter(Boolean),
+    [routeStatuses],
+  );
+
+  const providerNames =
+    providers.length === 1
+      ? providers[0].name
+      : `${providers[0].name}, +${providers.length - 1} more`;
+
   return (
     <Sheet
       snapPoints={[92]}
@@ -39,40 +82,40 @@ export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
         {/* Swap progress */}
         <YStack alignItems="center" pt="$15">
           <RoutingItem
-            icon={<TokenEthereumIcon />}
-            value="1.2 ETH"
+            icon={
+              <Image
+                source={{ uri: sourceAsset.image }}
+                w="$6"
+                h="$6"
+                borderRadius="$full"
+              />
+            }
+            value={`${sourceAmount} ${sourceAsset.symbol}`}
             subText={
               <XStack alignItems="center" gap="$1">
                 <Text size="tiny" opacity={0.8}>
-                  On 1 chain
+                  On {chains.length} chain{chains.length > 1 ? 's' : ''}
+                  &nbsp;&nbsp;
                 </Text>
-                <TokenArbitrumOneIcon width={10} height={10} />
+                <XStack>
+                  {chains.map(chain => (
+                    <XStack key={chain}>
+                      {getIconByChainId(Number(chain), '$3')}
+                    </XStack>
+                  ))}
+                </XStack>
               </XStack>
             }
           />
           <DashedIcon />
           <RoutingItem
-            icon={<Image source={require('@/assets/images/bridge.png')} />}
-            value="Bridging"
-            bridgeIcon={<TokenArbitrumOneIcon width={12} height={12} />}
+            icon={<></>}
+            value={stepStatus.line1}
+            bridgeIcon={getIconByChainId(Number(chains[0]), '$3')}
             subText={
               <XStack alignItems="center" gap="$1">
-                <Text size="tiny" opacity={0.8}>
-                  deBridge
-                </Text>
-              </XStack>
-            }
-          />
-          <DashedIcon opacity={0.5} />
-          <RoutingItem
-            opacity={0.5}
-            icon={<TokenArbitrumOneIcon />}
-            value="Swap"
-            bridgeIcon={<TokenSolanaIcon width={12} height={12} />}
-            subText={
-              <XStack alignItems="center" gap="$1">
-                <Text size="tiny" opacity={0.8}>
-                  Jupiter
+                <Text textTransform="capitalize" size="tiny" opacity={0.8}>
+                  {providerNames}
                 </Text>
               </XStack>
             }
@@ -81,15 +124,15 @@ export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
 
           <RoutingItem
             opacity={0.5}
-            icon={<TokenSolanaIcon />}
-            value="1.4 SOL"
-            subText={
-              <XStack alignItems="center" gap="$1">
-                <Text size="tiny" opacity={0.8}>
-                  Min 1.38 SOL
-                </Text>
-              </XStack>
+            icon={
+              <Image
+                source={{ uri: destinationAsset.image }}
+                w="$6"
+                h="$6"
+                borderRadius="$full"
+              />
             }
+            value={`${getReadOnlyValue(swapDetail)} ${destinationAsset.symbol}`}
           />
         </YStack>
 
@@ -107,34 +150,37 @@ export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
               bbw={1}
               value={
                 <>
-                  17.35 SOL&nbsp;
+                  {Number(destinationAmountMinAfterFee).toFixed(6)}
+                  &nbsp;
+                  {destinationAsset.symbol}
                   <Text size="small" opacity={0.7}>
-                    ($3,065.20)
+                    {`($${destinationAmountAfterFeeUsd.toFixed(2)})`}
                   </Text>
                 </>
               }
             />
-            <SwapInfoItem title="Estimated cost" value="$8-13" bbw={1} />
+            <SwapInfoItem
+              title="Estimated cost"
+              value={`${textRange}`}
+              bbw={1}
+            />
           </XStack>
           <XStack w="$full">
-            <SwapInfoItem title="Estimated time" value="6:23" brw={1} />
+            <SwapInfoItem
+              title="Estimated time"
+              value={`${totalExecutionDuration}s`}
+              brw={1}
+            />
             <SwapInfoItem
               title="Providers"
               value={
                 <XStack alignItems="center">
-                  {Array.from({ length: 3 }).map((_, indx) => (
-                    <Avatar
-                      key={indx}
-                      circular
-                      size="$4"
-                      marginLeft={indx ? -6 : undefined}>
-                      <Avatar.Image
-                        src={require('@/assets/images/bitcoin-token.png')}
-                      />
-                    </Avatar>
-                  ))}
-                  <Text ml="$1" size="small" weight="medium" opacity={0.8}>
-                    deBridge +2
+                  <Text
+                    textTransform="capitalize"
+                    size="small"
+                    weight="medium"
+                    opacity={0.8}>
+                    {providerNames}
                   </Text>
                 </XStack>
               }
@@ -145,3 +191,5 @@ export const SwapProgress = ({ isOpen, swapDetail, onOpenChange }: Props) => {
     </Sheet>
   );
 };
+
+export const SwapProgress = memo(SwapProgressBase);
