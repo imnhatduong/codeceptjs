@@ -13,3 +13,4 @@ export * from './History';
 export * from './Settings';
 export * from './Swap';
 export * from './Asset';
+export * from './Withdraw';

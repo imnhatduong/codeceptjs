@@ -85,8 +85,7 @@ const TAB_BAR_MORE_ACTIONS = [
     label: 'Withdraw',
     description: 'Withdraw crypto or cash',
     icon: ArrowShortUpIcon,
-    isComingSoon: true,
-    destination: SCREENS.SWAP_STACK,
+    destination: SCREENS.WITHDRAW_STACK,
   },
 ];
 

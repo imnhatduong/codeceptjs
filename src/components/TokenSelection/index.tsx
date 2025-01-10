@@ -1,24 +1,33 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Image, ScrollView, Spinner, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
 
+// Constants
 import { DEFAULT_CHAIN_LIST } from '@/constants';
-import { AssetItem, ChainItem } from '@/interfaces';
 
-import { ChevronRightIcon, CloseIcon, MagnifyingGlassIcon } from '@/icons';
+// Components
 import { InputField } from '../InputField';
 import { Button } from '../Button';
 import { Text } from '../Text';
 
-import { debounce } from '@/utils';
+// Icons
+import { ChevronRightIcon, CloseIcon, MagnifyingGlassIcon } from '@/icons';
+
+// Interfaces
+import { AssetItem, ChainItem, PortfolioAsset } from '@/interfaces';
+
+// Utils
+import { debounce, formatQuantity, formatUsdShort } from '@/utils';
 
 interface TokenSelectionProps {
-  selectedChain: string;
-  tokens: AssetItem[];
-  chainList?: ChainItem[];
   isLoading?: boolean;
   hideChainList?: boolean;
+  hideSelectedChain?: boolean;
   value?: string;
+  chainList?: ChainItem[];
+  portfolioAssetDetail?: PortfolioAsset[];
+  selectedChain: string;
+  tokens: AssetItem[];
   onSearch: (query: string) => void;
   onSelectChain: (chain: ChainItem) => void;
   onSelectToken: (apiSymbol: string) => void;
@@ -26,11 +35,13 @@ interface TokenSelectionProps {
 }
 
 export const TokenSelection = ({
+  portfolioAssetDetail,
   selectedChain,
   tokens,
   chainList = DEFAULT_CHAIN_LIST,
   isLoading,
   hideChainList = false,
+  hideSelectedChain = false,
   onSearch,
   onSelectChain,
   onSelectToken,
@@ -51,13 +62,35 @@ export const TokenSelection = ({
     onClearSearch?.();
   };
 
+  const tokensWithAmounts = useMemo(() => {
+    if (!portfolioAssetDetail) return tokens;
+
+    return tokens.map(token => {
+      const portfolioData = portfolioAssetDetail.find(
+        asset => asset.id === token.api_symbol,
+      );
+
+      if (!portfolioData) return token;
+
+      return {
+        ...token,
+        amount: portfolioData?.amount,
+        usd_amount: portfolioData?.usd_amount,
+      };
+    });
+  }, [tokens, portfolioAssetDetail]);
+
   const renderItem = ({
-    item: { name, symbol, thumb, api_symbol },
+    item: { name, symbol, thumb, api_symbol, amount, usd_amount },
     index,
   }: {
-    item: AssetItem;
+    item: AssetItem & {
+      amount?: number;
+      usd_amount?: number;
+    };
     index: number;
   }) => {
+    const displayTotalHolding = portfolioAssetDetail && usd_amount && amount;
     const handlePressTokenItem = () => {
       onSelectToken(api_symbol);
     };
@@ -72,18 +105,28 @@ export const TokenSelection = ({
           borderTopWidth: '$px',
           borderTopColor: '$borderPrimary',
         })}>
-        <XStack gap="$3" alignItems="center">
+        <XStack flex={1} gap="$3" alignItems="center">
           <Image source={{ uri: thumb }} w="$7" h="$7" borderRadius="$full" />
-
-          <YStack justifyContent="space-between">
-            <Text size="small">{name}</Text>
+          <YStack flex={1} justifyContent="space-between">
+            <Text size="small" numberOfLines={1} ellipsizeMode="tail">
+              {name}
+            </Text>
             <Text size="tiny" opacity={0.8}>
               {symbol}
             </Text>
           </YStack>
         </XStack>
-
-        <ChevronRightIcon />
+        <XStack gap="$3" alignItems="center">
+          {displayTotalHolding && (
+            <YStack alignItems="flex-end">
+              <Text size="small">{formatQuantity(amount)}</Text>
+              <Text size="tiny" opacity={0.8}>
+                {formatUsdShort(usd_amount)}
+              </Text>
+            </YStack>
+          )}
+          <ChevronRightIcon />
+        </XStack>
       </XStack>
     );
   };
@@ -129,16 +172,18 @@ export const TokenSelection = ({
             ))}
           </ScrollView>
 
-          <Text weight="medium" opacity={0.5}>
-            {selectedChain} tokens
-          </Text>
+          {!hideSelectedChain && (
+            <Text weight="medium" opacity={0.5}>
+              {selectedChain} tokens
+            </Text>
+          )}
         </YStack>
       )}
       {isLoading ? (
         <Spinner />
       ) : (
         <FlashList
-          data={tokens}
+          data={tokensWithAmounts}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           estimatedItemSize={40}

@@ -11,6 +11,7 @@ import { AssetNavigator } from './AssetNavigator';
 import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { SwapNavigator } from './SwapNavigator';
+import { WithdrawNavigator } from './WithdrawNavigator';
 import { AccountDetailsScreen, WalletsScreen } from '@/screens';
 import { DashboardHeader } from '@/components';
 
@@ -26,6 +27,10 @@ export const DashboardNavigator = () => {
       <Stack.Screen name={SCREENS.DEPOSIT_STACK} component={DepositNavigator} />
       <Stack.Screen name={SCREENS.ASSET_STACK} component={AssetNavigator} />
       <Stack.Screen name={SCREENS.SWAP_STACK} component={SwapNavigator} />
+      <Stack.Screen
+        name={SCREENS.WITHDRAW_STACK}
+        component={WithdrawNavigator}
+      />
 
       {/* SETTINGS GROUP */}
       <Stack.Screen

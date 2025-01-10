@@ -64,7 +64,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
   };
 
   const handleNavigateWithdraw = () => {
-    // TODO: Will navigate into withdraw stack
+    navigation.navigate(SCREENS.WITHDRAW_STACK);
   };
 
   return isLoading ? (

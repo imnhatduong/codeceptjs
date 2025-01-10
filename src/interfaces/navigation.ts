@@ -52,6 +52,9 @@ export type DashboardStackParamList = {
     | undefined;
   [SCREENS.ASSET_STACK]: NavigatorScreenParams<AssetStackParamList> | undefined;
   [SCREENS.SWAP_STACK]: NavigatorScreenParams<SwapStackParamList> | undefined;
+  [SCREENS.WITHDRAW_STACK]:
+    | NavigatorScreenParams<WithdrawStackParamList>
+    | undefined;
 
   // SETTINGS GROUP
   [SCREENS.WALLETS]: undefined;
@@ -81,6 +84,16 @@ export type AssetStackParamList = {
 export type SwapStackParamList = {
   [SCREENS.SWAP_TOKEN]: undefined;
   [SCREENS.SWAP_IN_PROGRESS]: undefined;
+};
+
+export type WithdrawStackParamList = {
+  [SCREENS.WITHDRAW_ASSET_SELECTION]: undefined;
+  [SCREENS.WITHDRAW_DESTINATION]: {
+    apiSymbol: string;
+    chainId: number | null;
+  };
+  [SCREENS.WITHDRAW_PROGRESS]: undefined;
+  [SCREENS.WITHDRAW_COMPLETE]: undefined;
 };
 
 // AppStack
@@ -123,6 +136,14 @@ export type SwapStackScreenProps<Screen extends keyof SwapStackParamList> =
     NativeStackScreenProps<SwapStackParamList, Screen>,
     NativeStackScreenProps<DashboardStackParamList>
   >;
+
+// WithdrawStack
+export type WithdrawStackScreenProps<
+  Screen extends keyof WithdrawStackParamList,
+> = CompositeScreenProps<
+  NativeStackScreenProps<WithdrawStackParamList, Screen>,
+  NativeStackScreenProps<DashboardStackParamList>
+>;
 
 // DashboardStack
 export type DashboardStackScreenProps<

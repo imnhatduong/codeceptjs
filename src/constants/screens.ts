@@ -7,6 +7,7 @@ export const SCREENS = {
   DEPOSIT_STACK: 'Deposit',
   ASSET_STACK: 'AssetStack',
   SWAP_STACK: 'SwapStack',
+  WITHDRAW_STACK: 'WithdrawStack',
 
   // Auth
   LOGIN: 'Login',
@@ -52,4 +53,10 @@ export const SCREENS = {
   WALLETS: 'Wallets',
   SECURITY: 'Security',
   ACCOUNT_DETAILS: 'AccountDetails',
+
+  // Withdraw
+  WITHDRAW_ASSET_SELECTION: 'WithdrawAssetSelection',
+  WITHDRAW_DESTINATION: ' WithdrawDestination',
+  WITHDRAW_PROGRESS: 'WithdrawProgress',
+  WITHDRAW_COMPLETE: 'WithdrawComplete',
 } as const;
