@@ -57,7 +57,7 @@ export const CustomDateRangeInput = ({
 
         <XStack gap="$4">
           <Button fit flex={1} disabled>
-            Buy Bonk
+            Cancel
           </Button>
           <Button fit flex={1} onPress={handleApplyDateRange}>
             Apply

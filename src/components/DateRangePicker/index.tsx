@@ -54,7 +54,10 @@ export const DateRangePicker = ({
         hasHandle
         isOpen={isOpenDateRangePicker}
         snapPoints={[50]}
-        onOpenChange={setIsOpenDateRangePicker}>
+        onOpenChange={setIsOpenDateRangePicker}
+        sheetStyle={{
+          paddingHorizontal: '$3',
+        }}>
         <RadioGroup
           w="$full"
           value={duration}
@@ -65,6 +68,7 @@ export const DateRangePicker = ({
               label={label}
               value={value}
               onPress={() => handleDurationChange(value)}
+              paddingHorizontal="$3"
             />
           ))}
         </RadioGroup>
