@@ -21,7 +21,6 @@ export const SwapPercentBox = ({
   return (
     <Button
       disabled={disabled}
-      w={68}
       minHeight={40}
       variant="ghost"
       borderWidth={1}

@@ -1,31 +1,19 @@
 // Components
-import { Avatar, XStack, YStack, Image } from 'tamagui';
-import {
-  TokenArbitrumOneIcon,
-  TokenEthereumIcon,
-  TokenSolanaIcon,
-  DashedIcon,
-} from '@/icons';
+import { XStack, YStack, Image } from 'tamagui';
+import { DashedIcon } from '@/icons';
 import { Text } from '../Text';
 import { RoutingItem } from './RoutingItem';
 import { Sheet } from '../Sheet';
 import { SwapInfoItem } from './SwapInfoItem';
-import { RouteDetail } from '@/interfaces';
 import { getIconByChainId, uniq } from '@/utils';
 import { memo, useMemo } from 'react';
-import {
-  getCurrentRouteStatus,
-  getReadOnlyValue,
-  getRouteFees,
-  getRouteProviders,
-  getStepStatus,
-} from '@/utils/swap';
-import { ExtendedCompletedRoute, ApiQuote } from '@defi-app/sdk';
+import { getReadOnlyValue, getRouteFees, getStepStatus } from '@/utils/swap';
+import { CompletedRoute, ApiQuote } from '@defi-app/sdk';
 
 type Props = {
   isOpen: boolean;
   swapDetail: ApiQuote;
-  routeStatuses: ExtendedCompletedRoute[];
+  routeStatuses: CompletedRoute[];
   onOpenChange: (value: boolean) => void;
 };
 
@@ -39,7 +27,9 @@ const SwapProgressBase = ({
     route => route.routeType !== 'FEE',
   )[0];
   const { steps, sourceAsset, destinationAsset } = nonFeeRouteStatus;
-  const stepStatus = getStepStatus(sourceAsset.amount, steps[0]);
+  const stepStatuses = steps.map(step =>
+    getStepStatus(sourceAsset.amount, step),
+  );
   const { textRange } = getRouteFees(swapDetail);
   const {
     providers,
@@ -49,13 +39,7 @@ const SwapProgressBase = ({
     totalExecutionDuration,
   } = swapDetail;
 
-  const chains = useMemo(
-    () =>
-      uniq(
-        routeStatuses.map(routeStatus => routeStatus.steps[0]?.chainId),
-      ).filter(Boolean),
-    [routeStatuses],
-  );
+  const chains = useMemo(() => uniq(steps.map(step => step.chainId)), [steps]);
 
   const providerNames =
     providers.length === 1
@@ -94,33 +78,30 @@ const SwapProgressBase = ({
             subText={
               <XStack alignItems="center" gap="$1">
                 <Text size="tiny" opacity={0.8}>
-                  On {chains.length} chain{chains.length > 1 ? 's' : ''}
-                  &nbsp;&nbsp;
+                  On 1 chain &nbsp;&nbsp;
                 </Text>
-                <XStack>
-                  {chains.map(chain => (
-                    <XStack key={chain}>
-                      {getIconByChainId(Number(chain), '$3')}
-                    </XStack>
-                  ))}
-                </XStack>
+                <XStack>{getIconByChainId(Number(chains[0]), '$3')}</XStack>
               </XStack>
             }
           />
           <DashedIcon />
-          <RoutingItem
-            icon={<></>}
-            value={stepStatus.line1}
-            bridgeIcon={getIconByChainId(Number(chains[0]), '$3')}
-            subText={
-              <XStack alignItems="center" gap="$1">
-                <Text textTransform="capitalize" size="tiny" opacity={0.8}>
-                  {providerNames}
-                </Text>
-              </XStack>
-            }
-          />
-          <DashedIcon opacity={0.5} />
+          {stepStatuses.map((step, index) => (
+            <YStack key={index} alignItems="center">
+              <RoutingItem
+                icon={<></>}
+                value={step.line1}
+                bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
+                subText={
+                  <XStack alignItems="center" gap="$1">
+                    <Text textTransform="capitalize" size="tiny" opacity={0.8}>
+                      {step.line2}
+                    </Text>
+                  </XStack>
+                }
+              />
+              <DashedIcon opacity={0.5} />
+            </YStack>
+          ))}
 
           <RoutingItem
             opacity={0.5}

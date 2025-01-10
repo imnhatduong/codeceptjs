@@ -3,15 +3,15 @@ import { TouchableOpacity } from 'react-native';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
-import { ExtendedCompletedRoute, RouteResponseSelection } from '@defi-app/sdk';
+import { CompletedRoute, RouteResponseSelection } from '@defi-app/sdk';
 
 // Logic
 import {
   useCreateSwap,
   useGetTokenById,
   useGetWallets,
-  useGetDefiUser,
   useGetRouteDetail,
+  useGetUserDefiProfile,
 } from '@/apis';
 import { formatAccountWallets } from '@/utils';
 
@@ -21,7 +21,7 @@ import { MAX_COUNTDOWN_TIME, SCREENS } from '@/constants';
 // Components
 import { Stack, XStack, YStack } from 'tamagui';
 import { ArrowDownUp, Settings2 } from '@tamagui/lucide-icons';
-import { Button, SwapItem } from '@/components';
+import { Button, SwapItem, Text } from '@/components';
 import { MainLayout } from '@/layouts';
 import { SwapRouting } from './SwapRouting';
 import { SwapSetting } from './SwapSetting';
@@ -34,10 +34,11 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   const [outputTokenId, setOutputTokenId] = useState('');
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
-  const { data: user } = useGetDefiUser();
+  const { data: user } = useGetUserDefiProfile();
   const [routeStatuses, setRouteStatuses] = useState<
-    ExtendedCompletedRoute[] | undefined
+    CompletedRoute[] | undefined
   >();
+  const [showSetting, setShowSetting] = useState(false);
 
   const handleGetTokenSuccess = (data: AssetDetail) => {
     if (data.id === inputTokenId) {
@@ -47,7 +48,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     }
   };
 
-  const handleGetRouteDetailSuccess = (data: ExtendedCompletedRoute[]) => {
+  const handleGetRouteDetailSuccess = (data: CompletedRoute[]) => {
     setRouteStatuses(data);
   };
 
@@ -98,8 +99,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
       outputTokenId &&
       accounts.evmAddress &&
       accounts.solanaAddress &&
-      inputValue &&
-      user?.slippage
+      inputValue
     ) {
       createPreSwap({
         evmAddress: accounts.evmAddress,
@@ -107,7 +107,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
         fromToken: inputTokenId,
         toToken: outputTokenId,
         amount: inputValue.toString(),
-        slippage: user?.slippage,
+        slippage: user?.slippage || undefined,
       });
     }
   }, [
@@ -129,6 +129,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
 
   const handleSwap = () => {
     navigation.navigate(SCREENS.SWAP_IN_PROGRESS);
+  };
+
+  const handleShowSetting = () => {
+    setShowSetting(true);
   };
 
   const currentSwap =
@@ -208,14 +212,42 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
                   zIndex={1}
                   pl="$4"
                   position="absolute">
-                  <Settings2 size={20} color="$black10" />
+                  <TouchableOpacity onPress={handleShowSetting}>
+                    <Settings2 size={20} color="$black10" />
+                  </TouchableOpacity>
                 </XStack>
               </YStack>
             </>
           ) : (
-            <SwapSetting isPending={isPendingCreateSwap || isPendingGetRoute} />
+            <XStack>
+              <Button
+                disabled
+                isLoading={isPendingCreateSwap || isPendingGetRoute}>
+                <Text weight="bold" color="$green85">
+                  Select a token
+                </Text>
+              </Button>
+              <XStack
+                top={0}
+                bottom={0}
+                right={0}
+                alignItems="center"
+                justifyContent="center"
+                gap="$1"
+                zIndex={1}
+                position="absolute"
+                onPress={handleShowSetting}>
+                <XStack
+                  px="$4"
+                  borderLeftWidth="$px"
+                  borderLeftColor="$green85">
+                  <Settings2 size={20} />
+                </XStack>
+              </XStack>
+            </XStack>
           )}
         </YStack>
+        <SwapSetting isOpen={showSetting} onOpenChange={setShowSetting} />
       </YStack>
     </MainLayout>
   );

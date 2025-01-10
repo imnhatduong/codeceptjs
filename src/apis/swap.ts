@@ -3,7 +3,7 @@ import { API_ROUTES } from '@/constants';
 import { CreateSwapPayload } from '@/interfaces';
 import { httpClient } from '@/services/http-client';
 import { getErrorMessage } from '@/utils';
-import { ExtendedCompletedRoute, RouteResponseSelection } from '@defi-app/sdk/';
+import { CompletedRoute, RouteResponseSelection } from '@defi-app/sdk/';
 
 export const useCreateSwap = (
   onSuccess: (data: RouteResponseSelection) => void,
@@ -23,11 +23,11 @@ export const useCreateSwap = (
 };
 
 export const useGetRouteDetail = (
-  onSuccess: (data: ExtendedCompletedRoute[]) => void,
+  onSuccess: (data: CompletedRoute[]) => void,
 ) => {
   const { error, ...rest } = useMutation({
-    mutationFn: async (routeId: string): Promise<ExtendedCompletedRoute[]> => {
-      const res: ExtendedCompletedRoute[] = await httpClient.get(
+    mutationFn: async (routeId: string): Promise<CompletedRoute[]> => {
+      const res: CompletedRoute[] = await httpClient.get(
         API_ROUTES.GET_ROUTE_DETAIL(routeId),
       );
       await httpClient.put(API_ROUTES.CACHE_ROUTE_DETAIL(routeId), {});

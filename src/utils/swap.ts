@@ -1,14 +1,17 @@
 import { AssetDetail } from '@/interfaces';
 
 import {
-  ExtendedCompletedRoute,
+  CompletedRoute,
   StepAction,
   TxStatus,
   QuoteStatus,
   ApiProvider,
   ApiQuote,
 } from '@defi-app/sdk';
-import { ExtendedCompletedStep } from '@defi-app/sdk/services/Account/types';
+import {
+  CompletedStep,
+  ExtendedCompletedStep,
+} from '@defi-app/sdk/services/Account/types';
 import {
   formatCapitalize,
   formatCurrency,
@@ -73,7 +76,7 @@ function convertActionToEnglish(action: StepAction) {
 export const FAILED_TEXT = 'Failed';
 
 export function getCurrentRouteStatus(
-  routeStatuses: (Pick<ExtendedCompletedRoute, 'routeType'> & {
+  routeStatuses: (Pick<CompletedRoute, 'routeType'> & {
     steps: Pick<ExtendedCompletedStep, 'action' | 'status'>[];
   })[],
 ) {
@@ -126,7 +129,7 @@ export function getCurrentRouteStatus(
   return formatCapitalize(formatTextList(Array.from(ongoingActions)));
 }
 
-export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
+export const getStepStatus = (amount: number, step: CompletedStep) => {
   const formattedAmount = formatQuantity(amount);
   const defaultLine1 = `${formattedAmount} ${step.sourceAsset?.symbol}`;
   let stepStatus: { line1: string; line2?: string } = { line1: defaultLine1 };
@@ -135,12 +138,12 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
     case StepAction.CROSS_TRANSFER: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Bridge', line2: step.protocol.name };
+          stepStatus = { line1: 'Bridge', line2: step.tool };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
-          stepStatus = { line1: 'Bridging', line2: step.protocol.name };
+          stepStatus = { line1: 'Bridging', line2: step.tool };
           break;
         }
         case TxStatus.SUCCESS: {
@@ -148,7 +151,7 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Bridge failed', line2: step.protocol.name };
+          stepStatus = { line1: 'Bridge failed', line2: step.tool };
           break;
         }
         default: {
@@ -179,7 +182,7 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Transfer failed', line2: step.protocol.name };
+          stepStatus = { line1: 'Transfer failed', line2: step.tool };
           break;
         }
         default: {
@@ -193,12 +196,12 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
     case StepAction.SWAP: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Swap', line2: step.protocol.name };
+          stepStatus = { line1: 'Swap', line2: step.tool };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
-          stepStatus = { line1: 'Swapping', line2: step.protocol.name };
+          stepStatus = { line1: 'Swapping', line2: step.tool };
           break;
         }
         case TxStatus.SUCCESS: {
@@ -206,11 +209,11 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Swap failed', line2: step.protocol.name };
+          stepStatus = { line1: 'Swap failed', line2: step.tool };
           break;
         }
         default: {
-          stepStatus = { line1: 'Swap', line2: step.status };
+          stepStatus = { line1: 'Swap', line2: step.tool };
           break;
         }
       }
@@ -220,14 +223,14 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
     case StepAction.CROSS_SWAP: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Swap and bridge', line2: step.protocol.name };
+          stepStatus = { line1: 'Swap and bridge', line2: step.tool };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
           stepStatus = {
             line1: 'Swapping and bridging',
-            line2: step.protocol.name,
+            line2: step.tool,
           };
           break;
         }
@@ -238,12 +241,12 @@ export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
         case TxStatus.FAILED: {
           stepStatus = {
             line1: 'Swap and bridge failed',
-            line2: step.protocol.name,
+            line2: step.tool,
           };
           break;
         }
         default: {
-          stepStatus = { line1: 'Swap and bridge', line2: step.status };
+          stepStatus = { line1: 'Swap and bridge', line2: step.tool };
           break;
         }
       }

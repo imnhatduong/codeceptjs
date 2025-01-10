@@ -6,7 +6,7 @@ export interface CreateSwapPayload {
   fromToken: string;
   toToken: string;
   amount: string;
-  slippage: number;
+  slippage?: number;
 }
 
 export interface Step {
