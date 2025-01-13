@@ -9,6 +9,7 @@ export const SCREENS = {
   SWAP_STACK: 'SwapStack',
   WITHDRAW_STACK: 'WithdrawStack',
   SECURITY_STACK: 'SecurityStack',
+  DEGEN_ARENA_STACK: 'DegenArenaStack',
 
   // Auth
   LOGIN: 'Login',
@@ -59,4 +60,13 @@ export const SCREENS = {
   WITHDRAW_ASSET_SELECTION: 'WithdrawAssetSelection',
   WITHDRAW_DESTINATION: ' WithdrawDestination',
   WITHDRAW_COMPLETE: 'WithdrawComplete',
+
+  // Degen Arena
+  DEGEN_ARENA_TERMS_CONDITIONS: 'DegenArenaTermsConditions',
+  DEGEN_ARENA_CREATE_USER: 'DegenArenaCreateUser',
+  DEGEN_ARENA_REFERRAL_CODE: 'DegenArenaReferralCode',
+  DEGEN_ARENA_DASHBOARD: 'DegenArenaDashboard',
+  DEGEN_ARENA_FACTION: 'DegenArenaFaction',
+  DEGEN_ARENA_FACTION_SEARCH: 'DegenArenaFactionSearch',
+  DEGEN_ARENA_FACTION_JOINED: 'DegenArenaFactionJoined',
 } as const;

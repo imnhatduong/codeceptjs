@@ -54,6 +54,9 @@ export type DashboardStackParamList = {
   [SCREENS.WITHDRAW_STACK]:
     | NavigatorScreenParams<WithdrawStackParamList>
     | undefined;
+  [SCREENS.DEGEN_ARENA_STACK]:
+    | NavigatorScreenParams<DegenArenaStackParamList>
+    | undefined;
 
   // SETTINGS GROUP
   [SCREENS.WALLETS]: undefined;
@@ -107,6 +110,16 @@ export type WithdrawStackParamList = {
   [SCREENS.WITHDRAW_COMPLETE]: { token: string; amount: string };
 };
 
+export type DegenArenaStackParamList = {
+  [SCREENS.DEGEN_ARENA_TERMS_CONDITIONS]: undefined;
+  [SCREENS.DEGEN_ARENA_CREATE_USER]: undefined;
+  [SCREENS.DEGEN_ARENA_REFERRAL_CODE]: undefined;
+  [SCREENS.DEGEN_ARENA_DASHBOARD]: undefined;
+  [SCREENS.DEGEN_ARENA_FACTION]: undefined;
+  [SCREENS.DEGEN_ARENA_FACTION_SEARCH]: undefined;
+  [SCREENS.DEGEN_ARENA_FACTION_JOINED]: undefined;
+};
+
 // AppStack
 export type AppStackScreenProps<Screen extends keyof AppStackParamList> =
   NativeStackScreenProps<AppStackParamList, Screen>;
@@ -153,6 +166,14 @@ export type WithdrawStackScreenProps<
   Screen extends keyof WithdrawStackParamList,
 > = CompositeScreenProps<
   NativeStackScreenProps<WithdrawStackParamList, Screen>,
+  NativeStackScreenProps<DashboardStackParamList>
+>;
+
+// DegenArenaStack
+export type DegenArenaStackScreenProps<
+  Screen extends keyof DegenArenaStackParamList,
+> = CompositeScreenProps<
+  NativeStackScreenProps<DegenArenaStackParamList, Screen>,
   NativeStackScreenProps<DashboardStackParamList>
 >;
 

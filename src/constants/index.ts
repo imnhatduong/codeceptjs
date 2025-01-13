@@ -11,6 +11,7 @@ export * from './query-key';
 export * from './screens';
 export * from './social';
 export * from './swap';
+export * from './terms-and-conditions';
 export * from './timing';
 export * from './transactions';
 export * from './urls';
