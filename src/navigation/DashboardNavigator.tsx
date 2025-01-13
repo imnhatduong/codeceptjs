@@ -12,6 +12,8 @@ import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { SwapNavigator } from './SwapNavigator';
 import { WithdrawNavigator } from './WithdrawNavigator';
+import { SecurityNavigator } from './SecurityNavigator';
+
 import { AccountDetailsScreen, WalletsScreen } from '@/screens';
 import { DashboardHeader } from '@/components';
 
@@ -49,6 +51,14 @@ export const DashboardNavigator = () => {
           header: props => (
             <DashboardHeader {...props} title="Account Details" />
           ),
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.SECURITY_STACK}
+        component={SecurityNavigator}
+        options={{
+          headerShown: true,
+          header: props => <DashboardHeader {...props} title="Security" />,
         }}
       />
     </Stack.Navigator>

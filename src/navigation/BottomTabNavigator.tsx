@@ -23,7 +23,6 @@ import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 import { Sheet, Text } from '@/components';
 import {
   ArenaIcon,
-  ClockIcon,
   Logo,
   UserIcon,
   ChevronRightIcon,
@@ -33,6 +32,7 @@ import {
   ArrowShortUpIcon,
   ArrowShortDownIcon,
 } from '@/icons';
+import { Clock } from '@tamagui/lucide-icons';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -49,7 +49,7 @@ const TabBarIconMaps = {
       src={require('@/assets/images/bottom-tab-action.png')}
     />
   ),
-  [SCREENS.HISTORY]: ClockIcon,
+  [SCREENS.HISTORY]: ({ color }: { color: string }) => <Clock color={color} />,
   [SCREENS.SETTINGS]: UserIcon,
 };
 

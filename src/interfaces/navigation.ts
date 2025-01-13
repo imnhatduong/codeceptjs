@@ -59,6 +59,9 @@ export type DashboardStackParamList = {
   // SETTINGS GROUP
   [SCREENS.WALLETS]: undefined;
   [SCREENS.ACCOUNT_DETAILS]: undefined;
+  [SCREENS.SECURITY_STACK]:
+    | NavigatorScreenParams<SecurityStackParamList>
+    | undefined;
 };
 
 export type DepositStackParamList = {
@@ -84,6 +87,12 @@ export type AssetStackParamList = {
 export type SwapStackParamList = {
   [SCREENS.SWAP_TOKEN]: undefined;
   [SCREENS.SWAP_IN_PROGRESS]: undefined;
+};
+
+export type SecurityStackParamList = {
+  [SCREENS.SECURITY]: undefined;
+  [SCREENS.SETUP_BIOMETRIC]: undefined;
+  [SCREENS.SETUP_MFA]: undefined;
 };
 
 export type WithdrawStackParamList = {

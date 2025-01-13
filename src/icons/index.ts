@@ -17,7 +17,6 @@ export * from './ClockIcon';
 export * from './HoldingsIcon';
 export * from './LineChartIcon';
 export * from './Logo';
-export * from './MagnifyingGlassIcon';
 export * from './MFAIcon';
 export * from './PercentIcon';
 export * from './PieChartIcon';

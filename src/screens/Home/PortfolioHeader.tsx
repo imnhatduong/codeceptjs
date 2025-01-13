@@ -5,9 +5,7 @@ import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 
 // Constants
 import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
-
-// Icons
-import { MagnifyingGlassIcon } from '@/icons';
+import { Search } from '@tamagui/lucide-icons';
 
 export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
   const insets = useSafeAreaInsets();
@@ -26,7 +24,7 @@ export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
             screen: SCREENS.ASSET_SEARCH,
           });
         }}>
-        <MagnifyingGlassIcon width="$6" height="$6" />
+        <Search width="$6" height="$6" />
       </XStack>
 
       <Text weight="bold" size="large">

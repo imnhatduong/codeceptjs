@@ -8,6 +8,7 @@ export const SCREENS = {
   ASSET_STACK: 'AssetStack',
   SWAP_STACK: 'SwapStack',
   WITHDRAW_STACK: 'WithdrawStack',
+  SECURITY_STACK: 'SecurityStack',
 
   // Auth
   LOGIN: 'Login',

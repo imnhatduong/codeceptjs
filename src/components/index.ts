@@ -16,6 +16,7 @@ export * from './ChainSelect';
 export * from './SegmentControl';
 export * from './Switch';
 export * from './Tabs';
+export * from './MainHeading';
 
 export * from './Transaction/TransactionItem';
 export * from './Transaction/TransactionDayGroup';
@@ -41,3 +42,5 @@ export * from './Swap/SwapPercentBox';
 export * from './Swap/RoutingItem';
 export * from './Swap/SwapProgress';
 export * from './Swap/RouteButton';
+
+export * from './Security/SecurityItem';

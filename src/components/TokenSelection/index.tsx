@@ -11,7 +11,8 @@ import { Button } from '../Button';
 import { Text } from '../Text';
 
 // Icons
-import { ChevronRightIcon, CloseIcon, MagnifyingGlassIcon } from '@/icons';
+import { ChevronRightIcon, CloseIcon } from '@/icons';
+import { Search } from '@tamagui/lucide-icons';
 
 // Interfaces
 import { AssetItem, ChainItem, PortfolioAsset } from '@/interfaces';
@@ -137,7 +138,7 @@ export const TokenSelection = ({
         size="small"
         placeholder="Search tokens..."
         value={value}
-        leftElement={<MagnifyingGlassIcon />}
+        leftElement={<Search />}
         rightElement={
           onClearSearch && <CloseIcon onPress={handleClearSearch} />
         }

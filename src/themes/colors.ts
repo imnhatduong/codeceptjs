@@ -4,6 +4,7 @@ const whitePallet = {
   white30: '#F4F8FB',
   white40: '#EDF2F8',
   white50: '#E4F2FB',
+  white55: '#CCCFCE',
   white60: '#FFFFFF1A',
   white70: '#FFFFFF0D',
 };
@@ -21,6 +22,7 @@ const blackPallet = {
 const greenPallet = {
   green: '#40BF94',
   green10: '#12A594',
+  green15: '#22AB94',
   green20: '#20604A',
   green25: '#142E26',
   green30: '#143D25',

@@ -13,9 +13,9 @@ import {
   ArrowDownWideIcon,
   ArrowUpWideIcon,
   LineChartIcon,
-  MagnifyingGlassIcon,
   PieChartIcon,
 } from '@/icons';
+import { Search } from '@tamagui/lucide-icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
 import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
@@ -168,7 +168,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
               <InputField
                 size="small"
                 placeholder="Search your assets"
-                leftElement={<MagnifyingGlassIcon />}
+                leftElement={<Search />}
                 rightElement={
                   <ChainSelect
                     showTriggerIconOnly

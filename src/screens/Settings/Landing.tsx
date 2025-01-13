@@ -42,6 +42,12 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
     navigation.navigate(SCREENS.WALLETS);
   };
 
+  const handleNavigateSecurity = () => {
+    navigation.navigate(SCREENS.SECURITY_STACK, {
+      screen: SCREENS.SECURITY,
+    });
+  };
+
   const menus = [
     {
       icon: <UserIcon />,
@@ -51,7 +57,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
     {
       icon: <ShieldIcon />,
       title: 'Security',
-      onPress: handleNavigateWallets,
+      onPress: handleNavigateSecurity,
     },
     {
       icon: <WalletIcon color="$white10" />,

@@ -1,8 +1,5 @@
 import { ReactNode } from 'react';
-import {
-  LinearGradient,
-  LinearGradientExtraProps,
-} from '@tamagui/linear-gradient';
+import { LinearGradient } from '@tamagui/linear-gradient';
 import {
   Sheet as SheetBase,
   SheetProps as SheetBaseProps,
@@ -13,8 +10,8 @@ import {
 import { Button } from '../Button';
 import { Text } from '../Text';
 import { InputField } from '../InputField';
-
-import { CloseIcon, MagnifyingGlassIcon } from '@/icons';
+import { CloseIcon } from '@/icons';
+import { Search } from '@tamagui/lucide-icons';
 
 interface SheetProps extends SheetBaseProps {
   isOpen: boolean;
@@ -99,7 +96,7 @@ export const Sheet = ({
             <InputField
               size="small"
               placeholder={searchPlaceholder}
-              leftElement={<MagnifyingGlassIcon />}
+              leftElement={<Search />}
               onChangeText={onSearch}
             />
           )}

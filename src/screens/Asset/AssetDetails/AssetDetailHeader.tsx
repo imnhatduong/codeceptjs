@@ -2,17 +2,17 @@ import { XStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 
+// Constants
+import { SCREENS, HEADER_HEIGHT } from '@/constants';
+
+// Logic
+import { useTokenDetails } from '@/apis';
+
+// Components
 import { Button } from '@/components';
 import { AddressPicker } from './AddressPicker';
-import {
-  CandleStickChartIcon,
-  CloseIcon,
-  LineChartIcon,
-  MagnifyingGlassIcon,
-} from '@/icons';
-
-import { SCREENS, HEADER_HEIGHT } from '@/constants';
-import { useTokenDetails } from '@/apis';
+import { CandleStickChartIcon, CloseIcon, LineChartIcon } from '@/icons';
+import { Search } from '@tamagui/lucide-icons';
 
 type AssetDetailParams = {
   apiSymbol: string;
@@ -53,7 +53,7 @@ export const AssetDetailHeader = ({
             screen: SCREENS.ASSET_SEARCH,
           });
         }}>
-        <MagnifyingGlassIcon width="$6" height="$6" />
+        <Search width="$6" height="$6" />
       </XStack>
 
       <XStack gap="$2">

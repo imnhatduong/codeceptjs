@@ -3,7 +3,11 @@ import { ScrollView, Spinner, useDebounceValue, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
 
+// Logic
 import { useSearchAssetTokens } from '@/apis';
+import { SCREEN_HEIGHT } from '@/utils';
+
+// Constants
 import {
   ASSET_CATEGORIES,
   CHAINS_ALL,
@@ -11,12 +15,14 @@ import {
   SCREENS,
   STATUS_BAR_SPACE,
 } from '@/constants';
-import { AssetItem, AssetStackScreenProps } from '@/interfaces';
-import { SCREEN_HEIGHT } from '@/utils';
 
+// Interfaces
+import { AssetItem, AssetStackScreenProps } from '@/interfaces';
+
+// Components
+import { Search } from '@tamagui/lucide-icons';
 import { ChainSelect, InputField, Text, Button } from '@/components';
 import { MainLayout } from '@/layouts';
-import { MagnifyingGlassIcon } from '@/icons';
 import { TokenItem } from './TokenItem';
 
 const filterDataByCategory = (data: AssetItem[], category: string) => {
@@ -107,7 +113,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
         <InputField
           size="small"
           placeholder="Search tokens..."
-          leftElement={<MagnifyingGlassIcon />}
+          leftElement={<Search />}
           rightElement={
             <ChainSelect
               showTriggerIconOnly

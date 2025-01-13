@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { ComponentProps, useState } from 'react';
 import { styled, Switch as SwitchBase } from 'tamagui';
 
 const SwitchWrapper = styled(SwitchBase, {
@@ -29,12 +29,18 @@ const SwitchThumb = styled(SwitchBase.Thumb, {
   bg: '$white10',
 });
 
-interface SwitchProps {
+interface Props extends ComponentProps<typeof SwitchWrapper> {
   defaultChecked?: boolean;
+  thumbProps?: ComponentProps<typeof SwitchThumb>;
   onChange?: (value: boolean) => void;
 }
 
-export const Switch = ({ defaultChecked = false, onChange }: SwitchProps) => {
+export const Switch = ({
+  defaultChecked = false,
+  thumbProps,
+  onChange,
+  ...rest
+}: Props) => {
   const [value, setValue] = useState(defaultChecked);
 
   const handleCheckedChange = (checked: boolean) => {
@@ -43,8 +49,11 @@ export const Switch = ({ defaultChecked = false, onChange }: SwitchProps) => {
   };
 
   return (
-    <SwitchWrapper checked={value} onCheckedChange={handleCheckedChange}>
-      <SwitchThumb />
+    <SwitchWrapper
+      checked={value}
+      onCheckedChange={handleCheckedChange}
+      {...rest}>
+      <SwitchThumb {...thumbProps} />
     </SwitchWrapper>
   );
 };
