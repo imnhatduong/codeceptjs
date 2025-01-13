@@ -34,6 +34,8 @@ exports[`Button should render properly 1`] = `
   }
 >
   <Text
+    onBlur={[Function]}
+    onFocus={[Function]}
     style={
       {
         "color": "#143D25",
