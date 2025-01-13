@@ -29,7 +29,6 @@ export type RootStackParamList = {
   [SCREENS.DASHBOARD_STACK]:
     | NavigatorScreenParams<DashboardStackParamList>
     | undefined;
-  [SCREENS.HOME]: undefined;
   [SCREENS.LOGIN]: undefined;
   [SCREENS.VERIFY_EMAIL_OTP]: { email: string };
 };
@@ -72,7 +71,11 @@ export type DepositStackParamList = {
     chainId: number | null;
   };
   [SCREENS.DEPOSIT_TOKEN_TRANSFER]: { apiSymbol: string };
-  [SCREENS.DEPOSIT_TOKEN_SUCCESS]: { token: string; amount: string };
+  [SCREENS.DEPOSIT_TOKEN_SUCCESS]: {
+    token: string;
+    thumb: string;
+    amount: string;
+  };
   [SCREENS.SETUP_BIOMETRIC]: undefined;
 };
 

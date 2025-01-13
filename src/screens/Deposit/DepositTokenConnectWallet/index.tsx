@@ -64,6 +64,7 @@ export const DepositTokenConnectWalletScreen = ({
       if (asset && initialBalance !== currentBalance) {
         navigation.replace(SCREENS.DEPOSIT_TOKEN_SUCCESS, {
           token: asset.symbol,
+          thumb: asset.thumb,
           amount: amountDifference.toString(),
         });
       }

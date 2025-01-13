@@ -2,15 +2,19 @@ import { SuccessIcon } from '@/icons';
 import { YStack } from 'tamagui';
 import { Button } from '../Button';
 import { Text } from '../Text';
+import { ArrowRight } from '@tamagui/lucide-icons';
+import { colors } from '@/themes/colors';
 
 interface DepositSuccessProps {
   confirmText: string;
+  showIconConfirm?: boolean;
   description: JSX.Element;
   onConfirm: () => void;
 }
 
 export const DepositSuccess = ({
   confirmText,
+  showIconConfirm,
   description,
   onConfirm,
 }: DepositSuccessProps) => {
@@ -28,7 +32,13 @@ export const DepositSuccess = ({
         </Text>
         {description}
       </YStack>
-      <Button onPress={onConfirm}>{confirmText}</Button>
+      <Button
+        {...(showIconConfirm && {
+          endIcon: <ArrowRight size={16} color={colors.black10} />,
+        })}
+        onPress={onConfirm}>
+        {confirmText}
+      </Button>
     </YStack>
   );
 };

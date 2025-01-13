@@ -1,8 +1,8 @@
-import { XStack } from 'tamagui';
+import { XStack, Image } from 'tamagui';
+import { useShallow } from 'zustand/react/shallow';
 
 // Components
 import { DepositSuccess, Text } from '@/components';
-import { TokenEthereumIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
 
 // Constants
@@ -13,25 +13,36 @@ import { DepositStackScreenProps } from '@/interfaces';
 
 // Store
 import { useAuthStore } from '@/stores';
+import { formatQuantity } from '@/utils';
 
 type DepositTokenSuccessScreenProps = DepositStackScreenProps<
   typeof SCREENS.DEPOSIT_TOKEN_SUCCESS
 >;
 
 export const DepositTokenSuccessScreen = ({
+  navigation,
   route,
 }: DepositTokenSuccessScreenProps) => {
-  const { token, amount } = route?.params;
+  const { token, amount, thumb } = route?.params;
 
-  const { setIsOnboarding } = useAuthStore();
+  const [isOnboarding, setIsOnboarding] = useAuthStore(
+    useShallow(state => [state.isOnboarding, state.setIsOnboarding]),
+  );
+
   const handleConfirm = () => {
     setIsOnboarding(false);
+    navigation.navigate(SCREENS.ROOT_STACK, {
+      screen: SCREENS.DASHBOARD_STACK,
+      params: {
+        screen: SCREENS.BOTTOM_TAB,
+      },
+    });
   };
 
   return (
     <MainLayout contentContainerStyle={{ paddingHorizontal: '$6' }}>
       <DepositSuccess
-        confirmText="Enter Defi App"
+        confirmText={isOnboarding ? 'Enter Defi App' : 'Back to Portfolio'}
         description={
           <XStack
             alignItems="center"
@@ -42,9 +53,9 @@ export const DepositTokenSuccessScreen = ({
               Your{' '}
             </Text>
             <Text size="small" weight="bold">
-              {amount}{' '}
+              {formatQuantity(amount)}{' '}
             </Text>
-            <TokenEthereumIcon width="$4" height="$4" />
+            {thumb && <Image src={thumb} width="$4" height="$4" />}
             <Text size="small" weight="bold">
               {' '}
               {token}
@@ -54,6 +65,7 @@ export const DepositTokenSuccessScreen = ({
             </Text>
           </XStack>
         }
+        showIconConfirm={!isOnboarding}
         onConfirm={handleConfirm}
       />
     </MainLayout>

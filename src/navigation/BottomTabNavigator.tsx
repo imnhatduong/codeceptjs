@@ -168,69 +168,71 @@ export const BottomTabNavigation = ({
           options={options}
         />
       </Tab.Navigator>
-      <Sheet
-        isOpen={isOpenSheet}
-        hasHandle
-        snapPoints={[60]}
-        onOpenChange={setIsOpenSheet}>
-        {TAB_BAR_MORE_ACTIONS.map(
-          (
-            { label, description, icon: Icon, isComingSoon, destination },
-            index,
-          ) => (
-            <XStack
-              key={label}
-              alignItems="center"
-              justifyContent="space-between"
-              py="$4"
-              onPress={() => {
-                if (isComingSoon) return;
+      {isOpenSheet && (
+        <Sheet
+          isOpen={isOpenSheet}
+          hasHandle
+          snapPoints={[60]}
+          onOpenChange={setIsOpenSheet}>
+          {TAB_BAR_MORE_ACTIONS.map(
+            (
+              { label, description, icon: Icon, isComingSoon, destination },
+              index,
+            ) => (
+              <XStack
+                key={label}
+                alignItems="center"
+                justifyContent="space-between"
+                py="$4"
+                onPress={() => {
+                  if (isComingSoon) return;
 
-                navigation.navigate(destination);
-                setIsOpenSheet(false);
-              }}
-              {...(!!index && {
-                borderTopWidth: '$px',
-                borderTopColor: '$borderPrimary',
-              })}>
-              <XStack alignItems="center" gap="$4">
-                <XStack
-                  width="$8"
-                  height="$8"
-                  backgroundColor="$green30"
-                  borderRadius="$full"
-                  alignItems="center"
-                  justifyContent="center"
-                  opacity={isComingSoon ? 0.5 : 1}>
-                  <Icon />
+                  navigation.navigate(destination);
+                  setIsOpenSheet(false);
+                }}
+                {...(!!index && {
+                  borderTopWidth: '$px',
+                  borderTopColor: '$borderPrimary',
+                })}>
+                <XStack alignItems="center" gap="$4">
+                  <XStack
+                    width="$8"
+                    height="$8"
+                    backgroundColor="$green30"
+                    borderRadius="$full"
+                    alignItems="center"
+                    justifyContent="center"
+                    opacity={isComingSoon ? 0.5 : 1}>
+                    <Icon />
+                  </XStack>
+
+                  <YStack gap="$1">
+                    <XStack alignItems="center" gap="$2">
+                      <Text opacity={isComingSoon ? 0.5 : 1}>{label}</Text>
+
+                      {isComingSoon && (
+                        <Text
+                          size="extraTiny"
+                          variant="success"
+                          p="$1"
+                          bg="#13392C80"
+                          borderRadius="$md">
+                          Coming soon
+                        </Text>
+                      )}
+                    </XStack>
+                    <Text size="small" opacity={isComingSoon ? 0.25 : 0.8}>
+                      {description}
+                    </Text>
+                  </YStack>
                 </XStack>
 
-                <YStack gap="$1">
-                  <XStack alignItems="center" gap="$2">
-                    <Text opacity={isComingSoon ? 0.5 : 1}>{label}</Text>
-
-                    {isComingSoon && (
-                      <Text
-                        size="extraTiny"
-                        variant="success"
-                        p="$1"
-                        bg="#13392C80"
-                        borderRadius="$md">
-                        Coming soon
-                      </Text>
-                    )}
-                  </XStack>
-                  <Text size="small" opacity={isComingSoon ? 0.25 : 0.8}>
-                    {description}
-                  </Text>
-                </YStack>
+                <ChevronRightIcon />
               </XStack>
-
-              <ChevronRightIcon />
-            </XStack>
-          ),
-        )}
-      </Sheet>
+            ),
+          )}
+        </Sheet>
+      )}
     </>
   );
 };

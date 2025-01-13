@@ -69,13 +69,6 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
             <LoginWithEmail onLoginSuccess={handleLoginWithEmailSuccess} />
             <LoginWithSocial onLogin={handleLoginWithSocial} />
           </YStack>
-          <XStack alignItems="center" gap="$6" marginVertical="$6">
-            <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
-            <Text weight="medium" size="small" variant="secondary">
-              OR
-            </Text>
-            <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
-          </XStack>
         </YStack>
       </YStack>
       <AccordionList items={FAQ_ITEMS} />
