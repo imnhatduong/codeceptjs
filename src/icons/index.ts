@@ -50,3 +50,4 @@ export * from './ArrowLeftIcon';
 export * from './ShieldIcon';
 export * from './TokenNetworkIcon';
 export * from './DashedIcon';
+export * from './EthereumIcon';

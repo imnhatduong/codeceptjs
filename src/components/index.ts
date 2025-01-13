@@ -21,6 +21,7 @@ export * from './MainHeading';
 export * from './Transaction/TransactionItem';
 export * from './Transaction/TransactionDayGroup';
 export * from './Transaction/TransactionFilterTypes';
+export * from './WalletsSelect';
 
 export * from './SetupMFA';
 export * from './SetupAuthenticator';

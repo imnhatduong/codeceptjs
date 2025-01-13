@@ -1,4 +1,4 @@
-import { Stack, XStack, YStack } from 'tamagui';
+import { Stack, XStack, YStack, YStackProps } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
@@ -17,6 +17,7 @@ export const DashboardHeader = (
     title?: string;
     hasBack?: boolean;
     hasCloseIcon?: boolean;
+    headerStyle?: YStackProps;
   },
 ) => {
   const insets = useSafeAreaInsets();
@@ -26,10 +27,11 @@ export const DashboardHeader = (
     title,
     hasBack = true,
     hasCloseIcon = false,
+    headerStyle,
   } = props;
 
   return (
-    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary">
+    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary" {...headerStyle}>
       <XStack
         justifyContent="space-between"
         alignItems="center"

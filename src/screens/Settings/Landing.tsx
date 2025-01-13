@@ -33,6 +33,8 @@ type SettingsProps = BottomTabScreenNavigationProps<typeof SCREENS.SETTINGS>;
 export const SettingsScreen = ({ navigation }: SettingsProps) => {
   const { data: wallets } = useGetWallets(false);
 
+  const activeWallets = wallets?.filter(wallet => wallet.isActive);
+
   const { onLogout } = useAuth();
   const handleCopyToClipboard = async (address: string) => {
     await setStringAsync(address);
@@ -78,7 +80,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
           bg="$green80">
           <Text size="large">Active wallets</Text>
           <YStack gap="$4" my="$4">
-            {wallets?.map(({ chainType, publicAddress }) => {
+            {activeWallets?.map(({ chainType, publicAddress }) => {
               return (
                 <XStack
                   key={publicAddress}
@@ -125,7 +127,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
               onPress={onPress}
               justifyContent="space-between"
               py="$4"
-              borderBottomWidth={menus.length === index + 1 ? '$0' : '$0.5'}
+              borderBottomWidth={menus.length === index + 1 ? '$0' : '$px'}
               borderColor="$green70">
               <XStack alignItems="center" gap="$4">
                 <XStack

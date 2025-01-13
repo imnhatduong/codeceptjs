@@ -45,7 +45,13 @@ export const DashboardNavigator = () => {
         component={WalletsScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Wallets" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Wallets"
+              headerStyle={{ bg: '$green60' }}
+            />
+          ),
         }}
       />
       <Stack.Screen
