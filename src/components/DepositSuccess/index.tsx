@@ -10,6 +10,7 @@ interface DepositSuccessProps {
   showIconConfirm?: boolean;
   description: JSX.Element;
   onConfirm: () => void;
+  title?: string;
 }
 
 export const DepositSuccess = ({
@@ -17,6 +18,7 @@ export const DepositSuccess = ({
   showIconConfirm,
   description,
   onConfirm,
+  title = 'Deposit successful',
 }: DepositSuccessProps) => {
   return (
     <YStack
@@ -28,7 +30,7 @@ export const DepositSuccess = ({
       <YStack flex={1} alignItems="center" justifyContent="center">
         <SuccessIcon />
         <Text size="ultraLarge" weight="bold" mt="$6" mb="$3">
-          Deposit successful
+          {title}
         </Text>
         {description}
       </YStack>

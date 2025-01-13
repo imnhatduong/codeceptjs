@@ -11,7 +11,11 @@ import { WithdrawStackParamList } from '@/interfaces';
 
 // Screens
 import { DashboardHeader } from '@/components';
-import { WithdrawAssetSelection, WithdrawDestination } from '@/screens';
+import {
+  WithdrawAssetSelection,
+  WithdrawDestination,
+  WithdrawComplete,
+} from '@/screens';
 
 const Stack = createNativeStackNavigator<WithdrawStackParamList>();
 
@@ -30,6 +34,11 @@ export const WithdrawNavigator = () => {
       <Stack.Screen
         name={SCREENS.WITHDRAW_DESTINATION}
         component={WithdrawDestination}
+      />
+      <Stack.Screen
+        name={SCREENS.WITHDRAW_COMPLETE}
+        component={WithdrawComplete}
+        options={{ headerShown: false }}
       />
     </Stack.Navigator>
   );

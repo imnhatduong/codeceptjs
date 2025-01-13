@@ -58,6 +58,5 @@ export const SCREENS = {
   // Withdraw
   WITHDRAW_ASSET_SELECTION: 'WithdrawAssetSelection',
   WITHDRAW_DESTINATION: ' WithdrawDestination',
-  WITHDRAW_PROGRESS: 'WithdrawProgress',
   WITHDRAW_COMPLETE: 'WithdrawComplete',
 } as const;

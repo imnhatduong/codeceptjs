@@ -104,8 +104,7 @@ export type WithdrawStackParamList = {
     apiSymbol: string;
     chainId: number | null;
   };
-  [SCREENS.WITHDRAW_PROGRESS]: undefined;
-  [SCREENS.WITHDRAW_COMPLETE]: undefined;
+  [SCREENS.WITHDRAW_COMPLETE]: { token: string; amount: string };
 };
 
 // AppStack

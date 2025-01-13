@@ -19,12 +19,7 @@ type WithdrawDestinationProps = WithdrawStackScreenProps<
 >;
 
 export const WithdrawDestination = ({
-  // navigation,
-  route: {
-    params: {
-      // apiSymbol, chainId
-    },
-  },
+  navigation,
 }: WithdrawDestinationProps) => {
   const tokens = ASSET_MOCK;
 
@@ -39,6 +34,13 @@ export const WithdrawDestination = ({
   const handleSelectToken = (token: (typeof tokens)[0]) => {
     setSelectedToken(token);
     setIsSheetOpen(false);
+  };
+
+  const handleSubmit = () => {
+    navigation.navigate(SCREENS.WITHDRAW_COMPLETE, {
+      token: selectedToken.symbol,
+      amount: '100',
+    });
   };
 
   return (
@@ -200,7 +202,7 @@ export const WithdrawDestination = ({
           </YStack>
         </YStack>
 
-        <Button>Transfer ETH</Button>
+        <Button onPress={handleSubmit}>Transfer ETH</Button>
       </YStack>
     </MainLayout>
   );
