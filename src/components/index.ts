@@ -17,6 +17,7 @@ export * from './SegmentControl';
 export * from './Switch';
 export * from './Tabs';
 export * from './MainHeading';
+export * from './UserIdenticon';
 
 export * from './Transaction/TransactionItem';
 export * from './Transaction/TransactionDayGroup';

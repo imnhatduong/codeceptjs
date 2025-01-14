@@ -2,6 +2,7 @@ import { Stack, styled, GetProps, Image, XStack } from 'tamagui';
 import { LinearGradient } from '@tamagui/linear-gradient';
 import { YStack } from 'tamagui';
 import { Text } from '../Text';
+import { formatNumberShort } from '@/utils';
 
 const ProgressTrack = styled(Stack, {
   name: 'ProgressTrack',
@@ -62,7 +63,7 @@ export const DegenProgress = ({ progress, total, ...props }: ProgressProps) => {
           Total XP
         </Text>
         <Text flex={1} color="$white" textAlign="right" size="tiny">
-          {progress}B / {total}B XP
+          {formatNumberShort(progress)} / {formatNumberShort(total)} XP
         </Text>
       </XStack>
     </YStack>

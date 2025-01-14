@@ -1,22 +1,44 @@
 import { ImageBackground } from 'react-native';
-import { Avatar, Image, Stack, XStack, YStack } from 'tamagui';
+import { Image, Spinner, Stack, XStack, YStack } from 'tamagui';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
 // Components
 import {
-  Button,
-  Text,
   BlurredContent,
+  Button,
   DegenProgress,
   DegenRankCard,
+  Text,
+  UserIdenticon,
 } from '@/components';
 import { MainLayout } from '@/layouts';
-
-// Icons
 import { Gem } from '@tamagui/lucide-icons';
+
+// APIs
+import {
+  useTopFactions,
+  useTotalXP,
+  useUserPoints,
+  useUserUsername,
+} from '@/apis/points';
+
+// Utils
 import { formatExperience } from '@/utils';
 
+const MAX_XP = 1_000_000_000;
+
 export const DegenArenaDashboardScreen = () => {
+  const { data: totalPoints = 0, isLoading: isLoadingUserPoints } =
+    useUserPoints();
+  const { data: totalXP = 0, isLoading: isLoadingTotalXP } = useTotalXP();
+  const { data: username = '', isLoading: isLoadingUsername } =
+    useUserUsername();
+  const { data: topFactions = [], isLoading: isTopFactionsLoading } =
+    useTopFactions();
+
+  const isLoadingUserInfo =
+    isLoadingUserPoints || isLoadingTotalXP || isLoadingUsername;
+
   return (
     <MainLayout
       contentContainerStyle={{
@@ -84,46 +106,63 @@ export const DegenArenaDashboardScreen = () => {
 
           <BlurredContent flex={1} intensity="base">
             <YStack borderWidth="$px" borderColor="$white70" padding="$4">
-              <DegenProgress progress={1.4} total={3.2} />
+              <DegenProgress progress={totalXP} total={MAX_XP} />
             </YStack>
           </BlurredContent>
         </ImageBackground>
 
-        <YStack p="$4" gap="$4">
-          <XStack justifyContent="space-between" alignItems="center">
-            <Text size="small" weight="medium">
-              Faction
-            </Text>
-            <Text size="small">Join a faction</Text>
-          </XStack>
-          <XStack justifyContent="space-between" alignItems="center">
-            <Text size="small" weight="medium">
-              Username
-            </Text>
-            <XStack gap="$2" alignItems="center">
-              <Avatar size="$5" borderRadius="$full">
-                <Avatar.Image src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1170&q=80" />
-              </Avatar>
-              <Text size="small">@mybigass</Text>
+        {isLoadingUserInfo ? (
+          <Spinner />
+        ) : (
+          <YStack p="$4" gap="$4">
+            <XStack justifyContent="space-between" alignItems="center">
+              <Text size="small" weight="medium">
+                Faction
+              </Text>
+              <Text size="small">Join a faction</Text>
             </XStack>
-          </XStack>
-          <XStack justifyContent="space-between" alignItems="center">
-            <Text size="small" weight="medium">
-              XP Earned
-            </Text>
-            <Text size="small">{formatExperience(1234)}</Text>
-          </XStack>
-        </YStack>
+            <XStack justifyContent="space-between" alignItems="center">
+              <Text size="small" weight="medium">
+                Username
+              </Text>
+              <XStack gap="$2" alignItems="center">
+                <UserIdenticon username={username} />
+                <Text size="small">@{username}</Text>
+              </XStack>
+            </XStack>
+            <XStack justifyContent="space-between" alignItems="center">
+              <Text size="small" weight="medium">
+                XP Earned
+              </Text>
+              <Text size="small">{formatExperience(totalPoints || 0)}</Text>
+            </XStack>
+          </YStack>
+        )}
       </YStack>
 
       <YStack width="$full" gap="$8">
-        <DegenRankCard userName="Monad" experience={1234567} variant="TOP1" />
-        <DegenRankCard
-          userName="Berachain"
-          experience={1234567}
-          variant="TOP2"
-        />
-        <DegenRankCard userName="EtherFi" experience={1234567} variant="TOP3" />
+        {isTopFactionsLoading ? (
+          <Spinner />
+        ) : (
+          topFactions
+            ?.slice(0, 3)
+            .map(
+              ({
+                factionName,
+                totalPoints: factionTotalPoints,
+                ranking,
+                image,
+              }) => (
+                <DegenRankCard
+                  key={factionName}
+                  userName={factionName}
+                  experience={factionTotalPoints}
+                  ranking={ranking as 1 | 2 | 3}
+                  image={image}
+                />
+              ),
+            )
+        )}
       </YStack>
     </MainLayout>
   );

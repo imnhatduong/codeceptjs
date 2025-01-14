@@ -32,7 +32,7 @@ export const DegenFactionCard = ({
   experience,
 }: DegenFactionCardProps) => {
   return (
-    <DegenRankCard variant="BASE">
+    <DegenRankCard>
       <YStack
         justifyContent="center"
         alignItems="center"

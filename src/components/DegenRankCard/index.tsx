@@ -52,17 +52,19 @@ const RANK_STYLES = {
 interface DegenRankCardProps {
   userName?: string;
   experience?: number;
-  variant?: 'TOP1' | 'TOP2' | 'TOP3' | 'BASE';
+  ranking?: 1 | 2 | 3;
+  image?: string;
   children?: ReactNode;
 }
 
 export const DegenRankCard = ({
   userName,
   experience,
-  variant = 'TOP1',
+  ranking = 1,
+  image,
   children,
 }: DegenRankCardProps) => {
-  const styles = RANK_STYLES[variant];
+  const styles = ranking ? RANK_STYLES[`TOP${ranking}`] : RANK_STYLES.BASE;
 
   return (
     <Stack width="$full" position="relative">
@@ -98,9 +100,10 @@ export const DegenRankCard = ({
         ) : (
           <XStack w="$full" gap="$4" p="$4" justifyContent="flex-start">
             <Image
+              borderRadius="$full"
               borderWidth="$px"
               borderColor="$green35"
-              src={ASSET_DETAIL_MOCK.image.small}
+              src={image ? image : ASSET_DETAIL_MOCK.image.small}
               w={52}
               h={52}
             />

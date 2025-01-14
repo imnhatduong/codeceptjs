@@ -179,5 +179,5 @@ export const formatDateToMonthYear = (dateString: string): string => {
 };
 
 export const formatExperience = (experience: number) => {
-  return experience > 0 ? `${experience.toLocaleString()} XP` : '0 XP';
+  return experience > 0 ? `${formatNumberShort(experience)} XP` : '0 XP';
 };
