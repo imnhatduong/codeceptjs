@@ -2,6 +2,7 @@ import { Calendar } from '@tamagui/lucide-icons';
 import DatePicker from 'react-native-date-picker';
 import { useState } from 'react';
 import { Button } from '../Button';
+import { formatSelectedDate } from '@/utils';
 
 interface DateInputProps {
   placeholder: string;
@@ -25,7 +26,7 @@ export const DateInput = ({
         textStyle={{ size: 'small', opacity: selectedDate ? 1 : 0.5 }}
         endIcon={<Calendar size={16} />}
         onPress={() => setIsOpen(true)}>
-        {selectedDate ? selectedDate.toLocaleDateString() : placeholder}
+        {selectedDate ? formatSelectedDate(selectedDate) : placeholder}
       </Button>
       <DatePicker
         open={isOpen}
