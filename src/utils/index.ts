@@ -3,6 +3,7 @@ export * from './date';
 export * from './email';
 export * from './string';
 export * from './get-error-messages';
+export * from './get-twitter-copy';
 export * from './platform';
 export * from './formatting';
 export * from './common';

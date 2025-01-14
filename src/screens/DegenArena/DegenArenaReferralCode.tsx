@@ -1,10 +1,23 @@
-import { DegenArenaLayout } from '@/layouts';
-import { DegenArenaStackScreenProps } from '@/interfaces';
-import { SCREENS } from '@/constants';
 import { YStack, Image } from 'tamagui';
-import { Button, Text } from '@/components';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as WebBrowser from 'expo-web-browser';
+
+// Components
+import { DegenArenaLayout } from '@/layouts';
+import { Button, Text } from '@/components';
 import { ShareReferralCodeIcon, SocialTwitterIcon } from '@/icons';
+
+// Constants
+import { SCREENS } from '@/constants';
+
+// Interfaces
+import { DegenArenaStackScreenProps } from '@/interfaces';
+
+// Utils
+import { getJoinArenaCopy } from '@/utils';
+
+// APIs
+import { useGetDefiUser } from '@/apis';
 
 type DegenArenaReferralCodeScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_REFERRAL_CODE
@@ -15,12 +28,16 @@ export const DegenArenaReferralCodeScreen = ({
 }: DegenArenaReferralCodeScreenProps) => {
   const insets = useSafeAreaInsets();
 
+  const { data: user, isLoading: isLoadingReferralCode } = useGetDefiUser();
+
   const handleSkip = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD);
   };
 
-  const handleShareReferralCode = () => {
-    // TODO: Will handle share referral code
+  const handleShareReferralCode = async () => {
+    await WebBrowser.openBrowserAsync(
+      `https://twitter.com/intent/tweet?url=${getJoinArenaCopy(user?.referralCode || '')}`,
+    );
   };
 
   return (
@@ -70,6 +87,7 @@ export const DegenArenaReferralCodeScreen = ({
             textStyle={{
               color: '$black10',
             }}
+            isLoading={isLoadingReferralCode}
             onPress={handleShareReferralCode}>
             Share
           </Button>

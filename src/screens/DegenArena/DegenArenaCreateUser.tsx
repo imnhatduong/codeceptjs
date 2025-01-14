@@ -1,15 +1,23 @@
-import { DegenArenaLayout } from '@/layouts';
-import { Button, InputField, Text } from '@/components';
+import { useState } from 'react';
 import { YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DegenArenaStackScreenProps } from '@/interfaces';
-import { SCREENS } from '@/constants';
+import { ArenaUsernameInvalidReason } from '@defi-app/sdk';
 
-const USERNAME_RULES = [
-  '3-20 characters',
-  'Only letters, numbers, and spaces',
-  'No special characters, except (_) and (-)',
-];
+// Constants
+import { SCREENS, USERNAME_RULES } from '@/constants';
+
+// Components
+import { DegenArenaLayout } from '@/layouts';
+import { Button, InputField, Text } from '@/components';
+
+// Interfaces
+import { DegenArenaStackScreenProps } from '@/interfaces';
+
+// Apis
+import { useCheckUsernameValid, useSetDegenUsername } from '@/apis/points';
+
+// Utils
+import { validateUsername } from '@/utils';
 
 type DegenArenaCreateUserScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CREATE_USER
@@ -19,9 +27,43 @@ export const DegenArenaCreateUserScreen = ({
   navigation,
 }: DegenArenaCreateUserScreenProps) => {
   const insets = useSafeAreaInsets();
+  const [username, setUsername] = useState<string>('');
+  const [error, setError] = useState('');
 
-  const handleCreateUser = () => {
+  const handleCreateUserSuccess = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_REFERRAL_CODE);
+  };
+
+  const {
+    mutateAsync: checkUsernameValid,
+    isPending: isLoadingCheckUsernameValid,
+  } = useCheckUsernameValid();
+  const {
+    mutateAsync: setDegenUsername,
+    isPending: isLoadingSetDegenUsername,
+  } = useSetDegenUsername({
+    onSuccess: handleCreateUserSuccess,
+  });
+
+  const handleCreateUser = async () => {
+    const res = await checkUsernameValid(username);
+
+    if (res.valid) {
+      return await setDegenUsername(username);
+    }
+
+    if (res.invalidReason === ArenaUsernameInvalidReason.USERNAME_PROFANITY) {
+      setError('Username contains profanity');
+    }
+
+    return setError('Username taken');
+  };
+
+  const handleChangeText = (text: string) => {
+    setUsername(text);
+
+    const validationError = validateUsername(text);
+    setError(validationError || '');
   };
 
   return (
@@ -39,12 +81,19 @@ export const DegenArenaCreateUserScreen = ({
           </Text>
           <InputField
             size="small"
+            autoCapitalize="none"
             placeholder="Enter a username..."
             frameProps={{
               borderColor: '$white70',
               bg: '$white70',
             }}
+            onChangeText={handleChangeText}
           />
+          {error && (
+            <Text variant="error" size="small">
+              {error}
+            </Text>
+          )}
           {USERNAME_RULES.map(rule => (
             <Text key={rule} opacity={0.8} size="small">
               • {rule}
@@ -52,7 +101,12 @@ export const DegenArenaCreateUserScreen = ({
           ))}
         </YStack>
 
-        <Button onPress={handleCreateUser}>Create username</Button>
+        <Button
+          disabled={!username}
+          isLoading={isLoadingSetDegenUsername || isLoadingCheckUsernameValid}
+          onPress={handleCreateUser}>
+          Create username
+        </Button>
       </YStack>
     </DegenArenaLayout>
   );

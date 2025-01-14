@@ -15,6 +15,9 @@ import { DegenArenaStackScreenProps } from '@/interfaces';
 import { Button, Text, BlurredContent } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
 
+// APIs
+import { useEnrollArena } from '@/apis/points';
+
 type DegenArenaToCScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
 >;
@@ -25,6 +28,13 @@ export const DegenArenaToCScreen = ({
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView>(null);
   const [hasReachedEnd, setHasReachedEnd] = useState(false);
+
+  const handleAcceptToCSuccess = () => {
+    navigation.navigate(SCREENS.DEGEN_ARENA_CREATE_USER);
+  };
+
+  const { mutateAsync: enrollArena, isPending: isLoadingEndRollArena } =
+    useEnrollArena(handleAcceptToCSuccess);
 
   const renderSubsections = (subsections: Subsection[]) =>
     subsections.map((subsection, index) => (
@@ -58,7 +68,7 @@ export const DegenArenaToCScreen = ({
   };
 
   const handleAcceptToC = () => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_CREATE_USER);
+    enrollArena();
   };
 
   const handleDeclineToc = () => {
@@ -136,6 +146,7 @@ export const DegenArenaToCScreen = ({
                 flex={1}
                 startIcon={<Check size={20} color={colors.black10} />}
                 textStyle={{ color: '$black10' }}
+                isLoading={isLoadingEndRollArena}
                 onPress={handleAcceptToC}>
                 Accept
               </Button>

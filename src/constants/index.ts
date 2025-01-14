@@ -16,3 +16,4 @@ export * from './timing';
 export * from './transactions';
 export * from './urls';
 export * from './faq';
+export * from './username';
