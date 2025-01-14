@@ -1,4 +1,4 @@
-import { Accordion, Square } from 'tamagui';
+import { Accordion, Square, XStack } from 'tamagui';
 
 // Icons
 import { ChevronDownIcon } from '@/icons';
@@ -22,33 +22,27 @@ export const AccordionList = ({ items }: AccordionListProps) => (
         mb="$px"
         borderBottomWidth={index === items.length - 1 ? 0 : '$px'}
         borderBottomColor="$borderPrimary">
-        <Accordion.Trigger
-          flexDirection="row"
-          justifyContent="space-between"
-          alignItems="center"
-          borderWidth="$0"
-          paddingVertical="$4">
+        <Accordion.Trigger borderWidth="$0">
           {({ open }: { open: boolean }) => (
-            <>
+            <XStack
+              justifyContent="space-between"
+              alignItems="center"
+              paddingVertical="$4"
+              {...(open && { paddingBottom: '$0' })}>
               <Text size="small" weight="medium">
                 {item.title}
               </Text>
               <Square animation="quick" rotate={open ? '180deg' : '0deg'}>
                 <ChevronDownIcon />
               </Square>
-            </>
+            </XStack>
           )}
         </Accordion.Trigger>
-        <Accordion.HeightAnimator animation="medium">
-          <Accordion.Content
-            animation="medium"
-            paddingVertical="$3"
-            exitStyle={{ opacity: 0 }}>
-            <Text size="small" weight="medium">
-              {item.content}
-            </Text>
-          </Accordion.Content>
-        </Accordion.HeightAnimator>
+        <Accordion.Content paddingVertical="$3">
+          <Text size="small" weight="medium" opacity={0.8}>
+            {item.content}
+          </Text>
+        </Accordion.Content>
       </Accordion.Item>
     ))}
   </Accordion>
