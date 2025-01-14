@@ -4,7 +4,7 @@ import { Mail } from '@tamagui/lucide-icons';
 // Components
 import { MainLayout } from '@/layouts';
 import { Button, Text } from '@/components';
-import { Logo } from '@/icons';
+import { Logo, SocialTwitterIcon } from '@/icons';
 
 // Apis
 import { useGetUserProfile } from '@/apis';
@@ -15,7 +15,7 @@ import { formatDateToMonthYear } from '@/utils';
 export const AccountDetailsScreen = () => {
   const { data, isPending } = useGetUserProfile();
   const email = data?.email;
-  const username = data?.username || data?.id;
+  const XUsername = data?.verifiedCredentials[0].oauthUsername || data?.id;
   const firstVisit = data?.firstVisit;
 
   // Convert firstVisit to month and year
@@ -40,7 +40,16 @@ export const AccountDetailsScreen = () => {
             <>
               {email ? (
                 <XStack gap="$3" alignItems="center">
-                  <Mail width="$6" height="$6" />
+                  <XStack
+                    backgroundColor="$green70"
+                    borderRadius="$full"
+                    width="$12"
+                    height="$12"
+                    alignItems="center"
+                    justifyContent="center">
+                    <Mail width="$6" height="$6" />
+                  </XStack>
+
                   <YStack gap="$1">
                     <Text weight="medium">Email address</Text>
                     <Text variant="secondary">{email}</Text>
@@ -48,15 +57,33 @@ export const AccountDetailsScreen = () => {
                 </XStack>
               ) : (
                 <XStack gap="$3" alignItems="center">
-                  <Mail width="$6" height="$6" />
+                  <XStack
+                    backgroundColor="$green70"
+                    borderRadius="$full"
+                    width="$12"
+                    height="$12"
+                    alignItems="center"
+                    justifyContent="center">
+                    <SocialTwitterIcon width="$6" height="$6" />
+                  </XStack>
                   <YStack gap="$2">
                     <Text weight="medium">Username</Text>
-                    <Text variant="secondary">{username}</Text>
+                    <Text variant="secondary" ellipsizeMode="tail">
+                      {XUsername}
+                    </Text>
                   </YStack>
                 </XStack>
               )}
               <XStack gap="$3">
-                <Logo width="$6" height="$6" />
+                <XStack
+                  backgroundColor="$green70"
+                  borderRadius="$full"
+                  width="$12"
+                  height="$12"
+                  alignItems="center"
+                  justifyContent="center">
+                  <Logo width="$6" height="$6" />
+                </XStack>
                 <YStack gap="$2">
                   <Text weight="medium">Defi App member since</Text>
                   <Text variant="secondary">{formattedFirstVisit}</Text>

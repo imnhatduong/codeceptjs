@@ -1,3 +1,5 @@
+import { UserProfile } from '@dynamic-labs/types';
+
 export interface VerifiedCredential {
   address?: string;
   chain: string;
@@ -35,12 +37,14 @@ export interface User {
 }
 
 // TODO: Add more fields if needed
-export interface UserProfileResponse extends User {
+export interface UserProfileResponse extends UserProfile {
   country?: string;
   username?: string;
   phoneNumber?: string;
-  missingFields: object[];
   lists?: string[];
+  firstVisit: string;
+  lastVisit: string;
+  id?: string;
 }
 
 export interface Mfa {
