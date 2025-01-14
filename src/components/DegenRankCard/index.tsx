@@ -1,3 +1,4 @@
+import { ReactNode } from 'react';
 import { Image, Stack, XStack, YStack } from 'tamagui';
 import { LinearGradient } from '@tamagui/linear-gradient';
 import { Text } from '../Text';
@@ -37,18 +38,28 @@ const RANK_STYLES = {
     },
     rankImageWidth: 27,
   },
+  BASE: {
+    border: ['#AC8961', '#E9C46F', '#A17D53', '#E9C46F', '#AC8961'],
+    background: ['#FFFFFF1A', '#AC89611A'],
+    image: undefined,
+    rankNumber: undefined,
+    rankNumberPosition: undefined,
+    rankImageWidth: undefined,
+  },
 };
 
 interface DegenRankCardProps {
-  userName: string;
-  experience: string;
-  variant?: 'TOP1' | 'TOP2' | 'TOP3';
+  userName?: string;
+  experience?: string;
+  variant?: 'TOP1' | 'TOP2' | 'TOP3' | 'BASE';
+  children?: ReactNode;
 }
 
 export const DegenRankCard = ({
-  userName = 'Monad',
-  experience = '1,234,567',
+  userName,
+  experience,
   variant = 'TOP1',
+  children,
 }: DegenRankCardProps) => {
   const styles = RANK_STYLES[variant];
 
@@ -81,29 +92,35 @@ export const DegenRankCard = ({
           start={{ x: 0, y: 0 }}
           end={{ x: 0, y: 1 }}
         />
-        <XStack w="$full" gap="$4" p="$4" justifyContent="flex-start">
-          <Image
-            borderWidth="$px"
-            borderColor="$green35"
-            src={ASSET_DETAIL_MOCK.image.small}
-            w={52}
-            h={52}
-          />
+        {children ? (
+          children
+        ) : (
+          <XStack w="$full" gap="$4" p="$4" justifyContent="flex-start">
+            <Image
+              borderWidth="$px"
+              borderColor="$green35"
+              src={ASSET_DETAIL_MOCK.image.small}
+              w={52}
+              h={52}
+            />
 
-          <YStack gap="$1">
-            <Text size="medium" weight="medium">
-              {userName}
-            </Text>
-            <Text size="small">{experience} XP</Text>
-          </YStack>
+            <YStack gap="$1">
+              <Text size="medium" weight="medium">
+                {userName}
+              </Text>
+              <Text size="small">{experience} XP</Text>
+            </YStack>
 
-          <Stack
-            position="absolute"
-            right={styles.rankNumberPosition.right}
-            top={styles.rankNumberPosition.top}>
-            <Image source={styles.rankNumber} />
-          </Stack>
-        </XStack>
+            {styles.rankNumberPosition && (
+              <Stack
+                position="absolute"
+                right={styles.rankNumberPosition.right}
+                top={styles.rankNumberPosition.top}>
+                <Image source={styles.rankNumber} />
+              </Stack>
+            )}
+          </XStack>
+        )}
       </YStack>
 
       <Stack
@@ -115,13 +132,15 @@ export const DegenRankCard = ({
         }}>
         <Stack position="relative">
           <Image source={require('@/assets/images/frame-crown.png')} />
-          <Image
-            source={styles.image}
-            position="absolute"
-            left="50%"
-            bottom={3}
-            transform={[{ translateX: -(styles.rankImageWidth / 2) }]}
-          />
+          {styles.image && styles.rankImageWidth && (
+            <Image
+              source={styles.image}
+              position="absolute"
+              left="50%"
+              bottom={3}
+              transform={[{ translateX: -(styles.rankImageWidth / 2) }]}
+            />
+          )}
         </Stack>
       </Stack>
     </Stack>

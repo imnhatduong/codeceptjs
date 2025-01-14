@@ -7,13 +7,15 @@ import { SCREENS } from '@/constants';
 import { DegenArenaStackParamList } from '@/interfaces';
 
 // Screens
-import { DegenArenaToCScreen } from '@/screens/DegenArena/DegenArenaToC';
-import { DegenArenaCreateUserScreen } from '@/screens/DegenArena/DegenArenaCreateUser';
-import { DegenArenaReferralCodeScreen } from '@/screens/DegenArena/DegenArenaReferralCode';
-import { DegenArenaDashboardScreen } from '@/screens/DegenArena/DegenArenaDashboard';
-import { DegenArenaFactionScreen } from '@/screens/DegenArena/DegenArenaFaction';
-import { DegenArenaFactionSearchScreen } from '@/screens/DegenArena/DegenArenaFactionSearch';
-import { DegenArenaFactionJoinedScreen } from '@/screens/DegenArena/DegenArenaFactionJoined';
+import {
+  DegenArenaToCScreen,
+  DegenArenaCreateUserScreen,
+  DegenArenaReferralCodeScreen,
+  DegenArenaDashboardScreen,
+  DegenArenaFactionScreen,
+  DegenArenaFactionSearchScreen,
+  DegenArenaFactionJoinedScreen,
+} from '@/screens';
 
 const Stack = createNativeStackNavigator<DegenArenaStackParamList>();
 

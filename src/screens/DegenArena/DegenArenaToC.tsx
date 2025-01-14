@@ -61,7 +61,7 @@ export const DegenArenaToCScreen = ({ navigation }: DegenArenaScreenProps) => {
   };
 
   const handleAcceptToC = () => {
-    // TODO: Navigate to next screen
+    navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD);
   };
 
   const handleDeclineToc = () => {

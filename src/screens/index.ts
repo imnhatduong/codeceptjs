@@ -8,11 +8,11 @@ export * from './Onboarding';
 export * from './Deposit';
 
 export * from './Biometric';
-export * from './DegenArena';
 export * from './History';
 export * from './Swap';
 export * from './Asset';
 export * from './Withdraw';
+export * from './DegenArena';
 
 // Settings
 export * from './Settings';

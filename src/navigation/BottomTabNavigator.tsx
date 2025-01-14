@@ -1,6 +1,6 @@
 import { RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
@@ -13,12 +13,7 @@ import { DashboardStackScreenProps, BottomTabParamList } from '@/interfaces';
 import { colors } from '@/themes/colors';
 
 // Component
-import {
-  DegenArenaScreen,
-  HistoryScreen,
-  HomeScreen,
-  SettingsScreen,
-} from '@/screens';
+import { HistoryScreen, HomeScreen, SettingsScreen } from '@/screens';
 import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 import { Sheet, Text } from '@/components';
 import {
@@ -144,8 +139,14 @@ export const BottomTabNavigation = ({
         />
         <Tab.Screen
           name={SCREENS.DEGEN_ARENA}
-          component={DegenArenaScreen}
+          component={Fragment}
           options={options}
+          listeners={({}) => ({
+            tabPress: event => {
+              event.preventDefault();
+              navigation.navigate(SCREENS.DEGEN_ARENA_STACK);
+            },
+          })}
         />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}
