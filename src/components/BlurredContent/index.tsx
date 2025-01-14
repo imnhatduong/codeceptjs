@@ -1,5 +1,9 @@
-import { Stack, styled, createStyledContext, GetProps } from 'tamagui';
+import { ReactNode } from 'react';
+import { Stack, styled, createStyledContext, GetProps, View } from 'tamagui';
 import { BlurView } from '@react-native-community/blur';
+import { StyleSheet } from 'react-native';
+import Svg, { Filter, Rect, FeGaussianBlur } from 'react-native-svg';
+import { isIOS } from '@/utils';
 
 const BlurContext = createStyledContext({
   intensity: 'medium' as 'light' | 'medium' | 'heavy' | 'dark',
@@ -15,7 +19,7 @@ const BlurContainer = styled(Stack, {
 });
 
 interface BlurContentProps extends GetProps<typeof BlurContainer> {
-  children?: React.ReactNode;
+  children?: ReactNode;
   intensity?: 'base' | 'light' | 'medium' | 'heavy' | 'dark';
 }
 
@@ -55,20 +59,32 @@ export const BlurredContent = ({
 
   return (
     <BlurContainer {...stackProps}>
-      <Stack
-        position="absolute"
-        top={0}
-        left={0}
-        right={0}
-        bottom={0}
-        overflow="hidden">
+      {isIOS() ? (
         <BlurView
-          style={{ flex: 1, opacity: 0.5 }}
+          style={StyleSheet.absoluteFillObject}
           blurAmount={blurConfig.blurAmount}
           blurType={blurConfig.blurType}
           reducedTransparencyFallbackColor="white"
         />
-      </Stack>
+      ) : (
+        <View style={StyleSheet.absoluteFillObject}>
+          <Svg height="100%" width="100%">
+            <Filter id="blurFilter">
+              <FeGaussianBlur in="SourceGraphic" stdDeviation="5" />
+            </Filter>
+
+            <Rect
+              x="0"
+              y="0"
+              width="100%"
+              height="100%"
+              fill="rgba(0, 0, 0, 0.8)"
+              filter="url(#blurFilter)"
+            />
+          </Svg>
+        </View>
+      )}
+
       <Stack zIndex={1}>{children}</Stack>
     </BlurContainer>
   );

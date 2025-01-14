@@ -22,6 +22,7 @@ export * from './PercentIcon';
 export * from './PieChartIcon';
 export * from './PNLIcon';
 export * from './PurchaseIcon';
+export * from './ShareReferralCodeIcon';
 export * from './SocialAppleIcon';
 export * from './SocialDiscordIcon';
 export * from './SocialGoogleIcon';

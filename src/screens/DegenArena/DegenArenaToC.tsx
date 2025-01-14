@@ -1,11 +1,6 @@
 import { useRef, useState } from 'react';
-import {
-  NativeScrollEvent,
-  NativeSyntheticEvent,
-  StyleSheet,
-} from 'react-native';
-import { ScrollView, View, XStack, YStack } from 'tamagui';
-import { BlurView } from '@react-native-community/blur';
+import { NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
+import { ScrollView, XStack, YStack } from 'tamagui';
 import { Check, ChevronsDown, X } from '@tamagui/lucide-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -17,14 +12,17 @@ import { colors } from '@/themes/colors';
 import { DegenArenaStackScreenProps } from '@/interfaces';
 
 // Components
-import { Button, Text } from '@/components';
+import { Button, Text, BlurredContent } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
+import { DegenArenaHeader } from './DegenArenaHeader';
 
-type DegenArenaScreenProps = DegenArenaStackScreenProps<
+type DegenArenaToCScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
 >;
 
-export const DegenArenaToCScreen = ({ navigation }: DegenArenaScreenProps) => {
+export const DegenArenaToCScreen = ({
+  navigation,
+}: DegenArenaToCScreenProps) => {
   const insets = useSafeAreaInsets();
   const scrollViewRef = useRef<ScrollView>(null);
   const [hasReachedEnd, setHasReachedEnd] = useState(false);
@@ -61,29 +59,29 @@ export const DegenArenaToCScreen = ({ navigation }: DegenArenaScreenProps) => {
   };
 
   const handleAcceptToC = () => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD);
+    navigation.navigate(SCREENS.DEGEN_ARENA_CREATE_USER);
   };
 
   const handleDeclineToc = () => {
     navigation.canGoBack() && navigation.goBack();
   };
 
+  const handleClose = () => {
+    navigation.navigate(SCREENS.BOTTOM_TAB);
+  };
+
   return (
     <DegenArenaLayout>
       <YStack pos="relative" w="$full" flex={1}>
+        <DegenArenaHeader onClose={handleClose} />
+
         <ScrollView
           ref={scrollViewRef}
           bounces={false}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={16}
           onScroll={handleScroll}>
-          <YStack
-            w="$full"
-            flex={1}
-            px="$6"
-            pt={insets.top + 20}
-            pb={insets.bottom + 100}
-            gap="$4">
+          <YStack w="$full" flex={1} px="$6" pb={insets.bottom + 100} gap="$4">
             <Text weight="bold" size="extraLarge">
               Terms of service and privacy policy
             </Text>
@@ -109,26 +107,20 @@ export const DegenArenaToCScreen = ({ navigation }: DegenArenaScreenProps) => {
           </YStack>
         </ScrollView>
 
-        <View
-          alignItems="center"
-          justifyContent="center"
+        <BlurredContent
+          intensity="dark"
           pos="absolute"
           right={0}
           left={0}
-          bottom={0}
-          pb={insets.bottom}>
-          <BlurView
-            overlayColor="transparent"
-            blurType="dark"
-            blurAmount={1}
-            style={StyleSheet.absoluteFillObject}
-          />
+          bottom={0}>
           {hasReachedEnd ? (
             <XStack
+              w="$full"
+              h={72 + insets.bottom}
               alignItems="center"
               justifyContent="center"
               gap="$2.5"
-              p="$6">
+              px="$6">
               <Button
                 fit
                 flex={1}
@@ -151,18 +143,17 @@ export const DegenArenaToCScreen = ({ navigation }: DegenArenaScreenProps) => {
             </XStack>
           ) : (
             <XStack
-              p="$6"
+              w="$full"
+              h={72 + insets.bottom}
               alignItems="center"
               justifyContent="center"
               gap="$2.5"
-              flex={1}
-              w="$full"
               onPress={handleScrollDown}>
               <Text>Scroll down</Text>
               <ChevronsDown size={16} />
             </XStack>
           )}
-        </View>
+        </BlurredContent>
       </YStack>
     </DegenArenaLayout>
   );

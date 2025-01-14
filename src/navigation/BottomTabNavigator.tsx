@@ -109,7 +109,7 @@ export const BottomTabNavigation = ({
       paddingBottom: insets.bottom ? 24 : 10,
       paddingHorizontal: 8,
       borderTopWidth: 1,
-      borderTopColor: colors.green70,
+      borderColor: colors.green70,
       elevation: 0,
       backgroundColor: colors.primary,
     },
