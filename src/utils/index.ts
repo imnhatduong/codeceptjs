@@ -9,3 +9,4 @@ export * from './common';
 export * from './assets';
 export * from './onboarding';
 export * from './transactions';
+export * from './validations';

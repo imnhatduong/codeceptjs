@@ -5,13 +5,16 @@ import {
   StepAction,
   TxStatus,
   QuoteStatus,
-  ApiProvider,
-  ApiQuote,
+  Quote,
+  Provider,
 } from '@defi-app/sdk';
+import { ExtendedCompletedStep } from '@defi-app/sdk/services/Account/types';
+import { QuoteExecutionError } from '@defi-app/sdk/services/ExecutionClient/execution-client';
 import {
-  CompletedStep,
-  ExtendedCompletedStep,
-} from '@defi-app/sdk/services/Account/types';
+  DefiAppError,
+  DefiAppErrorCodes,
+  ExecutionErrorCodes,
+} from '@defi-app/sdk/utils/error-handling';
 import {
   formatCapitalize,
   formatCurrency,
@@ -21,7 +24,7 @@ import {
 import { MIN_SOL_BALANCE } from '@defi-app/sdk/services/Account/constants';
 import { uniqBy } from '@/utils';
 
-export const getReadOnlyValue = (swapDetail?: ApiQuote | null) => {
+export const getReadOnlyValue = (swapDetail?: Quote | null) => {
   const amount = swapDetail?.destinationAmountAfterFee || 0;
   return Number(amount) > 0 ? Number(amount).toFixed(6) : 0;
 };
@@ -31,19 +34,16 @@ export const getHintValue = ({
   inputValue,
   readOnly,
   selectedToken,
-  swapDetail,
+  quote,
 }: {
   showUSD: boolean;
   inputValue: string | number;
   readOnly: boolean;
   selectedToken?: AssetDetail;
-  swapDetail?: ApiQuote | null;
+  quote?: Quote | null;
 }) => {
-  if (readOnly && swapDetail) {
-    return (
-      (swapDetail.destinationAmountBeforeFeeUsd || 0) -
-      (swapDetail.feeInUsd || 0)
-    );
+  if (readOnly && quote) {
+    return (quote.destinationAmountBeforeFeeUsd || 0) - (quote.feeInUsd || 0);
   }
 
   if (Number(inputValue) > 0) {
@@ -131,21 +131,31 @@ export function getCurrentRouteStatus(
   return formatCapitalize(formatTextList(Array.from(ongoingActions)));
 }
 
-export const getStepStatus = (amount: number, step: CompletedStep) => {
+export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
   const formattedAmount = formatQuantity(amount);
   const defaultLine1 = `${formattedAmount} ${step.sourceAsset?.symbol}`;
-  let stepStatus: { line1: string; line2?: string } = { line1: defaultLine1 };
+  let stepStatus: { line1: string; line2?: string; icon?: string } = {
+    line1: defaultLine1,
+  };
 
   switch (step.action) {
     case StepAction.CROSS_TRANSFER: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Bridge', line2: step.tool };
+          stepStatus = {
+            line1: 'Bridge',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
-          stepStatus = { line1: 'Bridging', line2: step.tool };
+          stepStatus = {
+            line1: 'Bridging',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         case TxStatus.SUCCESS: {
@@ -153,7 +163,11 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Bridge failed', line2: step.tool };
+          stepStatus = {
+            line1: 'Bridge failed',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         default: {
@@ -184,7 +198,11 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Transfer failed', line2: step.tool };
+          stepStatus = {
+            line1: 'Transfer failed',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         default: {
@@ -198,12 +216,20 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
     case StepAction.SWAP: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Swap', line2: step.tool };
+          stepStatus = {
+            line1: 'Swap',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
-          stepStatus = { line1: 'Swapping', line2: step.tool };
+          stepStatus = {
+            line1: 'Swapping',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         case TxStatus.SUCCESS: {
@@ -211,11 +237,19 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
           break;
         }
         case TxStatus.FAILED: {
-          stepStatus = { line1: 'Swap failed', line2: step.tool };
+          stepStatus = {
+            line1: 'Swap failed',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         default: {
-          stepStatus = { line1: 'Swap', line2: step.tool };
+          stepStatus = {
+            line1: 'Swap',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
       }
@@ -225,14 +259,19 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
     case StepAction.CROSS_SWAP: {
       switch (step.status) {
         case TxStatus.WAITING: {
-          stepStatus = { line1: 'Swap and bridge', line2: step.tool };
+          stepStatus = {
+            line1: 'Swap and bridge',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
         case TxStatus.INITIALIZED:
         case TxStatus.PENDING: {
           stepStatus = {
             line1: 'Swapping and bridging',
-            line2: step.tool,
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
           };
           break;
         }
@@ -243,12 +282,17 @@ export const getStepStatus = (amount: number, step: CompletedStep) => {
         case TxStatus.FAILED: {
           stepStatus = {
             line1: 'Swap and bridge failed',
-            line2: step.tool,
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
           };
           break;
         }
         default: {
-          stepStatus = { line1: 'Swap and bridge', line2: step.tool };
+          stepStatus = {
+            line1: 'Swap and bridge',
+            line2: step.protocol.name,
+            icon: step.protocol.logoURI,
+          };
           break;
         }
       }
@@ -295,10 +339,7 @@ export function getQuoteStatusMessage(quoteStatus: QuoteStatus): string | null {
   }
 }
 
-export const getRouteProviders = (
-  providers: ApiProvider[],
-  maxProviders = 3,
-) => {
+export const getRouteProviders = (providers: Provider[], maxProviders = 3) => {
   const uniqueProviders = uniqBy(providers, provider => provider?.name).filter(
     provider => provider?.name !== 'Transfer',
   );
@@ -316,7 +357,7 @@ export const getRouteProviders = (
   };
 };
 
-export const getRouteFees = (quote?: ApiQuote | null) => {
+export const getRouteFees = (quote?: Quote | null) => {
   if (!quote) {
     return {
       totalLowerBound: 0,
@@ -357,3 +398,51 @@ export const getRouteFees = (quote?: ApiQuote | null) => {
     textRange,
   };
 };
+
+export enum SwapErrorType {
+  SINGLE_FAIL = 'SINGLE_FAIL',
+  SLIPPAGE = 'SLIPPAGE',
+  MULTIPLE_FAILS = 'MULTIPLE_FAILS',
+  ROUTING_FAIL = 'ROUTING_FAIL',
+  RATE_LIMIT_FAIL = 'RATE_LIMIT_FAIL',
+  ORDER_EXPIRED = 'ORDER_EXPIRED',
+  DEFAULT = 'DEFAULT',
+}
+
+export function swapErrorClassification(
+  failedStep: ExtendedCompletedStep | Error | undefined,
+): SwapErrorType | null {
+  if (!failedStep) return null;
+
+  // const errorMessage = failedStep.error?.message?.toLowerCase() || '';
+  const errorCode =
+    'error' in failedStep
+      ? failedStep.error?.code
+      : (failedStep as DefiAppError).code;
+
+  if (
+    errorCode === ExecutionErrorCodes.SLIPPAGE_EXCEEDS_THRESHOLD ||
+    errorCode === ExecutionErrorCodes.SLIPPAGE_THRESHOLD_BREACHED ||
+    (failedStep instanceof QuoteExecutionError &&
+      failedStep.message.includes('Slippage exceeds threshold'))
+  ) {
+    return SwapErrorType.SLIPPAGE;
+  }
+
+  if (errorCode === ExecutionErrorCodes.ORDER_EXPIRED) {
+    return SwapErrorType.ORDER_EXPIRED;
+  }
+
+  if (
+    errorCode === DefiAppErrorCodes.ROUTE_NOT_FOUND ||
+    errorCode === DefiAppErrorCodes.FEE_ROUTE_NOT_FOUND
+  ) {
+    return SwapErrorType.ROUTING_FAIL;
+  }
+
+  if (errorCode === ExecutionErrorCodes.PROVIDER_RATE_LIMIT_EXCEEDED) {
+    return SwapErrorType.RATE_LIMIT_FAIL;
+  }
+
+  return SwapErrorType.DEFAULT;
+}

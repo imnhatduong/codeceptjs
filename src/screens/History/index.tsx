@@ -36,8 +36,8 @@ import { MainLayout } from '@/layouts';
 // APIs
 import {
   useGetTransaction,
-  useGetTransactionDetail,
   useSearchAssetTokens,
+  useSwapRouteFlow,
 } from '@/apis';
 
 export const HistoryScreen = () => {
@@ -54,6 +54,10 @@ export const HistoryScreen = () => {
 
   const [isOpenTransactionDetail, setIsOpenTransactionDetail] = useState(false);
   const [selectedTransactionId, setSelectedTransactionId] = useState('');
+  const { data: routePreview = [], isLoading } = useSwapRouteFlow({
+    quoteId: selectedTransactionId,
+    enabled: !!selectedTransactionId,
+  });
 
   const debounceQuery = useDebounceValue(query, 300);
 
@@ -70,9 +74,6 @@ export const HistoryScreen = () => {
       debounceQuery || '',
       selectedChain.chainId?.toString() || '',
     );
-
-  const { data: routeStatuses = [], isPending: isLoadingRouteDetail } =
-    useGetTransactionDetail(selectedTransactionId);
 
   const dataTransformed = useMemo(
     () => sortByPopularAssetIds(assetTokens),
@@ -162,6 +163,10 @@ export const HistoryScreen = () => {
     );
   };
 
+  const routeStatus = routePreview.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+
   return (
     <MainLayout
       contentContainerStyle={{
@@ -250,8 +255,8 @@ export const HistoryScreen = () => {
         {isOpenTransactionDetail && (
           <SwapProgress
             isOpen={isOpenTransactionDetail}
-            isLoading={isLoadingRouteDetail}
-            routeStatuses={routeStatuses}
+            isLoading={isLoading}
+            routeStatus={routeStatus}
             onOpenChange={handleOpenChangeTransactionDetail}
           />
         )}

@@ -18,7 +18,7 @@ import {
 import { generateDateRange, groupTransactionByDate } from '@/utils';
 
 // APIs
-import { useGetTransaction, useGetTransactionDetail } from '@/apis';
+import { useGetTransaction, useSwapRouteFlow } from '@/apis';
 
 interface AssetDetailHistoryProps {
   assetId: string;
@@ -34,6 +34,10 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
 
   const [isOpenTransactionDetail, setIsOpenTransactionDetail] = useState(false);
   const [selectedTransactionId, setSelectedTransactionId] = useState('');
+  const { data: routePreview = [], isLoading } = useSwapRouteFlow({
+    quoteId: selectedTransactionId,
+    enabled: !!selectedTransactionId,
+  });
 
   const { data: transactions = [], isFetching: isLoadingTransactions } =
     useGetTransaction({
@@ -41,9 +45,6 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
       actionTypes: filteredType,
       ...generateDateRange(duration, dateRange),
     });
-
-  const { data: routeStatuses = [], isPending: isLoadingRouteDetail } =
-    useGetTransactionDetail(selectedTransactionId);
 
   const transactionsByDate = useMemo(
     () => groupTransactionByDate(transactions),
@@ -95,6 +96,10 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
     }
   };
 
+  const routeStatus = routePreview.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+
   return (
     <YStack gap="$6">
       <XStack w="$full" gap="$2" alignItems="center">
@@ -117,8 +122,8 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
       {isOpenTransactionDetail && (
         <SwapProgress
           isOpen={isOpenTransactionDetail}
-          isLoading={isLoadingRouteDetail}
-          routeStatuses={routeStatuses}
+          isLoading={isLoading}
+          routeStatus={routeStatus}
           onOpenChange={handleOpenChangeTransactionDetail}
         />
       )}

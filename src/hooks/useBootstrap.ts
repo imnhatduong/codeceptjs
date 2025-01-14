@@ -1,20 +1,27 @@
 import { defiSdk } from '@/configs';
+import { useAuth } from '@/hooks/useAuth';
 import { useAuthStore } from '@/stores';
-import { useEffect } from 'react';
+import { useCallback, useEffect } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 
 export const useBootstrap = () => {
   const [setIsOnboarding, token] = useAuthStore(
     useShallow(state => [state.setIsOnboarding, state.token]),
   );
+  const { getAccount } = useAuth();
 
   useEffect(() => {
     setIsOnboarding(false);
   }, [setIsOnboarding]);
 
-  useEffect(() => {
+  const updateDefiSdk = useCallback(async () => {
     if (token) {
-      defiSdk.setJwt(token);
+      await defiSdk.setJwt(token);
+      await getAccount();
     }
-  }, [token]);
+  }, [getAccount, token]);
+
+  useEffect(() => {
+    updateDefiSdk();
+  }, [updateDefiSdk]);
 };

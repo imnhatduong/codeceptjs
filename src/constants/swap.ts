@@ -8,3 +8,5 @@ export const SWAP_MODES: { value: SolanaTxMode; label: string }[] = [
   { value: 'jito', label: 'Jito' },
   { value: 'classic', label: 'Classic' },
 ];
+
+export const MINIMUM_SWAP_AMOUNT_USD = 5;

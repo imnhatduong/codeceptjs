@@ -1,36 +1,35 @@
-import { XStack, YStack } from 'tamagui';
+import { XStack, YStack, Image } from 'tamagui';
 import { SwapInfoItem } from './SwapInfoItem';
 import { Text } from '../Text';
-import { ApiQuote } from '@defi-app/sdk';
+import { Quote } from '@defi-app/sdk';
 import { getRouteFees } from '@/utils/swap';
 
 interface SwapInfoProps {
-  swapDetail: ApiQuote;
+  quote: Quote;
   destinationAssetSymbol: string;
 }
 
-export const SwapInfo = ({
-  swapDetail,
-  destinationAssetSymbol,
-}: SwapInfoProps) => {
-  const { textRange } = getRouteFees(swapDetail);
+export const SwapInfo = ({ quote, destinationAssetSymbol }: SwapInfoProps) => {
+  const { textRange } = getRouteFees(quote);
   const {
     providers,
     destinationAmountAfterFeeUsd,
     destinationAmountMinAfterFee,
     totalExecutionDuration,
-  } = swapDetail;
+  } = quote;
+
+  const providerList = providers.filter(it => !!it);
 
   const getProviderNames = (): string => {
-    if (!providers.length) {
+    if (!providerList.length) {
       return 'No providers available';
     }
 
-    if (providers.length === 1) {
-      return providers[0].name;
+    if (providerList.length === 1) {
+      return providerList[0].provider.name;
     }
 
-    return `${providers[0].name}, +${providers.length - 1} more`;
+    return `${providerList[0].provider.name}, +${providerList.length - 1} more`;
   };
 
   return (
@@ -63,11 +62,18 @@ export const SwapInfo = ({
           title="Providers"
           value={
             <XStack alignItems="center">
-              <Text
-                textTransform="capitalize"
-                size="small"
-                weight="medium"
-                opacity={0.8}>
+              {providerList.map((item, index) => (
+                <Image
+                  key={index}
+                  source={{ uri: item.provider.logoURI }}
+                  w="$4"
+                  h="$4"
+                  borderRadius="$full"
+                  ml={index === 0 ? 0 : -5}
+                />
+              ))}
+
+              <Text size="small" weight="medium" opacity={0.8} ml="$1">
                 {getProviderNames()}
               </Text>
             </XStack>

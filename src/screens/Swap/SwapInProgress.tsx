@@ -1,32 +1,170 @@
-import { Fragment } from 'react';
+import { Fragment, useCallback, useEffect, useState } from 'react';
 import { View, XStack, YStack, Image } from 'tamagui';
 import { Route } from '@tamagui/lucide-icons';
 
 import { WarningIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
 import { Button, Text } from '@/components';
-import { getIconByChainId, limitDecimals } from '@/utils';
+import { getIconByChainId, limitDecimals, uniq } from '@/utils';
 import { SCREENS } from '@/constants';
 import { SwapStackScreenProps } from '@/interfaces';
-
-const sourceAmount = 0.17648843242892004;
-const sourceSymbol = 'ETH';
-const sourceIcon = require('@/assets/images/bitcoin-token.png');
-const toAmount = 0.17648843242892004;
-const toSymbol = 'SOL';
-const toIcon = require('@/assets/images/bitcoin-token.png');
-const minimumToAmount = 0.05;
-const chains = [1151111081099710, 42161];
+import { useSwapStore } from '@/stores';
+import { useShallow } from 'zustand/react/shallow';
+import { useGetUserDefiProfile, useSwapMutation } from '@/apis';
+import {
+  ExtendedCompletedRoute,
+  TxStatus,
+  ExecutionFailureAction,
+  Step,
+} from '@defi-app/sdk';
+import { QuoteExecutionError } from '@defi-app/sdk/services/ExecutionClient/execution-client';
 
 type SwapInProgressScreenProps = SwapStackScreenProps<
   typeof SCREENS.SWAP_IN_PROGRESS
 >;
 
 export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
+  const [currentQuote, routePreview, solanaTxMode] = useSwapStore(
+    useShallow(state => [
+      state.currentQuote,
+      state.routePreview,
+      state.solanaTxMode,
+    ]),
+  );
+  const [routeStatuses, setRouteStatuses] = useState<ExtendedCompletedRoute[]>(
+    [],
+  );
+  const { data: user } = useGetUserDefiProfile();
+  const { mutateAsync: performSwap } = useSwapMutation();
+  const [failed, setFailed] = useState(false);
+  const [message, setMessage] = useState('');
+  const [resolveErrorCallback, setResolveErrorCallback] = useState<
+    | null
+    | ((value: {
+        action: ExecutionFailureAction;
+        newSlippage?: number;
+      }) => void)
+  >(null);
+  const [errorHandlingInfo, setErrorHandlingInfo] = useState<{
+    step?: Step;
+    remainingSlippage?: number | null;
+    error?: Error;
+    origin?: string;
+  } | null>(null);
+
+  const handleSwap = useCallback(async () => {
+    if (!currentQuote || routePreview.length === 0) return;
+
+    let successNotified = false;
+
+    try {
+      const result = await performSwap({
+        quote: currentQuote,
+        userSlippage: user?.slippage || null,
+        routeStatus: newRouteStatuses => {
+          setRouteStatuses(newRouteStatuses);
+
+          const allStepsSucceeded = newRouteStatuses.every(route =>
+            route.steps.every(step => step.status === TxStatus.SUCCESS),
+          );
+
+          if (allStepsSucceeded && !successNotified) {
+            successNotified = true;
+            setMessage('Swap completed successfully!');
+          }
+        },
+        handleError: async (step, remainingSlippage, error) => {
+          setErrorHandlingInfo({
+            step,
+            remainingSlippage,
+            error,
+            origin: 'handleErrorCallback',
+          });
+          setFailed(true);
+
+          return new Promise<{
+            action:
+              | ExecutionFailureAction.RETRY_NEW_SLIPPAGE
+              | ExecutionFailureAction.THROW;
+            newSlippage?: number;
+          }>(resolve => {
+            setResolveErrorCallback(
+              () =>
+                (result: {
+                  action: ExecutionFailureAction;
+                  newSlippage?: number;
+                }) => {
+                  if (
+                    result.action ===
+                      ExecutionFailureAction.RETRY_NEW_SLIPPAGE &&
+                    result.newSlippage !== undefined
+                  ) {
+                    setFailed(false);
+                    resolve({
+                      action:
+                        ExecutionFailureAction.RETRY_NEW_SLIPPAGE as ExecutionFailureAction.RETRY_NEW_SLIPPAGE,
+                      newSlippage: result.newSlippage,
+                    });
+                  } else if (result.action === ExecutionFailureAction.THROW) {
+                    resolve({
+                      action:
+                        ExecutionFailureAction.THROW as ExecutionFailureAction.THROW,
+                    });
+                  }
+                },
+            );
+          });
+        },
+        solanaTxMode,
+      });
+
+      if (result instanceof QuoteExecutionError) {
+        console.error('Quote Execution Error:', result.message);
+        setErrorHandlingInfo({ error: result });
+        setFailed(true);
+        return;
+      }
+
+      if (!result) {
+        setFailed(true);
+        return;
+      }
+    } catch (error) {
+      console.error(error);
+
+      if (error && typeof error === 'object' && 'name' in error) {
+        if (error.name === 'NotAllowedError') {
+          setMessage('Passkey signing was declined');
+          return;
+        } else if (error.name === 'UserRejectedRequestError') {
+          setMessage('Signing request rejected');
+
+          return;
+        }
+      }
+      setFailed(true);
+    } finally {
+      setFailed(false);
+    }
+  }, [currentQuote, performSwap, routePreview, solanaTxMode, user?.slippage]);
+
+  useEffect(() => {
+    if (currentQuote) {
+      handleSwap();
+    }
+  }, [currentQuote, handleSwap]);
+
+  if (!currentQuote) {
+    return null;
+  }
+  const routeInfo = routePreview[0];
+  const chains = uniq(routeInfo.steps.map(step => step.chainId));
+  const { sourceAsset, destinationAsset } = routeInfo;
+
   const stepList = [
     {
       key: 'start',
-      title: `Sell ${limitDecimals(sourceAmount, 6)} ${sourceSymbol.toUpperCase()}`,
+      title: `Sell ${limitDecimals(currentQuote.sourceAmount, 6)} ${sourceAsset.symbol}`,
       subTitle: (
         <XStack alignItems="center">
           <Text size="small" opacity={0.8}>
@@ -44,7 +182,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
           justifyContent="center"
           bg="$green70"
           borderRadius="$full">
-          <Image w="$7" h="$7" src={sourceIcon} />
+          <Image w="$7" h="$7" src={sourceAsset.image} />
         </XStack>
       ),
     },
@@ -73,10 +211,11 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     },
     {
       key: 'end',
-      title: `Buy ${limitDecimals(toAmount, 6)} ${toSymbol.toUpperCase()} ⏳`,
+      title: `Buy ${limitDecimals(destinationAsset.amount, 6)} ${destinationAsset.symbol} ⏳`,
       subTitle: (
         <Text size="small" opacity={0.8}>
-          Min. ${limitDecimals(minimumToAmount, 6)} ${toSymbol.toUpperCase()}
+          Min. ${limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)} $
+          {destinationAsset.symbol}
         </Text>
       ),
       icon: (
@@ -86,7 +225,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
           justifyContent="center"
           bg="$green70"
           borderRadius="$full">
-          <Image w="$7" h="$7" src={toIcon} />
+          <Image w="$7" h="$7" src={destinationAsset.image} />
         </XStack>
       ),
     },

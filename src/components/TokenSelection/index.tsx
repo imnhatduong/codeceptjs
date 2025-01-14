@@ -15,10 +15,11 @@ import { ChevronRightIcon, CloseIcon } from '@/icons';
 import { Search } from '@tamagui/lucide-icons';
 
 // Interfaces
-import { AssetItem, ChainItem, PortfolioAsset } from '@/interfaces';
+import { AssetItem, ChainItem } from '@/interfaces';
 
 // Utils
 import { debounce, formatQuantity, formatUsdShort } from '@/utils';
+import { PortfolioAsset } from '@defi-app/sdk/defi-app-sdk-types';
 
 interface TokenSelectionProps {
   isLoading?: boolean;

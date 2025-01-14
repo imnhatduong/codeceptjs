@@ -1,22 +1,24 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
-import { CompletedRoute, RouteResponseSelection } from '@defi-app/sdk';
+import { ExecutionFailureAction, QuoteStatus } from '@defi-app/sdk';
 
 // Logic
 import {
-  useCreateSwap,
   useGetTokenById,
-  useGetWallets,
-  useGetRouteDetail,
   useGetUserDefiProfile,
+  useAccountPortfolioCache,
+  useSwapMutation,
 } from '@/apis';
-import { formatAccountWallets } from '@/utils';
 
 // Constants
-import { MAX_COUNTDOWN_TIME, SCREENS } from '@/constants';
+import {
+  MAX_COUNTDOWN_TIME,
+  MINIMUM_SWAP_AMOUNT_USD,
+  SCREENS,
+} from '@/constants';
 
 // Components
 import { Stack, XStack, YStack } from 'tamagui';
@@ -25,6 +27,15 @@ import { Button, SwapItem, Text } from '@/components';
 import { MainLayout } from '@/layouts';
 import { SwapRouting } from './SwapRouting';
 import { SwapSetting } from './SwapSetting';
+import { usePreconfirmQuote, useSwapRoute, useSwapRouteFlow } from '@/apis';
+import { useSwapStore } from '@/stores';
+import { useShallow } from 'zustand/react/shallow';
+import {
+  getQuoteStatusMessage,
+  swapErrorClassification,
+  SwapErrorType,
+} from '@/utils/swap';
+import { limitDecimals } from '@/utils';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
@@ -35,10 +46,42 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
-  const [routeStatuses, setRouteStatuses] = useState<
-    CompletedRoute[] | undefined
-  >();
+  const [isSwapping, setIsSwapping] = useState(false);
+
+  const [setCurrentQuote, setRoutePreview] = useSwapStore(
+    useShallow(state => [state.setCurrentQuote, state.setRoutePreview]),
+  );
+
   const [showSetting, setShowSetting] = useState(false);
+
+  const { mutate: updatePortfolioCache } = useAccountPortfolioCache();
+  const { mutate: preconfirmQuote } = usePreconfirmQuote();
+
+  const {
+    data: quotes,
+    isFetching: quoteFetching,
+    refetch: refetchQuote,
+    error: quoteError,
+  } = useSwapRoute({
+    fromToken: inputTokenId || '',
+    toToken: outputTokenId || '',
+    amount: inputValue.toString(),
+    slippage: user?.slippage || undefined,
+    enabled: false,
+  });
+
+  const quote = quotes && (quotes.best || quotes.fastest || quotes.cheapest);
+  const { data: routePreview = [], isLoading: isFlowFetching } =
+    useSwapRouteFlow({
+      quoteId: quote?.id,
+    });
+
+  useEffect(() => {
+    const quoteId = quote?.id;
+    if (quoteId) {
+      preconfirmQuote(quoteId);
+    }
+  }, [preconfirmQuote, quote?.id]);
 
   const handleGetTokenSuccess = (data: AssetDetail) => {
     if (data.id === inputTokenId) {
@@ -46,35 +89,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     } else if (data.id === outputTokenId) {
       setOutputToken(data);
     }
-  };
-
-  const handleGetRouteDetailSuccess = (data: CompletedRoute[]) => {
-    setRouteStatuses(data);
-  };
-
-  const { mutate: getRoute, isPending: isPendingGetRoute } = useGetRouteDetail(
-    handleGetRouteDetailSuccess,
-  );
-  const handlePrefetchSwapSuccess = ({
-    best,
-    fastest,
-    cheapest,
-  }: RouteResponseSelection) => {
-    const id = best?.id || fastest?.id || cheapest?.id;
-    if (id) {
-      getRoute(id);
-    }
+    updatePortfolioCache();
   };
 
   const { mutate: getToken } = useGetTokenById(handleGetTokenSuccess);
-  const {
-    data: swapDetail,
-    mutate: createPreSwap,
-    isPending: isPendingCreateSwap,
-  } = useCreateSwap(handlePrefetchSwapSuccess);
-  const { data: wallets } = useGetWallets();
-
-  const accounts = formatAccountWallets(wallets || []);
 
   // Get asset details to display current value exactly
   const handleSelectInputToken = useCallback(
@@ -93,52 +111,26 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     [getToken],
   );
 
-  const createSwap = useCallback(() => {
-    if (
-      inputTokenId &&
-      outputTokenId &&
-      accounts.evmAddress &&
-      accounts.solanaAddress &&
-      inputValue
-    ) {
-      createPreSwap({
-        evmAddress: accounts.evmAddress,
-        solanaAddress: accounts.solanaAddress,
-        fromToken: inputTokenId,
-        toToken: outputTokenId,
-        amount: inputValue.toString(),
-        slippage: user?.slippage || undefined,
-      });
-    }
-  }, [
-    accounts.evmAddress,
-    accounts.solanaAddress,
-    inputValue,
-    user?.slippage,
-    createPreSwap,
-    inputTokenId,
-    outputTokenId,
-  ]);
-
   // Prefetch swap information every 60 seconds to get the latest value
   useEffect(() => {
-    createSwap();
-    const intervalId = setInterval(createSwap, MAX_COUNTDOWN_TIME * 1000);
-    return () => clearInterval(intervalId);
-  }, [createSwap]);
+    if (!inputTokenId || !outputTokenId || !inputValue || isSwapping) return;
 
-  const handleSwap = () => {
+    refetchQuote();
+    const intervalId = setInterval(refetchQuote, MAX_COUNTDOWN_TIME * 1000);
+    return () => clearInterval(intervalId);
+  }, [inputTokenId, inputValue, isSwapping, outputTokenId, refetchQuote]);
+
+  const handleSwap = async () => {
+    setIsSwapping(true);
+    if (!quote) return;
+    setCurrentQuote(quote);
+    setRoutePreview(routePreview);
     navigation.navigate(SCREENS.SWAP_IN_PROGRESS);
   };
 
   const handleShowSetting = () => {
     setShowSetting(true);
   };
-
-  const currentSwap =
-    inputValue > 0
-      ? swapDetail?.best || swapDetail?.fastest || swapDetail?.cheapest
-      : null;
 
   const handleSwitchAssets = useCallback(() => {
     setInputToken(outputToken);
@@ -148,6 +140,47 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     setOutputTokenId(inputTokenId);
     setInputValue(0);
   }, [inputToken, inputTokenId, outputToken, outputTokenId]);
+
+  const debouncedInputValue =
+    (inputToken?.marketData.currentPriceUsd || 0) *
+    Number.parseFloat(inputValue.toString());
+  const isBelowMinAmount =
+    // The value will be 0 if the user hasn't selected an input asset yet
+    debouncedInputValue < MINIMUM_SWAP_AMOUNT_USD;
+  const minimumTokenAmount = inputToken
+    ? (MINIMUM_SWAP_AMOUNT_USD / inputToken.marketData.currentPriceUsd) * 1.001 // Buffer amount to ensure it is above the minimum
+    : '';
+
+  const swapError = useMemo(() => {
+    if (quoteError) {
+      const swapErrorType = swapErrorClassification(quoteError);
+
+      if (swapErrorType === SwapErrorType.ROUTING_FAIL) {
+        return 'No route found - increase swap amount or retry';
+      }
+
+      return quoteError.message;
+    }
+
+    if (quote && !quote.id) {
+      return getQuoteStatusMessage(quote.status as QuoteStatus);
+    }
+
+    // If the user hasn't selected an input token yet, the value will always be $0 and there's no point in showing an
+    // error
+    if (isBelowMinAmount && inputTokenId && inputToken && inputValue > 0) {
+      return `Minimum amount to swap is $${MINIMUM_SWAP_AMOUNT_USD} or ${limitDecimals(minimumTokenAmount.toString(), 6)} ${inputToken.symbol.toUpperCase()}`;
+    }
+    return null;
+  }, [
+    inputToken,
+    inputTokenId,
+    inputValue,
+    isBelowMinAmount,
+    minimumTokenAmount,
+    quote,
+    quoteError,
+  ]);
 
   return (
     <MainLayout>
@@ -162,7 +195,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
             inputAmount={inputValue}
             hasSwapUSD
             selectedToken={inputToken}
-            swapDetail={currentSwap}
+            quote={quote}
             onSelectToken={handleSelectInputToken}
             onValueChange={setInputValue}
           />
@@ -187,19 +220,27 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
               inputAmount={inputValue}
               selectedToken={outputToken}
               readOnly
-              isPending={isPendingCreateSwap || isPendingGetRoute}
-              swapDetail={currentSwap}
+              isPending={quoteFetching || isFlowFetching}
+              quote={quote}
               onSelectToken={handleSelectOutputToken}
             />
           </Stack>
+          {swapError && (
+            <XStack
+              mt="$4"
+              bg="$orange40"
+              p="$4"
+              borderRadius="$4"
+              bw={1}
+              borderColor="$orange30">
+              <Text size="small">{swapError}</Text>
+            </XStack>
+          )}
         </YStack>
         <YStack gap="$4">
-          {routeStatuses && currentSwap ? (
+          {routePreview && quote ? (
             <>
-              <SwapRouting
-                routeStatuses={routeStatuses}
-                swapDetail={currentSwap}
-              />
+              <SwapRouting routePreview={routePreview} quote={quote} />
               <YStack alignContent="center" justifyContent="center">
                 <Button onPress={handleSwap} textStyle={{ color: '$black10' }}>
                   Swap
@@ -220,9 +261,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
             </>
           ) : (
             <XStack>
-              <Button
-                disabled
-                isLoading={isPendingCreateSwap || isPendingGetRoute}>
+              <Button disabled isLoading={quoteFetching || isFlowFetching}>
                 <Text weight="bold" color="$green85">
                   Select a token
                 </Text>

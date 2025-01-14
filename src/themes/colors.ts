@@ -47,6 +47,8 @@ const redPallet = {
 const orangePallet = {
   orange10: '#A05920',
   orange20: '#FFAE31',
+  orange30: '#DE7427',
+  orange40: '#322D18',
 };
 
 const bluePallet = {

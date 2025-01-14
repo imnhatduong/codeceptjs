@@ -30,3 +30,20 @@ export function uniqBy<T, V>(arr: T[], fn: (item: T) => V): T[] {
     return true;
   });
 }
+
+export function sumBy<T, V extends number | bigint = number>(
+  items: T[],
+  iteratee: (item: T) => V,
+) {
+  let total: V | undefined;
+  for (const item of items) {
+    const value = iteratee(item);
+    if (total) {
+      // @ts-expect-error Not fixing it right now
+      total += iteratee(item);
+    } else {
+      total = value;
+    }
+  }
+  return total || (0 as V);
+}

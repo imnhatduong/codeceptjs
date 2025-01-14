@@ -17,7 +17,7 @@
     "prebuild": "expo prebuild"
   },
   "dependencies": {
-    "@defi-app/sdk": "^1.0.0-alpha.153",
+    "@defi-app/sdk": "^1.0.0-alpha.158",
     "@dynamic-labs/client": "^4.0.0-alpha.52",
     "@dynamic-labs/react-hooks": "^4.0.0-alpha.52",
     "@dynamic-labs/react-native-extension": "^4.0.0-alpha.52",
@@ -65,7 +65,7 @@
     "react-native": "0.76.5",
     "react-native-date-picker": "^5.0.8",
     "react-native-gesture-handler": "~2.20.2",
-    "react-native-get-random-values": "~1.11.0",
+    "react-native-get-random-values": "^1.11.0",
     "react-native-haptic-feedback": "^2.3.3",
     "react-native-qrcode-svg": "^6.3.12",
     "react-native-quick-crypto": "^0.7.11",
@@ -114,6 +114,11 @@
     "node": ">=18.17.0"
   },
   "resolutions": {
-    "@zerodev/sdk": "5.3.2"
+    "@zerodev/sdk": "5.3.4",
+    "@zerodev/ecdsa-validator": "5.3.1",
+    "@zerodev/multi-chain-validator": "5.3.3",
+    "permissionless": "0.1.20",
+    "@zerodev/permissions": "5.3.1",
+    "@zerodev/webauthn-key": "5.3.2"
   }
 }

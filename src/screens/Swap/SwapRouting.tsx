@@ -9,14 +9,14 @@ import { MAX_COUNTDOWN_TIME } from '@/constants';
 // Components
 import { YStack } from 'tamagui';
 import { RouteButton, SwapProgress } from '@/components';
-import { CompletedRoute, ApiQuote } from '@defi-app/sdk/';
+import { ExtendedCompletedRoute, Quote } from '@defi-app/sdk/';
 
 type Props = {
-  routeStatuses: CompletedRoute[];
-  swapDetail: ApiQuote;
+  routePreview: ExtendedCompletedRoute[];
+  quote: Quote;
 };
 
-export const SwapRouting = ({ routeStatuses, swapDetail }: Props) => {
+export const SwapRouting = ({ quote, routePreview }: Props) => {
   const [showRouting, setShowRouting] = useState(false);
   const { countdown, startCountdown } = useCountdown(MAX_COUNTDOWN_TIME);
 
@@ -29,19 +29,25 @@ export const SwapRouting = ({ routeStatuses, swapDetail }: Props) => {
     setShowRouting(true);
   };
 
+  const routeStatus = routePreview.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+
   return (
     <YStack justifyContent="center">
       <RouteButton
         timeLeft={countdown}
-        swapDetail={swapDetail}
+        quote={quote}
         onPress={handleShowRouting}
       />
-      <SwapProgress
-        isOpen={showRouting}
-        swapDetail={swapDetail}
-        routeStatuses={routeStatuses}
-        onOpenChange={setShowRouting}
-      />
+      {routeStatus && (
+        <SwapProgress
+          isOpen={showRouting}
+          quote={quote}
+          routeStatus={routeStatus}
+          onOpenChange={setShowRouting}
+        />
+      )}
     </YStack>
   );
 };

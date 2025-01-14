@@ -29,7 +29,7 @@ import { Button } from '../Button';
 
 // Interfaces
 import { AssetDetail } from '@/interfaces';
-import { ApiQuote } from '@defi-app/sdk';
+import { Quote } from '@defi-app/sdk';
 
 type Props = {
   inputAmount?: number;
@@ -37,7 +37,7 @@ type Props = {
   readOnly?: boolean;
   isPending?: boolean;
   selectedToken?: AssetDetail;
-  swapDetail?: ApiQuote | null;
+  quote?: Quote | null;
   onSelectToken: (tokenId: string) => void;
   onValueChange?: (value: number) => void;
 };
@@ -46,7 +46,7 @@ export const SwapItem = ({
   hasSwapUSD = false,
   readOnly = false,
   selectedToken,
-  swapDetail,
+  quote,
   inputAmount,
   onValueChange,
   onSelectToken,
@@ -118,8 +118,8 @@ export const SwapItem = ({
   const handleClearSearch = useCallback(() => setQuery(''), []);
 
   const readOnlyValue = useMemo(
-    () => (swapDetail ? getReadOnlyValue(swapDetail) : 0),
-    [swapDetail],
+    () => (quote ? getReadOnlyValue(quote) : 0),
+    [quote],
   );
 
   const hintValue = useMemo(() => {
@@ -128,7 +128,7 @@ export const SwapItem = ({
       inputValue,
       readOnly,
       selectedToken,
-      swapDetail,
+      quote,
     });
 
     if (!hint) {
@@ -140,7 +140,7 @@ export const SwapItem = ({
     }
 
     return !showUSD ? formatCurrency(Number(hint)) : hint;
-  }, [inputValue, readOnly, selectedToken, showUSD, swapDetail]);
+  }, [inputValue, readOnly, selectedToken, showUSD, quote]);
 
   return (
     <YStack flex={1}>

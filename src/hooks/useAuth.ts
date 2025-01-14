@@ -2,7 +2,6 @@ import { useCallback, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { mainnet } from 'viem/chains';
 import { ISolanaSigner } from '@defi-app/sdk/defi-app-sdk-types';
-import { Account } from '@defi-app/sdk/index';
 
 import { useAuthStore, useSwapStore, useUserStore } from '@/stores';
 import { dynamicClient, useDynamic } from '@/services';
@@ -12,8 +11,8 @@ import { queryClient } from '@/configs';
 
 export const useAuth = () => {
   const { auth, wallets } = useDynamic();
-  const [setUser, clearUser] = useUserStore(
-    useShallow(state => [state.setUser, state.clearUser]),
+  const [setUser, clearUser, setAccount] = useUserStore(
+    useShallow(state => [state.setUser, state.clearUser, state.setAccount]),
   );
   const [setIsAuthenticated, setToken, setIsOnboarding, signOut] = useAuthStore(
     useShallow(state => [
@@ -25,7 +24,6 @@ export const useAuth = () => {
   );
   const clearSolanaTxMode = useSwapStore(state => state.clearSolanaTxMode);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [account, setAccount] = useState<Account | null>(null);
 
   const getAccount = useCallback(async () => {
     try {
@@ -89,7 +87,7 @@ export const useAuth = () => {
         setErrorMsg((error as Error).message);
       }
     }
-  }, []);
+  }, [setAccount, wallets.userWallets]);
 
   const onLoginSuccess = useCallback(
     async (user?: UserProfile) => {
@@ -136,6 +134,5 @@ export const useAuth = () => {
     onLoginSuccess,
     getAccount,
     errorMsg,
-    Account: account,
   };
 };

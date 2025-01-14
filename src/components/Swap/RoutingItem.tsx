@@ -2,7 +2,7 @@ import { XStack, YStack } from 'tamagui';
 import { Text } from '../Text';
 
 type Props = {
-  icon: JSX.Element;
+  icon?: JSX.Element;
   value: string;
   bridgeIcon?: JSX.Element;
   subText?: string | JSX.Element;

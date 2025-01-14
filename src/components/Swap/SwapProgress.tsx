@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { ApiQuote, CompletedRoute } from '@defi-app/sdk';
+import { ExtendedCompletedRoute, Quote } from '@defi-app/sdk';
 import { Image, Spinner, XStack, YStack } from 'tamagui';
 
 // Utils
@@ -15,29 +15,32 @@ import { SwapInfo } from './SwapInfo';
 
 type Props = {
   isOpen: boolean;
+  quote?: Quote;
   isLoading?: boolean;
-  swapDetail?: ApiQuote;
-  routeStatuses: CompletedRoute[];
+  routeStatus?: ExtendedCompletedRoute;
   onOpenChange: (value: boolean) => void;
 };
 
 const SwapProgressBase = ({
   isOpen,
-  isLoading,
-  swapDetail,
-  routeStatuses,
+  quote,
+  isLoading = false,
+  routeStatus,
   onOpenChange,
 }: Props) => {
-  const nonFeeRouteStatus = routeStatuses.filter(
-    route => route.routeType !== 'FEE',
-  )[0] || { steps: [], sourceAsset: {}, destinationAsset: {}, status: '' };
-  const { steps, sourceAsset, destinationAsset, status } = nonFeeRouteStatus;
+  const chains = useMemo(
+    () =>
+      routeStatus ? uniq(routeStatus.steps.map(step => step.chainId)) : [],
+    [routeStatus],
+  );
+  if (!routeStatus) {
+    return null;
+  }
+  const { steps, sourceAsset, destinationAsset, status } = routeStatus;
   const isCompleted = (status as string) === 'COMPLETED';
   const stepStatuses = steps.map(step =>
     getStepStatus(sourceAsset.amount, step),
   );
-
-  const chains = useMemo(() => uniq(steps.map(step => step.chainId)), [steps]);
 
   return (
     <Sheet
@@ -49,7 +52,9 @@ const SwapProgressBase = ({
       }}
       onOpenChange={onOpenChange}>
       {isLoading ? (
-        <Spinner mt="$10" />
+        <YStack mt="$20" alignItems="center" justifyContent="center">
+          <Spinner mt="$10" />
+        </YStack>
       ) : (
         <YStack alignItems="center" flex={1} px="$4">
           <Image
@@ -84,7 +89,14 @@ const SwapProgressBase = ({
             {stepStatuses.map((step, index) => (
               <YStack key={index} alignItems="center">
                 <RoutingItem
-                  icon={<></>}
+                  icon={
+                    <Image
+                      source={{ uri: step.icon }}
+                      w="$6"
+                      h="$6"
+                      borderRadius="$full"
+                    />
+                  }
                   value={step.line1}
                   bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
                   subText={
@@ -112,14 +124,14 @@ const SwapProgressBase = ({
                   borderRadius="$full"
                 />
               }
-              value={`${swapDetail ? getReadOnlyValue(swapDetail) : formatQuantity(destinationAsset.amount)} ${destinationAsset.symbol}`}
+              value={`${quote ? getReadOnlyValue(quote) : formatQuantity(destinationAsset.amount)} ${destinationAsset.symbol}`}
             />
           </YStack>
 
           {/* Swap info */}
-          {!!swapDetail && (
+          {!!quote && (
             <SwapInfo
-              swapDetail={swapDetail}
+              quote={quote}
               destinationAssetSymbol={destinationAsset.symbol}
             />
           )}

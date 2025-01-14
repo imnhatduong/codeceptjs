@@ -1,3 +1,4 @@
+import 'react-native-get-random-values';
 import { useEffect, useState } from 'react';
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
@@ -36,7 +37,7 @@ SplashScreen.setOptions({
   fade: true,
 });
 
-if (ENV.ENVIRONMENT === 'development') {
+if (ENV.ENVIRONMENT === 'dev' || ENV.ENVIRONMENT === 'staging') {
   require('./ReactotronConfig');
 }
 
