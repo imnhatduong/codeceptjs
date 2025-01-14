@@ -1,14 +1,22 @@
 import { useMemo, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
-import { Search } from '@tamagui/lucide-icons';
-import { Spinner, useDebounceValue, View, XStack, YStack } from 'tamagui';
+import { History, Repeat, Search } from '@tamagui/lucide-icons';
+import {
+  Spinner,
+  Stack,
+  useDebounceValue,
+  View,
+  XStack,
+  YStack,
+} from 'tamagui';
 
 // Constants
 import {
   BOTTOM_TAB_HEIGHT,
   DEFAULT_CHAIN_LIST,
   HEADER_HEIGHT,
+  SCREENS,
   STATUS_BAR_SPACE,
 } from '@/constants';
 
@@ -30,6 +38,7 @@ import {
   TokenSelection,
   Sheet,
   SwapProgress,
+  Button,
 } from '@/components';
 import { MainLayout } from '@/layouts';
 
@@ -39,8 +48,13 @@ import {
   useSearchAssetTokens,
   useSwapRouteFlow,
 } from '@/apis';
+import { BottomTabScreenNavigationProps } from '@/interfaces';
 
-export const HistoryScreen = () => {
+type HistoryScreenProps = BottomTabScreenNavigationProps<
+  typeof SCREENS.HISTORY
+>;
+
+export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   const insets = useSafeAreaInsets();
 
   const [isOpenTokenSelection, setIsOpenTokenSelection] = useState(false);
@@ -122,25 +136,44 @@ export const HistoryScreen = () => {
     setIsOpenTransactionDetail(open);
   };
 
+  const handleMakeASwap = () => {
+    navigation.navigate(SCREENS.SWAP_STACK);
+  };
+
   const renderContent = () => {
     if (isLoadingTransactions) {
       return <Spinner />;
     }
 
-    if (!transactions.length && !dateError) {
+    if (!transactions.length) {
       return (
-        <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
-          You have no transaction history{'\n'}Your trading activity will appear
-          here
-        </Text>
-      );
-    }
-
-    if (dateError) {
-      return (
-        <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
-          Start date must be before end date
-        </Text>
+        <YStack flex={1} justifyContent="center" alignItems="center" gap="$6">
+          <Stack
+            w="$20"
+            h="$20"
+            alignItems="center"
+            justifyContent="center"
+            backgroundColor="$white60"
+            borderRadius="$full">
+            <History size="$12" />
+          </Stack>
+          <YStack gap="$2" alignItems="center">
+            <Text size="large" weight="bold">
+              You have no transaction history
+            </Text>
+            <Text size="medium" opacity={0.8}>
+              Your trading activity will appear here
+            </Text>
+          </YStack>
+          <Button
+            startIcon={<Repeat size="$5" color="$black10" />}
+            textStyle={{ color: '$black10' }}
+            height={52}
+            maw={164}
+            onPress={handleMakeASwap}>
+            Make a swap
+          </Button>
+        </YStack>
       );
     }
 
@@ -222,8 +255,12 @@ export const HistoryScreen = () => {
               onDateChange={handleEndDateChange}
             />
           </XStack>
+          {dateError && (
+            <Text w="$full" size="tiny" variant="error" px="$4" pb="$3">
+              Start date must be before end date
+            </Text>
+          )}
         </YStack>
-
         <XStack>
           <TransactionFilterTypes
             selectedTypes={filteredType}

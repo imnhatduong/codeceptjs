@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
-import { Spinner, View, XStack, YStack } from 'tamagui';
+import { Spinner, Stack, View, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
+import { History } from '@tamagui/lucide-icons';
 
 // Constants
 import { FILTER_TIME } from '@/constants';
@@ -70,10 +71,25 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
         return <Spinner />;
       case !transactions.length:
         return (
-          <Text w="$full" textAlign="center" size="tiny" opacity={0.8}>
-            You have no transaction history{'\n'}Your trading activity will
-            appear here
-          </Text>
+          <YStack flex={1} justifyContent="center" alignItems="center" gap="$6">
+            <Stack
+              w="$20"
+              h="$20"
+              alignItems="center"
+              justifyContent="center"
+              backgroundColor="$white60"
+              borderRadius="$full">
+              <History size="$12" />
+            </Stack>
+            <YStack gap="$2" alignItems="center">
+              <Text size="large" weight="bold">
+                You have no transaction history
+              </Text>
+              <Text size="medium" opacity={0.8}>
+                Your trading activity will appear here
+              </Text>
+            </YStack>
+          </YStack>
         );
       default:
         return (
