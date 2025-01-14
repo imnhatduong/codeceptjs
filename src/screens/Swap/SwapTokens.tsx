@@ -3,14 +3,20 @@ import { TouchableOpacity } from 'react-native';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
-import { ExecutionFailureAction, QuoteStatus } from '@defi-app/sdk';
+import {
+  ChainId,
+  PortfolioAsset,
+  PortfolioAssetDetails,
+  QuoteStatus,
+} from '@defi-app/sdk';
 
 // Logic
 import {
   useGetTokenById,
   useGetUserDefiProfile,
   useAccountPortfolioCache,
-  useSwapMutation,
+  useDefiAccountPortfolioDetails,
+  useDefiAccountPortfolio,
 } from '@/apis';
 
 // Constants
@@ -36,6 +42,7 @@ import {
   SwapErrorType,
 } from '@/utils/swap';
 import { limitDecimals } from '@/utils';
+import { useAccount, useHasSolanaWallet } from '@/hooks';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
@@ -46,16 +53,29 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
-  const [isSwapping, setIsSwapping] = useState(false);
+  const hasSolanaWallet = useHasSolanaWallet();
 
   const [setCurrentQuote, setRoutePreview] = useSwapStore(
     useShallow(state => [state.setCurrentQuote, state.setRoutePreview]),
   );
+  const { isEoa } = useAccount();
 
   const [showSetting, setShowSetting] = useState(false);
-
+  const { data: portfolioCombined } = useDefiAccountPortfolio();
+  const { data: portfolioDetails } = useDefiAccountPortfolioDetails();
   const { mutate: updatePortfolioCache } = useAccountPortfolioCache();
   const { mutate: preconfirmQuote } = usePreconfirmQuote();
+
+  const portfolioAssets = (
+    isEoa ? portfolioDetails : portfolioCombined?.assets
+  ) as (PortfolioAsset | PortfolioAssetDetails)[] | undefined;
+
+  const portfolioInputAsset = portfolioAssets?.find(
+    asset =>
+      asset.id === inputTokenId &&
+      (!('chain_id' in asset) ||
+        (hasSolanaWallet && asset.chain_id === ChainId.Solana.toString())),
+  );
 
   const {
     data: quotes,
@@ -111,17 +131,28 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     [getToken],
   );
 
+  const debouncedInputValue =
+    (inputToken?.marketData.currentPriceUsd || 0) *
+    Number.parseFloat(inputValue.toString());
+
+  const isBelowMinAmount =
+    // The value will be 0 if the user hasn't selected an input asset yet
+    debouncedInputValue < MINIMUM_SWAP_AMOUNT_USD;
+  const minimumTokenAmount = inputToken
+    ? (MINIMUM_SWAP_AMOUNT_USD / inputToken.marketData.currentPriceUsd) * 1.001 // Buffer amount to ensure it is above the minimum
+    : '';
+
   // Prefetch swap information every 60 seconds to get the latest value
   useEffect(() => {
-    if (!inputTokenId || !outputTokenId || !inputValue || isSwapping) return;
+    if (!inputTokenId || !outputTokenId || !inputValue || isBelowMinAmount)
+      return;
 
     refetchQuote();
     const intervalId = setInterval(refetchQuote, MAX_COUNTDOWN_TIME * 1000);
     return () => clearInterval(intervalId);
-  }, [inputTokenId, inputValue, isSwapping, outputTokenId, refetchQuote]);
+  }, [inputTokenId, inputValue, isBelowMinAmount, outputTokenId, refetchQuote]);
 
   const handleSwap = async () => {
-    setIsSwapping(true);
     if (!quote) return;
     setCurrentQuote(quote);
     setRoutePreview(routePreview);
@@ -141,15 +172,20 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     setInputValue(0);
   }, [inputToken, inputTokenId, outputToken, outputTokenId]);
 
-  const debouncedInputValue =
-    (inputToken?.marketData.currentPriceUsd || 0) *
-    Number.parseFloat(inputValue.toString());
-  const isBelowMinAmount =
-    // The value will be 0 if the user hasn't selected an input asset yet
-    debouncedInputValue < MINIMUM_SWAP_AMOUNT_USD;
-  const minimumTokenAmount = inputToken
-    ? (MINIMUM_SWAP_AMOUNT_USD / inputToken.marketData.currentPriceUsd) * 1.001 // Buffer amount to ensure it is above the minimum
-    : '';
+  const isAmountValid = inputValue > 0;
+
+  const swappingDisabled =
+    quoteFetching ||
+    isFlowFetching ||
+    !isAmountValid ||
+    !quote ||
+    (!quote.id &&
+      !(
+        quote.status === QuoteStatus.MISSING_SVM_ADDRESS ||
+        quote.status === QuoteStatus.MISSING_EVM_ADDRESS
+      )) ||
+    Number.parseFloat(portfolioInputAsset?.amount || '') < Number(inputValue) ||
+    isBelowMinAmount;
 
   const swapError = useMemo(() => {
     if (quoteError) {
@@ -242,8 +278,12 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
             <>
               <SwapRouting routePreview={routePreview} quote={quote} />
               <YStack alignContent="center" justifyContent="center">
-                <Button onPress={handleSwap} textStyle={{ color: '$black10' }}>
-                  Swap
+                <Button disabled={swappingDisabled} onPress={handleSwap}>
+                  <Text
+                    weight="bold"
+                    color={swappingDisabled ? '$green85' : '$black10'}>
+                    Swap
+                  </Text>
                 </Button>
                 <XStack
                   gap="$1"
@@ -254,7 +294,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
                   pl="$4"
                   position="absolute">
                   <TouchableOpacity onPress={handleShowSetting}>
-                    <Settings2 size={20} color="$black10" />
+                    <Settings2
+                      size={20}
+                      color={swappingDisabled ? 'white' : '$black10'}
+                    />
                   </TouchableOpacity>
                 </XStack>
               </YStack>

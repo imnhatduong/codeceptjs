@@ -1,10 +1,10 @@
-import { Fragment, useCallback, useEffect, useState } from 'react';
-import { View, XStack, YStack, Image } from 'tamagui';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { View, XStack, YStack, Image, Circle } from 'tamagui';
 import { Route } from '@tamagui/lucide-icons';
 
 import { WarningIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
-import { Button, Text } from '@/components';
+import { Button, SwapProgress, Text } from '@/components';
 import { getIconByChainId, limitDecimals, uniq } from '@/utils';
 import { SCREENS } from '@/constants';
 import { SwapStackScreenProps } from '@/interfaces';
@@ -15,9 +15,10 @@ import {
   ExtendedCompletedRoute,
   TxStatus,
   ExecutionFailureAction,
-  Step,
 } from '@defi-app/sdk';
 import { QuoteExecutionError } from '@defi-app/sdk/services/ExecutionClient/execution-client';
+import { getCurrentRouteStatus } from '@/utils/swap';
+import { LoadingSpinner } from '@/components/Loading/LoadingSpinner';
 
 type SwapInProgressScreenProps = SwapStackScreenProps<
   typeof SCREENS.SWAP_IN_PROGRESS
@@ -35,9 +36,10 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     [],
   );
   const { data: user } = useGetUserDefiProfile();
-  const { mutateAsync: performSwap } = useSwapMutation();
+  const { mutateAsync: performSwap, isPending } = useSwapMutation();
   const [failed, setFailed] = useState(false);
   const [message, setMessage] = useState('');
+  const [showRouting, setShowRouting] = useState(false);
   const [resolveErrorCallback, setResolveErrorCallback] = useState<
     | null
     | ((value: {
@@ -45,16 +47,9 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
         newSlippage?: number;
       }) => void)
   >(null);
-  const [errorHandlingInfo, setErrorHandlingInfo] = useState<{
-    step?: Step;
-    remainingSlippage?: number | null;
-    error?: Error;
-    origin?: string;
-  } | null>(null);
 
   const handleSwap = useCallback(async () => {
     if (!currentQuote || routePreview.length === 0) return;
-
     let successNotified = false;
 
     try {
@@ -70,16 +65,9 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
 
           if (allStepsSucceeded && !successNotified) {
             successNotified = true;
-            setMessage('Swap completed successfully!');
           }
         },
-        handleError: async (step, remainingSlippage, error) => {
-          setErrorHandlingInfo({
-            step,
-            remainingSlippage,
-            error,
-            origin: 'handleErrorCallback',
-          });
+        handleError: async () => {
           setFailed(true);
 
           return new Promise<{
@@ -119,8 +107,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
       });
 
       if (result instanceof QuoteExecutionError) {
-        console.error('Quote Execution Error:', result.message);
-        setErrorHandlingInfo({ error: result });
+        setMessage(result.message);
         setFailed(true);
         return;
       }
@@ -154,12 +141,39 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     }
   }, [currentQuote, handleSwap]);
 
+  const tempRouting = routePreview.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+
+  const chains = useMemo(
+    () => uniq(tempRouting.steps.map(step => step.chainId)),
+    [tempRouting],
+  );
+  const routeStatusText = getCurrentRouteStatus(routeStatuses);
+
+  let routingSubtitle = '';
+  if (failed) {
+    routingSubtitle = 'Failed';
+  } else if (isPending && routeStatusText) {
+    routingSubtitle = `${routeStatusText}...`;
+  } else {
+    routingSubtitle = routeStatusText;
+  }
+
+  const isFailed = failed || routeStatusText === 'Failed';
+
   if (!currentQuote) {
     return null;
   }
-  const routeInfo = routePreview[0];
-  const chains = uniq(routeInfo.steps.map(step => step.chainId));
-  const { sourceAsset, destinationAsset } = routeInfo;
+
+  const nonFeeRouteStatuses = routeStatuses.filter(
+    route => route.routeType !== 'FEE',
+  )[0];
+  const { sourceAsset, destinationAsset } = tempRouting;
+
+  const handleShowRouting = () => {
+    setShowRouting(true);
+  };
 
   const stepList = [
     {
@@ -190,24 +204,44 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
       key: 'routing',
       title: 'Routing ✨',
       subTitle: (
-        <Text size="small" opacity={0.8}>
-          Swapping...
+        <Text
+          size="small"
+          opacity={0.8}
+          color={isFailed ? '$red10' : isPending ? 'white' : '$green'}>
+          {routingSubtitle}
         </Text>
       ),
       icon: (
         <XStack
-          w="$9"
-          h="$9"
+          w="$8"
+          h="$8"
           alignItems="center"
           justifyContent="center"
           bg="$green70"
           pos="relative"
           borderRadius="$full">
-          <Route size={16} />
+          {isPending ? (
+            <LoadingSpinner />
+          ) : (
+            <Circle
+              w="$8"
+              h="$8"
+              top={0}
+              left={0}
+              position="absolute"
+              borderColor={isFailed ? '$red10' : '$green'}
+              bw={2}
+              overflow="hidden"
+            />
+          )}
+
+          <Circle zIndex={1} w="$7" h="$7">
+            <Route size={16} />
+          </Circle>
         </XStack>
       ),
       actionLabel: 'View details',
-      onAction: () => ({}),
+      onAction: handleShowRouting,
     },
     {
       key: 'end',
@@ -266,7 +300,11 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
                   <Button
                     variant="outline"
                     fit
-                    px="$4"
+                    px="$3"
+                    minHeight="$9"
+                    textStyle={{
+                      fontSize: '$3.5',
+                    }}
                     borderRadius="$8"
                     bg="transparent"
                     onPress={onAction}>
@@ -275,6 +313,18 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
                 )}
               </XStack>
             ),
+          )}
+
+          {message && (
+            <XStack
+              mt="$4"
+              bg="$orange40"
+              p="$4"
+              borderRadius="$4"
+              bw={1}
+              borderColor="$orange30">
+              <Text size="small">{message}</Text>
+            </XStack>
           )}
         </YStack>
 
@@ -288,6 +338,14 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
           </Text>
         </XStack>
       </YStack>
+      {nonFeeRouteStatuses && (
+        <SwapProgress
+          isOpen={showRouting}
+          quote={currentQuote}
+          routeStatus={nonFeeRouteStatuses}
+          onOpenChange={setShowRouting}
+        />
+      )}
     </MainLayout>
   );
 };

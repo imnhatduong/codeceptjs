@@ -238,18 +238,6 @@ export function useSwapMutation() {
     },
     onSuccess: async () => {
       invalidateQueries();
-      let invalidationCount = 0;
-      const interval = setInterval(() => {
-        invalidationCount++;
-        // This is note for dev follow web flow, it will be updated later
-        console.error(
-          `Invalidating portfolio queries again every 3 seconds after swap (${invalidationCount} / 5)`,
-        );
-        invalidateQueries();
-        if (invalidationCount >= 5) {
-          clearInterval(interval);
-        }
-      }, 3000);
     },
   });
 }
