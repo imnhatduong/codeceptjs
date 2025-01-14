@@ -3,6 +3,8 @@ import { User } from '@tamagui/lucide-icons';
 import { Image, XStack, YStack } from 'tamagui';
 import { DegenRankCard } from '../DegenRankCard';
 import { Text } from '../Text';
+import { formatExperience } from '@/utils';
+import { DegenRankLabel } from '../DegenRankLabel';
 
 const StatBox = ({ children }: { children: ReactNode }) => (
   <XStack
@@ -20,14 +22,8 @@ interface DegenFactionCardProps {
   rank: number;
   factionName: string;
   avatar: string;
-  experience: string;
+  experience: number;
 }
-
-const RANK_IMAGES: Record<number, string> = {
-  1: require('@/assets/images/blue-crown.png'),
-  2: require('@/assets/images/red-crown.png'),
-  3: require('@/assets/images/purple-crown.png'),
-};
 
 export const DegenFactionCard = ({
   rank,
@@ -54,19 +50,14 @@ export const DegenFactionCard = ({
           {factionName}
         </Text>
         <XStack alignItems="center" gap="$2">
-          <StatBox>
-            {RANK_IMAGES[rank] && <Image src={RANK_IMAGES[rank]} />}
-            <Text size="small" weight="medium" color="#FFD600">
-              {rank}
-            </Text>
-          </StatBox>
+          <DegenRankLabel rank={rank} />
           <StatBox>
             <User size="$4" />
             <Text size="small">154</Text>
           </StatBox>
           <StatBox>
             <Text size="small" weight="medium">
-              {experience} XP
+              {formatExperience(experience)}
             </Text>
           </StatBox>
         </XStack>

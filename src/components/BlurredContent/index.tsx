@@ -20,6 +20,7 @@ const BlurContainer = styled(Stack, {
 
 interface BlurContentProps extends GetProps<typeof BlurContainer> {
   children?: ReactNode;
+  opacityBlur?: number;
   intensity?: 'base' | 'light' | 'medium' | 'heavy' | 'dark';
 }
 
@@ -53,6 +54,7 @@ const getBlurConfig = (intensity: BlurContentProps['intensity'] = 'medium') => {
 export const BlurredContent = ({
   children,
   intensity = 'medium',
+  opacityBlur = 0.5,
   ...stackProps
 }: BlurContentProps) => {
   const blurConfig = getBlurConfig(intensity);
@@ -78,6 +80,7 @@ export const BlurredContent = ({
               y="0"
               width="100%"
               height="100%"
+              opacity={opacityBlur}
               fill="rgba(0, 0, 0, 0.8)"
               filter="url(#blurFilter)"
             />

@@ -1,4 +1,5 @@
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { ArrowLeft, Search } from '@tamagui/lucide-icons';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -8,6 +9,7 @@ import { DegenArenaStackParamList } from '@/interfaces';
 
 // Screens
 import {
+  DegenArenaHeader,
   DegenArenaToCScreen,
   DegenArenaCreateUserScreen,
   DegenArenaReferralCodeScreen,
@@ -25,37 +27,103 @@ export const DegenArenaNavigator = () => {
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_TERMS_CONDITIONS}
         component={DegenArenaToCScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_CREATE_USER}
         component={DegenArenaCreateUserScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_REFERRAL_CODE}
         component={DegenArenaReferralCodeScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_DASHBOARD}
         component={DegenArenaDashboardScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              title="Degen Arena"
+              iconLeft={<Search />}
+              onPressRightIcon={() =>
+                navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH)
+              }
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_FACTION}
         component={DegenArenaFactionScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              title="Faction"
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_FACTION_SEARCH}
         component={DegenArenaFactionSearchScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              title="Faction"
+              iconLeftWrapper
+              iconLeft={<ArrowLeft size={16} />}
+              onPressRightIcon={() => navigation.goBack()}
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_FACTION_JOINED}
         component={DegenArenaFactionJoinedScreen}
-        options={{ headerShown: false }}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              title="Faction"
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
       />
     </Stack.Navigator>
   );

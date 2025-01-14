@@ -14,7 +14,10 @@ const SOCIAL_LOGIN_METHODS_BASE: {
   { icon: <SocialGoogleIcon />, provider: 'google' },
   { icon: <SocialAppleIcon />, provider: 'apple' },
   { icon: <SocialDiscordIcon />, provider: 'discord' },
-  { icon: <SocialTwitterIcon />, provider: 'twitter' },
+  {
+    icon: <SocialTwitterIcon width={20} height={20} color="$white10" />,
+    provider: 'twitter',
+  },
 ];
 
 export const SOCIAL_LOGIN_METHODS: {

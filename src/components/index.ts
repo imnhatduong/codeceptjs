@@ -50,3 +50,4 @@ export * from './DegenProgress';
 export * from './DegenRankCard';
 export * from './DegenFactionCard';
 export * from './BlurredButton';
+export * from './DegenRankLabel';

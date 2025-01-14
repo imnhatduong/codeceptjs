@@ -1,53 +1,79 @@
-import { STATUS_BAR_SPACE } from '@/constants';
-import { ReactNode } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Stack, XStack, YStack, Image } from 'tamagui';
-import { Text } from '@/components';
 import { X } from '@tamagui/lucide-icons';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ReactNode } from 'react';
+import { Stack, XStack, YStack, Image } from 'tamagui';
+import { STATUS_BAR_SPACE } from '@/constants';
+import { Text } from '@/components';
 
 interface DegenArenaHeaderProps {
   title?: string;
   iconLeft?: ReactNode;
+  iconLeftWrapper?: boolean;
+  onPressRightIcon?: () => void;
   onClose?: () => void;
 }
 
 export const DegenArenaHeader = ({
   title,
   iconLeft,
+  iconLeftWrapper = false,
+  onPressRightIcon,
   onClose,
 }: DegenArenaHeaderProps) => {
   const insets = useSafeAreaInsets();
 
   return (
-    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="transparent">
+    <YStack pt={insets.top + STATUS_BAR_SPACE}>
       <XStack
+        position="relative"
         justifyContent="space-between"
         alignItems="center"
         paddingHorizontal="$6"
         marginBottom="$4.5">
-        <Stack minWidth="$8" alignItems="center" justifyContent="center">
-          {iconLeft}
-        </Stack>
+        {iconLeft && onPressRightIcon && (
+          <Stack
+            zIndex={1}
+            position="absolute"
+            left="$5"
+            {...(iconLeftWrapper && {
+              p: '$2',
+              br: '$full',
+              bw: '$px',
+              borderColor: '#FFFFFF26',
+              bg: '#3F4D59',
+            })}
+            alignItems="center"
+            justifyContent="center"
+            onPress={onPressRightIcon}>
+            {iconLeft}
+          </Stack>
+        )}
         {title ? (
-          <Text size="large" weight="bold">
+          <Text flex={1} textAlign="center" size="large" weight="bold">
             {title}
           </Text>
         ) : (
-          <Image
-            w="$11"
-            h="$11"
-            source={require('@/assets/images/degen-arena-logo.png')}
-          />
+          <Stack flex={1} alignItems="center">
+            <Image
+              w="$11"
+              h="$11"
+              source={require('@/assets/images/degen-arena-logo.png')}
+            />
+          </Stack>
         )}
-        <Stack
-          p="$2"
-          br="$full"
-          bw="$px"
-          borderColor="#FFFFFF26"
-          bg="#3F4D59"
-          onPress={onClose}>
-          <X size={16} />
-        </Stack>
+        {onClose && (
+          <Stack
+            position="absolute"
+            right="$5"
+            p="$2"
+            br="$full"
+            bw="$px"
+            borderColor="#FFFFFF26"
+            bg="#3F4D59"
+            onPress={onClose}>
+            <X size={16} />
+          </Stack>
+        )}
       </XStack>
     </YStack>
   );

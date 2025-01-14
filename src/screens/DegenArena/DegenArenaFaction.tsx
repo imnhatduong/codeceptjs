@@ -5,29 +5,20 @@ import { DegenArenaLayout } from '@/layouts';
 import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
 import { SCREENS } from '@/constants';
 import { DegenArenaStackScreenProps } from '@/interfaces';
-import { DegenArenaHeader } from './DegenArenaHeader';
 
 type DegenArenaFactionScreenProps = DegenArenaStackScreenProps<
-  typeof SCREENS.DEGEN_ARENA_FACTION_JOINED
+  typeof SCREENS.DEGEN_ARENA_FACTION
 >;
 
-export const DegenArenaFactionScreen = ({
-  navigation,
-}: DegenArenaFactionScreenProps) => {
-  const handleClose = () => {
-    navigation.navigate(SCREENS.BOTTOM_TAB);
-  };
-
+export const DegenArenaFactionScreen = ({}: DegenArenaFactionScreenProps) => {
   return (
     <DegenArenaLayout>
-      <DegenArenaHeader title="Faction" onClose={handleClose} />
-
-      <YStack flex={1} justifyContent="space-between" p="$6">
+      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <DegenFactionCard
           avatar={ASSET_DETAIL_MOCK.image.small}
           rank={1}
           factionName="Monad"
-          experience="1,234,567"
+          experience={1234567}
         />
         <YStack gap="$4">
           <BlurredButton startIcon={<RefreshCcw size="$5" />}>

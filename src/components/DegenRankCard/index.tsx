@@ -3,6 +3,7 @@ import { Image, Stack, XStack, YStack } from 'tamagui';
 import { LinearGradient } from '@tamagui/linear-gradient';
 import { Text } from '../Text';
 import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
+import { formatExperience } from '@/utils';
 
 const RANK_STYLES = {
   TOP1: {
@@ -50,7 +51,7 @@ const RANK_STYLES = {
 
 interface DegenRankCardProps {
   userName?: string;
-  experience?: string;
+  experience?: number;
   variant?: 'TOP1' | 'TOP2' | 'TOP3' | 'BASE';
   children?: ReactNode;
 }
@@ -108,7 +109,7 @@ export const DegenRankCard = ({
               <Text size="medium" weight="medium">
                 {userName}
               </Text>
-              <Text size="small">{experience} XP</Text>
+              <Text size="small">{formatExperience(experience || 0)}</Text>
             </YStack>
 
             {styles.rankNumberPosition && (

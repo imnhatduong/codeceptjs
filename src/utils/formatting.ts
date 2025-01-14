@@ -177,3 +177,7 @@ export const formatDateToMonthYear = (dateString: string): string => {
   const date = new Date(dateString);
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 };
+
+export const formatExperience = (experience: number) => {
+  return experience > 0 ? `${experience.toLocaleString()} XP` : '0 XP';
+};

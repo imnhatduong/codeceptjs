@@ -14,7 +14,6 @@ import { DegenArenaStackScreenProps } from '@/interfaces';
 // Components
 import { Button, Text, BlurredContent } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
-import { DegenArenaHeader } from './DegenArenaHeader';
 
 type DegenArenaToCScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
@@ -66,22 +65,22 @@ export const DegenArenaToCScreen = ({
     navigation.canGoBack() && navigation.goBack();
   };
 
-  const handleClose = () => {
-    navigation.navigate(SCREENS.BOTTOM_TAB);
-  };
-
   return (
     <DegenArenaLayout>
       <YStack pos="relative" w="$full" flex={1}>
-        <DegenArenaHeader onClose={handleClose} />
-
         <ScrollView
           ref={scrollViewRef}
           bounces={false}
           showsVerticalScrollIndicator={false}
           scrollEventThrottle={16}
           onScroll={handleScroll}>
-          <YStack w="$full" flex={1} px="$6" pb={insets.bottom + 100} gap="$4">
+          <YStack
+            w="$full"
+            flex={1}
+            px="$6"
+            pt="$4"
+            pb={insets.bottom + 100}
+            gap="$4">
             <Text weight="bold" size="extraLarge">
               Terms of service and privacy policy
             </Text>

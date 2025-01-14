@@ -2,7 +2,6 @@ import { DegenArenaLayout } from '@/layouts';
 import { Button, InputField, Text } from '@/components';
 import { YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DegenArenaHeader } from './DegenArenaHeader';
 import { DegenArenaStackScreenProps } from '@/interfaces';
 import { SCREENS } from '@/constants';
 
@@ -21,19 +20,14 @@ export const DegenArenaCreateUserScreen = ({
 }: DegenArenaCreateUserScreenProps) => {
   const insets = useSafeAreaInsets();
 
-  const handleClose = () => {
-    navigation.navigate(SCREENS.BOTTOM_TAB);
-  };
-
   const handleCreateUser = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_REFERRAL_CODE);
   };
 
   return (
     <DegenArenaLayout>
-      <DegenArenaHeader onClose={handleClose} />
-
       <YStack
+        pt="$4"
         pb={insets.bottom + 24}
         px="$6"
         w="$full"

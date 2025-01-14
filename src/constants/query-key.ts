@@ -12,4 +12,5 @@ export const QUERY_KEY = {
   USER_TRANSACTIONS: 'user-transactions',
   USER_TRANSACTION_DETAIL: 'user-transaction-detail',
   SWAP: 'swap',
+  FACTION: 'faction',
 };

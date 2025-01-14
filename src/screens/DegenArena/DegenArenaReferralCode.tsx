@@ -1,5 +1,4 @@
 import { DegenArenaLayout } from '@/layouts';
-import { DegenArenaHeader } from './DegenArenaHeader';
 import { DegenArenaStackScreenProps } from '@/interfaces';
 import { SCREENS } from '@/constants';
 import { YStack, Image } from 'tamagui';
@@ -16,10 +15,6 @@ export const DegenArenaReferralCodeScreen = ({
 }: DegenArenaReferralCodeScreenProps) => {
   const insets = useSafeAreaInsets();
 
-  const handleClose = () => {
-    navigation.navigate(SCREENS.BOTTOM_TAB);
-  };
-
   const handleSkip = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD);
   };
@@ -30,9 +25,8 @@ export const DegenArenaReferralCodeScreen = ({
 
   return (
     <DegenArenaLayout>
-      <DegenArenaHeader onClose={handleClose} />
-
       <YStack
+        pt="$4"
         pb={insets.bottom + 24}
         px="$6"
         w="$full"

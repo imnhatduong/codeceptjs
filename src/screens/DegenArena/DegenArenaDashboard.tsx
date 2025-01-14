@@ -14,11 +14,13 @@ import { MainLayout } from '@/layouts';
 
 // Icons
 import { Gem } from '@tamagui/lucide-icons';
+import { formatExperience } from '@/utils';
 
 export const DegenArenaDashboardScreen = () => {
   return (
     <MainLayout
       contentContainerStyle={{
+        mt: 90,
         px: '$6',
         gap: '$8',
       }}>
@@ -109,23 +111,19 @@ export const DegenArenaDashboardScreen = () => {
             <Text size="small" weight="medium">
               XP Earned
             </Text>
-            <Text size="small">1234 XP</Text>
+            <Text size="small">{formatExperience(1234)}</Text>
           </XStack>
         </YStack>
       </YStack>
 
       <YStack width="$full" gap="$8">
-        <DegenRankCard userName="Monad" experience="1,234,567" variant="TOP1" />
+        <DegenRankCard userName="Monad" experience={1234567} variant="TOP1" />
         <DegenRankCard
           userName="Berachain"
-          experience="1,234,567"
+          experience={1234567}
           variant="TOP2"
         />
-        <DegenRankCard
-          userName="EtherFi"
-          experience="1,234,567"
-          variant="TOP3"
-        />
+        <DegenRankCard userName="EtherFi" experience={1234567} variant="TOP3" />
       </YStack>
     </MainLayout>
   );
