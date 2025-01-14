@@ -29,16 +29,21 @@ import {
   TransactionFilterTypes,
   TokenSelection,
   Sheet,
+  SwapProgress,
 } from '@/components';
 import { MainLayout } from '@/layouts';
 
 // APIs
-import { useGetTransaction, useSearchAssetTokens } from '@/apis';
+import {
+  useGetTransaction,
+  useGetTransactionDetail,
+  useSearchAssetTokens,
+} from '@/apis';
 
 export const HistoryScreen = () => {
   const insets = useSafeAreaInsets();
 
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
+  const [isOpenTokenSelection, setIsOpenTokenSelection] = useState(false);
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
   const [selectedAsset, setSelectedAsset] = useState<string>('');
   const [filteredType, setFilteredType] = useState<string[]>([]);
@@ -46,6 +51,9 @@ export const HistoryScreen = () => {
   const [endDate, setEndDate] = useState<Date | null>(null);
   const [query, setQuery] = useState('');
   const [dateError, setDateError] = useState(false);
+
+  const [isOpenTransactionDetail, setIsOpenTransactionDetail] = useState(false);
+  const [selectedTransactionId, setSelectedTransactionId] = useState('');
 
   const debounceQuery = useDebounceValue(query, 300);
 
@@ -57,12 +65,19 @@ export const HistoryScreen = () => {
       endDate: endDate ? convertDateOnly(endDate) : undefined,
     });
 
-  const { data = [], isPending } = useSearchAssetTokens(
-    debounceQuery || '',
-    selectedChain.chainId?.toString() || '',
-  );
+  const { data: assetTokens = [], isPending: isLoadingAssetTokens } =
+    useSearchAssetTokens(
+      debounceQuery || '',
+      selectedChain.chainId?.toString() || '',
+    );
 
-  const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
+  const { data: routeStatuses = [], isPending: isLoadingRouteDetail } =
+    useGetTransactionDetail(selectedTransactionId);
+
+  const dataTransformed = useMemo(
+    () => sortByPopularAssetIds(assetTokens),
+    [assetTokens],
+  );
 
   const transactionsByDate = useMemo(
     () => groupTransactionByDate(transactions),
@@ -80,7 +95,7 @@ export const HistoryScreen = () => {
 
   const handleSelectToken = (value: string) => {
     setSelectedAsset(value);
-    setIsSheetOpen(false);
+    setIsOpenTokenSelection(false);
   };
 
   const handleStartDateChange = (date: Date | null) => {
@@ -91,6 +106,19 @@ export const HistoryScreen = () => {
   const handleEndDateChange = (date: Date | null) => {
     setEndDate(date);
     validateDates(startDate, date);
+  };
+
+  const handleShowTransactionDetail = (id: string) => {
+    setSelectedTransactionId(id);
+    setIsOpenTransactionDetail(true);
+  };
+
+  const handleOpenChangeTransactionDetail = (open: boolean) => {
+    if (!open) {
+      setSelectedTransactionId(''); // Reset when sheet closes
+    }
+
+    setIsOpenTransactionDetail(open);
   };
 
   const renderContent = () => {
@@ -124,7 +152,11 @@ export const HistoryScreen = () => {
         keyExtractor={item => item[0]}
         ItemSeparatorComponent={() => <View h="$6" />}
         renderItem={({ item: [date, dateTransactions] }) => (
-          <TransactionDayGroup date={date} transactions={dateTransactions} />
+          <TransactionDayGroup
+            date={date}
+            transactions={dateTransactions}
+            onPressItem={handleShowTransactionDetail}
+          />
         )}
       />
     );
@@ -149,7 +181,7 @@ export const HistoryScreen = () => {
             borderBottomColor="$borderPrimary"
             alignItems="center"
             justifyContent="space-between"
-            onPress={() => setIsSheetOpen(true)}>
+            onPress={() => setIsOpenTokenSelection(true)}>
             <YStack gap="$1">
               <Text size="tiny">Assets</Text>
               <Text size="small" opacity={selectedAsset ? 1 : 0.25}>
@@ -196,22 +228,33 @@ export const HistoryScreen = () => {
 
         {renderContent()}
 
-        <Sheet
-          hasHandle
-          isOpen={isSheetOpen}
-          snapPoints={[92]}
-          onOpenChange={setIsSheetOpen}>
-          <TokenSelection
-            tokens={dataTransformed}
-            value={query}
-            isLoading={isPending}
-            hideChainList
-            selectedChain={selectedChain.name}
-            onSelectChain={setSelectedChain}
-            onSelectToken={handleSelectToken}
-            onSearch={setQuery}
+        {isOpenTokenSelection && (
+          <Sheet
+            hasHandle
+            isOpen={isOpenTokenSelection}
+            snapPoints={[92]}
+            onOpenChange={setIsOpenTokenSelection}>
+            <TokenSelection
+              tokens={dataTransformed}
+              value={query}
+              isLoading={isLoadingAssetTokens}
+              hideChainList
+              selectedChain={selectedChain.name}
+              onSelectChain={setSelectedChain}
+              onSelectToken={handleSelectToken}
+              onSearch={setQuery}
+            />
+          </Sheet>
+        )}
+
+        {isOpenTransactionDetail && (
+          <SwapProgress
+            isOpen={isOpenTransactionDetail}
+            isLoading={isLoadingRouteDetail}
+            routeStatuses={routeStatuses}
+            onOpenChange={handleOpenChangeTransactionDetail}
           />
-        </Sheet>
+        )}
       </YStack>
     </MainLayout>
   );

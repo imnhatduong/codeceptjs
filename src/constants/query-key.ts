@@ -10,5 +10,6 @@ export const QUERY_KEY = {
   USER_PROFILE: 'user-profile',
   USER_DEFI_PROFILE: 'user-defi-profile',
   USER_TRANSACTIONS: 'user-transactions',
+  USER_TRANSACTION_DETAIL: 'user-transaction-detail',
   SWAP: 'swap',
 };

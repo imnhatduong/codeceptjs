@@ -8,6 +8,7 @@ import { FILTER_TIME } from '@/constants';
 // Components
 import {
   DateRangePicker,
+  SwapProgress,
   Text,
   TransactionDayGroup,
   TransactionFilterTypes,
@@ -17,7 +18,7 @@ import {
 import { generateDateRange, groupTransactionByDate } from '@/utils';
 
 // APIs
-import { useGetTransaction } from '@/apis';
+import { useGetTransaction, useGetTransactionDetail } from '@/apis';
 
 interface AssetDetailHistoryProps {
   assetId: string;
@@ -31,6 +32,9 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
     null,
   ]);
 
+  const [isOpenTransactionDetail, setIsOpenTransactionDetail] = useState(false);
+  const [selectedTransactionId, setSelectedTransactionId] = useState('');
+
   const { data: transactions = [], isFetching: isLoadingTransactions } =
     useGetTransaction({
       assets: [assetId],
@@ -38,10 +42,26 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
       ...generateDateRange(duration, dateRange),
     });
 
+  const { data: routeStatuses = [], isPending: isLoadingRouteDetail } =
+    useGetTransactionDetail(selectedTransactionId);
+
   const transactionsByDate = useMemo(
     () => groupTransactionByDate(transactions),
     [transactions],
   );
+
+  const handleShowTransactionDetail = (id: string) => {
+    setSelectedTransactionId(id);
+    setIsOpenTransactionDetail(true);
+  };
+
+  const handleOpenChangeTransactionDetail = (open: boolean) => {
+    if (!open) {
+      setSelectedTransactionId(''); // Reset when sheet closes
+    }
+
+    setIsOpenTransactionDetail(open);
+  };
 
   const renderContent = () => {
     switch (true) {
@@ -67,6 +87,7 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
               <TransactionDayGroup
                 date={date}
                 transactions={dateTransactions}
+                onPressItem={handleShowTransactionDetail}
               />
             )}
           />
@@ -92,6 +113,15 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
       </XStack>
 
       {renderContent()}
+
+      {isOpenTransactionDetail && (
+        <SwapProgress
+          isOpen={isOpenTransactionDetail}
+          isLoading={isLoadingRouteDetail}
+          routeStatuses={routeStatuses}
+          onOpenChange={handleOpenChangeTransactionDetail}
+        />
+      )}
     </YStack>
   );
 };

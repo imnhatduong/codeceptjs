@@ -7,11 +7,13 @@ import { TransactionItem } from '../TransactionItem';
 interface TransactionDayGroupProps {
   date: string;
   transactions: Transaction[];
+  onPressItem: (id: string) => void;
 }
 
 export const TransactionDayGroup = ({
   date,
   transactions,
+  onPressItem,
 }: TransactionDayGroupProps) => {
   return (
     <YStack gap="$3">
@@ -45,6 +47,7 @@ export const TransactionDayGroup = ({
               date={transactionDate}
               sourceAsset={sourceAsset}
               destinationAsset={destinationAsset}
+              onPress={() => onPressItem?.(id)}
             />
           ),
         )}

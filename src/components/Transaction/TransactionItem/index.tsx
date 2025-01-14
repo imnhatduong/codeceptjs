@@ -12,6 +12,7 @@ interface TransactionItemProps {
   hasTopBorder?: boolean;
   sourceAsset: TransactionAsset;
   destinationAsset: TransactionAsset;
+  onPress: () => void;
 }
 
 export const TransactionItem = ({
@@ -21,6 +22,7 @@ export const TransactionItem = ({
   hasTopBorder,
   sourceAsset,
   destinationAsset,
+  onPress,
 }: TransactionItemProps) => {
   const isFailed = status === 'FAILED';
   const isDeposit = type === 'DEPOSIT';
@@ -128,6 +130,12 @@ export const TransactionItem = ({
     }
   };
 
+  const handlePressItem = () => {
+    if (isFailed || isDeposit) return;
+
+    onPress();
+  };
+
   return (
     <XStack
       py="$4"
@@ -137,7 +145,8 @@ export const TransactionItem = ({
       {...(hasTopBorder && {
         borderTopWidth: '$px',
         borderTopColor: '$borderPrimary',
-      })}>
+      })}
+      onPress={handlePressItem}>
       <XStack
         gap="$3"
         alignItems="center"
