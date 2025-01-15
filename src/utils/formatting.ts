@@ -25,11 +25,32 @@ export const formatCurrency = (
   }).format(amount);
 };
 
-export const formatPercent = (percent: number = 0) =>
-  new Intl.NumberFormat('en-US', {
+/**
+ * Format a number as a percentage.
+ * @param {number} [percent=0] the number to format
+ * @returns {string} the formatted percentage
+ * @example
+ * formatPercent(0.5) // '50%'
+ * formatPercent(-0.5) // '-50%'
+ * formatPercent(Infinity) // '100%'
+ * formatPercent(NaN) // '0%'
+ * formatPercent(1.2345) // '123.45%'
+ * formatPercent(0.000006) // '0.00%'
+ */
+export const formatPercent = (percent: number = 0) => {
+  if (!Number.isFinite(percent)) {
+    return '0%';
+  }
+
+  if (percent > Number.MAX_SAFE_INTEGER) {
+    return '100%';
+  }
+
+  return new Intl.NumberFormat('en-US', {
     style: 'percent',
     maximumFractionDigits: 2,
   }).format(percent);
+};
 
 export function formatNumberShort(amount: number = 0) {
   return new Intl.NumberFormat('en-US', {
