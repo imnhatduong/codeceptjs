@@ -6,7 +6,27 @@ import { DegenArenaDashboardBanner } from './DegenArenaDashboardBanner';
 import { DegenArenaUserInfo } from './DegenArenaUserInfo';
 import { DegenArenaLeaderboard } from './DegenArenaLeaderboard';
 
-export const DegenArenaDashboardScreen = () => {
+// Interfaces
+import { DegenArenaStackScreenProps } from '@/interfaces';
+
+// SCREENS
+import { SCREENS } from '@/constants';
+
+type DegenArenaDashboardScreenProps = DegenArenaStackScreenProps<
+  typeof SCREENS.DEGEN_ARENA_DASHBOARD
+>;
+
+export const DegenArenaDashboardScreen = ({
+  navigation,
+}: DegenArenaDashboardScreenProps) => {
+  const handleJoinFaction = () => {
+    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH);
+  };
+
+  const handleViewCurrentFaction = () => {
+    navigation.navigate(SCREENS.DEGEN_ARENA_CURRENT_FACTION);
+  };
+
   return (
     <MainLayout
       contentContainerStyle={{
@@ -23,7 +43,10 @@ export const DegenArenaDashboardScreen = () => {
         shadowOpacity={0.5}
         shadowRadius={1}>
         <DegenArenaDashboardBanner />
-        <DegenArenaUserInfo />
+        <DegenArenaUserInfo
+          onJoinFaction={handleJoinFaction}
+          onViewCurrentFaction={handleViewCurrentFaction}
+        />
       </YStack>
 
       <DegenArenaLeaderboard />

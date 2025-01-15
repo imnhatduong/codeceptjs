@@ -44,6 +44,7 @@ export const DegenArenaFactionSearchScreen = ({
     ranking,
     totalPoints,
     numberOfDegens,
+    ownerXLink,
   }: Faction) => {
     navigation.navigate(SCREENS.DEGEN_ARENA_FACTION, {
       factionId,
@@ -52,6 +53,7 @@ export const DegenArenaFactionSearchScreen = ({
       ranking,
       totalPoints,
       numberOfDegens,
+      ownerXLink,
     });
   };
 

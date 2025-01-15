@@ -1,43 +1,87 @@
 import { YStack } from 'tamagui';
+import * as WebBrowser from 'expo-web-browser';
+
+// Components
 import { BlurredButton, Button, DegenFactionCard, Text } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
-import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
 import { SocialTwitterIcon } from '@/icons';
+
+// Interfaces
 import { DegenArenaStackScreenProps } from '@/interfaces';
+
+// Constants
 import { SCREENS } from '@/constants';
+
+// APIs
+import { useGetDefiUser } from '@/apis';
+
+// Utils
+import { getJoinFactionCopy } from '@/utils';
 
 type DegenArenaFactionJoinedScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_JOINED
 >;
 
-export const DegenArenaFactionJoinedScreen =
-  ({}: DegenArenaFactionJoinedScreenProps) => {
-    return (
-      <DegenArenaLayout>
-        <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
-          <YStack gap="$10">
-            <Text textAlign="center" size="extraLarge" weight="bold">
-              You’ve joined Monad!
-            </Text>
-            <DegenFactionCard
-              avatar={ASSET_DETAIL_MOCK.image.small}
-              rank={1}
-              factionName="Monad"
-              experience={1234567}
-              numberOfDegens={1}
-            />
-          </YStack>
-          <YStack gap="$4">
-            <BlurredButton>Maybe later</BlurredButton>
-            <Button
-              startIcon={<SocialTwitterIcon width="$4" height="$4" />}
-              textStyle={{
-                color: '$black10',
-              }}>
-              Share
-            </Button>
-          </YStack>
-        </YStack>
-      </DegenArenaLayout>
+export const DegenArenaFactionJoinedScreen = ({
+  navigation,
+  route: {
+    params: {
+      factionName,
+      totalPoints,
+      ranking,
+      image,
+      numberOfDegens,
+      ownerXLink,
+    },
+  },
+}: DegenArenaFactionJoinedScreenProps) => {
+  const { data: user, isLoading: isLoadingReferralCode } = useGetDefiUser();
+
+  const referralMessage = getJoinFactionCopy(
+    user?.referralCode || '',
+    ownerXLink
+      ? `@${ownerXLink.replace(/^@|^https?:\/\/(twitter|x)\.com\//i, '')}`
+      : factionName,
+  );
+
+  const handleClose = () => {
+    navigation.replace(SCREENS.DEGEN_ARENA_DASHBOARD);
+  };
+
+  const handleShare = async () => {
+    await WebBrowser.openBrowserAsync(
+      `https://twitter.com/intent/tweet?url=${referralMessage}`,
     );
   };
+
+  return (
+    <DegenArenaLayout>
+      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
+        <YStack gap="$10">
+          <Text textAlign="center" size="extraLarge" weight="bold">
+            You’ve joined {factionName}!
+          </Text>
+          <DegenFactionCard
+            avatar={image}
+            rank={ranking}
+            factionName={factionName}
+            experience={totalPoints}
+            numberOfDegens={numberOfDegens}
+          />
+        </YStack>
+        <YStack gap="$4">
+          <BlurredButton onPress={handleClose}>Maybe later</BlurredButton>
+          <Button
+            startIcon={<SocialTwitterIcon width="$4" height="$4" />}
+            textStyle={{
+              color: '$black10',
+            }}
+            isLoading={isLoadingReferralCode}
+            onPress={handleShare}>
+            Share
+          </Button>
+        </YStack>
+      </YStack>
+    </DegenArenaLayout>
+  );
+};

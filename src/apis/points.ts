@@ -189,7 +189,7 @@ export const useSearchFactions = (query: string) =>
     ...Points.searchFactions({ query }),
   });
 
-export const useLeaveFaction = () => {
+export const useLeaveFaction = (onSuccess?: () => void) => {
   const invalidateDegenProfile = useInvalidateDegenProfile();
 
   return useMutation({
@@ -197,6 +197,7 @@ export const useLeaveFaction = () => {
       return defiSdk.accounts.leaveCurrentFaction();
     },
     onSuccess: () => {
+      onSuccess?.();
       invalidateDegenProfile();
     },
   });

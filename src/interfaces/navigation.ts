@@ -123,9 +123,18 @@ export type DegenArenaStackParamList = {
     ranking: number;
     totalPoints: number;
     numberOfDegens: number;
+    ownerXLink?: string;
   };
   [SCREENS.DEGEN_ARENA_FACTION_SEARCH]: undefined;
-  [SCREENS.DEGEN_ARENA_FACTION_JOINED]: undefined;
+  [SCREENS.DEGEN_ARENA_FACTION_JOINED]: {
+    factionName: string;
+    image?: string;
+    ranking: number;
+    totalPoints: number;
+    numberOfDegens: number;
+    ownerXLink?: string;
+  };
+  [SCREENS.DEGEN_ARENA_CURRENT_FACTION]: undefined;
 };
 
 // AppStack

@@ -18,6 +18,7 @@ import {
   DegenArenaFactionSearchScreen,
   DegenArenaFactionJoinedScreen,
   DegenArenaWelcomeScreen,
+  DegenArenaCurrentFactionScreen,
 } from '@/screens';
 
 const Stack = createNativeStackNavigator<DegenArenaStackParamList>();
@@ -132,6 +133,20 @@ export const DegenArenaNavigator = () => {
       <Stack.Screen
         name={SCREENS.DEGEN_ARENA_FACTION_JOINED}
         component={DegenArenaFactionJoinedScreen}
+        options={{
+          headerShown: true,
+          header: ({ navigation }) => (
+            <DegenArenaHeader
+              title="Faction"
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+            />
+          ),
+          headerTransparent: true,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.DEGEN_ARENA_CURRENT_FACTION}
+        component={DegenArenaCurrentFactionScreen}
         options={{
           headerShown: true,
           header: ({ navigation }) => (

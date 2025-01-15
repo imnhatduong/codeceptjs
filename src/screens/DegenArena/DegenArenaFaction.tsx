@@ -1,16 +1,24 @@
 import { Spinner, YStack } from 'tamagui';
-import { LogOut, RefreshCcw } from '@tamagui/lucide-icons';
-import { Button, BlurredButton, DegenFactionCard } from '@/components';
+
+// Components
+import { Button, DegenFactionCard } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
+
+// Constants
 import { SCREENS } from '@/constants';
+
+// Interfaces
 import { DegenArenaStackScreenProps } from '@/interfaces';
-import { useUserFaction } from '@/apis/points';
+
+// APIs
+import { useJoinFaction, useUserFaction } from '@/apis/points';
 
 type DegenArenaFactionScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION
 >;
 
 export const DegenArenaFactionScreen = ({
+  navigation,
   route: {
     params: {
       factionId,
@@ -19,12 +27,33 @@ export const DegenArenaFactionScreen = ({
       ranking,
       image,
       numberOfDegens,
+      ownerXLink,
     },
   },
 }: DegenArenaFactionScreenProps) => {
   const { data: userFaction, isLoading: isUserFactionLoading } =
     useUserFaction();
   const alreadyInFaction = userFaction?.factionId === factionId;
+
+  const handleJoinFactionSuccess = () => {
+    navigation.replace(SCREENS.DEGEN_ARENA_FACTION_JOINED, {
+      factionName,
+      totalPoints,
+      ranking,
+      image,
+      numberOfDegens,
+      ownerXLink,
+    });
+  };
+
+  const { mutateAsync: joinFaction, isPending: isLoadingJoinFaction } =
+    useJoinFaction({
+      onSuccessCallback: handleJoinFactionSuccess,
+    });
+
+  const handleJoinFaction = () => {
+    joinFaction(factionId);
+  };
 
   const renderActions = () => {
     if (isUserFactionLoading) {
@@ -36,14 +65,9 @@ export const DegenArenaFactionScreen = ({
     }
 
     return (
-      <YStack gap="$4">
-        <BlurredButton startIcon={<RefreshCcw size="$5" />}>
-          Swap faction
-        </BlurredButton>
-        <BlurredButton startIcon={<LogOut size="$5" />}>
-          Leave faction
-        </BlurredButton>
-      </YStack>
+      <Button isLoading={isLoadingJoinFaction} onPress={handleJoinFaction}>
+        Join Faction
+      </Button>
     );
   };
 

@@ -70,4 +70,5 @@ export const SCREENS = {
   DEGEN_ARENA_FACTION: 'DegenArenaFaction',
   DEGEN_ARENA_FACTION_SEARCH: 'DegenArenaFactionSearch',
   DEGEN_ARENA_FACTION_JOINED: 'DegenArenaFactionJoined',
+  DEGEN_ARENA_CURRENT_FACTION: 'DegenArenaCurrentFaction',
 } as const;

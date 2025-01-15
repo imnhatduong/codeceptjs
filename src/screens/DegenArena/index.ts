@@ -1,5 +1,6 @@
 export * from './DegenArenaWelcome';
 export * from './DegenArenaCreateUser';
+export * from './DegenArenaCurrentFaction';
 export * from './DegenArenaDashboard';
 export * from './DegenArenaFaction';
 export * from './DegenArenaFactionJoined';
