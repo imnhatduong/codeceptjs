@@ -117,7 +117,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
         return;
       }
     } catch (error) {
-      console.error(error);
+      setFailed(true);
 
       if (error && typeof error === 'object' && 'name' in error) {
         if (error.name === 'NotAllowedError') {
@@ -129,9 +129,8 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
           return;
         }
       }
-      setFailed(true);
-    } finally {
-      setFailed(false);
+      setMessage('Something went wrong. Please try again later.');
+      return;
     }
   }, [currentQuote, performSwap, routePreview, solanaTxMode, user?.slippage]);
 
@@ -240,7 +239,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
           </Circle>
         </XStack>
       ),
-      actionLabel: 'View details',
+      actionLabel: routeStatuses.length > 1 && 'View details',
       onAction: handleShowRouting,
     },
     {
@@ -314,18 +313,6 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
               </XStack>
             ),
           )}
-
-          {message && (
-            <XStack
-              mt="$4"
-              bg="$orange40"
-              p="$4"
-              borderRadius="$4"
-              bw={1}
-              borderColor="$orange30">
-              <Text size="small">{message}</Text>
-            </XStack>
-          )}
         </YStack>
 
         <XStack w="$full" p="$4" borderRadius="$5" gap="$3" bg="$white70">
@@ -337,6 +324,17 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
             will cancel your trade.
           </Text>
         </XStack>
+        {message && (
+          <XStack
+            mt="$4"
+            bg="$red25"
+            p="$4"
+            borderRadius="$4"
+            bw={1}
+            borderColor="$red20">
+            <Text size="tiny">{message}</Text>
+          </XStack>
+        )}
       </YStack>
       {nonFeeRouteStatuses && (
         <SwapProgress

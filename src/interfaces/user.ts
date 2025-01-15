@@ -47,7 +47,7 @@ export interface UserProfileResponse extends UserProfile {
   id?: string;
 }
 
-export interface Mfa {
+export interface CreateMfaResponse {
   id: string;
   secret: string;
   uri: string;
@@ -59,4 +59,18 @@ export interface DefiUser {
   dustThreshold: number;
   referralCode: string;
   solanaTxMode: string;
+}
+
+export interface MfaDevice {
+  id: string;
+  default: boolean;
+  createdAt: string;
+  type: string;
+  verified: boolean;
+  verifiedAt: string;
+}
+
+export interface Mfa {
+  count: number;
+  devices: MfaDevice[];
 }

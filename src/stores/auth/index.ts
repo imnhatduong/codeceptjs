@@ -14,6 +14,12 @@ const INITIAL_STATE: AuthState = {
   token: undefined,
   biometricPermission: BiometricPermission.UNDETERMINED,
   isOnboarding: false,
+  mfa: {
+    count: 0,
+    devices: [],
+  },
+  mfaToken: undefined,
+  isDeletingMfa: false,
 };
 
 export const biometricMaps: BiometricMaps = {
@@ -91,6 +97,16 @@ export const useAuthStore = create<AuthStore>()(
         set({ ...INITIAL_STATE });
       },
       setIsOnboarding: isOnboarding => set({ isOnboarding }),
+      setMfa: mfa => set({ mfa }),
+      deleteMfa: id =>
+        set(state => ({
+          mfa: {
+            count: state.mfa.count - 1,
+            devices: state.mfa.devices.filter(it => it.id !== id),
+          },
+        })),
+      setMfaToken: mfaToken => set({ mfaToken }),
+      setIsDeletingMfa: isDeleting => set({ isDeletingMfa: isDeleting }),
     }),
     { name: 'auth', storage: createJSONStorage(() => AsyncStorage) },
   ),

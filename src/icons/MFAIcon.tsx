@@ -1,9 +1,17 @@
 import { Path } from 'react-native-svg';
-
 import SvgFactory, { SvgFactoryProps } from './SvgFactory';
 
-export const MFAIcon = (props: SvgFactoryProps) => (
-  <SvgFactory width={100} height={100} fill="none" {...props}>
+export const MFAIcon = ({
+  width = 100,
+  height = 100,
+  ...restProps
+}: SvgFactoryProps) => (
+  <SvgFactory
+    width={width}
+    height={height}
+    viewBox="0 0 100 100"
+    fill="none"
+    {...restProps}>
     <Path
       fill="#D9D9D9"
       fillOpacity={0.1}

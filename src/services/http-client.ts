@@ -14,6 +14,7 @@ interface IApiClient<T> {
   method: string;
   body?: T;
   token?: string;
+  headers?: Record<string, string>;
 }
 
 class HttpService {
@@ -27,6 +28,7 @@ class HttpService {
     endpoint,
     method,
     body,
+    headers,
   }: IApiClient<TPayload>): Promise<TResponse> {
     const token = useAuthStore.getState().token;
     const options: RequestInit = {
@@ -34,6 +36,7 @@ class HttpService {
       headers: {
         ...(token && { Authorization: `Bearer ${token}` }),
         'Content-Type': 'application/json',
+        ...headers,
       },
     };
 
@@ -50,6 +53,10 @@ class HttpService {
         throw new Error(
           error.error || `Error: ${response.status} - ${response.statusText}`,
         );
+      }
+
+      if (response.status === 204) {
+        return {} as TResponse;
       }
 
       return await response.json();
@@ -117,6 +124,7 @@ class HttpService {
   async delete<TResponse, TPayload>(
     endpoint: string,
     body: TPayload,
+    headers?: Record<string, string>,
     token?: string,
   ): Promise<TResponse> {
     return this.createRequest<TResponse, TPayload>({
@@ -124,6 +132,7 @@ class HttpService {
       body,
       method: HttpMethod.DELETE,
       token,
+      headers,
     });
   }
 }

@@ -45,10 +45,12 @@ export * from './Swap/RoutingItem';
 export * from './Swap/SwapProgress';
 export * from './Swap/RouteButton';
 
-export * from './Security/SecurityItem';
 export * from './BlurredContent';
 export * from './DegenProgress';
 export * from './DegenRankCard';
 export * from './DegenFactionCard';
 export * from './BlurredButton';
 export * from './DegenRankLabel';
+
+export * from './Security/SecurityItem';
+export * from './Security/MfaItem';

@@ -7,6 +7,7 @@ const whitePallet = {
   white55: '#CCCFCE',
   white60: '#FFFFFF1A',
   white70: '#FFFFFF0D',
+  white80: '#ffffff06',
 };
 
 const blackPallet = {

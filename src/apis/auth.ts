@@ -1,30 +1,43 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { SocialProvider } from '@dynamic-labs/client';
 import { useShallow } from 'zustand/react/shallow';
+import { useEffect } from 'react';
 
 // Constants
 import { API_ROUTES, ERROR_MESSAGE_MAPPING, QUERY_KEY } from '@/constants';
 
 // Interfaces
-import { DefiUser, Mfa, VerifyMFAPayload } from '@/interfaces';
+import {
+  DefiUser,
+  CreateMfaResponse,
+  Mfa,
+  VerifyMFAPayload,
+  VerifyMfaResponse,
+} from '@/interfaces';
 
 // Logic
 import { dynamicHttpClient, httpClient, dynamicClient } from '@/services';
 import { getErrorMessage } from '@/utils/get-error-messages';
+import { queryClient } from '@/configs';
 
 // Stores
-import { useUserStore } from '@/stores';
+import { useAuthStore, useUserStore } from '@/stores';
 
 export const useVerifyMFA = (onSuccess?: () => void) => {
+  const { setMfaToken } = useAuthStore();
   const { error, ...rest } = useMutation({
-    mutationFn: async (payload: VerifyMFAPayload) =>
+    mutationFn: async (payload: VerifyMFAPayload): Promise<VerifyMfaResponse> =>
       dynamicHttpClient.post(API_ROUTES.VERIFY_MFA, {
         ...payload,
         createMfaToken: {
           singleUse: true,
         },
       }),
-    onSuccess,
+    onSuccess: async data => {
+      await queryClient.invalidateQueries({ queryKey: [QUERY_KEY.MFA_LIST] });
+      setMfaToken(data.mfaToken);
+      onSuccess?.();
+    },
   });
 
   return {
@@ -38,15 +51,54 @@ export const useRegisterMFA = () =>
     enabled: false,
     queryKey: [QUERY_KEY.MFA],
     queryFn: async () =>
-      await dynamicHttpClient.get<Mfa>(API_ROUTES.REGISTER_MFA),
+      await dynamicHttpClient.get<CreateMfaResponse>(API_ROUTES.REGISTER_MFA),
   });
 
-export const useGetMFA = () =>
-  useQuery({
-    enabled: false,
+export const useGetMFA = () => {
+  const [setMfa] = useAuthStore(useShallow(state => [state.setMfa]));
+
+  const { data, error, ...rest } = useQuery({
     queryKey: [QUERY_KEY.MFA_LIST],
     queryFn: async () => await dynamicHttpClient.get<Mfa>(API_ROUTES.GET_MFA),
   });
+
+  useEffect(() => {
+    if (data) {
+      setMfa(data);
+    }
+  }, [data, setMfa]);
+
+  return {
+    ...rest,
+    data,
+    error: error ? getErrorMessage(error) : undefined,
+  };
+};
+
+export const useDeleteMFA = (onSuccess?: () => void) => {
+  const { mfaToken } = useAuthStore();
+  const { data, error, ...rest } = useMutation({
+    mutationFn: async (id: string) => {
+      await dynamicHttpClient.delete(
+        API_ROUTES.DELETE_MFA(id),
+        {},
+        {
+          'x-mfa-auth-token': mfaToken!,
+        },
+      );
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: [QUERY_KEY.MFA_LIST] });
+      onSuccess?.();
+    },
+  });
+
+  return {
+    ...rest,
+    data,
+    error: error ? getErrorMessage(error) : undefined,
+  };
+};
 
 export const useSendOTPEmail = ({ onSuccess }: { onSuccess?: () => void }) => {
   const { error, ...rest } = useMutation({

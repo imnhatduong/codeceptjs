@@ -64,6 +64,9 @@ export type DashboardStackParamList = {
   [SCREENS.SECURITY_STACK]:
     | NavigatorScreenParams<SecurityStackParamList>
     | undefined;
+  [SCREENS.SECURITY]: undefined;
+  [SCREENS.MFA_STACK]: NavigatorScreenParams<MfaStackParamList> | undefined;
+  [SCREENS.SETUP_BIOMETRIC]: undefined;
 };
 
 export type DepositStackParamList = {
@@ -98,7 +101,7 @@ export type SwapStackParamList = {
 export type SecurityStackParamList = {
   [SCREENS.SECURITY]: undefined;
   [SCREENS.SETUP_BIOMETRIC]: undefined;
-  [SCREENS.SETUP_MFA]: undefined;
+  [SCREENS.MFA_STACK]: NavigatorScreenParams<MfaStackParamList> | undefined;
 };
 
 export type WithdrawStackParamList = {
@@ -136,6 +139,26 @@ export type DegenArenaStackParamList = {
   };
   [SCREENS.DEGEN_ARENA_CURRENT_FACTION]: undefined;
 };
+
+export type MfaStackParamList = {
+  [SCREENS.SETUP_MFA]: undefined;
+  [SCREENS.SETUP_AUTHENTICATOR]: { id: string; secret: string; uri: string };
+  [SCREENS.MFA_VERIFICATION]: { id: string };
+  [SCREENS.MFA_BACKUP]: undefined;
+  [SCREENS.MFA_DEVICES]: undefined;
+};
+
+export type MfaStackScreenProps<Screen extends keyof MfaStackParamList> =
+  CompositeScreenProps<
+    NativeStackScreenProps<MfaStackParamList, Screen>,
+    CompositeScreenProps<
+      NativeStackScreenProps<OnboardingStackParamList>,
+      CompositeScreenProps<
+        NativeStackScreenProps<OnboardingStackParamList>,
+        NativeStackScreenProps<DashboardStackParamList>
+      >
+    >
+  >;
 
 // AppStack
 export type AppStackScreenProps<Screen extends keyof AppStackParamList> =
@@ -177,6 +200,14 @@ export type SwapStackScreenProps<Screen extends keyof SwapStackParamList> =
     NativeStackScreenProps<SwapStackParamList, Screen>,
     NativeStackScreenProps<DashboardStackParamList>
   >;
+
+// SecurityStack
+export type SecurityStackScreenProps<
+  Screen extends keyof SecurityStackParamList,
+> = CompositeScreenProps<
+  NativeStackScreenProps<SecurityStackParamList, Screen>,
+  NativeStackScreenProps<DashboardStackParamList>
+>;
 
 // WithdrawStack
 export type WithdrawStackScreenProps<

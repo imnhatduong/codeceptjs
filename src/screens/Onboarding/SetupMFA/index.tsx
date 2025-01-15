@@ -10,10 +10,13 @@ import { useRegisterMFA } from '@/apis';
 // Components
 import { MainLayout } from '@/layouts';
 import { SetupMFA } from '@/components';
+import { useAuthStore } from '@/stores';
 
 type Props = OnboardingStackScreenProps<typeof SCREENS.SETUP_MFA>;
 
 export const SetupMFAScreen = ({ navigation }: Props) => {
+  const { isOnboarding } = useAuthStore();
+
   const { refetch } = useRegisterMFA();
 
   const handleRemindMeLater = () => {
@@ -33,7 +36,7 @@ export const SetupMFAScreen = ({ navigation }: Props) => {
   return (
     <MainLayout>
       <SetupMFA
-        hasRemindButton={true}
+        hasRemindButton={isOnboarding}
         onRemindMeLater={handleRemindMeLater}
         onSetup={handleOpenMFASetup}
       />

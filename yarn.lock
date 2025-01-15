@@ -1134,19 +1134,18 @@
     ieee754 "^1.2.1"
     react-native-quick-base64 "^2.0.5"
 
-"@defi-app/sdk@^1.0.0-alpha.158":
-  version "1.0.0-alpha.158"
-  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.158/5071640725c712fbe715d7de64fd220c4c4dab9d#5071640725c712fbe715d7de64fd220c4c4dab9d"
-  integrity sha512-ik8hL+GkP8nbDazgYXCxPH3HZtXok+MD0U2rYrBDpXd+ErPm/1oM2W/ij5qjLxhzYauZThlVsvHDks7h4PP+GA==
+"@defi-app/sdk@^1.0.0-alpha.160":
+  version "1.0.0-alpha.160"
+  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.160/1de1c0ec7e760871fefed3d646ff244527472916#1de1c0ec7e760871fefed3d646ff244527472916"
+  integrity sha512-ujUWCdwvWF0Fq571h8NttlRYXYPHWxldGNha2IOWrRhpoCzQwDOooZFbAg+QrlawbGuEQD2kwJPehFvPIkP+2A==
   dependencies:
     "@amplitude/analytics-browser" "^2.11.9"
     "@lifi/sdk" "^3.2.1"
     "@solana/spl-token" "^0.4.3"
-    "@zerodev/multi-chain-validator" "^5.3.10"
-    "@zerodev/permissions" "^5.3.1"
-    "@zerodev/sdk" "^5.3.2"
-    "@zerodev/webauthn-key" "^5.3.2"
-    "@zerodev/weighted-ecdsa-validator" "^5.3.1"
+    "@zerodev/multi-chain-validator" "5.3.10"
+    "@zerodev/permissions" "5.3.1"
+    "@zerodev/sdk" "5.3.2"
+    "@zerodev/webauthn-key" "5.3.2"
     buffer "^6.0.3"
     cbor-sync "^1.0.4"
     jwt-decode "^4.0.0"
@@ -6168,16 +6167,16 @@
   resolved "https://registry.yarnpkg.com/@xmldom/xmldom/-/xmldom-0.7.13.tgz#ff34942667a4e19a9f4a0996a76814daac364cf3"
   integrity sha512-lm2GW5PkosIzccsaZIz7tp8cPADSIlIHWDFTR1N0SzfinhhYgeIQjFMz4rYzanCScr3DqQLeomUDArp6MWKm+g==
 
-"@zerodev/multi-chain-validator@5.3.3", "@zerodev/multi-chain-validator@^5.3.10":
-  version "5.3.3"
-  resolved "https://registry.yarnpkg.com/@zerodev/multi-chain-validator/-/multi-chain-validator-5.3.3.tgz#0b41d34355444c6a8a040f8c2d6d61c849b0833b"
-  integrity sha512-rJWd+3qo0+3Nr+FH46agWiEBV2jJRzJAuwxl1TOSjPPaBQWVJ6itYFs0EV7qUczvJ9BeY/qMfnW2ojHMwj5KPA==
+"@zerodev/multi-chain-validator@5.3.10":
+  version "5.3.10"
+  resolved "https://registry.yarnpkg.com/@zerodev/multi-chain-validator/-/multi-chain-validator-5.3.10.tgz#c48d6a7fa349c43fa1f57d9be8aaf1e50ff633a0"
+  integrity sha512-Tn3b+J/tQd7I47yT8Lm6Bix2/XsdKRQtEgzEIKYqWRTphHr4a/QxNPOMnzD7GCAVQdoyNmANO09BSaRXuW4f4w==
   dependencies:
     "@simplewebauthn/browser" "^9.0.1"
     "@simplewebauthn/typescript-types" "^8.3.4"
     merkletreejs "^0.3.11"
 
-"@zerodev/permissions@5.3.1", "@zerodev/permissions@^5.3.1":
+"@zerodev/permissions@5.3.1":
   version "5.3.1"
   resolved "https://registry.yarnpkg.com/@zerodev/permissions/-/permissions-5.3.1.tgz#c16b2427a2b67c823c8f6ba6985a7695c84d3154"
   integrity sha512-BETaBURUFMSniC8oIu64/puvta7oxmpH0ngW75RM9GShgZYMri1nx/UGYBq2IV3568kd5ReZ1m4GLDcdjFTtQQ==
@@ -6185,25 +6184,20 @@
     "@simplewebauthn/browser" "^9.0.1"
     merkletreejs "^0.3.11"
 
-"@zerodev/sdk@5.3.4", "@zerodev/sdk@^5.3.2":
-  version "5.3.4"
-  resolved "https://registry.yarnpkg.com/@zerodev/sdk/-/sdk-5.3.4.tgz#75b86dd152cadf0b8b70dcaaabd4118457ef867c"
-  integrity sha512-ffUlB4JOc0SmH+zglYPv0zY6qgAZoxH9ddVbLjO7QiUe7mkoCBk3OmZ7ki2jM+YmvkvE2l1HD9STj8V33jV7Pg==
+"@zerodev/sdk@5.3.2":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@zerodev/sdk/-/sdk-5.3.2.tgz#df9dc64683d8628a471bc931191d8eb9bd2f94b1"
+  integrity sha512-B4O9XChhxHvadst0MkbDzTq4weCJeV3Ru69Z4KM1cr4cI5B2pbqsCEE7THWQ3MAsuEt+IorgdTy7bFAS2HG8qA==
   dependencies:
     semver "^7.6.0"
 
-"@zerodev/webauthn-key@5.3.2", "@zerodev/webauthn-key@^5.3.2":
+"@zerodev/webauthn-key@5.3.2":
   version "5.3.2"
   resolved "https://registry.yarnpkg.com/@zerodev/webauthn-key/-/webauthn-key-5.3.2.tgz#2bd37d085450d8cec3fb360c49e95a0ac82398b8"
   integrity sha512-0ZLzBepSx22OC/kk1mh1y5mXAO7Ds6MKbeGxFpttQVPQZlGRyyCtD6O5w32pBa/rXoENpOZxH+5XYFt87jAhvA==
   dependencies:
     "@noble/curves" "^1.3.0"
     "@simplewebauthn/browser" "^8.3.4"
-
-"@zerodev/weighted-ecdsa-validator@5.3.1", "@zerodev/weighted-ecdsa-validator@^5.3.1":
-  version "5.3.1"
-  resolved "https://registry.yarnpkg.com/@zerodev/weighted-ecdsa-validator/-/weighted-ecdsa-validator-5.3.1.tgz#87ff2b5760aaea3aa12674b2cb4f7274df4ae1ea"
-  integrity sha512-RGaAanL7Zu6okUC+twjDQyx9VeE2b+Zq0kK7Hg0MLUZ3RyFYyIhml3+VSjAvrdSLU2o/5tofu5Lqok/8AgiJ5Q==
 
 JSONStream@^1.3.5:
   version "1.3.5"

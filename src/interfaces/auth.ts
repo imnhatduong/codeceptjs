@@ -10,15 +10,16 @@ export interface VerifyWithEmailPayload {
   verificationUUID: string;
 }
 
-export interface VerifyWithEmailResponse {
+export interface VerifyMfaResponse {
   expiresAt: number;
   jwt: string;
+  mfaToken: string;
   minifiedJwt: string;
   user: User;
 }
 
 export interface VerifyMFAPayload {
-  id: string;
+  id?: string;
   code: string;
 }
 

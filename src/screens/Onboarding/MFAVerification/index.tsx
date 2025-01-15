@@ -1,19 +1,22 @@
-import { XStack } from 'tamagui';
+import { useShallow } from 'zustand/react/shallow';
+import { useCallback } from 'react';
 
 // Constants
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { OnboardingStackScreenProps } from '@/interfaces';
+import { MfaStackScreenProps } from '@/interfaces';
 
 // Apis
-import { useVerifyMFA } from '@/apis';
+import { useDeleteMFA, useVerifyMFA } from '@/apis';
+import { useAuthStore } from '@/stores';
 
 // Components
 import { MainLayout } from '@/layouts';
 import { Text, VerifyOTP } from '@/components';
+import { XStack } from 'tamagui';
 
-type Props = OnboardingStackScreenProps<typeof SCREENS.MFA_VERIFICATION>;
+type Props = MfaStackScreenProps<typeof SCREENS.MFA_VERIFICATION>;
 
 export const MFAVerificationScreen = ({
   navigation,
@@ -21,11 +24,40 @@ export const MFAVerificationScreen = ({
     params: { id },
   },
 }: Props) => {
-  const handleNavigate = () => {
-    navigation.navigate(SCREENS.SETUP_BIOMETRIC);
+  const [isOnboarding, isDeletingMfa, setIsDeletingMfa] = useAuthStore(
+    useShallow(state => [
+      state.isOnboarding,
+      state.isDeletingMfa,
+      state.setIsDeletingMfa,
+    ]),
+  );
+
+  const handleDeleteSuccess = useCallback(async () => {
+    setIsDeletingMfa(false);
+    navigation.navigate(SCREENS.SECURITY);
+  }, [navigation, setIsDeletingMfa]);
+
+  const { mutate: deleteMFA, isPending: isDeleting } =
+    useDeleteMFA(handleDeleteSuccess);
+
+  const handleVerifyMfaSuccess = () => {
+    if (isOnboarding) {
+      navigation.navigate(SCREENS.SETUP_BIOMETRIC);
+      return;
+    }
+
+    if (isDeletingMfa) {
+      deleteMFA(id);
+    } else {
+      navigation.navigate(SCREENS.MFA_DEVICES);
+    }
   };
 
-  const { mutate: verifyMFA, isPending, error } = useVerifyMFA(handleNavigate);
+  const {
+    mutate: verifyMFA,
+    isPending,
+    error,
+  } = useVerifyMFA(handleVerifyMfaSuccess);
   const handleVerifyOTP = (code: string) => {
     verifyMFA({
       id,
@@ -37,7 +69,7 @@ export const MFAVerificationScreen = ({
     <MainLayout>
       <VerifyOTP
         title="Confirm code"
-        isDisabled={isPending}
+        disabled={isPending || isDeleting}
         errorMessage={error}
         description={
           <XStack gap="$1" maxWidth="$full" flexWrap="wrap">

@@ -30,6 +30,8 @@ export const SCREENS = {
   SETUP_MFA: 'Setup MFA',
   SETUP_AUTHENTICATOR: 'SetupAuthenticator',
   MFA_VERIFICATION: 'MFAVerification',
+  MFA_BACKUP: 'MFABackup',
+  MFA_DEVICES: 'MFADevices',
 
   // Biometric
   SETUP_BIOMETRIC: 'SetupBiometric',

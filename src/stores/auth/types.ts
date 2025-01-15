@@ -1,4 +1,4 @@
-import { BiometricPermission } from '@/interfaces';
+import { BiometricPermission, Mfa } from '@/interfaces';
 import * as LocalAuthentication from 'expo-local-authentication';
 
 export type AuthState = {
@@ -9,6 +9,9 @@ export type AuthState = {
   biometricType: LocalAuthentication.AuthenticationType | undefined;
   biometricPermission: BiometricPermission;
   isOnboarding: boolean;
+  mfa: Mfa;
+  mfaToken?: string;
+  isDeletingMfa?: boolean;
 };
 
 export type AuthStore = AuthState & {
@@ -26,6 +29,10 @@ export type AuthStore = AuthState & {
   setIsPassedBiometric: (isPassed: boolean) => void;
   signOut: () => void;
   setIsOnboarding: (isOnboarding: boolean) => void;
+  setMfa: (mfa: Mfa) => void;
+  deleteMfa: (id: string) => void;
+  setMfaToken: (token: string) => void;
+  setIsDeletingMfa: (isDeleting: boolean) => void;
 };
 
 export type BiometricsInfo = {

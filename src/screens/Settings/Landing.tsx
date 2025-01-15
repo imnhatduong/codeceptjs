@@ -45,9 +45,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
   };
 
   const handleNavigateSecurity = () => {
-    navigation.navigate(SCREENS.SECURITY_STACK, {
-      screen: SCREENS.SECURITY,
-    });
+    navigation.navigate(SCREENS.SECURITY);
   };
 
   const menus = [

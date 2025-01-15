@@ -16,6 +16,8 @@ export const API_ROUTES = {
   REGISTER_MFA: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users/mfa/register/totp`,
   VERIFY_MFA: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users/mfa/auth/totp`,
   GET_MFA: `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users/mfa`,
+  DELETE_MFA: (id: string) =>
+    `/sdk/${ENV.DYNAMIC_ENVIRONMENT_ID}/users/mfa/${id}`,
 
   // Assets
   GET_ASSET_TOKENS: (query?: string, chainId?: string) =>

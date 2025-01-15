@@ -12,11 +12,15 @@ import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { SwapNavigator } from './SwapNavigator';
 import { WithdrawNavigator } from './WithdrawNavigator';
-import { SecurityNavigator } from './SecurityNavigator';
 import { DegenArenaNavigator } from './DegenArenaNavigator';
 
-import { AccountDetailsScreen, WalletsScreen } from '@/screens';
+import {
+  AccountDetailsScreen,
+  SecuritySettingScreen,
+  WalletsScreen,
+} from '@/screens';
 import { DashboardHeader } from '@/components';
+import { MfaNavigator } from '@/navigation/MfaNavigator';
 
 const Stack = createNativeStackNavigator<DashboardStackParamList>();
 
@@ -65,8 +69,16 @@ export const DashboardNavigator = () => {
         }}
       />
       <Stack.Screen
-        name={SCREENS.SECURITY_STACK}
-        component={SecurityNavigator}
+        name={SCREENS.SECURITY}
+        component={SecuritySettingScreen}
+        options={{
+          headerShown: true,
+          header: props => <DashboardHeader {...props} title="Security" />,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.MFA_STACK}
+        component={MfaNavigator}
         options={{
           headerShown: true,
           header: props => <DashboardHeader {...props} title="Security" />,

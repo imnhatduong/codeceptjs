@@ -7,7 +7,7 @@ import { Text } from '../Text';
 interface VerifyOTPProps {
   title: string;
   description: JSX.Element;
-  isDisabled?: boolean;
+  disabled?: boolean;
   errorMessage?: string;
   onComplete: (otp: string) => void;
   onResendOTP?: () => Promise<void>;
@@ -16,7 +16,7 @@ interface VerifyOTPProps {
 export const VerifyOTP = ({
   title,
   description,
-  isDisabled,
+  disabled,
   errorMessage,
   onComplete,
   onResendOTP,
@@ -36,7 +36,7 @@ export const VerifyOTP = ({
       <XStack>
         <PinInput
           inputValues={otp}
-          isDisabled={isDisabled}
+          isDisabled={disabled}
           errorMessage={errorMessage}
           onComplete={onComplete}
           onSetPinCode={setOtp}

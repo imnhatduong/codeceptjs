@@ -47,7 +47,7 @@ export const VerifyEmailOTPScreen = ({
     <MainLayout>
       <VerifyOTP
         title="Welcome!"
-        isDisabled={isPending}
+        disabled={isPending}
         errorMessage={error}
         description={
           <XStack gap="$1" maxWidth="$full" flexWrap="wrap">
