@@ -4,12 +4,14 @@ export interface AssetItem {
   api_symbol: string;
   symbol: string;
   market_cap_rank: number;
-  thumb: string;
-  large: string;
-  price: number;
-  currency: string;
-  data_provider: string;
-  usd_24h_change: number;
+  thumb: string | undefined;
+  large: string | undefined;
+  publicNotice: string | null;
+  additionalNotices: string[];
+  chain_id?: string;
+  price?: number;
+  currency?: string;
+  usd_24h_change?: number;
 }
 
 export interface AssetMarketData {

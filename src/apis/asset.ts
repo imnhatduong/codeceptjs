@@ -3,6 +3,8 @@ import { API_ROUTES, QUERY_KEY } from '@/constants';
 import { AssetDetail, AssetItem } from '@/interfaces';
 import { httpClient } from '@/services/http-client';
 import { getErrorMessage } from '@/utils';
+import { defiSdk } from '@/configs';
+import { ChainId } from '@defi-app/sdk/index';
 
 export const useSearchAssetTokens = (query?: string, chainId?: string) =>
   useQuery({
@@ -32,3 +34,11 @@ export const useGetTokenById = (onSuccess?: (data: AssetDetail) => void) => {
     error: error ? getErrorMessage(error) : undefined,
   };
 };
+
+export const useSearchDefiAssetToken = (query: string, chainId?: ChainId) =>
+  useQuery({
+    queryKey: [query, chainId],
+    queryFn: async ({ signal }) => {
+      return defiSdk.assets.search(query, { signal, chainId });
+    },
+  });

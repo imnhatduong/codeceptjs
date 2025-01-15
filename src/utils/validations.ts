@@ -1,5 +1,6 @@
 import { BANNED_USERNAMES } from '@/constants';
 import { PublicKey } from '@solana/web3.js';
+import { isAddress } from 'viem';
 
 export function validateSolanaAddress(address: string): boolean {
   try {
@@ -29,3 +30,6 @@ export const validateUsername = (value: string): string | null => {
 
   return null;
 };
+export function validateEthereumAddress(address: string): boolean {
+  return isAddress(address, { strict: true });
+}

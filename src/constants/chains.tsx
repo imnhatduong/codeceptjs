@@ -1,4 +1,5 @@
 import { arbitrum, base, bsc, mainnet } from 'viem/chains';
+import { ChainId } from '@defi-app/sdk/index';
 import {
   TokenAllIcon,
   TokenArbitrumOneIcon,
@@ -9,11 +10,14 @@ import {
 } from '@/icons';
 import { GetThemeValueForKey } from 'tamagui';
 
-export const DEFAULT_CHAIN_LIST = [
+export const DEFAULT_CHAIN_LIST: {
+  icon: JSX.Element;
+  name: string;
+  chainId?: ChainId;
+}[] = [
   {
     icon: <TokenAllIcon width="$8" height="$8" />,
     name: 'All',
-    chainId: null,
   },
   {
     icon: <TokenSolanaIcon />,

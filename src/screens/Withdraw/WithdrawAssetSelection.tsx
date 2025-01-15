@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { YStack } from 'tamagui';
 
 // Component
 import { MainLayout } from '@/layouts';
@@ -11,15 +12,10 @@ import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
 import { WithdrawStackScreenProps } from '@/interfaces';
 
 // API calls
-import {
-  useAccountPortfolio,
-  useGetWallets,
-  useSearchAssetTokens,
-} from '@/apis';
+import { useAccountPortfolio, useGetWallets } from '@/apis';
 
 // Utils
-import { formatAccountWallets, sortByPopularAssetIds } from '@/utils';
-import { YStack } from 'tamagui';
+import { formatAccountWallets } from '@/utils';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -28,7 +24,6 @@ type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
 export const WithdrawAssetSelection = ({
   navigation,
 }: WithdrawAssetSelectionProps) => {
-  const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
   const [query, setQuery] = useState('');
 
   const { data: wallets } = useGetWallets();
@@ -39,17 +34,22 @@ export const WithdrawAssetSelection = ({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
   });
-  const { data = [], isPending } = useSearchAssetTokens(
-    query || '',
-    selectedChain?.chainId?.toString() || '',
+
+  const dataTransformed = useMemo(
+    () =>
+      portfolioAssetDetail?.filter(
+        asset =>
+          asset.symbol
+            ?.toLocaleLowerCase()
+            .includes(query?.toLocaleLowerCase()) ||
+          asset.name?.toLocaleLowerCase().includes(query?.toLocaleLowerCase()),
+      ),
+    [portfolioAssetDetail, query],
   );
 
-  const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
-
-  const handleSelectToken = (apiSymbol: string) => {
+  const handleSelectToken = (apiSymbol?: string) => {
     navigation.navigate(SCREENS.WITHDRAW_DESTINATION, {
-      apiSymbol,
-      chainId: selectedChain.chainId,
+      apiSymbol: apiSymbol || '',
     });
   };
 
@@ -57,13 +57,10 @@ export const WithdrawAssetSelection = ({
     <MainLayout>
       <YStack flex={1} width="$full" px="$6">
         <TokenSelection
-          hideSelectedChain
+          hideChainList
           portfolioAssetDetail={portfolioAssetDetail}
-          selectedChain={selectedChain.name}
-          tokens={dataTransformed}
+          tokens={dataTransformed || []}
           onSearch={setQuery}
-          isLoading={isPending}
-          onSelectChain={setSelectedChain}
           onSelectToken={handleSelectToken}
         />
       </YStack>

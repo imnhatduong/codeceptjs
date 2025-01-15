@@ -16,10 +16,10 @@ import { Search } from '@tamagui/lucide-icons';
 
 // Interfaces
 import { AssetItem, ChainItem } from '@/interfaces';
+import { PortfolioAsset } from '@defi-app/sdk/defi-app-sdk-types';
 
 // Utils
 import { debounce, formatQuantity, formatUsdShort } from '@/utils';
-import { PortfolioAsset } from '@defi-app/sdk/defi-app-sdk-types';
 
 interface TokenSelectionProps {
   isLoading?: boolean;
@@ -28,11 +28,11 @@ interface TokenSelectionProps {
   value?: string;
   chainList?: ChainItem[];
   portfolioAssetDetail?: PortfolioAsset[];
-  selectedChain: string;
-  tokens: AssetItem[];
+  selectedChain?: string;
+  tokens: AssetItem[] | PortfolioAsset[];
   onSearch: (query: string) => void;
-  onSelectChain: (chain: ChainItem) => void;
-  onSelectToken: (apiSymbol: string, name: string) => void;
+  onSelectChain?: (chain: ChainItem) => void;
+  onSelectToken: (apiSymbol?: string, name?: string) => void;
   onClearSearch?: () => void;
 }
 
@@ -50,7 +50,7 @@ export const TokenSelection = ({
   onClearSearch,
 }: TokenSelectionProps) => {
   const [value, setValue] = useState('');
-  const keyExtractor = ({ id }: AssetItem) => id;
+  const keyExtractor = ({ id }: AssetItem | PortfolioAsset) => id;
 
   const debouncedSearch = debounce(onSearch, 500);
 
@@ -68,7 +68,7 @@ export const TokenSelection = ({
     if (!portfolioAssetDetail) return tokens;
 
     return tokens.map(token => {
-      const portfolioData = portfolioAssetDetail.find(
+      const portfolioData = portfolioAssetDetail?.find(
         asset => asset.id === token.api_symbol,
       );
 
@@ -86,7 +86,7 @@ export const TokenSelection = ({
     item: { name, symbol, thumb, api_symbol, amount, usd_amount },
     index,
   }: {
-    item: AssetItem & {
+    item: (AssetItem | PortfolioAsset) & {
       amount?: number;
       usd_amount?: number;
     };
@@ -166,7 +166,7 @@ export const TokenSelection = ({
                 backgroundColor="$green80"
                 borderRadius="$2xl"
                 padding="$2"
-                onPress={() => onSelectChain(chain)}
+                onPress={() => onSelectChain?.(chain)}
                 borderWidth={selectedChain === chain.name ? '$0.5' : '$0'}
                 borderColor="$black60">
                 {chain.icon}

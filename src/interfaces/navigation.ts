@@ -108,7 +108,6 @@ export type WithdrawStackParamList = {
   [SCREENS.WITHDRAW_ASSET_SELECTION]: undefined;
   [SCREENS.WITHDRAW_DESTINATION]: {
     apiSymbol: string;
-    chainId: number | null;
   };
   [SCREENS.WITHDRAW_COMPLETE]: { token: string; amount: string };
 };
