@@ -111,6 +111,7 @@ export type WithdrawStackParamList = {
 };
 
 export type DegenArenaStackParamList = {
+  [SCREENS.DEGEN_ARENA_WELCOME]: undefined;
   [SCREENS.DEGEN_ARENA_TERMS_CONDITIONS]: undefined;
   [SCREENS.DEGEN_ARENA_CREATE_USER]: undefined;
   [SCREENS.DEGEN_ARENA_REFERRAL_CODE]: undefined;

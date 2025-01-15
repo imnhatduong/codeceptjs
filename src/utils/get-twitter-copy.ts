@@ -1,4 +1,4 @@
-export const REFERRAL_BASE_URL = 'https://app.defi.app/join/';
+import { REFERRAL_BASE_URL } from '@/constants';
 
 export const getJoinArenaCopy = (referralCode: string) => {
   const refLink = `${REFERRAL_BASE_URL}${referralCode}`;

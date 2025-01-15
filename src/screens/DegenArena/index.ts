@@ -1,3 +1,4 @@
+export * from './DegenArenaWelcome';
 export * from './DegenArenaCreateUser';
 export * from './DegenArenaDashboard';
 export * from './DegenArenaFaction';

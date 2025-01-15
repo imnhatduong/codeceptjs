@@ -26,3 +26,9 @@ export const SOCIAL_LOGIN_METHODS: {
 }[] = isAndroid()
   ? SOCIAL_LOGIN_METHODS_BASE.filter(({ provider }) => provider !== 'apple')
   : SOCIAL_LOGIN_METHODS_BASE;
+
+export const SOCIALS = {
+  discord: 'https://discord.com/invite/defiapp',
+  twitter: 'https://x.com/defidotapp',
+  medium: 'https://blog.defi.app/',
+};

@@ -62,6 +62,7 @@ export const SCREENS = {
   WITHDRAW_COMPLETE: 'WithdrawComplete',
 
   // Degen Arena
+  DEGEN_ARENA_WELCOME: 'DegenArenaWelcome',
   DEGEN_ARENA_TERMS_CONDITIONS: 'DegenArenaTermsConditions',
   DEGEN_ARENA_CREATE_USER: 'DegenArenaCreateUser',
   DEGEN_ARENA_REFERRAL_CODE: 'DegenArenaReferralCode',
