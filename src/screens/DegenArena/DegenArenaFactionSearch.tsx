@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { debounce, Image, Spinner, XStack, YStack } from 'tamagui';
+import { Image, Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 import { Search } from '@tamagui/lucide-icons';
 import { FlashList } from '@shopify/flash-list';
+import { Faction } from '@defi-app/sdk';
 
 // Component
 import { BlurredContent, DegenRankLabel, InputField, Text } from '@/components';
@@ -12,10 +13,10 @@ import { ChevronRightIcon, CloseIcon } from '@/icons';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { DegenArenaStackScreenProps, Faction } from '@/interfaces';
+import { DegenArenaStackScreenProps } from '@/interfaces';
 
-// API calls
-import { useSearchFactions } from '@/apis';
+// APIs
+import { useSearchFactions } from '@/apis/points';
 
 // Utils
 import { formatExperience } from '@/utils';
@@ -27,44 +28,53 @@ type DegenArenaFactionSearchScreenProps = DegenArenaStackScreenProps<
 export const DegenArenaFactionSearchScreen = ({
   navigation,
 }: DegenArenaFactionSearchScreenProps) => {
-  const [query, setQuery] = useState('');
   const [value, setValue] = useState('');
 
-  const debouncedSearch = debounce(setQuery, 500);
-  const keyExtractor = ({ id }: Faction) => id;
+  const debouncedSearch = useDebounceValue(value, 500);
+  const keyExtractor = ({ factionId }: Faction) => factionId;
 
-  const { data = [], isPending } = useSearchFactions(query || '');
+  const { data = [], isLoading: isLoadingFactions } = useSearchFactions(
+    debouncedSearch || '',
+  );
 
-  const handleSelectToken = (_: string) => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION);
+  const handleSelectFaction = ({
+    factionId,
+    factionName,
+    image,
+    ranking,
+    totalPoints,
+    numberOfDegens,
+  }: Faction) => {
+    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION, {
+      factionId,
+      factionName,
+      image,
+      ranking,
+      totalPoints,
+      numberOfDegens,
+    });
   };
 
   const handleChangeValue = (text: string) => {
     setValue(text);
-    debouncedSearch(text);
   };
 
   const handleClearSearch = () => {
     setValue('');
   };
 
-  const renderItem = ({
-    item: { name, id, avatar, rank, experience },
-    index,
-  }: {
-    item: Faction;
-    index: number;
-  }) => {
+  const renderItem = ({ item, index }: { item: Faction; index: number }) => {
+    const { factionName, image, ranking, totalPoints } = item;
     const isFirstItem = index === 0;
     const isLastItem = index === data.length - 1;
 
     const handlePressTokenItem = () => {
-      handleSelectToken(id);
+      handleSelectFaction(item);
     };
 
     return (
       <BlurredContent
-        opacityBlur={1}
+        opacityBlur={0.5}
         {...(isFirstItem && {
           borderTopLeftRadius: '$xl',
           borderTopRightRadius: '$xl',
@@ -86,7 +96,7 @@ export const DegenArenaFactionSearchScreen = ({
           })}>
           <XStack flex={1} gap="$4" alignItems="center">
             <Image
-              source={{ uri: avatar }}
+              source={{ uri: image }}
               w="$10"
               h="$10"
               borderRadius="$full"
@@ -98,12 +108,12 @@ export const DegenArenaFactionSearchScreen = ({
                   size="medium"
                   numberOfLines={1}
                   ellipsizeMode="tail">
-                  {name}
+                  {factionName}
                 </Text>
-                <DegenRankLabel rank={rank} />
+                <DegenRankLabel rank={ranking} />
               </XStack>
               <Text size="tiny" opacity={0.8}>
-                {formatExperience(experience)}
+                {formatExperience(totalPoints)}
               </Text>
             </YStack>
           </XStack>
@@ -117,7 +127,7 @@ export const DegenArenaFactionSearchScreen = ({
     <DegenArenaLayout>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <YStack flex={1} gap="$6">
-          <BlurredContent opacityBlur={1} borderRadius="$xl">
+          <BlurredContent opacityBlur={0.5} borderRadius="$xl">
             <InputField
               frameProps={{
                 backgroundColor: '$backgroundSecondary',
@@ -128,16 +138,14 @@ export const DegenArenaFactionSearchScreen = ({
               placeholder="Search factions..."
               value={value}
               leftElement={<Search />}
-              rightElement={
-                value !== '' ? (
-                  <CloseIcon onPress={handleClearSearch} />
-                ) : undefined
-              }
+              {...(value && {
+                rightElement: <CloseIcon onPress={handleClearSearch} />,
+              })}
               onChangeText={handleChangeValue}
             />
           </BlurredContent>
 
-          {isPending ? (
+          {isLoadingFactions ? (
             <Spinner />
           ) : (
             <FlashList

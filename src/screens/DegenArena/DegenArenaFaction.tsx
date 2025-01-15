@@ -1,33 +1,64 @@
-import { YStack } from 'tamagui';
+import { Spinner, YStack } from 'tamagui';
 import { LogOut, RefreshCcw } from '@tamagui/lucide-icons';
-import { BlurredButton, DegenFactionCard } from '@/components';
+import { Button, BlurredButton, DegenFactionCard } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
-import { ASSET_DETAIL_MOCK } from '@/mocks/assets';
 import { SCREENS } from '@/constants';
 import { DegenArenaStackScreenProps } from '@/interfaces';
+import { useUserFaction } from '@/apis/points';
 
 type DegenArenaFactionScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION
 >;
 
-export const DegenArenaFactionScreen = ({}: DegenArenaFactionScreenProps) => {
+export const DegenArenaFactionScreen = ({
+  route: {
+    params: {
+      factionId,
+      factionName,
+      totalPoints,
+      ranking,
+      image,
+      numberOfDegens,
+    },
+  },
+}: DegenArenaFactionScreenProps) => {
+  const { data: userFaction, isLoading: isUserFactionLoading } =
+    useUserFaction();
+  const alreadyInFaction = userFaction?.factionId === factionId;
+
+  const renderActions = () => {
+    if (isUserFactionLoading) {
+      return <Spinner />;
+    }
+
+    if (alreadyInFaction) {
+      return <Button disabled>Joined Faction</Button>;
+    }
+
+    return (
+      <YStack gap="$4">
+        <BlurredButton startIcon={<RefreshCcw size="$5" />}>
+          Swap faction
+        </BlurredButton>
+        <BlurredButton startIcon={<LogOut size="$5" />}>
+          Leave faction
+        </BlurredButton>
+      </YStack>
+    );
+  };
+
   return (
     <DegenArenaLayout>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <DegenFactionCard
-          avatar={ASSET_DETAIL_MOCK.image.small}
-          rank={1}
-          factionName="Monad"
-          experience={1234567}
+          avatar={image}
+          rank={ranking}
+          factionName={factionName}
+          experience={totalPoints}
+          numberOfDegens={numberOfDegens}
         />
-        <YStack gap="$4">
-          <BlurredButton startIcon={<RefreshCcw size="$5" />}>
-            Swap faction
-          </BlurredButton>
-          <BlurredButton startIcon={<LogOut size="$5" />}>
-            Leave faction
-          </BlurredButton>
-        </YStack>
+
+        {renderActions()}
       </YStack>
     </DegenArenaLayout>
   );

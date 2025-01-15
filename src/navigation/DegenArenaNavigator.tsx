@@ -87,7 +87,7 @@ export const DegenArenaNavigator = () => {
             <DegenArenaHeader
               title="Degen Arena"
               iconLeft={<Search />}
-              onPressRightIcon={() =>
+              onPressLeftIcon={() =>
                 navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH)
               }
             />
@@ -103,6 +103,9 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
+              iconLeftWrapper
+              iconLeft={<ArrowLeft size={16} />}
+              onPressLeftIcon={() => navigation.goBack()}
               onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
             />
           ),
@@ -119,7 +122,7 @@ export const DegenArenaNavigator = () => {
               title="Faction"
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
-              onPressRightIcon={() => navigation.goBack()}
+              onPressLeftIcon={() => navigation.goBack()}
               onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
             />
           ),

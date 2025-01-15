@@ -24,6 +24,7 @@ export const DegenArenaFactionJoinedScreen =
               rank={1}
               factionName="Monad"
               experience={1234567}
+              numberOfDegens={1}
             />
           </YStack>
           <YStack gap="$4">

@@ -5,4 +5,3 @@ export * from './transactions';
 export * from './wallets';
 export * from './swap';
 export * from './user';
-export * from './faction';

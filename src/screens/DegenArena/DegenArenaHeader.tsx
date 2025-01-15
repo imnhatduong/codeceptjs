@@ -10,7 +10,7 @@ interface DegenArenaHeaderProps {
   iconLeft?: ReactNode;
   iconLeftWrapper?: boolean;
   showCenter?: boolean;
-  onPressRightIcon?: () => void;
+  onPressLeftIcon?: () => void;
   onClose?: () => void;
 }
 
@@ -19,7 +19,7 @@ export const DegenArenaHeader = ({
   iconLeft,
   iconLeftWrapper = false,
   showCenter = true,
-  onPressRightIcon,
+  onPressLeftIcon,
   onClose,
 }: DegenArenaHeaderProps) => {
   const insets = useSafeAreaInsets();
@@ -32,7 +32,7 @@ export const DegenArenaHeader = ({
         alignItems="center"
         paddingHorizontal="$6"
         marginBottom="$4.5">
-        {iconLeft && onPressRightIcon && (
+        {iconLeft && onPressLeftIcon && (
           <Stack
             zIndex={1}
             position="absolute"
@@ -46,7 +46,7 @@ export const DegenArenaHeader = ({
             })}
             alignItems="center"
             justifyContent="center"
-            onPress={onPressRightIcon}>
+            onPress={onPressLeftIcon}>
             {iconLeft}
           </Stack>
         )}

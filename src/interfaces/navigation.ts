@@ -116,7 +116,14 @@ export type DegenArenaStackParamList = {
   [SCREENS.DEGEN_ARENA_CREATE_USER]: undefined;
   [SCREENS.DEGEN_ARENA_REFERRAL_CODE]: undefined;
   [SCREENS.DEGEN_ARENA_DASHBOARD]: undefined;
-  [SCREENS.DEGEN_ARENA_FACTION]: undefined;
+  [SCREENS.DEGEN_ARENA_FACTION]: {
+    factionId: string;
+    factionName: string;
+    image?: string;
+    ranking: number;
+    totalPoints: number;
+    numberOfDegens: number;
+  };
   [SCREENS.DEGEN_ARENA_FACTION_SEARCH]: undefined;
   [SCREENS.DEGEN_ARENA_FACTION_JOINED]: undefined;
 };

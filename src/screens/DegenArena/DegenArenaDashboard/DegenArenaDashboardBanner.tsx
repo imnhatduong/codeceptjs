@@ -83,6 +83,7 @@ export const DegenArenaDashboardBanner = () => {
               flex={1}
               startIcon={<Gem size="$4.5" color="$black10" />}
               textStyle={{
+                size: 'small',
                 color: '$black10',
               }}
               onPress={handlePressReferAndEarn}>
@@ -95,6 +96,9 @@ export const DegenArenaDashboardBanner = () => {
                 borderWidth="$px"
                 borderRadius="$3"
                 borderColor="$white60"
+                textStyle={{
+                  size: 'small',
+                }}
                 onPress={handleViewRules}>
                 View rules
               </Button>

@@ -5,6 +5,7 @@ import { DegenRankCard } from '../DegenRankCard';
 import { Text } from '../Text';
 import { formatExperience } from '@/utils';
 import { DegenRankLabel } from '../DegenRankLabel';
+import { UserIdenticon } from '../UserIdenticon';
 
 const StatBox = ({ children }: { children: ReactNode }) => (
   <XStack
@@ -21,8 +22,9 @@ const StatBox = ({ children }: { children: ReactNode }) => (
 interface DegenFactionCardProps {
   rank: number;
   factionName: string;
-  avatar: string;
+  avatar?: string;
   experience: number;
+  numberOfDegens: number;
 }
 
 export const DegenFactionCard = ({
@@ -30,6 +32,7 @@ export const DegenFactionCard = ({
   factionName,
   avatar,
   experience,
+  numberOfDegens,
 }: DegenFactionCardProps) => {
   return (
     <DegenRankCard>
@@ -39,13 +42,18 @@ export const DegenFactionCard = ({
         pt="$10"
         pb="$6"
         gap="$6">
-        <Image
-          borderWidth="$1"
-          borderColor="#E9C46F"
-          src={avatar}
-          w={120}
-          h={120}
-        />
+        {avatar ? (
+          <Image
+            borderWidth="$1"
+            borderColor="#E9C46F"
+            borderRadius="$full"
+            src={avatar}
+            w={120}
+            h={120}
+          />
+        ) : (
+          <UserIdenticon username={factionName} size={120} />
+        )}
         <Text textAlign="center" size="ultraLarge" weight="bold">
           {factionName}
         </Text>
@@ -53,7 +61,7 @@ export const DegenFactionCard = ({
           <DegenRankLabel rank={rank} />
           <StatBox>
             <User size="$4" />
-            <Text size="small">154</Text>
+            <Text size="small">{numberOfDegens}</Text>
           </StatBox>
           <StatBox>
             <Text size="small" weight="medium">
