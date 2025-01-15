@@ -56,7 +56,12 @@ export const CustomDateRangeInput = ({
         )}
 
         <XStack gap="$4">
-          <Button fit flex={1} disabled>
+          <Button
+            variant="outline"
+            fit
+            flex={1}
+            backgroundColor="$white60"
+            onPress={() => setIsOpenDateRange(false)}>
             Cancel
           </Button>
           <Button fit flex={1} onPress={handleApplyDateRange}>

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
-import { History, Repeat, Search } from '@tamagui/lucide-icons';
+import { History, Repeat, Search, X } from '@tamagui/lucide-icons';
 import {
   Spinner,
   Stack,
@@ -23,7 +23,6 @@ import {
 // Utils
 import {
   convertDateOnly,
-  formatCapitalize,
   groupTransactionByDate,
   SCREEN_HEIGHT,
   sortByPopularAssetIds,
@@ -59,7 +58,10 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
 
   const [isOpenTokenSelection, setIsOpenTokenSelection] = useState(false);
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
-  const [selectedAsset, setSelectedAsset] = useState<string>('');
+  const [selectedAsset, setSelectedAsset] = useState<{
+    symbol: string;
+    name: string;
+  }>({ symbol: '', name: '' });
   const [filteredType, setFilteredType] = useState<string[]>([]);
   const [startDate, setStartDate] = useState<Date | null>(null);
   const [endDate, setEndDate] = useState<Date | null>(null);
@@ -77,7 +79,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
 
   const { data: transactions = [], isFetching: isLoadingTransactions } =
     useGetTransaction({
-      assets: [selectedAsset],
+      assets: [selectedAsset.symbol],
       actionTypes: filteredType,
       startDate: startDate ? convertDateOnly(startDate) : undefined,
       endDate: endDate ? convertDateOnly(endDate) : undefined,
@@ -108,8 +110,8 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
     return setDateError(false);
   };
 
-  const handleSelectToken = (value: string) => {
-    setSelectedAsset(value);
+  const handleSelectToken = (symbol: string, name: string) => {
+    setSelectedAsset({ symbol, name });
     setIsOpenTokenSelection(false);
   };
 
@@ -138,6 +140,10 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
 
   const handleMakeASwap = () => {
     navigation.navigate(SCREENS.SWAP_STACK);
+  };
+
+  const handleToggleSearchAsset = () => {
+    selectedAsset ? setSelectedAsset('') : setIsOpenTokenSelection(true);
   };
 
   const renderContent = () => {
@@ -219,13 +225,11 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
             borderBottomColor="$borderPrimary"
             alignItems="center"
             justifyContent="space-between"
-            onPress={() => setIsOpenTokenSelection(true)}>
+            onPress={handleToggleSearchAsset}>
             <YStack gap="$1">
               <Text size="tiny">Assets</Text>
-              <Text size="small" opacity={selectedAsset ? 1 : 0.25}>
-                {selectedAsset
-                  ? formatCapitalize(selectedAsset)
-                  : 'Search Assets'}
+              <Text size="small" opacity={selectedAsset.name ? 1 : 0.25}>
+                {selectedAsset.name ? selectedAsset.name : 'Search Assets'}
               </Text>
             </YStack>
 
@@ -236,7 +240,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
               justifyContent="center"
               br="$full"
               bg="$white60">
-              <Search size={16} />
+              {selectedAsset ? <X size={16} /> : <Search size={16} />}
             </View>
           </XStack>
 

@@ -14,7 +14,7 @@ export const MainLayout = ({
   return (
     <KeyboardAvoidingView
       enabled={false}
-      style={{ flexGrow: 1 }}
+      style={{ flexGrow: 1, flexShrink: 1 }}
       behavior={Platform.select({ ios: 'padding', android: 'height' })}
       keyboardVerticalOffset={insets.bottom + 50}>
       <ScrollView
@@ -40,8 +40,7 @@ export const MainLayout = ({
           left={0}
           right={0}
           px="$6"
-          pt="$4"
-          pb={insets.bottom + 16}
+          py="$4"
           bg="$primary"
           borderTopWidth="$px"
           borderTopColor="$borderPrimary">

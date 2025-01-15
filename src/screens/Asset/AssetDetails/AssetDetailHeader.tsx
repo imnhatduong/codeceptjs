@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 
 // Constants
-import { SCREENS, HEADER_HEIGHT } from '@/constants';
+import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Logic
 import { useTokenDetails } from '@/apis';
@@ -41,11 +41,10 @@ export const AssetDetailHeader = ({
 
   return (
     <XStack
-      h={HEADER_HEIGHT + insets.top}
+      py={insets.top + STATUS_BAR_SPACE}
       bg="$primary"
       justifyContent="space-between"
       alignItems="center"
-      pt={insets.top}
       px="$6">
       <XStack
         onPress={() => {

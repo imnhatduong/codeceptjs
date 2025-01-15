@@ -32,7 +32,7 @@ interface TokenSelectionProps {
   tokens: AssetItem[];
   onSearch: (query: string) => void;
   onSelectChain: (chain: ChainItem) => void;
-  onSelectToken: (apiSymbol: string) => void;
+  onSelectToken: (apiSymbol: string, name: string) => void;
   onClearSearch?: () => void;
 }
 
@@ -94,7 +94,7 @@ export const TokenSelection = ({
   }) => {
     const displayTotalHolding = portfolioAssetDetail && usd_amount && amount;
     const handlePressTokenItem = () => {
-      onSelectToken(api_symbol);
+      onSelectToken(api_symbol, name);
     };
 
     return (
