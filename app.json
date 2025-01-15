@@ -43,6 +43,13 @@
           "image": "./src/assets/images/icon.png",
           "imageWidth": 120
         }
+      ],
+      [
+        "expo-video",
+        {
+          "supportsBackgroundPlayback": true,
+          "supportsPictureInPicture": true
+        }
       ]
     ],
     "newArchEnabled": true,

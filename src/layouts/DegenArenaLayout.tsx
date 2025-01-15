@@ -38,7 +38,9 @@ export const DegenArenaLayout = ({
           </View>
         </LinearGradient>
       ) : (
-        children
+        <View flex={1} pt={insets.top + 72}>
+          {children}
+        </View>
       )}
     </MainLayout>
   );

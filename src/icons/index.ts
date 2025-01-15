@@ -52,3 +52,4 @@ export * from './ShieldIcon';
 export * from './TokenNetworkIcon';
 export * from './DashedIcon';
 export * from './EthereumIcon';
+export * from './DegenArenaWelcomeDescriptionIcon';

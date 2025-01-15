@@ -32,6 +32,7 @@ export const DegenArenaNavigator = () => {
           headerShown: true,
           header: ({ navigation }) => (
             <DegenArenaHeader
+              showCenter={false}
               onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
             />
           ),

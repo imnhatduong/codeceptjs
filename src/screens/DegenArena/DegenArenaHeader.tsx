@@ -9,6 +9,7 @@ interface DegenArenaHeaderProps {
   title?: string;
   iconLeft?: ReactNode;
   iconLeftWrapper?: boolean;
+  showCenter?: boolean;
   onPressRightIcon?: () => void;
   onClose?: () => void;
 }
@@ -17,6 +18,7 @@ export const DegenArenaHeader = ({
   title,
   iconLeft,
   iconLeftWrapper = false,
+  showCenter = true,
   onPressRightIcon,
   onClose,
 }: DegenArenaHeaderProps) => {
@@ -48,19 +50,20 @@ export const DegenArenaHeader = ({
             {iconLeft}
           </Stack>
         )}
-        {title ? (
-          <Text flex={1} textAlign="center" size="large" weight="bold">
-            {title}
-          </Text>
-        ) : (
-          <Stack flex={1} alignItems="center">
-            <Image
-              w="$11"
-              h="$11"
-              source={require('@/assets/images/degen-arena-logo.png')}
-            />
-          </Stack>
-        )}
+        {showCenter &&
+          (title ? (
+            <Text flex={1} textAlign="center" size="large" weight="bold">
+              {title}
+            </Text>
+          ) : (
+            <Stack flex={1} alignItems="center">
+              <Image
+                w="$11"
+                h="$11"
+                source={require('@/assets/images/degen-arena-logo.png')}
+              />
+            </Stack>
+          ))}
         {onClose && (
           <Stack
             position="absolute"
