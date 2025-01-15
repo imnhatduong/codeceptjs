@@ -276,7 +276,9 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
         <YStack gap="$4">
           {routePreview && quote ? (
             <>
-              <SwapRouting routePreview={routePreview} quote={quote} />
+              {!swapError && (
+                <SwapRouting routePreview={routePreview} quote={quote} />
+              )}
               <YStack alignContent="center" justifyContent="center">
                 <Button disabled={swappingDisabled} onPress={handleSwap}>
                   <Text

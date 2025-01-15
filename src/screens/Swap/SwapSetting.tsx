@@ -47,8 +47,18 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
   const handleUpdateSlippage = (value: number | null) => {
     setSlippageError(null);
 
+    // Optimistic update
+    setInputValue(value ? (value * 100).toString() : '');
+
     if (value !== userDefi?.slippage) {
-      updateUserSlippage(value);
+      updateUserSlippage(value, {
+        onError: () => {
+          // Rollback on error
+          setInputValue(
+            userDefi?.slippage ? (userDefi.slippage * 100).toString() : '',
+          );
+        },
+      });
     }
   };
 
@@ -84,7 +94,7 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
 
   return (
     <Sheet
-      snapPoints={[60]}
+      snapPoints={[58]}
       hasHandle
       isOpen={isOpen}
       onOpenChange={onOpenChange}>
@@ -129,14 +139,14 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
                     pr="$5"
                     justifyContent="space-between">
                     {[0.0025, 0.005, 0.01].map(value => {
-                      const isSelected = userDefi?.slippage === value;
+                      const isSelected =
+                        inputValue === (value * 100).toString();
 
                       return (
                         <XStack key={value} width="30%">
                           <SwapPercentBox
                             value={value}
                             isSelected={isSelected}
-                            disabled={isLoadingUpdateSlippage}
                             onPress={handleUpdateSlippage}
                           />
                         </XStack>
