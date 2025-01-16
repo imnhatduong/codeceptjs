@@ -21,6 +21,8 @@ import { AppStackScreenProps } from '@/interfaces';
 // Logic
 import { useLoginWithSocial } from '@/apis';
 import { useAuth } from '@/hooks';
+import { useEffect } from 'react';
+import { dynamicClient } from '@/services';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
@@ -28,11 +30,7 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
   const { onLoginSuccess } = useAuth();
 
-  const handleLoginWithSocialSuccess = () => {
-    onLoginSuccess();
-  };
-
-  const { mutate } = useLoginWithSocial(handleLoginWithSocialSuccess);
+  const { mutate } = useLoginWithSocial();
 
   const handleLoginWithEmailSuccess = (email: string) => {
     navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
@@ -43,6 +41,15 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const handleLoginWithSocial = (provider: SocialProvider) => {
     mutate(provider);
   };
+
+  // Listen whenever login with social success
+  useEffect(() => {
+    dynamicClient.auth.once('authSuccess', onLoginSuccess);
+
+    return () => {
+      dynamicClient.auth.off('authSuccess', onLoginSuccess);
+    };
+  }, [onLoginSuccess]);
 
   return (
     <MainLayout
