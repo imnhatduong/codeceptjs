@@ -84,7 +84,7 @@ export const SwapItem = ({
 
   const handleInputValueChange = (value: string) => {
     const tokenAmount = showUSD
-      ? Number(inputValue) / (selectedToken?.marketData.currentPriceUsd ?? 0)
+      ? Number(value) / (selectedToken?.marketData.currentPriceUsd ?? 0)
       : Number(value);
 
     setInputValue(value);
