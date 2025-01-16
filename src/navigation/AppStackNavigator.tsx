@@ -45,6 +45,7 @@ export const RootStackNavigator = () => {
           backgroundColor: colors.primary,
         },
         headerTitleAlign: 'center',
+        contentStyle: { backgroundColor: colors.primary },
       }}>
       {!isAuthenticated ? (
         <RootStack.Group>
