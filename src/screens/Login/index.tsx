@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FAQ_ITEMS, SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Components
-import { XStack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { Text, AccordionList } from '@/components';
 import { MainLayout } from '@/layouts';
 import { LoginWithEmail } from './LoginWithEmail';

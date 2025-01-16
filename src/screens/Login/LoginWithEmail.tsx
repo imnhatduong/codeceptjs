@@ -31,6 +31,7 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
       errorMessage={error}
       rightElement={
         <Button
+          disabled={!value}
           fit={true}
           minHeight="auto"
           variant="secondary"
@@ -38,6 +39,9 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
           height="$7.5"
           backgroundColor="$white70"
           borderRadius="$circle"
+          disabledStyle={{
+            opacity: 0.5,
+          }}
           isLoading={isPending}
           onPress={handleLoginWithEmail}>
           <ArrowShortRightIcon />

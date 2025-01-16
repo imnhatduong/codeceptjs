@@ -82,6 +82,7 @@ export const DegenArenaWelcomeScreen = ({
           player={player}
           allowsFullscreen
           allowsPictureInPicture
+          nativeControls={false}
         />
       </View>
       <YStack

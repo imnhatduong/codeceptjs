@@ -88,6 +88,7 @@ export const DegenArenaNavigator = () => {
             <DegenArenaHeader
               title="Degen Arena"
               iconLeft={<Search />}
+              showBackground={true}
               onPressLeftIcon={() =>
                 navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH)
               }

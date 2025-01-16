@@ -6,6 +6,7 @@ import { STATUS_BAR_SPACE } from '@/constants';
 import { Text } from '@/components';
 
 interface DegenArenaHeaderProps {
+  showBackground?: boolean;
   title?: string;
   iconLeft?: ReactNode;
   iconLeftWrapper?: boolean;
@@ -19,13 +20,16 @@ export const DegenArenaHeader = ({
   iconLeft,
   iconLeftWrapper = false,
   showCenter = true,
+  showBackground = false,
   onPressLeftIcon,
   onClose,
 }: DegenArenaHeaderProps) => {
   const insets = useSafeAreaInsets();
 
   return (
-    <YStack pt={insets.top + STATUS_BAR_SPACE}>
+    <YStack
+      pt={insets.top + STATUS_BAR_SPACE}
+      {...(showBackground && { backgroundColor: '$primary' })}>
       <XStack
         position="relative"
         justifyContent="space-between"

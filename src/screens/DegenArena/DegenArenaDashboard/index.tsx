@@ -30,7 +30,7 @@ export const DegenArenaDashboardScreen = ({
   return (
     <MainLayout
       contentContainerStyle={{
-        mt: 90,
+        pt: 105,
         px: '$6',
         gap: '$8',
       }}>
