@@ -12,8 +12,8 @@ import {
   SetupAuthenticatorScreen,
   SetupMFAScreen,
 } from '@/screens';
-import { useAuthStore } from '@/stores';
 import { MFADevicesScreen } from '@/screens/Security/MFADevices';
+import { DashboardHeader } from '@/components';
 
 const Stack = createNativeStackNavigator<MfaStackParamList>();
 
@@ -21,7 +21,8 @@ export const MfaNavigator: React.FC = () => {
   return (
     <Stack.Navigator
       screenOptions={{
-        headerShown: false,
+        headerShown: true,
+        header: props => <DashboardHeader {...props} title="Security" />,
       }}>
       <Stack.Screen name={SCREENS.SETUP_MFA} component={SetupMFAScreen} />
       <Stack.Screen name={SCREENS.MFA_DEVICES} component={MFADevicesScreen} />

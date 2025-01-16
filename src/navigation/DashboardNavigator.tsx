@@ -80,8 +80,7 @@ export const DashboardNavigator = () => {
         name={SCREENS.MFA_STACK}
         component={MfaNavigator}
         options={{
-          headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          headerShown: false,
         }}
       />
     </Stack.Navigator>
