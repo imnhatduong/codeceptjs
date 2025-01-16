@@ -52,13 +52,25 @@ export const formatPercent = (percent: number = 0) => {
   }).format(percent);
 };
 
-export function formatNumberShort(amount: number = 0) {
-  return new Intl.NumberFormat('en-US', {
-    notation: 'compact',
+export const formatNumberShort = (amount = 0) => {
+  const isNegative = amount < 0;
+  const absNumber = Math.abs(amount);
+  const units = ['', 'K', 'M', 'B', 'T'];
+  let unitIndex = 0;
+  let num = absNumber;
+
+  while (num >= 1000 && unitIndex < units.length - 1) {
+    num /= 1000;
+    unitIndex++;
+  }
+
+  const formattedNumber = num.toLocaleString('en-US', {
     minimumFractionDigits: 0,
     maximumFractionDigits: 2,
-  }).format(amount);
-}
+  });
+
+  return `${isNegative ? '-' : ''}${formattedNumber}${units[unitIndex]}`;
+};
 
 export const formatQuantity = (amount: number | string = 0) => {
   const amountNumber =
