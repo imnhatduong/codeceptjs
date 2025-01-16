@@ -58,7 +58,7 @@ export const DegenFactionCard = ({
           {factionName}
         </Text>
         <XStack alignItems="center" gap="$2">
-          <DegenRankLabel rank={rank} />
+          <DegenRankLabel rank={rank} textStyle={{ size: 'small' }} />
           <StatBox>
             <User size="$4" />
             <Text size="small">{numberOfDegens}</Text>

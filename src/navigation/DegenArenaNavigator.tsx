@@ -92,6 +92,7 @@ export const DegenArenaNavigator = () => {
               onPressLeftIcon={() =>
                 navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH)
               }
+              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
             />
           ),
           headerTransparent: true,
@@ -108,7 +109,7 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
             />
           ),
           headerTransparent: true,
@@ -125,7 +126,7 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
             />
           ),
           headerTransparent: true,
@@ -139,7 +140,7 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
             />
           ),
           headerTransparent: true,
@@ -153,7 +154,7 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
             />
           ),
           headerTransparent: true,

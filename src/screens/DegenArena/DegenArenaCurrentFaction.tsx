@@ -32,7 +32,7 @@ export const DegenArenaCurrentFactionScreen = ({
   } = userFaction || {};
 
   const handleLeaveFactionSuccess = () => {
-    navigation.replace(SCREENS.DEGEN_ARENA_FACTION_SEARCH);
+    navigation.replace(SCREENS.DEGEN_ARENA_DASHBOARD);
   };
 
   const { mutate: leaveFaction, isPending: isLeavingFaction } = useLeaveFaction(

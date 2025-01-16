@@ -1,8 +1,9 @@
-import { Image, XStack } from 'tamagui';
+import { GetProps, Image, XStack } from 'tamagui';
 import { Text } from '../Text';
 
 interface DegenRankLabelProps {
   rank: number;
+  textStyle?: GetProps<typeof Text>;
 }
 
 const RANKS = {
@@ -24,7 +25,7 @@ const RANKS = {
   },
 } as const;
 
-export const DegenRankLabel = ({ rank }: DegenRankLabelProps) => {
+export const DegenRankLabel = ({ rank, textStyle }: DegenRankLabelProps) => {
   const rankStyle = rank <= 3 ? RANKS[rank as 1 | 2 | 3] : RANKS.BASE;
 
   return (
@@ -35,8 +36,8 @@ export const DegenRankLabel = ({ rank }: DegenRankLabelProps) => {
       paddingVertical="$1"
       paddingHorizontal="$2"
       backgroundColor="$white60">
-      <Image src={rankStyle.image} />
-      <Text size="small" weight="medium" color={rankStyle.color}>
+      <Image w="$4" h="$4" src={rankStyle.image} />
+      <Text size="tiny" weight="medium" color={rankStyle.color} {...textStyle}>
         {rank}
       </Text>
     </XStack>

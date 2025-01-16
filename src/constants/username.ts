@@ -1,6 +1,6 @@
 export const USERNAME_RULES = [
   '3-20 characters',
-  'Only letters, numbers, and spaces',
+  'Only letters and numbers',
   'No special characters, except (_) and (-)',
 ];
 

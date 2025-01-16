@@ -1,4 +1,5 @@
 import { YStack } from 'tamagui';
+import { Faction } from '@defi-app/sdk';
 
 // Components
 import { MainLayout } from '@/layouts';
@@ -27,6 +28,12 @@ export const DegenArenaDashboardScreen = ({
     navigation.navigate(SCREENS.DEGEN_ARENA_CURRENT_FACTION);
   };
 
+  const handleNavigateFaction = (faction: Faction) => {
+    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION, {
+      ...faction,
+    });
+  };
+
   return (
     <MainLayout
       contentContainerStyle={{
@@ -49,7 +56,7 @@ export const DegenArenaDashboardScreen = ({
         />
       </YStack>
 
-      <DegenArenaLeaderboard />
+      <DegenArenaLeaderboard onViewFaction={handleNavigateFaction} />
     </MainLayout>
   );
 };
