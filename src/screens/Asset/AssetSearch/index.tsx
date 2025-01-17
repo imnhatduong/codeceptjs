@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ScrollView, Spinner, useDebounceValue, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
@@ -49,6 +49,7 @@ type AssetSearchScreenProps = AssetStackScreenProps<
 
 export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   const insets = useSafeAreaInsets();
+  const flashListRef = useRef<FlashList<AssetItem>>(null);
   const [searchTerm, setSearchTerm] = useState<string>('');
   const [selectedChain, setSelectedChain] = useState<number | null>(null);
   const [category, setCategory] = useState(ASSET_CATEGORIES[0].value);
@@ -59,6 +60,12 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
     debouncedSearchTerm,
     selectedChain === null ? '' : selectedChain.toString(),
   );
+
+  const handleChangeCategory = (value: string) => {
+    // Scroll to top after change category
+    flashListRef.current?.scrollToOffset({ offset: 0, animated: true });
+    setCategory(value);
+  };
 
   const renderContent = () => {
     switch (true) {
@@ -75,6 +82,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
       default:
         return (
           <FlashList
+            ref={flashListRef}
             data={filterDataByCategory(tokens, category)}
             keyExtractor={item => item.id}
             renderItem={({
@@ -90,9 +98,9 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
               <TokenItem
                 name={name}
                 symbol={symbol}
-                thumb={thumb}
-                price={price}
-                usd24hChange={usd24hChange}
+                thumb={thumb || ''}
+                price={price || 0}
+                usd24hChange={usd24hChange || 0}
                 onPress={() => {
                   navigation.navigate(SCREENS.ASSET_DETAILS, { apiSymbol });
                 }}
@@ -141,7 +149,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
               variant="secondary"
               backgroundColor={category === value ? '#FFFFFF26' : '$white70'}
               textStyle={{ size: 'small' }}
-              onPress={() => setCategory(value)}>
+              onPress={() => handleChangeCategory(value)}>
               {label}
             </Button>
           ))}

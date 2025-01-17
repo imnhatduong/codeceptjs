@@ -152,6 +152,15 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     return () => clearInterval(intervalId);
   }, [inputTokenId, inputValue, isBelowMinAmount, outputTokenId, refetchQuote]);
 
+  // Refetch the swap information whenever user's slippage change
+  useEffect(() => {
+    if (!inputTokenId || !outputTokenId || !inputValue || isBelowMinAmount)
+      return;
+
+    refetchQuote();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.slippage]);
+
   const handleSwap = async () => {
     if (!quote) return;
     setCurrentQuote(quote);
@@ -287,21 +296,27 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
                     Swap
                   </Text>
                 </Button>
-                <XStack
-                  gap="$1"
-                  borderLeftWidth="$px"
-                  borderLeftColor="$green85"
-                  right="$4"
-                  zIndex={1}
-                  pl="$4"
-                  position="absolute">
-                  <TouchableOpacity onPress={handleShowSetting}>
+                <TouchableOpacity
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    bottom: 0,
+                    right: 0,
+                    zIndex: 1,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                  onPress={handleShowSetting}>
+                  <XStack
+                    px="$4"
+                    borderLeftWidth="$px"
+                    borderLeftColor="$green85">
                     <Settings2
                       size={20}
                       color={swappingDisabled ? 'white' : '$black10'}
                     />
-                  </TouchableOpacity>
-                </XStack>
+                  </XStack>
+                </TouchableOpacity>
               </YStack>
             </>
           ) : (
@@ -331,7 +346,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
             </XStack>
           )}
         </YStack>
-        <SwapSetting isOpen={showSetting} onOpenChange={setShowSetting} />
+
+        {showSetting && (
+          <SwapSetting isOpen={showSetting} onOpenChange={setShowSetting} />
+        )}
       </YStack>
     </MainLayout>
   );
