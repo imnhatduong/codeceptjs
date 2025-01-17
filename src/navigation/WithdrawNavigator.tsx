@@ -15,6 +15,7 @@ import {
   WithdrawAssetSelection,
   WithdrawDestination,
   WithdrawComplete,
+  WithdrawInProgressScreen,
 } from '@/screens';
 
 const Stack = createNativeStackNavigator<WithdrawStackParamList>();
@@ -34,6 +35,10 @@ export const WithdrawNavigator = () => {
       <Stack.Screen
         name={SCREENS.WITHDRAW_DESTINATION}
         component={WithdrawDestination}
+      />
+      <Stack.Screen
+        name={SCREENS.WITHDRAW_IN_PROGRESS}
+        component={WithdrawInProgressScreen}
       />
       <Stack.Screen
         name={SCREENS.WITHDRAW_COMPLETE}

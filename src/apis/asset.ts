@@ -42,3 +42,13 @@ export const useSearchDefiAssetToken = (query: string, chainId?: ChainId) =>
       return defiSdk.assets.search(query, { signal, chainId });
     },
   });
+
+export const useGetDefiTokenDetails = (assetId: string) =>
+  useQuery({
+    queryKey: [assetId],
+    queryFn: async ({ signal }) => {
+      const asset = await defiSdk.assets.assetDetails(assetId, { signal });
+      if (!asset) throw new Error('Asset not found');
+      return { asset };
+    },
+  });

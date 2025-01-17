@@ -1,4 +1,4 @@
-import { XStack, YStack, Image } from 'tamagui';
+import { XStack, YStack, Image, YStackProps } from 'tamagui';
 import { SwapInfoItem } from './SwapInfoItem';
 import { Text } from '../Text';
 import { Quote } from '@defi-app/sdk';
@@ -7,9 +7,14 @@ import { getRouteFees } from '@/utils/swap';
 interface SwapInfoProps {
   quote: Quote;
   destinationAssetSymbol: string;
+  containerStyle?: YStackProps;
 }
 
-export const SwapInfo = ({ quote, destinationAssetSymbol }: SwapInfoProps) => {
+export const SwapInfo = ({
+  quote,
+  destinationAssetSymbol,
+  containerStyle,
+}: SwapInfoProps) => {
   const { textRange } = getRouteFees(quote);
   const {
     providers,
@@ -33,7 +38,13 @@ export const SwapInfo = ({ quote, destinationAssetSymbol }: SwapInfoProps) => {
   };
 
   return (
-    <YStack mt="$20" br="$4" overflow="hidden" bw={1} borderColor="$white60">
+    <YStack
+      mt="$20"
+      br="$4"
+      overflow="hidden"
+      bw={1}
+      borderColor="$white60"
+      {...containerStyle}>
       <XStack w="$full" borderColor="$white60">
         <SwapInfoItem
           title="Min. received"

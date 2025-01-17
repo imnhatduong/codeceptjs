@@ -32,7 +32,7 @@ interface TokenSelectionProps {
   tokens: AssetItem[] | PortfolioAsset[];
   onSearch: (query: string) => void;
   onSelectChain?: (chain: ChainItem) => void;
-  onSelectToken: (apiSymbol?: string, name?: string) => void;
+  onSelectToken: (apiSymbol?: string, name?: string, id?: string) => void;
   onClearSearch?: () => void;
 }
 
@@ -69,7 +69,7 @@ export const TokenSelection = ({
 
     return tokens.map(token => {
       const portfolioData = portfolioAssetDetail?.find(
-        asset => asset.id === token.api_symbol,
+        asset => asset.id === token?.api_symbol,
       );
 
       if (!portfolioData) return token;
@@ -83,7 +83,7 @@ export const TokenSelection = ({
   }, [tokens, portfolioAssetDetail]);
 
   const renderItem = ({
-    item: { name, symbol, thumb, api_symbol, amount, usd_amount },
+    item: { name, symbol, thumb, api_symbol, amount, usd_amount, id },
     index,
   }: {
     item: (AssetItem | PortfolioAsset) & {
@@ -94,7 +94,7 @@ export const TokenSelection = ({
   }) => {
     const displayTotalHolding = portfolioAssetDetail && usd_amount && amount;
     const handlePressTokenItem = () => {
-      onSelectToken(api_symbol, name);
+      onSelectToken(api_symbol, name, id);
     };
 
     return (

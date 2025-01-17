@@ -1,46 +1,186 @@
-import { useState } from 'react';
-import { View, XStack, YStack } from 'tamagui';
+import { useEffect, useMemo, useState } from 'react';
+import { XStack, YStack } from 'tamagui';
+import { useForm, Controller } from 'react-hook-form';
+import { useShallow } from 'zustand/react/shallow';
+import { ChainId, PortfolioAsset } from '@defi-app/sdk/index';
 
 // Components
 import { MainLayout } from '@/layouts';
-import { Button, ChainSelect, InputField, Sheet, Text } from '@/components';
+import {
+  Button,
+  ChainSelect,
+  InputField,
+  Text,
+  WithDrawAmount,
+} from '@/components';
+import { SwapInfo } from '@/components/Swap/SwapInfo';
 
 // Constants
-import { SCREENS } from '@/constants';
+import {
+  CHAINS_ALL,
+  SCREENS,
+  SOLANA_CHAIN_ID,
+  SUPPORTED_CHAINS,
+} from '@/constants';
 import { WithdrawStackScreenProps } from '@/interfaces';
 
 // Utils
-import { ChevronDownIcon, TokenEthereumIcon } from '@/icons';
 import { TriangleAlert } from '@tamagui/lucide-icons';
-import { ASSET_MOCK } from '@/mocks/assets';
+import {
+  formatAccountWallets,
+  getChainName,
+  isSolanaChainId,
+  validateEthereumAddress,
+  validateSolanaAddress,
+} from '@/utils';
+
+// APIs
+import {
+  useAccountPortfolio,
+  useGetDefiTokenDetails,
+  useGetWallets,
+  usePreconfirmQuote,
+  usePrefetchTransferQuote,
+  useSwapRouteFlow,
+  useTransferRoute,
+} from '@/apis';
+
+// Store
+import { useWithdrawStore } from '@/stores';
 
 type WithdrawDestinationProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_DESTINATION
 >;
 
+interface WithDrawForm {
+  address: string;
+  network: ChainId | null;
+  amount: string;
+}
+
 export const WithdrawDestination = ({
   navigation,
+  route,
 }: WithdrawDestinationProps) => {
-  const tokens = ASSET_MOCK;
+  const token = route.params?.token || '';
 
-  const [selectedChain, setSelectedChain] = useState<number | null>(null);
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const [selectedToken, setSelectedToken] = useState(tokens[0]);
+  const { data: dataTokenDetails } = useGetDefiTokenDetails(token);
 
-  const handleOpenSelectToken = () => {
-    setIsSheetOpen(true);
-  };
+  const { data: wallets } = useGetWallets();
+  const { evmAddress, solanaAddress } = formatAccountWallets(wallets || []);
 
-  const handleSelectToken = (token: (typeof tokens)[0]) => {
-    setSelectedToken(token);
-    setIsSheetOpen(false);
-  };
+  const { data: portfolioAssetDetail } = useAccountPortfolio({
+    evmAddress: evmAddress || '',
+    solanaAddress: solanaAddress || '',
+  });
 
-  const handleSubmit = () => {
-    navigation.navigate(SCREENS.WITHDRAW_COMPLETE, {
-      token: selectedToken.symbol,
-      amount: '100',
+  const { mutate: prefetchTransferQuote } = usePrefetchTransferQuote();
+
+  const { mutate: preconfirmQuote } = usePreconfirmQuote();
+
+  const usdPrice = dataTokenDetails?.asset?.marketData.currentPriceUsd || 1;
+
+  const selectedAssetDetails = useMemo(
+    () => portfolioAssetDetail?.find(item => item?.id === token),
+    [portfolioAssetDetail, token],
+  );
+
+  const [setCurrentQuote, setRoutePreview, setWithdrawTransaction] =
+    useWithdrawStore(
+      useShallow(state => [
+        state.setCurrentQuote,
+        state.setRoutePreview,
+        state.setWithdrawTransaction,
+      ]),
+    );
+
+  const [selectedAssetToken, setSelectedAssetToken] = useState<
+    PortfolioAsset | undefined
+  >();
+
+  useEffect(() => {
+    if (token && selectedAssetDetails) {
+      setSelectedAssetToken(selectedAssetDetails);
+    }
+  }, [token, selectedAssetDetails]);
+
+  const { control, handleSubmit, watch } = useForm<WithDrawForm>({
+    defaultValues: {
+      address: '',
+      network: null,
+      amount: '',
+    },
+    mode: 'onChange',
+  });
+
+  const addressValue = watch('address');
+  const networkValue = watch('network');
+  const amountValue = watch('amount');
+  const isValidEthAddress = validateEthereumAddress(watch('address'));
+  const isValidSolanaAddress = validateSolanaAddress(watch('address'));
+
+  useEffect(() => {
+    const token = selectedAssetDetails?.id;
+    if (evmAddress && solanaAddress && token && networkValue) {
+      prefetchTransferQuote({
+        evmAddress,
+        solanaAddress,
+        token,
+      });
+    }
+  }, [prefetchTransferQuote, evmAddress, solanaAddress, token, networkValue]);
+
+  const {
+    data: transferQuote,
+    refetch: refetchQuote,
+    isLoading: quoteFetching,
+  } = useTransferRoute({
+    token: token || '',
+    chainId: networkValue?.toString() || '',
+    amount: amountValue,
+    toAddress: addressValue,
+    enabled: !!addressValue && !!networkValue && !!amountValue,
+  });
+
+  const quote =
+    transferQuote &&
+    (transferQuote.best || transferQuote.fastest || transferQuote.cheapest);
+
+  const { data: routePreview = [], isLoading: isFlowFetching } =
+    useSwapRouteFlow({
+      quoteId: quote?.id,
     });
+
+  const supportedChains = useMemo((): string[] => {
+    if (!dataTokenDetails?.asset) return [];
+    const availableChainIds = new Set(
+      SUPPORTED_CHAINS.map(chain => chain.id.toString()),
+    );
+    return dataTokenDetails?.asset?.addresses
+      .map(address => address.chainId)
+      .filter(
+        chainId => availableChainIds.has(chainId) || isSolanaChainId(chainId),
+      );
+  }, [dataTokenDetails?.asset]);
+
+  useEffect(() => {
+    const quoteId = quote?.id;
+    if (quoteId) {
+      preconfirmQuote(quoteId);
+    }
+  }, [preconfirmQuote, quote?.id]);
+
+  const onSubmit = () => {
+    if (!quote) return;
+    setCurrentQuote(quote);
+    setRoutePreview(routePreview);
+    setWithdrawTransaction({
+      amount: amountValue,
+      token: selectedAssetDetails?.symbol || '',
+      toAddress: addressValue,
+      thumb: selectedAssetDetails?.thumb || '',
+    });
+    navigation.navigate(SCREENS.WITHDRAW_IN_PROGRESS);
   };
 
   return (
@@ -49,160 +189,119 @@ export const WithdrawDestination = ({
         <YStack gap="$6" mb="$6">
           <YStack gap="$2">
             <Text>Address</Text>
-            <InputField size="large" />
+            <Controller
+              name="address"
+              control={control}
+              render={({
+                field: { onChange, onBlur, value },
+                fieldState: { error },
+              }) => (
+                <InputField
+                  size="large"
+                  onChangeText={value => onChange(value)}
+                  onBlur={onBlur}
+                  value={value}
+                  errorMessage={error?.message}
+                />
+              )}
+              rules={{
+                validate: value => {
+                  if (!value) return 'Address is required';
+                  const isValidEthAddress = validateEthereumAddress(value);
+                  const isValidSolanaAddress = validateSolanaAddress(value);
+                  if (!isValidEthAddress && !isValidSolanaAddress)
+                    return 'Invalid address';
+                },
+              }}
+            />
           </YStack>
           <YStack gap="$2">
             <Text>Network</Text>
-            <ChainSelect
-              borderWidth="$px"
-              borderColor="$borderPrimary"
-              borderRadius="$xl"
-              backgroundColor="$green80"
-              selectedChainId={selectedChain}
-              onSelectedChain={setSelectedChain}
-            />
-          </YStack>
-          <XStack w="$full" p="$4" borderRadius="$3" gap="$3" bg="$white70">
-            <TriangleAlert size={16} mt="$1" />
-            <Text size="small" flex={1}>
-              The destination address must support Arbitrum. If not, you could
-              lose your funds.
-            </Text>
-          </XStack>
-
-          <YStack gap="$2">
-            <XStack w="$full" justifyContent="space-between">
-              <Text>Amount</Text>
-              <XStack gap="$1">
-                <Text opacity={0.8}>Balance:</Text>
-                <Text weight="medium">7.95 {selectedToken.symbol}</Text>
-              </XStack>
-            </XStack>
-
-            <InputField
-              size="large"
-              hintText="-"
-              hintTextProps={{
-                weight: 'medium',
-                variant: 'default',
-                opacity: 0.8,
-              }}
-              keyboardType="decimal-pad"
-              inputMode="decimal"
-              returnKeyType="done"
-              rightElement={
-                <Button
-                  fit
-                  variant="outline"
-                  bg="$green40"
-                  px="$4"
-                  borderRadius="$full"
-                  shadowColor="$shadowPrimary"
-                  shadowOffset={{ width: 0, height: 4 }}
-                  shadowOpacity={0.25}
-                  shadowRadius={4}
-                  elevationAndroid={4}
-                  startIcon={<TokenEthereumIcon width="$5" height="$5" />}
-                  endIcon={<ChevronDownIcon color="$white10" />}
-                  textStyle={{ weight: 'medium' }}
-                  onPress={handleOpenSelectToken}>
-                  {selectedToken.symbol}
-                </Button>
-              }
-            />
-
-            <Sheet
-              isOpen={isSheetOpen}
-              label="Select Token"
-              onOpenChange={setIsSheetOpen}>
-              <YStack gap="$4">
-                {tokens.map(token => (
-                  <XStack
-                    key={token.id}
-                    px="$4"
-                    py="$3.5"
-                    gap="$3"
-                    bg="$green40"
+            <Controller
+              name="network"
+              control={control}
+              render={({
+                field: { onChange, onBlur, value },
+                fieldState: { error },
+              }) => (
+                <>
+                  <ChainSelect
+                    canSelectAll={false}
                     borderWidth="$px"
-                    borderColor="$borderPrimary"
+                    borderColor={error?.message ? '$red20' : '$borderPrimary'}
                     borderRadius="$xl"
-                    shadowColor="$shadowPrimary"
-                    shadowOffset={{ width: 0, height: 4 }}
-                    shadowOpacity={0.25}
-                    shadowRadius={4}
-                    elevationAndroid={4}
-                    pressStyle={{ bg: '$green50' }}
-                    onPress={() => handleSelectToken(token)}>
-                    <TokenEthereumIcon />
-                    <Text>{token.name}</Text>
-                  </XStack>
-                ))}
-              </YStack>
-            </Sheet>
-          </YStack>
-
-          <YStack gap="$2">
-            <Text>Quote</Text>
-
-            <YStack
-              bg="$white70"
-              borderRadius="$xl"
-              borderWidth="$px"
-              borderColor="$borderPrimary">
-              <XStack
-                flex={1}
-                justifyContent="space-between"
-                borderBottomWidth="$px"
-                borderColor="$borderPrimary">
-                <View
-                  flex={1}
-                  justifyContent="center"
-                  paddingHorizontal="$4"
-                  paddingVertical="$3"
-                  borderRightWidth="$px"
-                  borderColor="$borderPrimary">
-                  <Text size="small">Min. received</Text>
-                  <XStack flex={1}>
-                    <Text size="small">17.35 SOL</Text>
-                    <Text size="small" opacity={0.8}>
-                      ($3,065.20)
+                    backgroundColor={error?.message ? '$red30' : '$green80'}
+                    selectedChainId={value}
+                    supportedChains={CHAINS_ALL}
+                    onSelectedChain={chainId => {
+                      onChange(chainId);
+                      onBlur();
+                    }}
+                  />
+                  {error?.message && (
+                    <Text size="small" variant="error">
+                      {error?.message}
                     </Text>
-                  </XStack>
-                </View>
-                <View
-                  flex={1}
-                  justifyContent="center"
-                  paddingHorizontal="$4"
-                  paddingVertical="$3">
-                  <Text size="small">Estimated cost</Text>
-                  <Text size="small">$8-13</Text>
-                </View>
-              </XStack>
-              <XStack justifyContent="space-between">
-                <View
-                  flex={1}
-                  justifyContent="center"
-                  paddingHorizontal="$4"
-                  paddingVertical="$3"
-                  borderRightWidth="$px"
-                  borderColor="$borderPrimary">
-                  <Text size="small">Estimated time</Text>
-                  <Text size="small">6:23</Text>
-                </View>
-                <View
-                  flex={1}
-                  justifyContent="center"
-                  paddingHorizontal="$4"
-                  paddingVertical="$3">
-                  <Text size="small">Providers</Text>
-                  <Text size="small">deBridge</Text>
-                </View>
-              </XStack>
-            </YStack>
+                  )}
+                </>
+              )}
+              rules={{
+                validate: value => {
+                  if (value === null) return 'Network is required';
+                  if (!supportedChains?.includes(value?.toString() || ''))
+                    return 'Unsupported network for this asset';
+                  if (!isValidEthAddress && !isValidSolanaAddress) return;
+                  if (value && value.toString() === SOLANA_CHAIN_ID) {
+                    if (isValidEthAddress) {
+                      return 'Only Solana addresses may be used with the Solana network';
+                    }
+                    return;
+                  }
+
+                  if (isValidSolanaAddress)
+                    return 'Only Ethereum addresses may be used with EVM compatible networks';
+                },
+              }}
+            />
           </YStack>
+          {watch('network') && (
+            <XStack w="$full" p="$4" borderRadius="$3" gap="$3" bg="$white70">
+              <TriangleAlert size={16} mt="$1" />
+              {watch('network') && (
+                <Text size="small" flex={1}>
+                  {`The destination address must support ${getChainName(watch('network'))}. If not, you could lose your funds.`}
+                </Text>
+              )}
+            </XStack>
+          )}
+
+          <WithDrawAmount
+            name="amount"
+            options={portfolioAssetDetail || []}
+            selectedToken={selectedAssetToken?.id}
+            control={control}
+            usdPrice={usdPrice}
+            onAssetTokenChange={setSelectedAssetToken}
+          />
+
+          {quote && (
+            <YStack>
+              <Text>Quote</Text>
+
+              <SwapInfo
+                quote={quote}
+                destinationAssetSymbol={selectedAssetDetails?.symbol || ''}
+                containerStyle={{ mt: '$4' }}
+              />
+            </YStack>
+          )}
         </YStack>
 
-        <Button onPress={handleSubmit}>Transfer ETH</Button>
+        <Button
+          onPress={handleSubmit(onSubmit)}
+          isLoading={
+            quoteFetching
+          }>{`Withdraw ${selectedAssetDetails?.symbol}`}</Button>
       </YStack>
     </MainLayout>
   );

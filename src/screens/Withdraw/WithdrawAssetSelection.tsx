@@ -47,9 +47,13 @@ export const WithdrawAssetSelection = ({
     [portfolioAssetDetail, query],
   );
 
-  const handleSelectToken = (apiSymbol?: string) => {
+  const handleSelectToken = (
+    _apiSymbol?: string,
+    name?: string,
+    id?: string,
+  ) => {
     navigation.navigate(SCREENS.WITHDRAW_DESTINATION, {
-      apiSymbol: apiSymbol || '',
+      token: id || '',
     });
   };
 

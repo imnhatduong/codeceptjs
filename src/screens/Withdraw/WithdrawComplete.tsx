@@ -1,8 +1,7 @@
-import { XStack } from 'tamagui';
+import { XStack, Image } from 'tamagui';
 
 // Components
 import { DepositSuccess, Text } from '@/components';
-import { TokenEthereumIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
 
 // Constants
@@ -10,17 +9,16 @@ import { SCREENS } from '@/constants';
 
 //  Interfaces
 import { WithdrawStackScreenProps } from '@/interfaces';
+import { useWithdrawStore } from '@/stores';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_COMPLETE
 >;
 
 export const WithdrawComplete = (props: WithdrawAssetSelectionProps) => {
-  const {
-    navigation,
-    route: { params },
-  } = props;
-  const { token, amount } = params;
+  const { navigation } = props;
+
+  const transaction = useWithdrawStore(state => state.withdrawTransaction);
 
   const handleConfirm = () => {
     navigation.navigate(SCREENS.BOTTOM_TAB, {
@@ -44,16 +42,21 @@ export const WithdrawComplete = (props: WithdrawAssetSelectionProps) => {
               Your{' '}
             </Text>
             <Text size="small" weight="bold">
-              {amount}{' '}
+              {transaction?.amount}{' '}
             </Text>
-            <TokenEthereumIcon width="$4" height="$4" />
+            {transaction?.thumb && (
+              <Image src={transaction?.thumb} width="$4" height="$4" />
+            )}
             <Text size="small" weight="bold">
               {' '}
-              {token}
+              {transaction?.token}
             </Text>
             <Text size="small" opacity={0.8} textAlign="center">
               {' '}
               was withdrawn to
+            </Text>
+            <Text size="small" textAlign="center">
+              {transaction?.toAddress}
             </Text>
           </XStack>
         }

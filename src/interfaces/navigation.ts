@@ -107,9 +107,10 @@ export type SecurityStackParamList = {
 export type WithdrawStackParamList = {
   [SCREENS.WITHDRAW_ASSET_SELECTION]: undefined;
   [SCREENS.WITHDRAW_DESTINATION]: {
-    apiSymbol: string;
+    token: string;
   };
-  [SCREENS.WITHDRAW_COMPLETE]: { token: string; amount: string };
+  [SCREENS.WITHDRAW_COMPLETE]: undefined;
+  [SCREENS.WITHDRAW_IN_PROGRESS]: undefined;
 };
 
 export type DegenArenaStackParamList = {

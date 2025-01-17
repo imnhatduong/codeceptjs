@@ -61,6 +61,7 @@ export const SCREENS = {
   // Withdraw
   WITHDRAW_ASSET_SELECTION: 'WithdrawAssetSelection',
   WITHDRAW_DESTINATION: ' WithdrawDestination',
+  WITHDRAW_IN_PROGRESS: 'WithdrawInProgress',
   WITHDRAW_COMPLETE: 'WithdrawComplete',
 
   // Degen Arena

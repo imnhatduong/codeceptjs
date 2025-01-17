@@ -10,7 +10,7 @@ import {
 
 export function isSolanaChainId(chainId: number | string) {
   return (
-    chainId.toString() === SOLANA_CHAIN_ID || chainId === SOLANA_WALLET_NETWORK
+    chainId?.toString() === SOLANA_CHAIN_ID || chainId === SOLANA_WALLET_NETWORK
   );
 }
 
@@ -44,7 +44,7 @@ export function getChainName(chainId: number | string | null) {
     return 'Unknown Chain';
   }
 
-  return chain().name;
+  return chain()?.name;
 }
 
 export const getIconByChainId = (

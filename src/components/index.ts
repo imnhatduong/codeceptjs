@@ -54,3 +54,5 @@ export * from './DegenRankLabel';
 
 export * from './Security/SecurityItem';
 export * from './Security/MfaItem';
+
+export * from './WithDrawAmount';

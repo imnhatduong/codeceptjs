@@ -53,7 +53,7 @@ export const DepositQR = ({
   }, [addresses]);
 
   const availableChainIds = CHAINS_ALL.filter(chainId =>
-    supportedChains.includes(chainId.toString()),
+    supportedChains.includes(chainId?.toString()),
   );
 
   const selectedChainAddress =
