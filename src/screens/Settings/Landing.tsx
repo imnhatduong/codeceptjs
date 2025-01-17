@@ -7,14 +7,14 @@ import { ChainClassification, ChainSymbol, SCREENS } from '@/constants';
 // Components
 import { Button, Text } from '@/components';
 import { MainLayout } from '@/layouts';
+import { Logo } from '@/icons';
 import {
-  ChevronRightIcon,
-  CopyIcon,
-  Logo,
-  ShieldIcon,
-  UserIcon,
-  WalletIcon,
-} from '@/icons';
+  User,
+  Shield,
+  Wallet,
+  ChevronRight,
+  Copy,
+} from '@tamagui/lucide-icons';
 
 // Hooks
 import { useAuth } from '@/hooks';
@@ -40,6 +40,10 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
     await setStringAsync(address);
   };
 
+  const handleNavigateAccountDetails = () => {
+    navigation.navigate(SCREENS.ACCOUNT_DETAILS);
+  };
+
   const handleNavigateWallets = () => {
     navigation.navigate(SCREENS.WALLETS);
   };
@@ -50,17 +54,17 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   const menus = [
     {
-      icon: <UserIcon />,
+      icon: <User size={20} />,
       title: 'Account details',
-      onPress: () => navigation.navigate(SCREENS.ACCOUNT_DETAILS),
+      onPress: handleNavigateAccountDetails,
     },
     {
-      icon: <ShieldIcon />,
+      icon: <Shield size={20} />,
       title: 'Security',
       onPress: handleNavigateSecurity,
     },
     {
-      icon: <WalletIcon color="$white10" />,
+      icon: <Wallet size={20} />,
       title: 'Wallets',
       onPress: handleNavigateWallets,
     },
@@ -68,61 +72,59 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
-      <YStack flex={1} w="$full" px="$6">
+      <YStack flex={1} w="$full" px="$6" gap="$4">
         <YStack
-          py="$4"
-          px="$4.5"
+          p="$4"
           br="$4"
           bw="$px"
-          borderColor="$green70"
-          bg="$green80">
-          <Text size="large">Active wallets</Text>
-          <YStack gap="$4" my="$4">
-            {activeWallets?.map(({ chainType, publicAddress }) => {
-              return (
+          borderColor="$borderPrimary"
+          bg="$green80"
+          gap="$4">
+          <Text size="large" weight="bold">
+            Active wallets
+          </Text>
+          <YStack gap="$4">
+            {activeWallets?.map(({ chainType, publicAddress }) => (
+              <XStack
+                key={publicAddress}
+                justifyContent="space-between"
+                alignItems="center"
+                gap="$3">
+                <XStack gap="$3" alignItems="center">
+                  <Logo width="$4.5" height="$4.5" />
+                  <Text weight="medium">
+                    {chainType === ChainSymbol.Solana
+                      ? ChainClassification.Solana
+                      : ChainClassification.EVM}
+                  </Text>
+                </XStack>
+
                 <XStack
-                  key={publicAddress}
-                  justifyContent="space-between"
+                  gap="$3"
                   alignItems="center"
-                  gap="$3">
-                  <XStack gap="$3">
-                    <Logo width="$6" height="$6" />
-                    <Text>
-                      {chainType === ChainSymbol.Solana
-                        ? ChainClassification.Solana
-                        : ChainClassification.EVM}
-                    </Text>
-                  </XStack>
-                  <XStack gap="$3">
-                    <XStack
-                      alignItems="center"
-                      justifyContent="space-between"
-                      gap="$2"
-                      opacity={0.8}>
-                      <Text size="small">{truncateCode(publicAddress, 4)}</Text>
-                    </XStack>
-                    <XStack
-                      alignItems="center"
-                      gap="$2"
-                      pressStyle={{
-                        backgroundColor: '$green70',
-                        opacity: 0.5,
-                      }}
-                      onPress={() => handleCopyToClipboard(publicAddress)}>
-                      <CopyIcon mt="$2" />
-                    </XStack>
+                  pressStyle={{
+                    backgroundColor: '$green70',
+                    opacity: 0.5,
+                  }}
+                  onPress={() => handleCopyToClipboard(publicAddress)}>
+                  <Text size="small" weight="medium" opacity={0.8}>
+                    {truncateCode(publicAddress, 4)}
+                  </Text>
+                  <XStack alignItems="center" gap="$2">
+                    <Copy size={16} opacity={0.8} />
                   </XStack>
                 </XStack>
-              );
-            })}
+              </XStack>
+            ))}
           </YStack>
         </YStack>
 
-        <YStack mt="$4.5">
+        <YStack>
           {menus.map(({ icon, title, onPress }, index) => (
             <XStack
               key={title}
               onPress={onPress}
+              alignItems="center"
               justifyContent="space-between"
               py="$4"
               borderBottomWidth={menus.length === index + 1 ? '$0' : '$px'}
@@ -137,9 +139,9 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
                   justifyContent="center">
                   {icon}
                 </XStack>
-                <Text>{title}</Text>
+                <Text weight="medium">{title}</Text>
               </XStack>
-              <ChevronRightIcon />
+              <ChevronRight size={20} opacity={0.8} />
             </XStack>
           ))}
         </YStack>

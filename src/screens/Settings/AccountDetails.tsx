@@ -10,18 +10,45 @@ import { Logo, SocialTwitterIcon } from '@/icons';
 import { useGetUserProfile } from '@/apis';
 
 // Utils
-import { formatDateToMonthYear } from '@/utils';
+import { formatDateToMonthYear, truncateEmailMiddle } from '@/utils';
 
 export const AccountDetailsScreen = () => {
   const { data, isPending } = useGetUserProfile();
   const email = data?.email;
-  const XUsername = data?.verifiedCredentials[0].oauthUsername || data?.id;
+  const XUsername =
+    data?.verifiedCredentials.find(
+      ({ oauthProvider }) => oauthProvider === 'twitter',
+    )?.oauthUsername || '';
+
   const firstVisit = data?.firstVisit;
 
   // Convert firstVisit to month and year
   const formattedFirstVisit = firstVisit
     ? formatDateToMonthYear(firstVisit)
     : '';
+
+  const accountDetails = [
+    ...(email
+      ? [
+          {
+            icon: <Mail size={20} />,
+            title: 'Email address',
+            value: email.length > 40 ? truncateEmailMiddle(email, 10) : email,
+          },
+        ]
+      : [
+          {
+            icon: <SocialTwitterIcon width="$4" height="$4" color="$white10" />,
+            title: 'Username',
+            value: `@${XUsername}`,
+          },
+        ]),
+    {
+      icon: <Logo width="$5" height="$5" />,
+      title: 'Defi App member since',
+      value: formattedFirstVisit,
+    },
+  ];
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
@@ -37,63 +64,35 @@ export const AccountDetailsScreen = () => {
           {isPending ? (
             <Spinner size="small" />
           ) : (
-            <>
-              {email ? (
-                <XStack gap="$3" alignItems="center">
-                  <XStack
-                    backgroundColor="$green70"
-                    borderRadius="$full"
-                    width="$12"
-                    height="$12"
-                    alignItems="center"
-                    justifyContent="center">
-                    <Mail width="$6" height="$6" />
-                  </XStack>
-
-                  <YStack gap="$1">
-                    <Text weight="medium">Email address</Text>
-                    <Text variant="secondary">{email}</Text>
-                  </YStack>
-                </XStack>
-              ) : (
-                <XStack gap="$3" alignItems="center">
-                  <XStack
-                    backgroundColor="$green70"
-                    borderRadius="$full"
-                    width="$12"
-                    height="$12"
-                    alignItems="center"
-                    justifyContent="center">
-                    <SocialTwitterIcon width="$6" height="$6" />
-                  </XStack>
-                  <YStack gap="$2">
-                    <Text weight="medium">Username</Text>
-                    <Text variant="secondary" ellipsizeMode="tail">
-                      {XUsername}
-                    </Text>
-                  </YStack>
-                </XStack>
-              )}
-              <XStack gap="$3">
+            accountDetails.map(({ icon, title, value }) => (
+              <XStack gap="$3" alignItems="center" key={title}>
                 <XStack
                   backgroundColor="$green70"
                   borderRadius="$full"
-                  width="$12"
-                  height="$12"
+                  width="$8"
+                  height="$8"
                   alignItems="center"
                   justifyContent="center">
-                  <Logo width="$6" height="$6" />
+                  {icon}
                 </XStack>
-                <YStack gap="$2">
-                  <Text weight="medium">Defi App member since</Text>
-                  <Text variant="secondary">{formattedFirstVisit}</Text>
+                <YStack gap="$1">
+                  <Text weight="medium" size="small">
+                    {title}
+                  </Text>
+                  <Text
+                    maxWidth={250}
+                    variant="secondary"
+                    size="small"
+                    wordWrap="break-word">
+                    {value}
+                  </Text>
                 </YStack>
               </XStack>
-            </>
+            ))
           )}
         </YStack>
-        <YStack mt="auto" alignItems="center">
-          <Text size="small" variant="secondary" mb="$4">
+        <YStack mt="auto" alignItems="center" gap="$4">
+          <Text size="small" variant="secondary">
             See something that doesn't look right
           </Text>
           <Button variant="secondary">Contact support</Button>

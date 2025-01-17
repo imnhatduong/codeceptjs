@@ -10,7 +10,6 @@ import { MainLayout } from '@/layouts';
 
 // Icons
 import {
-  CopyIcon,
   EthereumIcon,
   Logo,
   TokenArbitrumOneIcon,
@@ -18,8 +17,8 @@ import {
   TokenBaseIcon,
   TokenEthereumIcon,
   TokenSolanaIcon,
-  UnlinkIcon,
 } from '@/icons';
+import { Copy, Unlink } from '@tamagui/lucide-icons';
 
 // Apis
 import { useGetWallets } from '@/apis';
@@ -42,7 +41,7 @@ export const WalletsScreen = () => {
     activeWallets
       ?.filter(wallet => wallet.chainType === ChainSymbol.EVM)
       ?.map(wallet => ({
-        icon: <Logo width="$6" height="$6" />,
+        icon: <Logo width="$4.5" height="$4.5" />,
         value: wallet.publicAddress,
       })) || [];
 
@@ -50,7 +49,7 @@ export const WalletsScreen = () => {
     activeWallets
       ?.filter(wallet => wallet.chainType === ChainSymbol.Solana)
       ?.map(wallet => ({
-        icon: <Logo width="$6" height="$6" />,
+        icon: <Logo width="$4.5" height="$4.5" />,
         value: wallet.publicAddress,
       })) || [];
 
@@ -58,22 +57,45 @@ export const WalletsScreen = () => {
     await setStringAsync(address);
   };
 
+  const walletAddresses = [
+    {
+      title: 'EVM',
+      value: evmWallet?.publicAddress || '',
+      chains: (
+        <XStack alignItems="center">
+          <EthereumIcon r={-20} width="$5" height="$5" mt="$1" />
+          <TokenArbitrumOneIcon r={-12} width="$4.5" height="$4.5" />
+          <TokenBaseIcon r={-6} width="$4.5" height="$4.5" />
+          <TokenBNBSmartChainIcon width="$4.5" height="$4.5" />
+        </XStack>
+      ),
+      walletList: evmWalletsList,
+      icon: <TokenEthereumIcon width="$4.5" height="$4.5" />,
+    },
+    {
+      title: 'Solana',
+      value: solanaWallet?.publicAddress || '',
+      chains: <TokenSolanaIcon width="$4.5" height="$4.5" />,
+      walletList: solanaWalletsList,
+      icon: <TokenSolanaIcon width="$4.5" height="$4.5" />,
+    },
+  ];
+
   return (
     <MainLayout
       contentContainerStyle={{
         paddingBottom: 24,
         backgroundColor: '$green60',
       }}>
-      <YStack flex={1} w="$full" px="$6">
+      <YStack flex={1} w="$full" px="$6" gap="$6">
         <YStack
-          py="$4"
-          px="$4.5"
+          p="$4"
           br="$4"
           bw="$px"
-          borderColor="$green70"
-          bg="$green80"
-          minHeight="$20">
-          <XStack justifyContent="space-between" alignItems="center">
+          borderColor="$borderPrimary"
+          bg="$green60"
+          gap="$4">
+          <XStack alignItems="center" gap="$4">
             <XStack
               backgroundColor="$green70"
               borderRadius="$3"
@@ -81,115 +103,75 @@ export const WalletsScreen = () => {
               height="$12"
               alignItems="center"
               justifyContent="center">
-              <Logo width="$8" height="$8" />
+              <Logo width="$8" height="$8" color="$white10" />
             </XStack>
+
             <YStack>
-              <Text>Passkey smart account</Text>
-              <Text variant="secondary">
+              <Text weight="medium">Passkey smart account</Text>
+              <Text size="small" opacity={0.8}>
                 Enjoy effortless cross-chain swaps
               </Text>
             </YStack>
           </XStack>
-          <Separator borderColor="$green70" mt="$4" />
 
-          <YStack gap="$3" my="$4">
-            <XStack justifyContent="space-between">
-              <XStack alignItems="center">
-                <XStack minWidth="$16">
-                  <Text>EVM</Text>
-                </XStack>
-                <XStack gap="$3" opacity={0.8} alignItems="center">
-                  <Text size="small">
-                    {truncateCode(evmWallet?.publicAddress || '')}
+          <Separator borderColor="$green70" />
+
+          <YStack gap="$2">
+            {walletAddresses.map(({ title, value, chains }) => (
+              <XStack justifyContent="space-between" key={title}>
+                <XStack alignItems="center" gap="$3">
+                  <Text weight="medium" size="small" w="$12">
+                    {title}
                   </Text>
+
                   <XStack
+                    gap="$3"
+                    opacity={0.5}
                     alignItems="center"
                     pressStyle={{
                       backgroundColor: '$green70',
-                      opacity: 0.5,
                     }}
-                    onPress={() =>
-                      handleCopyToClipboard(evmWallet?.publicAddress || '')
-                    }>
-                    <CopyIcon mt="$2" />
+                    onPress={() => handleCopyToClipboard(value)}>
+                    <Text size="small">{truncateCode(value)}</Text>
+                    <Copy size={16} />
                   </XStack>
                 </XStack>
+
+                {chains}
               </XStack>
-              <XStack alignItems="center">
-                <EthereumIcon r={-32} width="$7" height="$7" />
-                <TokenArbitrumOneIcon mb="$1" r={-20} width="$6" height="$6" />
-                <TokenBaseIcon mb="$1" r={-10} width="$6" height="$6" />
-                <TokenBNBSmartChainIcon mb="$1" width="$6" height="$6" />
-              </XStack>
-            </XStack>
-            <XStack justifyContent="space-between">
-              <XStack alignItems="center">
-                <XStack minWidth="$16">
-                  <Text>Solana</Text>
-                </XStack>
-                <XStack gap="$3" opacity={0.8} alignItems="center">
-                  <Text size="small">
-                    {truncateCode(solanaWallet?.publicAddress || '')}
-                  </Text>
-                  <XStack
-                    alignItems="center"
-                    pressStyle={{
-                      backgroundColor: '$green70',
-                      opacity: 0.5,
-                    }}
-                    onPress={() =>
-                      handleCopyToClipboard(solanaWallet?.publicAddress || '')
-                    }>
-                    <CopyIcon mt="$2" />
-                  </XStack>
-                </XStack>
-              </XStack>
-              <XStack alignItems="center">
-                <TokenSolanaIcon mb="$1" />
-              </XStack>
-            </XStack>
+            ))}
           </YStack>
         </YStack>
 
-        <YStack pt="$8" gap="$4">
-          <Text size="large">Active wallets</Text>
-          <Text variant="secondary" size="small">
-            Set your active wallets for EVM and Solana swaps. Only assets from
-            active wallets will be shown in your portfolio balance
-          </Text>
+        <YStack gap="$4">
+          <YStack gap="$2">
+            <Text weight="medium">Active wallets</Text>
+            <Text opacity={0.8} size="small">
+              Set your active wallets for EVM and Solana swaps. Only assets from
+              active wallets will be shown in your portfolio balance.
+            </Text>
+          </YStack>
 
-          <YStack gap="$4">
-            <XStack justifyContent="space-between">
-              <XStack gap="$3" alignItems="center">
-                <TokenEthereumIcon width="$6" height="$6" />
-                <Text>EVM</Text>
+          {walletAddresses.map(({ title, walletList, icon }) => (
+            <YStack gap="$2" key={`disconnect-wallet-${title}`}>
+              <XStack justifyContent="space-between">
+                <XStack gap="$2" alignItems="center">
+                  {icon}
+                  <Text weight="medium">{title}</Text>
+                </XStack>
+
+                <XStack gap="$2" alignItems="center">
+                  <Unlink size={14} />
+                  <Text weight="medium">Disconnect</Text>
+                </XStack>
               </XStack>
-              <XStack gap="$2" alignItems="center">
-                <UnlinkIcon />
-                <Text>Disconnect</Text>
-              </XStack>
-            </XStack>
-            <WalletsSelect
-              options={evmWalletsList}
-              defaultValue={evmWalletsList[0]}
-            />
-          </YStack>
-          <YStack gap="$4">
-            <XStack justifyContent="space-between">
-              <XStack gap="$3" alignItems="center">
-                <TokenSolanaIcon width="$6" height="$6" />
-                <Text>Solana</Text>
-              </XStack>
-              <XStack gap="$2" alignItems="center">
-                <UnlinkIcon />
-                <Text>Disconnect</Text>
-              </XStack>
-            </XStack>
-            <WalletsSelect
-              options={solanaWalletsList}
-              defaultValue={solanaWalletsList[0]}
-            />
-          </YStack>
+
+              <WalletsSelect
+                options={walletList}
+                defaultValue={walletList[0]}
+              />
+            </YStack>
+          ))}
         </YStack>
       </YStack>
     </MainLayout>

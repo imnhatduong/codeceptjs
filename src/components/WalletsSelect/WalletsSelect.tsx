@@ -3,7 +3,7 @@ import { XStack } from 'tamagui';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { truncateCode } from '@/utils';
-import { ChevronDownIcon } from '@/icons';
+import { ChevronDown } from '@tamagui/lucide-icons';
 
 export interface SelectValue {
   icon: JSX.Element;
@@ -36,20 +36,21 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
   return (
     <XStack>
       <XStack
+        borderWidth="$px"
+        borderColor="$borderPrimary"
         backgroundColor="$primary"
         justifyContent="space-between"
         alignItems="center"
-        borderRadius="$3"
-        pl="$6"
-        pr="$6"
+        borderRadius="$xl"
+        py="$2.5"
+        px="$4"
         width="$full"
-        height="$12"
         onPress={handleOpenSheet}>
-        <XStack gap="$4">
+        <XStack gap="$4" alignItems="center">
           {defaultValue?.icon}
-          <Text>{truncateCode(selectedOption)}</Text>
+          <Text weight="medium">{truncateCode(selectedOption)}</Text>
         </XStack>
-        <ChevronDownIcon />
+        <ChevronDown size={18} />
       </XStack>
 
       <Sheet isOpen={isOpen} onOpenChange={setIsOpen} snapPoints={[40]}>
