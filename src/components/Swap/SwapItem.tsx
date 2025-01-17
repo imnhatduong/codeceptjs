@@ -9,8 +9,8 @@ import {
 } from '@/apis';
 import {
   formatAccountWallets,
-  formatCurrency,
   sortByPopularAssetIds,
+  formatAmountValue,
 } from '@/utils';
 
 // Constants
@@ -136,10 +136,10 @@ export const SwapItem = ({
     }
 
     if (readOnly) {
-      formatCurrency(Number(hint));
+      formatAmountValue(hint);
     }
 
-    return !showUSD ? formatCurrency(Number(hint)) : hint;
+    return formatAmountValue(hint, !showUSD);
   }, [inputValue, readOnly, selectedToken, showUSD, quote]);
 
   return (
@@ -233,6 +233,7 @@ export const SwapItem = ({
                 </Text>
               ),
             })}
+            maxLength={20}
             hintText={hintValue.toString() || ''}
             onChangeText={handleInputValueChange}
           />

@@ -2,7 +2,7 @@ import { ArrowRightLeftIcon, ChevronRightIcon, CloseIcon } from '@/icons';
 import { XStack, YStack, Image } from 'tamagui';
 import { Text } from '../../Text';
 import { Download, Upload } from '@tamagui/lucide-icons';
-import { formatQuantity, formatTimeShort, formatUsdShort } from '@/utils';
+import { formatQuantity, formatTimeShort, formatAmountValue } from '@/utils';
 import { TransactionAsset } from '@/interfaces';
 
 interface TransactionItemProps {
@@ -48,7 +48,7 @@ export const TransactionItem = ({
                 borderStyle="dashed">
                 +{formatQuantity(destinationAsset.amount)}{' '}
                 {destinationAsset.symbol} (
-                {formatUsdShort(destinationAsset.usdValue ?? 0)})
+                {formatAmountValue(destinationAsset.usdValue ?? 0, true)})
               </Text>
             </XStack>
           ),
@@ -73,7 +73,7 @@ export const TransactionItem = ({
                 borderBottomColor="$borderPrimary"
                 borderStyle="dashed">
                 -{formatQuantity(sourceAsset.amount)} {sourceAsset.symbol} (
-                {formatUsdShort(sourceAsset.usdValue ?? 0)})
+                {formatAmountValue(sourceAsset.usdValue ?? 0, true)})
               </Text>
             </XStack>
           ),
@@ -99,7 +99,7 @@ export const TransactionItem = ({
                   borderBottomColor="$borderPrimary"
                   borderStyle="dashed">
                   -{formatQuantity(sourceAsset.amount)} {sourceAsset.symbol} (
-                  {formatUsdShort(sourceAsset.usdValue ?? 0)})
+                  {formatAmountValue(sourceAsset.usdValue ?? 0, true)})
                 </Text>
               </XStack>
               <XStack gap="$2" alignItems="center">
@@ -117,7 +117,7 @@ export const TransactionItem = ({
                   borderStyle="dashed">
                   +{formatQuantity(destinationAsset.amount)}{' '}
                   {destinationAsset.symbol} (
-                  {formatUsdShort(destinationAsset.usdValue ?? 0)})
+                  {formatAmountValue(destinationAsset.usdValue ?? 0, true)})
                 </Text>
               </XStack>
             </YStack>

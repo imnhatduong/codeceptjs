@@ -54,8 +54,8 @@ export const DegenArenaHeader = ({
             {iconLeft}
           </Stack>
         )}
-        {showCenter &&
-          (title ? (
+        {showCenter ? (
+          title ? (
             <Text flex={1} textAlign="center" size="large" weight="bold">
               {title}
             </Text>
@@ -67,7 +67,10 @@ export const DegenArenaHeader = ({
                 source={require('@/assets/images/degen-arena-logo.png')}
               />
             </Stack>
-          ))}
+          )
+        ) : (
+          <Stack w="$10" h="$10" />
+        )}
         {onClose && (
           <Stack
             position="absolute"
