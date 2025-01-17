@@ -76,9 +76,13 @@ export const useDetailPortfolio = ({
 export const useValueChangePortfolio = ({
   evmAddress,
   solanaAddress,
+  refetchInterval,
+  enabled = true,
 }: {
   evmAddress: string;
   solanaAddress: string;
+  refetchInterval?: number;
+  enabled?: boolean;
 }) => {
   return useQuery({
     queryKey: [QUERY_KEY.CHART_PORTFOLIO, evmAddress, solanaAddress],
@@ -86,7 +90,8 @@ export const useValueChangePortfolio = ({
       await httpClient.get<HistoricUsdValue[]>(
         API_ROUTES.CHART_PORTFOLIO(evmAddress, solanaAddress),
       ),
-    enabled: !!evmAddress || !!solanaAddress,
+    enabled: enabled && (!!evmAddress || !!solanaAddress),
+    refetchInterval,
   });
 };
 

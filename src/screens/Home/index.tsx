@@ -51,12 +51,14 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
       enabled: isFocusedScreen,
+      refetchInterval: 5000,
     });
   const { data: portfolioDetails = [], isLoading: isLoadingDetailPortfolio } =
     useDetailPortfolio({
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
       enabled: isFocusedScreen,
+      refetchInterval: 5000,
     });
   const {
     data: portfolioValueChange = [],
@@ -64,6 +66,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   } = useValueChangePortfolio({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
+    refetchInterval: 5000,
+    enabled: isFocusedScreen,
   });
   const { data: user, isLoading: isLoadingUserDefiProfile } =
     useGetUserDefiProfile();
