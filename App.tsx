@@ -31,7 +31,7 @@ SplashScreen.preventAutoHideAsync();
 
 // Set the animation options
 SplashScreen.setOptions({
-  duration: 200,
+  duration: 400,
   fade: true,
 });
 

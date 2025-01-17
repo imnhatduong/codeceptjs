@@ -5,6 +5,7 @@ import { SwapState, SwapStore } from './types';
 const INITIAL_STATE: SwapState = {
   solanaTxMode: 'auto',
   currentQuote: null,
+  activeQuoteId: undefined,
   routePreview: [],
 };
 
@@ -15,4 +16,5 @@ export const useSwapStore = create<SwapStore>()(set => ({
   setActiveQuoteId: quoteId => set({ activeQuoteId: quoteId }),
   setCurrentQuote: quote => set({ currentQuote: quote }),
   setRoutePreview: routePreview => set({ routePreview }),
+  clearSwap: () => set({ ...INITIAL_STATE }),
 }));

@@ -13,4 +13,5 @@ export type SwapStore = SwapState & {
   setActiveQuoteId: (quoteId: string) => void;
   setCurrentQuote: (quote: Quote | null) => void;
   setRoutePreview: (routePreview: ExtendedCompletedRoute[]) => void;
+  clearSwap: () => void;
 };

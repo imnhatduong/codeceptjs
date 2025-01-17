@@ -73,7 +73,7 @@ export const validateBiometric = async (type: BiometricType) => {
     const results = await authenticateAsync({
       promptMessage: `Defi needs to use ${type} to continue.`,
       fallbackLabel: 'Enter password',
-      cancelLabel: 'Cancel',
+      requireConfirmation: false,
     });
 
     if (results.success) {

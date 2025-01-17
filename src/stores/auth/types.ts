@@ -17,11 +17,11 @@ export type AuthStore = AuthState & {
   setEnabledBiometric: (enable: boolean) => void;
   setBiometricType: (type: BiometricType) => void;
   setToken: (token: string) => void;
-  signOut: () => void;
   setIsOnboarding: (isOnboarding: boolean) => void;
   setMfa: (mfa: Mfa) => void;
   deleteMfa: (id: string) => void;
   setMfaToken: (token: string) => void;
   setIsDeletingMfa: (isDeleting: boolean) => void;
   setBiometricPermission: (permission: BiometricPermission) => void;
+  clearAuth: () => void;
 };

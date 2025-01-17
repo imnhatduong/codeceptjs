@@ -17,16 +17,15 @@ export const useAuth = () => {
   const [setUser, clearUser, setAccount] = useUserStore(
     useShallow(state => [state.setUser, state.clearUser, state.setAccount]),
   );
-  const [setIsAuthenticated, setToken, setIsOnboarding, signOut] = useAuthStore(
-    state => [
+  const [setIsAuthenticated, setToken, setIsOnboarding, clearAuth] =
+    useAuthStore(state => [
       state.setIsAuthenticated,
       state.setToken,
       state.setIsOnboarding,
-      state.signOut,
-    ],
-  );
+      state.clearAuth,
+    ]);
 
-  const clearSolanaTxMode = useSwapStore(state => state.clearSolanaTxMode);
+  const clearSwap = useSwapStore(state => state.clearSwap);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const getAccount = useCallback(async () => {
@@ -125,20 +124,38 @@ export const useAuth = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [auth.authenticatedUser, auth.token, wallets.userWallets.length],
   );
-
   const onLogout = useCallback(() => {
     clearUser();
-    signOut();
-    clearSolanaTxMode();
+    clearSwap();
+    clearAuth();
     // There is a slight delay so existing entries don't get re-cached
     setTimeout(() => queryClient.clear(), 10);
     auth.logout();
-  }, [auth, clearSolanaTxMode, clearUser, signOut]);
+  }, [auth, clearAuth, clearSwap, clearUser]);
 
   return {
     onLogout,
     onLoginSuccess,
     getAccount,
     errorMsg,
+  };
+};
+
+export const useAutoLogout = () => {
+  const { auth } = useDynamic();
+
+  const clearUser = useUserStore(useShallow(state => state.clearUser));
+  const clearAuth = useAuthStore(state => state.clearAuth);
+  const clearSwap = useSwapStore(state => state.clearSwap);
+
+  const autoLogout = useCallback(() => {
+    clearUser();
+    clearSwap();
+    clearAuth();
+    auth.logout();
+  }, [auth, clearAuth, clearSwap, clearUser]);
+
+  return {
+    autoLogout,
   };
 };

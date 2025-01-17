@@ -44,7 +44,7 @@ export const useAuthStore = createWithEqualityFn<AuthStore>()(
       setIsDeletingMfa: isDeleting => set({ isDeletingMfa: isDeleting }),
       setBiometricPermission: biometricPermission =>
         set({ biometricPermission }),
-      signOut: () => {
+      clearAuth: () => {
         set({ ...INITIAL_STATE });
       },
     }),

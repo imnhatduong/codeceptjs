@@ -4,7 +4,7 @@ import { Alert } from 'react-native';
 import { useAuthStore } from '@/stores';
 import { useAppState } from './useAppState';
 import { checkAvailableBiometricsAtDevice } from '@/utils/biometric';
-import { useAuth } from './useAuth';
+import { useAutoLogout } from './useAuth';
 import { useBiometric } from './useBiometric';
 
 export const useInitialize = () => {
@@ -13,7 +13,7 @@ export const useInitialize = () => {
     state.biometricType,
     state.setEnabledBiometric,
   ]);
-  const { onLogout } = useAuth();
+  const { autoLogout } = useAutoLogout();
   const { biometricValidation, getBiometric } = useBiometric();
 
   const prepare = async () => {
@@ -41,7 +41,7 @@ export const useInitialize = () => {
         Alert.alert(
           'Authentication failed.',
           'Please log in with your email or social account.',
-          [{ text: 'OK', onPress: onLogout }],
+          [{ text: 'OK', onPress: autoLogout }],
         );
       },
     });
