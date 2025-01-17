@@ -8,9 +8,12 @@ import { dynamicClient, useDynamic } from '@/services';
 import { UserProfile } from '@dynamic-labs/types';
 import { defiSdk } from '@/configs';
 import { queryClient } from '@/configs';
+import { useCreateDefiUser } from '@/apis';
 
 export const useAuth = () => {
   const { auth, wallets } = useDynamic();
+  const { mutate: createDefiUser } = useCreateDefiUser();
+
   const [setUser, clearUser, setAccount] = useUserStore(
     useShallow(state => [state.setUser, state.clearUser, state.setAccount]),
   );
@@ -108,6 +111,8 @@ export const useAuth = () => {
           if (wallets.userWallets.length === 0) {
             setIsOnboarding(true);
             await wallets.embedded.createWallet();
+
+            createDefiUser();
           }
         }
 
