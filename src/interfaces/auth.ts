@@ -33,3 +33,11 @@ export enum BiometricPermission {
   GRANTED = 'GRANTED',
   UNDETERMINED = 'UNDETERMINED',
 }
+
+export enum BiometricType {
+  FACE_ID = 'Face ID',
+  TOUCH_ID = 'Touch ID',
+  FACE_RECOGNITION = 'Face recognition',
+  FINGERPRINT = 'Fingerprint',
+  IRIS = 'Iris',
+}

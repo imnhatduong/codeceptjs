@@ -28,9 +28,10 @@ export const MFADevicesScreen = ({ navigation }: Props) => {
     refetch();
   }, [refetch]);
 
-  const [mfa, setIsDeletingMfa] = useAuthStore(
-    useShallow(state => [state.mfa, state.setIsDeletingMfa]),
-  );
+  const [mfa, setIsDeletingMfa] = useAuthStore(state => [
+    state.mfa,
+    state.setIsDeletingMfa,
+  ]);
 
   const handleNavigateVerification = (id: string) => {
     setIsDeletingMfa(true);

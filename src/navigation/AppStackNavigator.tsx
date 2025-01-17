@@ -31,9 +31,10 @@ const AppStack = createNativeStackNavigator<AppStackParamList>();
 const RootStack = createNativeStackNavigator<RootStackParamList>();
 
 export const RootStackNavigator = () => {
-  const [isAuthenticated, isOnboarding] = useAuthStore(
-    useShallow(state => [state.isAuthenticated, state.isOnboarding]),
-  );
+  const [isAuthenticated, isOnboarding] = useAuthStore(state => [
+    state.isAuthenticated,
+    state.isOnboarding,
+  ]);
 
   return (
     <RootStack.Navigator

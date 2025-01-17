@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { TouchableOpacity } from 'react-native';
+import { Alert, TouchableOpacity } from 'react-native';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
@@ -34,7 +34,7 @@ import { MainLayout } from '@/layouts';
 import { SwapRouting } from './SwapRouting';
 import { SwapSetting } from './SwapSetting';
 import { usePreconfirmQuote, useSwapRoute, useSwapRouteFlow } from '@/apis';
-import { useSwapStore } from '@/stores';
+import { useSwapStore, useAuthStore } from '@/stores';
 import { useShallow } from 'zustand/react/shallow';
 import {
   getQuoteStatusMessage,
@@ -42,7 +42,7 @@ import {
   SwapErrorType,
 } from '@/utils/swap';
 import { limitDecimals } from '@/utils';
-import { useAccount, useHasSolanaWallet } from '@/hooks';
+import { useAccount, useHasSolanaWallet, useBiometric } from '@/hooks';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
@@ -54,6 +54,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
   const hasSolanaWallet = useHasSolanaWallet();
+  const { biometricValidation } = useBiometric();
+  const [isEnabledBiometric] = useAuthStore(state => [
+    state.isEnabledBiometric,
+  ]);
 
   const [setCurrentQuote, setRoutePreview] = useSwapStore(
     useShallow(state => [state.setCurrentQuote, state.setRoutePreview]),
@@ -161,11 +165,29 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user?.slippage]);
 
-  const handleSwap = async () => {
+  const handleNavigateSwap = async () => {
     if (!quote) return;
+
     setCurrentQuote(quote);
     setRoutePreview(routePreview);
     navigation.navigate(SCREENS.SWAP_IN_PROGRESS);
+  };
+
+  const handleSwap = async () => {
+    if (!quote) return;
+
+    if (isEnabledBiometric) {
+      biometricValidation({
+        onSuccess: () => {
+          handleNavigateSwap();
+        },
+        onError: () => {
+          Alert.alert('Authentication failed.');
+        },
+      });
+    } else {
+      handleNavigateSwap();
+    }
   };
 
   const handleShowSetting = () => {

@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { YStack, Image } from 'tamagui';
-import { useShallow } from 'zustand/react/shallow';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -9,8 +8,8 @@ import { SCREENS } from '@/constants';
 import { OnboardingStackScreenProps, BiometricPermission } from '@/interfaces';
 
 // Logic
+import { checkAvailableBiometricsAtDevice } from '@/utils/biometric';
 import { useAuthStore } from '@/stores';
-import { isIOS } from '@/utils';
 
 // Components
 import { MainLayout } from '@/layouts';
@@ -22,47 +21,51 @@ type Props = OnboardingStackScreenProps<typeof SCREENS.SETUP_BIOMETRIC>;
 
 export const SetupBiometricScreen = ({ navigation }: Props) => {
   const [isLoading, setIsLoading] = useState(false);
+
   const [
+    isOnboarding,
     biometricType,
-    biometricPermission,
-    checkAvailableBiometric,
     setEnabledBiometric,
     setBiometricPermission,
-  ] = useAuthStore(
-    useShallow(state => [
-      state.biometricType,
-      state.biometricPermission,
-      state.checkAvailableBiometric,
-      state.setEnabledBiometric,
-      state.setBiometricPermission,
-    ]),
-  );
+  ] = useAuthStore(state => [
+    state.isOnboarding,
+    state.biometricType,
+    state.setEnabledBiometric,
+    state.setBiometricPermission,
+  ]);
 
-  const handleAllowBiometric = useCallback(() => {
-    setEnabledBiometric(true);
-    setBiometricPermission(BiometricPermission.GRANTED);
-  }, [setBiometricPermission, setEnabledBiometric]);
-
-  const handleCancelBiometric = useCallback(() => {
-    setBiometricPermission(BiometricPermission.DENIED);
-    setEnabledBiometric(false);
-  }, [setBiometricPermission, setEnabledBiometric]);
-
-  useEffect(() => {
-    if (biometricPermission === BiometricPermission.GRANTED) {
+  const handleNavigate = useCallback(() => {
+    if (isOnboarding) {
       navigation.navigate(SCREENS.DEPOSIT_STACK, {
         screen: SCREENS.FUNDING,
       });
+    } else {
+      navigation.goBack();
     }
-  }, [biometricPermission, navigation]);
+  }, [isOnboarding, navigation]);
 
-  useEffect(() => {
-    if (
-      biometricType &&
-      biometricPermission === BiometricPermission.UNDETERMINED
-    ) {
+  const handleAllowBiometric = () => {
+    setEnabledBiometric(true);
+    setBiometricPermission(BiometricPermission.GRANTED);
+    handleNavigate();
+  };
+
+  const handleCancelBiometric = () => {
+    setEnabledBiometric(false);
+    setBiometricPermission(BiometricPermission.DENIED);
+    handleNavigate();
+  };
+
+  const handleSetupBiometric = async () => {
+    setIsLoading(true);
+    const available = await checkAvailableBiometricsAtDevice({
+      showNotification: true,
+      callback: handleNavigate,
+    });
+
+    if (available) {
       Alert.alert(
-        `Do you want to allow "Defi" to use ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`,
+        `Do you want to allow "Defi" to use ${biometricType}?`,
         'Defi needs to authenticate',
         [
           {
@@ -77,26 +80,9 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
         ],
       );
     }
-  }, [
-    biometricPermission,
-    biometricType,
-    handleAllowBiometric,
-    handleCancelBiometric,
-  ]);
 
-  const handleNavigate = useCallback(() => {
-    navigation.navigate(SCREENS.DEPOSIT_STACK, {
-      screen: SCREENS.FUNDING,
-    });
-  }, [navigation]);
-
-  const handleSetupBiometric = useCallback(async () => {
-    // TODO: Call API to save user's biometric status on server
-    // Using real loading when request api
-    setIsLoading(true);
-    await checkAvailableBiometric();
     setIsLoading(false);
-  }, [checkAvailableBiometric]);
+  };
 
   return (
     <MainLayout>
@@ -108,7 +94,7 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
         px="$6">
         <YStack gap="$2">
           <Text size="extraLarge" weight="bold">
-            {`Enable ${isIOS() ? 'Face recognition' : 'Fingerprint'}?`}
+            {`Enable ${biometricType || 'Biometric'}?`}
           </Text>
           <Text size="small" opacity={0.8}>
             Instantly and securely log in to your account.
@@ -132,9 +118,11 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
         </YStack>
 
         <YStack gap="$2">
-          <Button variant="ghost" onPress={handleNavigate}>
-            Remind me later
-          </Button>
+          {isOnboarding && (
+            <Button variant="ghost" onPress={handleNavigate}>
+              Remind me later
+            </Button>
+          )}
           <Button isLoading={isLoading} onPress={handleSetupBiometric}>
             Set up now
           </Button>

@@ -18,13 +18,14 @@ export const useAuth = () => {
     useShallow(state => [state.setUser, state.clearUser, state.setAccount]),
   );
   const [setIsAuthenticated, setToken, setIsOnboarding, signOut] = useAuthStore(
-    useShallow(state => [
+    state => [
       state.setIsAuthenticated,
       state.setToken,
       state.setIsOnboarding,
       state.signOut,
-    ]),
+    ],
   );
+
   const clearSolanaTxMode = useSwapStore(state => state.clearSolanaTxMode);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 

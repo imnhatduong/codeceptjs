@@ -17,6 +17,7 @@ import { DegenArenaNavigator } from './DegenArenaNavigator';
 import {
   AccountDetailsScreen,
   SecuritySettingScreen,
+  SetupBiometricScreen,
   WalletsScreen,
 } from '@/screens';
 import { DashboardHeader } from '@/components';
@@ -81,6 +82,14 @@ export const DashboardNavigator = () => {
         component={MfaNavigator}
         options={{
           headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.SETUP_BIOMETRIC}
+        component={SetupBiometricScreen}
+        options={{
+          headerShown: true,
+          header: props => <DashboardHeader {...props} title="Security" />,
         }}
       />
     </Stack.Navigator>

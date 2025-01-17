@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
-import { useShallow } from 'zustand/react/shallow';
 
 // Logic
-import { isIOS } from '@/utils';
 import { useGetMFA } from '@/apis';
 import { useAuthStore } from '@/stores';
 
@@ -10,7 +8,7 @@ import { useAuthStore } from '@/stores';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { SecurityStackScreenProps } from '@/interfaces';
+import { BiometricPermission, SecurityStackScreenProps } from '@/interfaces';
 
 // Components
 import { ScanFace, Smartphone } from '@tamagui/lucide-icons';
@@ -27,9 +25,19 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
     refetch();
   }, [refetch]);
 
-  const [isEnabledBiometric, mfa] = useAuthStore(
-    useShallow(state => [state.isEnabledBiometric, state.mfa]),
-  );
+  const [
+    isEnabledBiometric,
+    mfa,
+    biometricType,
+    biometricPermission,
+    setEnabledBiometric,
+  ] = useAuthStore(state => [
+    state.isEnabledBiometric,
+    state.mfa,
+    state.biometricType,
+    state.biometricPermission,
+    state.setEnabledBiometric,
+  ]);
 
   const handleUpdateMFA = () => {
     navigation.navigate(SCREENS.MFA_STACK, {
@@ -38,7 +46,11 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
   };
 
   const handleUpdateBiometric = () => {
-    navigation.navigate(SCREENS.SETUP_BIOMETRIC);
+    if (biometricPermission === BiometricPermission.GRANTED) {
+      setEnabledBiometric(!isEnabledBiometric);
+    } else {
+      navigation.navigate(SCREENS.SETUP_BIOMETRIC);
+    }
   };
 
   return (
@@ -59,12 +71,13 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
           />
           <Separator borderColor="$green35" />
           <SecurityItem
-            title={isIOS() ? 'Face ID' : 'Touch ID'}
-            description={`Protect the app with ${isIOS() ? 'Face ID' : 'Touch ID'}.`}
+            title={biometricType || 'Biometric'}
+            description={`Protect the app with ${biometricType || 'biometric'}.`}
             isChecked={isEnabledBiometric}
             label="More secure"
             icon={<ScanFace color="$white55" size="$4" />}
             onChange={handleUpdateBiometric}
+            onDetail={handleUpdateBiometric}
           />
         </YStack>
       </YStack>

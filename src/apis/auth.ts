@@ -55,7 +55,7 @@ export const useRegisterMFA = () =>
   });
 
 export const useGetMFA = () => {
-  const [setMfa] = useAuthStore(useShallow(state => [state.setMfa]));
+  const [setMfa] = useAuthStore(state => [state.setMfa]);
 
   const { data, error, ...rest } = useQuery({
     queryKey: [QUERY_KEY.MFA_LIST],

@@ -23,7 +23,7 @@ const SOCIAL_LOGIN_METHODS_BASE: {
 export const SOCIAL_LOGIN_METHODS: {
   icon: JSX.Element;
   provider: SocialProvider;
-}[] = isAndroid()
+}[] = isAndroid
   ? SOCIAL_LOGIN_METHODS_BASE.filter(({ provider }) => provider !== 'apple')
   : SOCIAL_LOGIN_METHODS_BASE;
 

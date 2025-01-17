@@ -1,19 +1,86 @@
-import * as LocalAuthentication from 'expo-local-authentication';
+import { BiometricType } from '@/interfaces';
+import { isIOS } from '@/utils';
+import {
+  AuthenticationType,
+  supportedAuthenticationTypesAsync,
+  authenticateAsync,
+  isEnrolledAsync,
+} from 'expo-local-authentication';
 import { Alert } from 'react-native';
 
-export const getBiometrics = async () => {
-  // Check if biometrics are set up
-  const hasBiometrics = await LocalAuthentication.isEnrolledAsync();
-  if (!hasBiometrics) {
-    Alert.alert('No biometric authentication methods available');
-    return false;
+export const BIOMETRIC_MAPPING = {
+  [AuthenticationType.FACIAL_RECOGNITION]: {
+    title: isIOS ? BiometricType.FACE_ID : BiometricType.FACE_RECOGNITION,
+  },
+  [AuthenticationType.FINGERPRINT]: {
+    title: isIOS ? BiometricType.TOUCH_ID : BiometricType.FINGERPRINT,
+  },
+  [AuthenticationType.IRIS]: {
+    title: BiometricType.IRIS,
+  },
+};
+
+export const checkAvailableBiometricsAtDevice = async ({
+  showNotification,
+  callback,
+}: {
+  showNotification?: boolean;
+  callback?: () => void;
+}) => {
+  const savedBiometricAtDevice = await isEnrolledAsync();
+  if (!savedBiometricAtDevice && showNotification) {
+    Alert.alert('Biometric not found.', 'Please setup biometric first.', [
+      { text: 'OK', onPress: callback },
+    ]);
   }
 
-  // Authenticate user
-  const { success } = await LocalAuthentication.authenticateAsync({
-    promptMessage: 'Authenticate with Biometrics',
-    fallbackLabel: 'Use Password',
-  });
+  return savedBiometricAtDevice;
+};
 
-  return success;
+export const getBiometricType = async () => {
+  const types = await supportedAuthenticationTypesAsync();
+  let type: BiometricType | undefined;
+
+  if (types.length) {
+    const faceId = types.find(
+      it => it === AuthenticationType.FACIAL_RECOGNITION,
+    );
+
+    const touchId = types.find(it => it === AuthenticationType.FINGERPRINT);
+
+    const irisId = types.find(it => it === AuthenticationType.IRIS);
+
+    switch (true) {
+      case !!faceId:
+        type = BIOMETRIC_MAPPING[AuthenticationType.FACIAL_RECOGNITION].title;
+        break;
+      case !!touchId:
+        type = BIOMETRIC_MAPPING[AuthenticationType.FINGERPRINT].title;
+        break;
+      case !!irisId:
+        type = BIOMETRIC_MAPPING[AuthenticationType.IRIS].title;
+        break;
+      default:
+        break;
+    }
+  }
+
+  return type;
+};
+
+export const validateBiometric = async (type: BiometricType) => {
+  try {
+    const results = await authenticateAsync({
+      promptMessage: `Defi needs to use ${type} to continue.`,
+      fallbackLabel: 'Enter password',
+      cancelLabel: 'Cancel',
+    });
+
+    if (results.success) {
+      return true;
+    }
+    return false;
+  } catch (error) {
+    return false;
+  }
 };

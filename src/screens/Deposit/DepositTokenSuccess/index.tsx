@@ -25,9 +25,10 @@ export const DepositTokenSuccessScreen = ({
 }: DepositTokenSuccessScreenProps) => {
   const { token, amount, thumb } = route?.params;
 
-  const [isOnboarding, setIsOnboarding] = useAuthStore(
-    useShallow(state => [state.isOnboarding, state.setIsOnboarding]),
-  );
+  const [isOnboarding, setIsOnboarding] = useAuthStore(state => [
+    state.isOnboarding,
+    state.setIsOnboarding,
+  ]);
 
   const handleConfirm = () => {
     setIsOnboarding(false);

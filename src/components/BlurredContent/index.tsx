@@ -61,7 +61,7 @@ export const BlurredContent = ({
 
   return (
     <BlurContainer {...stackProps}>
-      {isIOS() ? (
+      {isIOS ? (
         <BlurView
           style={StyleSheet.absoluteFillObject}
           blurAmount={blurConfig.blurAmount}

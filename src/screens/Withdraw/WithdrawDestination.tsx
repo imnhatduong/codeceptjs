@@ -14,6 +14,7 @@ import {
   WithDrawAmount,
 } from '@/components';
 import { SwapInfo } from '@/components/Swap/SwapInfo';
+import { Alert } from 'react-native';
 
 // Constants
 import {
@@ -33,6 +34,7 @@ import {
   validateEthereumAddress,
   validateSolanaAddress,
 } from '@/utils';
+import { useBiometric } from '@/hooks';
 
 // APIs
 import {
@@ -46,7 +48,7 @@ import {
 } from '@/apis';
 
 // Store
-import { useWithdrawStore } from '@/stores';
+import { useAuthStore, useWithdrawStore } from '@/stores';
 
 type WithdrawDestinationProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_DESTINATION
@@ -73,6 +75,10 @@ export const WithdrawDestination = ({
     evmAddress: evmAddress || '',
     solanaAddress: solanaAddress || '',
   });
+  const [isEnabledBiometric] = useAuthStore(state => [
+    state.isEnabledBiometric,
+  ]);
+  const { biometricValidation } = useBiometric();
 
   const { mutate: prefetchTransferQuote } = usePrefetchTransferQuote();
 
@@ -128,13 +134,16 @@ export const WithdrawDestination = ({
         token,
       });
     }
-  }, [prefetchTransferQuote, evmAddress, solanaAddress, token, networkValue]);
+  }, [
+    prefetchTransferQuote,
+    evmAddress,
+    solanaAddress,
+    token,
+    networkValue,
+    selectedAssetDetails?.id,
+  ]);
 
-  const {
-    data: transferQuote,
-    refetch: refetchQuote,
-    isLoading: quoteFetching,
-  } = useTransferRoute({
+  const { data: transferQuote, isLoading: quoteFetching } = useTransferRoute({
     token: token || '',
     chainId: networkValue?.toString() || '',
     amount: amountValue,
@@ -170,7 +179,7 @@ export const WithdrawDestination = ({
     }
   }, [preconfirmQuote, quote?.id]);
 
-  const onSubmit = () => {
+  const handleNavigate = () => {
     if (!quote) return;
     setCurrentQuote(quote);
     setRoutePreview(routePreview);
@@ -183,9 +192,32 @@ export const WithdrawDestination = ({
     navigation.navigate(SCREENS.WITHDRAW_IN_PROGRESS);
   };
 
+  const onSubmit = () => {
+    if (!quote) return;
+
+    if (isEnabledBiometric) {
+      biometricValidation({
+        onSuccess: () => {
+          handleNavigate();
+        },
+        onError: () => {
+          Alert.alert('Authentication failed.');
+        },
+      });
+    } else {
+      handleNavigate();
+    }
+  };
+
   return (
     <MainLayout>
-      <YStack width="$full" flex={1} px="$6" justifyContent="space-between">
+      <YStack
+        width="$full"
+        flex={1}
+        px="$6"
+        py="$6"
+        justifyContent="space-between"
+        flexBasis={0}>
         <YStack gap="$6" mb="$6">
           <YStack gap="$2">
             <Text>Address</Text>
@@ -300,7 +332,7 @@ export const WithdrawDestination = ({
         <Button
           onPress={handleSubmit(onSubmit)}
           isLoading={
-            quoteFetching
+            quoteFetching || isFlowFetching
           }>{`Withdraw ${selectedAssetDetails?.symbol}`}</Button>
       </YStack>
     </MainLayout>

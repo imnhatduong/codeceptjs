@@ -1,5 +1,5 @@
 import 'react-native-get-random-values';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -11,7 +11,6 @@ import {
   Manrope_700Bold,
 } from '@expo-google-fonts/manrope';
 import * as SplashScreen from 'expo-splash-screen';
-import { useShallow } from 'zustand/react/shallow';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 // Navigation
@@ -22,18 +21,17 @@ import { config } from '@/themes';
 
 // Logic
 import { dynamicClient } from '@/services';
-import { useAuthStore } from '@/stores';
 import { queryClient } from '@/configs';
+import { useInitialize } from '@/hooks';
 
-// Interfaces
-import { BiometricPermission } from '@/interfaces';
+// Constants
 import { ENV } from '@/constants';
 
 SplashScreen.preventAutoHideAsync();
 
 // Set the animation options
 SplashScreen.setOptions({
-  duration: 1000,
+  duration: 200,
   fade: true,
 });
 
@@ -48,44 +46,14 @@ const App = () => {
     'Manrope-SemiBold': Manrope_600SemiBold,
     'Manrope-Bold': Manrope_700Bold,
   });
-  const [appIsReady, setAppIsReady] = useState(false);
-  const [
-    isAuthenticated,
-    isPassedBiometric,
-    biometricType,
-    biometricPermission,
-    validateBiometric,
-  ] = useAuthStore(
-    useShallow(state => [
-      state.isAuthenticated,
-      state.isPassedBiometric,
-      state.biometricType,
-      state.biometricPermission,
-      state.validateBiometric,
-    ]),
-  );
+
+  const { appIsReady } = useInitialize();
 
   useEffect(() => {
-    async function prepare() {
-      if (
-        isAuthenticated &&
-        biometricPermission === BiometricPermission.GRANTED &&
-        biometricType
-      ) {
-        await validateBiometric(biometricType);
-      }
-    }
-
-    prepare();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isAuthenticated]);
-
-  useEffect(() => {
-    if (isPassedBiometric) {
-      setAppIsReady(true);
+    if (appIsReady) {
       SplashScreen.hide();
     }
-  }, [isPassedBiometric, loaded]);
+  }, [appIsReady]);
 
   if (!loaded && !error && !appIsReady) {
     return null;

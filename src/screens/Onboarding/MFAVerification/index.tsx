@@ -25,11 +25,7 @@ export const MFAVerificationScreen = ({
   },
 }: Props) => {
   const [isOnboarding, isDeletingMfa, setIsDeletingMfa] = useAuthStore(
-    useShallow(state => [
-      state.isOnboarding,
-      state.isDeletingMfa,
-      state.setIsDeletingMfa,
-    ]),
+    state => [state.isOnboarding, state.isDeletingMfa, state.setIsDeletingMfa],
   );
 
   const handleDeleteSuccess = useCallback(async () => {
