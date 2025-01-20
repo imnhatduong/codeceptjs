@@ -259,6 +259,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
         justifyContent="space-between">
         <YStack>
           <SwapItem
+            key={inputTokenId}
             hasSwapUSD
             selectedToken={inputToken}
             quote={quote}
@@ -283,6 +284,7 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
           </YStack>
           <Stack mt="$4">
             <SwapItem
+              key={outputTokenId}
               selectedToken={outputToken}
               readOnly
               isPending={quoteFetching || isFlowFetching}
