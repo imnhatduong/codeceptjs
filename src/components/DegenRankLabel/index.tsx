@@ -25,8 +25,12 @@ const RANKS = {
   },
 } as const;
 
-export const DegenRankLabel = ({ rank, textStyle }: DegenRankLabelProps) => {
-  const rankStyle = rank <= 3 ? RANKS[rank as 1 | 2 | 3] : RANKS.BASE;
+export const DegenRankLabel = ({
+  rank = 0,
+  textStyle,
+}: DegenRankLabelProps) => {
+  const rankStyle =
+    rank > 0 && rank <= 3 ? RANKS[rank as 1 | 2 | 3] : RANKS.BASE;
 
   return (
     <XStack

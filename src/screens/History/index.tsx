@@ -101,6 +101,8 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
     [transactions],
   );
 
+  const hasSelectedAsset = !!selectedAsset.name;
+
   // Add this function to validate dates
   const validateDates = (start: Date | null, end: Date | null) => {
     if (start && end && start > end) {
@@ -143,7 +145,12 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   };
 
   const handleToggleSearchAsset = () => {
-    selectedAsset ? setSelectedAsset('') : setIsOpenTokenSelection(true);
+    hasSelectedAsset
+      ? setSelectedAsset({
+          symbol: '',
+          name: '',
+        })
+      : setIsOpenTokenSelection(true);
   };
 
   const renderContent = () => {
@@ -225,11 +232,11 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
             borderBottomColor="$borderPrimary"
             alignItems="center"
             justifyContent="space-between"
-            onPress={handleToggleSearchAsset}>
+            {...(!hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
             <YStack gap="$1">
               <Text size="tiny">Assets</Text>
-              <Text size="small" opacity={selectedAsset.name ? 1 : 0.25}>
-                {selectedAsset.name ? selectedAsset.name : 'Search Assets'}
+              <Text size="small" opacity={hasSelectedAsset ? 1 : 0.25}>
+                {hasSelectedAsset ? selectedAsset.name : 'Search Assets'}
               </Text>
             </YStack>
 
@@ -239,8 +246,9 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
               alignItems="center"
               justifyContent="center"
               br="$full"
-              bg="$white60">
-              {selectedAsset ? <X size={16} /> : <Search size={16} />}
+              bg="$white60"
+              {...(hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
+              {hasSelectedAsset ? <X size={16} /> : <Search size={16} />}
             </View>
           </XStack>
 

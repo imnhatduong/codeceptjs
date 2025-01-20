@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 
 // Logic
 import { getHintValue, getReadOnlyValue } from '@/utils/swap';
@@ -32,7 +32,6 @@ import { AssetDetail } from '@/interfaces';
 import { Quote } from '@defi-app/sdk';
 
 type Props = {
-  inputAmount?: number;
   hasSwapUSD?: boolean;
   readOnly?: boolean;
   isPending?: boolean;
@@ -47,7 +46,6 @@ export const SwapItem = ({
   readOnly = false,
   selectedToken,
   quote,
-  inputAmount,
   onValueChange,
   onSelectToken,
 }: Props) => {
@@ -68,12 +66,6 @@ export const SwapItem = ({
     query,
     selectedChain?.chainId?.toString() || '',
   );
-
-  useEffect(() => {
-    if (inputAmount === 0) {
-      setInputValue('');
-    }
-  }, [inputAmount]);
 
   const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
 
