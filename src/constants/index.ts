@@ -10,6 +10,7 @@ export * from './messages';
 export * from './otp';
 export * from './query-key';
 export * from './referral-code';
+export * from './regex';
 export * from './screens';
 export * from './social';
 export * from './swap';

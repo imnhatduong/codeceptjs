@@ -101,11 +101,15 @@ export const useDeleteMFA = (onSuccess?: () => void) => {
   };
 };
 
-export const useSendOTPEmail = ({ onSuccess }: { onSuccess?: () => void }) => {
+export const useSendOTPEmail = ({
+  onSuccess,
+}: {
+  onSuccess?: (email: string) => void;
+}) => {
   const { error, ...rest } = useMutation({
     mutationFn: (email: string) =>
       withTimeout(dynamicClient.auth.email.sendOTP(email)),
-    onSuccess,
+    onSuccess: (_, email) => onSuccess?.(email),
   });
 
   return {

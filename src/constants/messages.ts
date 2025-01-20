@@ -1,5 +1,6 @@
 export const ERROR_MESSAGES = {
   DEFAULT: 'Something went wrong. Please try again later.',
+  REQUIRED: (ariaLabel: string) => `${ariaLabel} is required`,
   INVALID_OTP: 'Verification failed. Please try again.',
   INVALID_EMAIL: 'Invalid email address',
   REQUEST_TIMEOUT: 'Request timed out',
