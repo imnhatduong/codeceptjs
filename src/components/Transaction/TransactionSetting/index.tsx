@@ -1,24 +1,28 @@
 import { useEffect, useState } from 'react';
 import { SolanaTxMode } from '@defi-app/sdk';
 import { useShallow } from 'zustand/react/shallow';
+import { XStack, YStack } from 'tamagui';
+
+// Constants
+import { MAX_SLIPPAGE, MIN_SLIPPAGE, SWAP_MODES } from '@/constants';
 
 // Components
-import { XStack, YStack } from 'tamagui';
-import {
-  InputField,
-  Sheet,
-  SwapPercentBox,
-  SwapSettingItem,
-  Text,
-  SegmentedControl,
-} from '@/components';
-import { useGetUserDefiProfile, useUpdateUserSlippage } from '@/apis';
-import { MAX_SLIPPAGE, MIN_SLIPPAGE, SWAP_MODES } from '@/constants';
+import { Sheet } from '../../Sheet';
+import { Text } from '../../Text';
+import { SegmentedControl } from '../../SegmentControl';
+import { InputField } from '../../InputField';
+import { TransactionSettingItem } from './TransactionSettingItem';
+import { TransactionPercentBox } from './TransactionPercentBox';
+
+// Stores
 import { useSwapStore } from '@/stores';
+
+// APIs
+import { useGetUserDefiProfile, useUpdateUserSlippage } from '@/apis';
 
 type Props = { isOpen?: boolean; onOpenChange: (value: boolean) => void };
 
-export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
+export const TransactionSetting = ({ isOpen = false, onOpenChange }: Props) => {
   const [setSolanaTxMode, solanaTxMode] = useSwapStore(
     useShallow(state => [state.setSolanaTxMode, state.solanaTxMode]),
   );
@@ -114,7 +118,7 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
           />
         </YStack>
 
-        <SwapSettingItem
+        <TransactionSettingItem
           title="Automatic slippage"
           description="Get the best slippage tolerance for your quote."
           defaultChecked={isAutoSlippage}
@@ -124,7 +128,7 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
                 w="$full"
                 alignItems="center"
                 justifyContent="space-between">
-                <Text>Slippage tolerance</Text>
+                <Text flex={1}>Slippage tolerance</Text>
                 <Text size="small" opacity={0.8}>
                   1%
                 </Text>
@@ -144,7 +148,7 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
 
                       return (
                         <XStack key={value} width="30%">
-                          <SwapPercentBox
+                          <TransactionPercentBox
                             value={value}
                             isSelected={isSelected}
                             onPress={handleUpdateSlippage}
@@ -155,12 +159,11 @@ export const SwapSetting = ({ isOpen = false, onOpenChange }: Props) => {
                   </XStack>
                   <XStack w={90}>
                     <InputField
-                      value={inputValue}
+                      defaultValue={inputValue}
                       disabled={isLoadingUpdateSlippage}
                       size="small"
                       keyboardType="decimal-pad"
                       inputMode="decimal"
-                      defaultValue="3"
                       returnKeyType="done"
                       frameProps={{ py: '$1', bg: '$green60' }}
                       rightElement={<Text size="small">%</Text>}

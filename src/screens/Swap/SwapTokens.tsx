@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, TouchableOpacity } from 'react-native';
+import { useShallow } from 'zustand/react/shallow';
 
 // Interfaces
 import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
@@ -29,13 +30,17 @@ import {
 // Components
 import { Stack, XStack, YStack } from 'tamagui';
 import { ArrowDownUp, Settings2 } from '@tamagui/lucide-icons';
-import { Button, SwapItem, Text } from '@/components';
+import { Button, SwapItem, Text, TransactionSetting } from '@/components';
 import { MainLayout } from '@/layouts';
 import { SwapRouting } from './SwapRouting';
-import { SwapSetting } from './SwapSetting';
-import { usePreconfirmQuote, useSwapRoute, useSwapRouteFlow } from '@/apis';
+
+// Stores
 import { useSwapStore, useAuthStore } from '@/stores';
-import { useShallow } from 'zustand/react/shallow';
+
+// APIs
+import { usePreconfirmQuote, useSwapRoute, useSwapRouteFlow } from '@/apis';
+
+// Utils
 import {
   getQuoteStatusMessage,
   swapErrorClassification,
@@ -370,7 +375,10 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
         </YStack>
 
         {showSetting && (
-          <SwapSetting isOpen={showSetting} onOpenChange={setShowSetting} />
+          <TransactionSetting
+            isOpen={showSetting}
+            onOpenChange={setShowSetting}
+          />
         )}
       </YStack>
     </MainLayout>

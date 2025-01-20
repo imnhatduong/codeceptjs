@@ -11,6 +11,9 @@ import { SCREENS } from '@/constants';
 import { WithdrawStackScreenProps } from '@/interfaces';
 import { useWithdrawStore } from '@/stores';
 
+// Utils
+import { truncateCode } from '@/utils';
+
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_COMPLETE
 >;
@@ -56,7 +59,7 @@ export const WithdrawComplete = (props: WithdrawAssetSelectionProps) => {
               was withdrawn to
             </Text>
             <Text size="small" textAlign="center">
-              {transaction?.toAddress}
+              {truncateCode(transaction?.toAddress || '', 4)}
             </Text>
           </XStack>
         }

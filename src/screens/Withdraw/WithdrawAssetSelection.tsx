@@ -6,7 +6,7 @@ import { MainLayout } from '@/layouts';
 import { TokenSelection } from '@/components';
 
 // Constants
-import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
+import { SCREENS } from '@/constants';
 
 // Interfaces
 import { WithdrawStackScreenProps } from '@/interfaces';

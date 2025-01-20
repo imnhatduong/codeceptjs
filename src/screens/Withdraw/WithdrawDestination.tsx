@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { XStack, YStack } from 'tamagui';
+import { TouchableOpacity } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
 import { ChainId, PortfolioAsset } from '@defi-app/sdk/index';
@@ -12,6 +13,7 @@ import {
   InputField,
   Text,
   WithDrawAmount,
+  TransactionSetting,
 } from '@/components';
 import { SwapInfo } from '@/components/Swap/SwapInfo';
 import { Alert } from 'react-native';
@@ -23,10 +25,11 @@ import {
   SOLANA_CHAIN_ID,
   SUPPORTED_CHAINS,
 } from '@/constants';
+import { colors } from '@/themes/colors';
 import { WithdrawStackScreenProps } from '@/interfaces';
 
 // Utils
-import { TriangleAlert } from '@tamagui/lucide-icons';
+import { Settings2, TriangleAlert } from '@tamagui/lucide-icons';
 import {
   formatAccountWallets,
   getChainName,
@@ -66,7 +69,14 @@ export const WithdrawDestination = ({
 }: WithdrawDestinationProps) => {
   const token = route.params?.token || '';
 
-  const { data: dataTokenDetails } = useGetDefiTokenDetails(token);
+  const [showSetting, setShowSetting] = useState(false);
+  const [selectedAssetToken, setSelectedAssetToken] = useState<
+    PortfolioAsset | undefined
+  >();
+
+  const { data: dataTokenDetails } = useGetDefiTokenDetails(
+    selectedAssetToken?.id || '',
+  );
 
   const { data: wallets } = useGetWallets();
   const { evmAddress, solanaAddress } = formatAccountWallets(wallets || []);
@@ -87,8 +97,11 @@ export const WithdrawDestination = ({
   const usdPrice = dataTokenDetails?.asset?.marketData.currentPriceUsd || 1;
 
   const selectedAssetDetails = useMemo(
-    () => portfolioAssetDetail?.find(item => item?.id === token),
-    [portfolioAssetDetail, token],
+    () =>
+      portfolioAssetDetail?.find(
+        item => item?.id === (selectedAssetToken?.id || token),
+      ),
+    [portfolioAssetDetail, selectedAssetToken?.id, token],
   );
 
   const [setCurrentQuote, setRoutePreview, setWithdrawTransaction] =
@@ -100,20 +113,15 @@ export const WithdrawDestination = ({
       ]),
     );
 
-  const [selectedAssetToken, setSelectedAssetToken] = useState<
-    PortfolioAsset | undefined
-  >();
-
   useEffect(() => {
     if (token && selectedAssetDetails) {
       setSelectedAssetToken(selectedAssetDetails);
     }
   }, [token, selectedAssetDetails]);
 
-  const { control, handleSubmit, watch } = useForm<WithDrawForm>({
+  const { control, handleSubmit, watch, resetField } = useForm<WithDrawForm>({
     defaultValues: {
       address: '',
-      network: null,
       amount: '',
     },
     mode: 'onChange',
@@ -126,12 +134,16 @@ export const WithdrawDestination = ({
   const isValidSolanaAddress = validateSolanaAddress(watch('address'));
 
   useEffect(() => {
-    const token = selectedAssetDetails?.id;
-    if (evmAddress && solanaAddress && token && networkValue) {
+    if (
+      evmAddress &&
+      solanaAddress &&
+      selectedAssetDetails?.id &&
+      networkValue
+    ) {
       prefetchTransferQuote({
         evmAddress,
         solanaAddress,
-        token,
+        token: selectedAssetDetails.id,
       });
     }
   }, [
@@ -144,7 +156,7 @@ export const WithdrawDestination = ({
   ]);
 
   const { data: transferQuote, isLoading: quoteFetching } = useTransferRoute({
-    token: token || '',
+    token: selectedAssetDetails?.id || '',
     chainId: networkValue?.toString() || '',
     amount: amountValue,
     toAddress: addressValue,
@@ -207,6 +219,15 @@ export const WithdrawDestination = ({
     } else {
       handleNavigate();
     }
+  };
+
+  const handleShowSetting = () => {
+    setShowSetting(true);
+  };
+
+  const handleAssetTokenChange = (asset: PortfolioAsset) => {
+    resetField('amount');
+    setSelectedAssetToken(asset);
   };
 
   return (
@@ -308,12 +329,13 @@ export const WithdrawDestination = ({
           )}
 
           <WithDrawAmount
+            key={selectedAssetToken?.id}
             name="amount"
             options={portfolioAssetDetail || []}
             selectedToken={selectedAssetToken?.id}
             control={control}
             usdPrice={usdPrice}
-            onAssetTokenChange={setSelectedAssetToken}
+            onAssetTokenChange={handleAssetTokenChange}
           />
 
           {quote && (
@@ -329,11 +351,35 @@ export const WithdrawDestination = ({
           )}
         </YStack>
 
-        <Button
-          onPress={handleSubmit(onSubmit)}
-          isLoading={
-            quoteFetching || isFlowFetching
-          }>{`Withdraw ${selectedAssetDetails?.symbol}`}</Button>
+        <XStack pos="relative">
+          <Button
+            onPress={handleSubmit(onSubmit)}
+            isLoading={quoteFetching || isFlowFetching}>
+            Withdraw {selectedAssetDetails?.symbol}
+          </Button>
+          <TouchableOpacity
+            style={{
+              position: 'absolute',
+              top: 0,
+              bottom: 0,
+              right: 0,
+              zIndex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+            onPress={handleShowSetting}>
+            <XStack px="$4" borderLeftWidth="$px" borderLeftColor="$green85">
+              <Settings2 size={20} color={colors.black10} />
+            </XStack>
+          </TouchableOpacity>
+        </XStack>
+
+        {showSetting && (
+          <TransactionSetting
+            isOpen={showSetting}
+            onOpenChange={setShowSetting}
+          />
+        )}
       </YStack>
     </MainLayout>
   );

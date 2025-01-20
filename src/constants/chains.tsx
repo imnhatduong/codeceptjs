@@ -13,11 +13,12 @@ import { GetThemeValueForKey } from 'tamagui';
 export const DEFAULT_CHAIN_LIST: {
   icon: JSX.Element;
   name: string;
-  chainId?: ChainId;
+  chainId: ChainId | null;
 }[] = [
   {
     icon: <TokenAllIcon width="$8" height="$8" />,
     name: 'All',
+    chainId: null,
   },
   {
     icon: <TokenSolanaIcon />,

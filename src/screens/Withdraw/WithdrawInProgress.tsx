@@ -1,11 +1,11 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { View, XStack, YStack, Image, Circle } from 'tamagui';
-import { Route } from '@tamagui/lucide-icons';
+import { Route, Wallet } from '@tamagui/lucide-icons';
 
 import { WarningIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
 import { Button, SwapProgress, Text } from '@/components';
-import { getIconByChainId, limitDecimals, uniq } from '@/utils';
+import { getIconByChainId, limitDecimals, truncateCode, uniq } from '@/utils';
 import { SCREENS } from '@/constants';
 import { WithdrawStackScreenProps } from '@/interfaces';
 import { useWithdrawStore } from '@/stores';
@@ -27,13 +27,15 @@ type WithdrawProgressScreenProps = WithdrawStackScreenProps<
 export const WithdrawInProgressScreen = ({
   navigation,
 }: WithdrawProgressScreenProps) => {
-  const [currentQuote, routePreview, solanaTxMode] = useWithdrawStore(
-    useShallow(state => [
-      state.currentQuote,
-      state.routePreview,
-      state.solanaTxMode,
-    ]),
-  );
+  const [currentQuote, routePreview, solanaTxMode, withdrawTransaction] =
+    useWithdrawStore(
+      useShallow(state => [
+        state.currentQuote,
+        state.routePreview,
+        state.solanaTxMode,
+        state.withdrawTransaction,
+      ]),
+    );
   const [routeStatuses, setRouteStatuses] = useState<ExtendedCompletedRoute[]>(
     [],
   );
@@ -137,8 +139,9 @@ export const WithdrawInProgressScreen = ({
     }
   }, [
     currentQuote,
+    navigation,
     performWithdraw,
-    routePreview,
+    routePreview.length,
     solanaTxMode,
     user?.slippage,
   ]);
@@ -186,7 +189,7 @@ export const WithdrawInProgressScreen = ({
   const stepList = [
     {
       key: 'start',
-      title: `Sell ${limitDecimals(currentQuote.sourceAmount, 6)} ${sourceAsset.symbol}`,
+      title: `Withdraw ${limitDecimals(currentQuote.sourceAmount, 6)} ${sourceAsset.symbol}`,
       subTitle: (
         <XStack alignItems="center">
           <Text size="small" opacity={0.8}>
@@ -253,10 +256,10 @@ export const WithdrawInProgressScreen = ({
     },
     {
       key: 'end',
-      title: `Buy ${limitDecimals(destinationAsset.amount, 6)} ${destinationAsset.symbol} ⏳`,
+      title: `${truncateCode(withdrawTransaction?.toAddress || '', 4)} ⏳`,
       subTitle: (
         <Text size="small" opacity={0.8}>
-          Min. ${limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)} $
+          Min. ${limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)}{' '}
           {destinationAsset.symbol}
         </Text>
       ),
@@ -267,7 +270,7 @@ export const WithdrawInProgressScreen = ({
           justifyContent="center"
           bg="$green70"
           borderRadius="$full">
-          <Image w="$7" h="$7" src={destinationAsset.image} />
+          <Wallet size={16} />
         </XStack>
       ),
     },

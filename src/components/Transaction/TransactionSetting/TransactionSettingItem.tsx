@@ -1,6 +1,6 @@
 import { XStack, YStack } from 'tamagui';
-import { Text } from '../Text';
-import { Switch } from '@/components/Switch';
+import { Text } from '../../Text';
+import { Switch } from '../../Switch';
 
 type Props = {
   title: string;
@@ -10,7 +10,7 @@ type Props = {
   onToggle: (value: boolean) => void;
 };
 
-export const SwapSettingItem = ({
+export const TransactionSettingItem = ({
   title,
   description,
   defaultChecked,

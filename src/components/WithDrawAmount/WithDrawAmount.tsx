@@ -1,14 +1,15 @@
 import { useMemo, useState } from 'react';
-import { XStack, YStack } from 'tamagui';
+import { XStack, YStack, Image } from 'tamagui';
 import { Control, FieldValues, Path, useController } from 'react-hook-form';
 import { PortfolioAsset } from '@defi-app/sdk/index';
+import { Keyboard } from 'react-native';
 
 // Components
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { Button } from '../Button';
 import { InputField } from '../InputField';
-import { ChevronDownIcon, TokenEthereumIcon } from '@/icons';
+import { ChevronDownIcon } from '@/icons';
 
 // Constants
 import { MINIMUM_SWAP_AMOUNT_USD } from '@/constants';
@@ -74,6 +75,7 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
 
   const handleOpenSelectToken = () => {
     setIsSheetOpen(true);
+    Keyboard.dismiss();
   };
 
   const handleSelectToken = (token: string) => {
@@ -101,8 +103,10 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
       <XStack w="$full" justifyContent="space-between">
         <Text>Amount</Text>
         <XStack gap="$1">
-          <Text opacity={0.8}>Balance:</Text>
-          <Text weight="medium">
+          <Text opacity={0.8} size="small">
+            Balance:
+          </Text>
+          <Text weight="medium" size="small">
             {formatQuantity(selectedOption?.amount)} {selectedOption?.symbol}
           </Text>
         </XStack>
@@ -134,7 +138,9 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
             shadowOpacity={0.25}
             shadowRadius={4}
             elevationAndroid={4}
-            startIcon={<TokenEthereumIcon width="$5" height="$5" />}
+            startIcon={
+              <Image src={selectedOption?.thumb} w="$5" h="$5" br="$full" />
+            }
             endIcon={<ChevronDownIcon color="$white10" />}
             textStyle={{ weight: 'medium' }}
             onPress={handleOpenSelectToken}>
@@ -143,35 +149,38 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
         }
       />
 
-      <Sheet
-        isOpen={isSheetOpen}
-        label="Select Token"
-        onOpenChange={setIsSheetOpen}
-        snapPoints={[50]}>
-        <YStack gap="$4">
-          {options?.map(token => (
-            <XStack
-              key={token.id}
-              px="$4"
-              py="$3.5"
-              gap="$3"
-              bg="$green40"
-              borderWidth="$px"
-              borderColor="$borderPrimary"
-              borderRadius="$xl"
-              shadowColor="$shadowPrimary"
-              shadowOffset={{ width: 0, height: 4 }}
-              shadowOpacity={0.25}
-              shadowRadius={4}
-              elevationAndroid={4}
-              pressStyle={{ bg: '$green50' }}
-              onPress={() => handleSelectToken(token.id)}>
-              <TokenEthereumIcon />
-              <Text>{token?.name}</Text>
-            </XStack>
-          ))}
-        </YStack>
-      </Sheet>
+      {isSheetOpen && (
+        <Sheet
+          isOpen={isSheetOpen}
+          label="Select Token"
+          onOpenChange={setIsSheetOpen}
+          snapPoints={[50]}>
+          <YStack gap="$4">
+            {options?.map(token => (
+              <XStack
+                key={token.id}
+                alignItems="center"
+                px="$4"
+                py="$3.5"
+                gap="$3"
+                bg="$green40"
+                borderWidth="$px"
+                borderColor="$borderPrimary"
+                borderRadius="$xl"
+                shadowColor="$shadowPrimary"
+                shadowOffset={{ width: 0, height: 4 }}
+                shadowOpacity={0.25}
+                shadowRadius={4}
+                elevationAndroid={4}
+                pressStyle={{ bg: '$green50' }}
+                onPress={() => handleSelectToken(token.id)}>
+                <Image src={token?.thumb} w="$5" h="$5" br="$full" />
+                <Text>{token?.name}</Text>
+              </XStack>
+            ))}
+          </YStack>
+        </Sheet>
+      )}
     </YStack>
   );
 };

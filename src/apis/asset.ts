@@ -51,4 +51,5 @@ export const useGetDefiTokenDetails = (assetId: string) =>
       if (!asset) throw new Error('Asset not found');
       return { asset };
     },
+    enabled: !!assetId,
   });

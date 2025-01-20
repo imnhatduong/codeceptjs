@@ -1,5 +1,5 @@
 import { formatPercent } from '@/utils';
-import { Button } from '../Button';
+import { Button } from '../../Button';
 
 type Props = {
   value: number;
@@ -8,7 +8,7 @@ type Props = {
   onPress: (value: number) => void;
 };
 
-export const SwapPercentBox = ({
+export const TransactionPercentBox = ({
   value,
   isSelected,
   disabled,
