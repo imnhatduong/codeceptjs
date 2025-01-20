@@ -19,6 +19,7 @@ import {
 import { dynamicHttpClient, httpClient, dynamicClient } from '@/services';
 import { getErrorMessage } from '@/utils/get-error-messages';
 import { queryClient } from '@/configs';
+import { withTimeout } from '@/utils';
 
 // Stores
 import { useAuthStore, useUserStore } from '@/stores';
@@ -102,7 +103,8 @@ export const useDeleteMFA = (onSuccess?: () => void) => {
 
 export const useSendOTPEmail = ({ onSuccess }: { onSuccess?: () => void }) => {
   const { error, ...rest } = useMutation({
-    mutationFn: (email: string) => dynamicClient.auth.email.sendOTP(email),
+    mutationFn: (email: string) =>
+      withTimeout(dynamicClient.auth.email.sendOTP(email)),
     onSuccess,
   });
 
@@ -114,7 +116,8 @@ export const useSendOTPEmail = ({ onSuccess }: { onSuccess?: () => void }) => {
 
 export const useVerifyOTPEmail = () => {
   const { error, ...rest } = useMutation({
-    mutationFn: (otp: string) => dynamicClient.auth.email.verifyOTP(otp),
+    mutationFn: (otp: string) =>
+      withTimeout(dynamicClient.auth.email.verifyOTP(otp)),
   });
 
   return {
@@ -126,7 +129,7 @@ export const useVerifyOTPEmail = () => {
 export const useLoginWithSocial = (onSuccess?: () => void) => {
   const { error, ...rest } = useMutation({
     mutationFn: async (provider: SocialProvider) =>
-      dynamicClient.auth.social.connect({ provider }),
+      withTimeout(dynamicClient.auth.social.connect({ provider })),
     onSuccess,
   });
 
@@ -138,7 +141,7 @@ export const useLoginWithSocial = (onSuccess?: () => void) => {
 
 export const useResendOTPEmail = () =>
   useMutation({
-    mutationFn: () => dynamicClient.auth.email.resendOTP(),
+    mutationFn: () => withTimeout(dynamicClient.auth.email.resendOTP()),
   });
 
 export const useCreateDefiUser = () => {

@@ -1,5 +1,6 @@
 export const TIMING = {
   OTP_REMAINING: 15, // In seconds
+  REQUEST_TIMEOUT: 15 * 1000, // In milliseconds
 };
 
 export const TIME_RANGE = [

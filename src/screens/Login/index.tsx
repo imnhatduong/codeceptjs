@@ -30,7 +30,11 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   const insets = useSafeAreaInsets();
   const { onLoginSuccess } = useAuth();
 
-  const { mutate, isPending: isLoadingWithSocial } = useLoginWithSocial();
+  const {
+    mutate,
+    error: errorLoginWithSocial,
+    isPending: isLoadingWithSocial,
+  } = useLoginWithSocial();
 
   const handleLoginWithEmailSuccess = (email: string) => {
     navigation.navigate(SCREENS.VERIFY_EMAIL_OTP, {
@@ -76,6 +80,11 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
             <YStack gap="$3">
               <LoginWithEmail onLoginSuccess={handleLoginWithEmailSuccess} />
               <LoginWithSocial onLogin={handleLoginWithSocial} />
+              {errorLoginWithSocial && (
+                <Text variant="error" size="small">
+                  {errorLoginWithSocial}
+                </Text>
+              )}
             </YStack>
           </YStack>
         </YStack>
