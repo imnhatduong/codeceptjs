@@ -31,7 +31,7 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 type SettingsProps = BottomTabScreenNavigationProps<typeof SCREENS.SETTINGS>;
 
 export const SettingsScreen = ({ navigation }: SettingsProps) => {
-  const { data: wallets } = useGetWallets(false);
+  const { data: wallets } = useGetWallets();
 
   const activeWallets = wallets?.filter(wallet => wallet.isActive);
 

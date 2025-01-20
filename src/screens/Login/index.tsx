@@ -21,8 +21,9 @@ import { AppStackScreenProps } from '@/interfaces';
 // Logic
 import { useLoginWithSocial } from '@/apis';
 import { useAuth } from '@/hooks';
-import { useEffect } from 'react';
+import { useCallback } from 'react';
 import { dynamicClient } from '@/services';
+import { useFocusEffect } from '@react-navigation/native';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
@@ -47,13 +48,15 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   };
 
   // Listen whenever login with social success
-  useEffect(() => {
-    dynamicClient.auth.once('authSuccess', onLoginSuccess);
+  useFocusEffect(
+    useCallback(() => {
+      dynamicClient.auth.once('authSuccess', onLoginSuccess);
 
-    return () => {
-      dynamicClient.auth.off('authSuccess', onLoginSuccess);
-    };
-  }, [onLoginSuccess]);
+      return () => {
+        dynamicClient.auth.off('authSuccess', onLoginSuccess);
+      };
+    }, [onLoginSuccess]),
+  );
 
   return (
     <>

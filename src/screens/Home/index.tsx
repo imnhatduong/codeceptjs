@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 
 // Constants
@@ -17,13 +17,13 @@ import {
 } from '@/icons';
 import { Search } from '@tamagui/lucide-icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
-import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
 
 // APIs
 import {
   useAccountPortfolio,
   useDetailPortfolio,
+  useGetDefiWallets,
   useGetUserDefiProfile,
   useGetWallets,
   useValueChangePortfolio,
@@ -31,6 +31,7 @@ import {
 
 // Utils
 import { formatAccountWallets } from '@/utils';
+import { useAuth } from '@/hooks';
 
 type HomeScreenProps = BottomTabScreenNavigationProps<typeof SCREENS.HOME>;
 
@@ -41,6 +42,19 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
   const isFocusedScreen = navigation.isFocused();
+
+  const { getAccount } = useAuth();
+  const { data: defiWallets } = useGetDefiWallets();
+
+  const handleGetAccount = async () => {
+    if (defiWallets) {
+      getAccount(defiWallets);
+    }
+  };
+
+  useEffect(() => {
+    handleGetAccount();
+  }, [defiWallets]);
 
   const { data: wallets } = useGetWallets();
 
@@ -207,9 +221,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                     {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
                   </Button>
                   <XStack h="$4" w="$px" bg="$green90" />
-                  <PortfolioThresholdAmount
+                  {/* <PortfolioThresholdAmount
                     threshold={user?.dustThreshold ?? 1}
-                  />
+                  /> */}
                 </XStack>
 
                 <Button

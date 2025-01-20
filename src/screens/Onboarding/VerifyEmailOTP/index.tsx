@@ -1,5 +1,6 @@
 import { XStack } from 'tamagui';
-import { useEffect } from 'react';
+import { useCallback } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -28,13 +29,15 @@ export const VerifyEmailOTPScreen = ({
 }: VerifyEmailOTPScreenProps) => {
   const { onLoginSuccess } = useAuth();
 
-  useEffect(() => {
-    dynamicClient.auth.once('authSuccess', onLoginSuccess);
+  useFocusEffect(
+    useCallback(() => {
+      dynamicClient.auth.once('authSuccess', onLoginSuccess);
 
-    return () => {
-      dynamicClient.auth.off('authSuccess', onLoginSuccess);
-    };
-  }, [onLoginSuccess]);
+      return () => {
+        dynamicClient.auth.off('authSuccess', onLoginSuccess);
+      };
+    }, [onLoginSuccess]),
+  );
 
   const { mutate: verifyOTP, isPending, error } = useVerifyOTPEmail();
   const { mutateAsync: resendOTP } = useResendOTPEmail();

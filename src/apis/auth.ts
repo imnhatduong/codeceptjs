@@ -1,6 +1,5 @@
-import { useMutation, useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { SocialProvider } from '@dynamic-labs/client';
-import { useShallow } from 'zustand/react/shallow';
 import { useEffect } from 'react';
 
 // Constants
@@ -8,7 +7,6 @@ import { API_ROUTES, ERROR_MESSAGE_MAPPING, QUERY_KEY } from '@/constants';
 
 // Interfaces
 import {
-  DefiUser,
   CreateMfaResponse,
   Mfa,
   VerifyMFAPayload,
@@ -16,13 +14,13 @@ import {
 } from '@/interfaces';
 
 // Logic
-import { dynamicHttpClient, httpClient, dynamicClient } from '@/services';
+import { dynamicHttpClient, dynamicClient } from '@/services';
 import { getErrorMessage } from '@/utils/get-error-messages';
-import { queryClient } from '@/configs';
 import { withTimeout } from '@/utils';
+import { defiSdk, queryClient } from '@/configs';
 
 // Stores
-import { useAuthStore, useUserStore } from '@/stores';
+import { useAuthStore } from '@/stores';
 
 export const useVerifyMFA = (onSuccess?: () => void) => {
   const { setMfaToken } = useAuthStore();
@@ -148,21 +146,12 @@ export const useResendOTPEmail = () =>
     mutationFn: () => withTimeout(dynamicClient.auth.email.resendOTP()),
   });
 
-export const useCreateDefiUser = () => {
-  const [setDefiUser] = useUserStore(useShallow(state => [state.setDefiUser]));
-
-  const { error, ...rest } = useMutation({
-    mutationFn: async (): Promise<DefiUser> =>
-      await httpClient.post(API_ROUTES.CREATE_USER, {}),
-    onSuccess: data => {
-      setDefiUser(data);
-    },
+export const useCreateDefiUser = (referralCode?: string) => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: () => defiSdk.accounts.createUser(referralCode),
+    onSuccess: () => queryClient.clear(),
   });
-
-  return {
-    ...rest,
-    error: error ? getErrorMessage(error) : undefined,
-  };
 };
 
 // KEEP THIS FOR FUTURE USE IF NEEDED
