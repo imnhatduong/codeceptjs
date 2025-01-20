@@ -1,17 +1,22 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ImageBackground, StyleSheet } from 'react-native';
-import { GetProps, View } from 'tamagui';
+import { GetProps, Stack, View } from 'tamagui';
 import { SCREEN_HEIGHT } from '@/utils';
 import { MainLayout } from './MainLayout';
 import { LinearGradient } from 'tamagui/linear-gradient';
+import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
 
 type DegenArenaLayoutProps = GetProps<typeof MainLayout> & {
+  isPlaying?: boolean;
   hasBlurBackground?: boolean;
+  onTogglePlayPause?: () => void;
 };
 
 export const DegenArenaLayout = ({
   children,
   hasBlurBackground = true,
+  isPlaying = true,
+  onTogglePlayPause,
   ...props
 }: DegenArenaLayoutProps) => {
   const insets = useSafeAreaInsets();
@@ -42,6 +47,19 @@ export const DegenArenaLayout = ({
           {children}
         </View>
       )}
+
+      <Stack
+        position="absolute"
+        bottom={SCREEN_HEIGHT * (15 / 100)}
+        right="$6"
+        p="$2"
+        br="$full"
+        bw="$px"
+        borderColor="#FFFFFF26"
+        bg="#3F4D59"
+        onPress={onTogglePlayPause}>
+        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+      </Stack>
     </MainLayout>
   );
 };

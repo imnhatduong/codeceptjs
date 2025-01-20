@@ -17,6 +17,7 @@ import { DegenArenaLayout } from '@/layouts';
 
 // APIs
 import { useEnrollArena } from '@/apis/points';
+import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaToCScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
@@ -35,6 +36,10 @@ export const DegenArenaToCScreen = ({
 
   const { mutateAsync: enrollArena, isPending: isLoadingEndRollArena } =
     useEnrollArena(handleAcceptToCSuccess);
+
+  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
+    require('@/assets/audios/onboarding-theme.mp3'),
+  );
 
   const renderSubsections = (subsections: Subsection[]) =>
     subsections.map((subsection, index) => (
@@ -76,7 +81,7 @@ export const DegenArenaToCScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
+    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
       <YStack pos="relative" w="$full" flex={1}>
         <ScrollView
           ref={scrollViewRef}

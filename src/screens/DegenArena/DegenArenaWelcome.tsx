@@ -17,6 +17,8 @@ import { DegenArenaStackScreenProps } from '@/interfaces';
 
 // Utils
 import { SCREEN_HEIGHT } from '@/utils';
+import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
+import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaWelcomeScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_WELCOME
@@ -35,6 +37,10 @@ export const DegenArenaWelcomeScreen = ({
 
   const { data: isUserEnrolledInArena, isLoading: isEnrolledLoading } =
     useSuspenseIsUserEnrolledInArena();
+
+  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
+    require('@/assets/audios/landing-theme.mp3'),
+  );
 
   const handleNavigate = () => {
     if (isEnrolledLoading) return;
@@ -106,6 +112,18 @@ export const DegenArenaWelcomeScreen = ({
 
         {isEnrolledLoading ? <Spinner /> : <DegenArenaWelcomeDescriptionIcon />}
       </YStack>
+      <Stack
+        position="absolute"
+        bottom={SCREEN_HEIGHT * (15 / 100)}
+        right="$6"
+        p="$2"
+        br="$full"
+        bw="$px"
+        borderColor="#FFFFFF26"
+        bg="#3F4D59"
+        onPress={togglePlayPause}>
+        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+      </Stack>
     </MainLayout>
   );
 };

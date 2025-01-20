@@ -1,5 +1,6 @@
-import { YStack } from 'tamagui';
+import { Stack, YStack } from 'tamagui';
 import { Faction } from '@defi-app/sdk';
+import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
 
 // Components
 import { MainLayout } from '@/layouts';
@@ -12,6 +13,8 @@ import { DegenArenaStackScreenProps } from '@/interfaces';
 
 // SCREENS
 import { SCREENS } from '@/constants';
+import { useDegenArenaAudio } from '@/hooks';
+import { SCREEN_HEIGHT } from '@/utils';
 
 type DegenArenaDashboardScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_DASHBOARD
@@ -20,6 +23,10 @@ type DegenArenaDashboardScreenProps = DegenArenaStackScreenProps<
 export const DegenArenaDashboardScreen = ({
   navigation,
 }: DegenArenaDashboardScreenProps) => {
+  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
+    require('@/assets/audios/degen-arena.mp3'),
+  );
+
   const handleJoinFaction = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH);
   };
@@ -35,28 +42,42 @@ export const DegenArenaDashboardScreen = ({
   };
 
   return (
-    <MainLayout
-      contentContainerStyle={{
-        pt: 105,
-        px: '$6',
-        gap: '$8',
-      }}>
-      <YStack
-        width="$full"
-        borderRadius="$5"
-        backgroundColor="$white70"
-        shadowColor="black"
-        shadowOffset={{ width: 0, height: 3 }}
-        shadowOpacity={0.5}
-        shadowRadius={1}>
-        <DegenArenaDashboardBanner />
-        <DegenArenaUserInfo
-          onJoinFaction={handleJoinFaction}
-          onViewCurrentFaction={handleViewCurrentFaction}
-        />
-      </YStack>
+    <>
+      <MainLayout
+        contentContainerStyle={{
+          pt: 105,
+          px: '$6',
+          gap: '$8',
+        }}>
+        <YStack
+          width="$full"
+          borderRadius="$5"
+          backgroundColor="$white70"
+          shadowColor="black"
+          shadowOffset={{ width: 0, height: 3 }}
+          shadowOpacity={0.5}
+          shadowRadius={1}>
+          <DegenArenaDashboardBanner />
+          <DegenArenaUserInfo
+            onJoinFaction={handleJoinFaction}
+            onViewCurrentFaction={handleViewCurrentFaction}
+          />
+        </YStack>
 
-      <DegenArenaLeaderboard onViewFaction={handleNavigateFaction} />
-    </MainLayout>
+        <DegenArenaLeaderboard onViewFaction={handleNavigateFaction} />
+      </MainLayout>
+      <Stack
+        position="absolute"
+        bottom={SCREEN_HEIGHT * (14 / 100)}
+        right="$5"
+        p="$1"
+        br="$full"
+        bw="$px"
+        borderColor="#FFFFFF25"
+        bg="#2F4D59"
+        onPress={togglePlayPause}>
+        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+      </Stack>
+    </>
   );
 };

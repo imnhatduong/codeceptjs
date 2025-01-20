@@ -1,5 +1,9 @@
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import {
+  createNativeStackNavigator,
+  NativeStackNavigationProp,
+} from '@react-navigation/native-stack';
 import { ArrowLeft, Search } from '@tamagui/lucide-icons';
+import { ParamListBase } from '@react-navigation/native';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -20,10 +24,18 @@ import {
   DegenArenaWelcomeScreen,
   DegenArenaCurrentFactionScreen,
 } from '@/screens';
+import { audioManager } from '@/configs';
 
 const Stack = createNativeStackNavigator<DegenArenaStackParamList>();
 
 export const DegenArenaNavigator = () => {
+  const handleNavigateOut = (
+    navigation: NativeStackNavigationProp<ParamListBase, string, undefined>,
+  ) => {
+    audioManager.stop();
+    navigation.navigate(SCREENS.BOTTOM_TAB);
+  };
+
   return (
     <Stack.Navigator>
       <Stack.Screen
@@ -34,7 +46,7 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               showCenter={false}
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,
@@ -46,9 +58,7 @@ export const DegenArenaNavigator = () => {
         options={{
           headerShown: true,
           header: ({ navigation }) => (
-            <DegenArenaHeader
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
-            />
+            <DegenArenaHeader onClose={() => handleNavigateOut(navigation)} />
           ),
           headerTransparent: true,
         }}
@@ -59,9 +69,7 @@ export const DegenArenaNavigator = () => {
         options={{
           headerShown: true,
           header: ({ navigation }) => (
-            <DegenArenaHeader
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
-            />
+            <DegenArenaHeader onClose={() => handleNavigateOut(navigation)} />
           ),
           headerTransparent: true,
         }}
@@ -72,9 +80,7 @@ export const DegenArenaNavigator = () => {
         options={{
           headerShown: true,
           header: ({ navigation }) => (
-            <DegenArenaHeader
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
-            />
+            <DegenArenaHeader onClose={() => handleNavigateOut(navigation)} />
           ),
           headerTransparent: true,
         }}
@@ -92,7 +98,7 @@ export const DegenArenaNavigator = () => {
               onPressLeftIcon={() =>
                 navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH)
               }
-              onClose={() => navigation.navigate(SCREENS.BOTTOM_TAB)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,
@@ -109,7 +115,7 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,
@@ -126,7 +132,7 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,
@@ -140,7 +146,7 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,
@@ -154,7 +160,7 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => navigation.navigate(SCREENS.DEGEN_ARENA_DASHBOARD)}
+              onClose={() => handleNavigateOut(navigation)}
             />
           ),
           headerTransparent: true,

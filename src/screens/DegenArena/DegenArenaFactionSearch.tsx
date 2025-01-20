@@ -20,6 +20,7 @@ import { useSearchFactions } from '@/apis/points';
 
 // Utils
 import { formatExperience } from '@/utils';
+import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaFactionSearchScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_SEARCH
@@ -56,6 +57,10 @@ export const DegenArenaFactionSearchScreen = ({
       ownerXLink,
     });
   };
+
+  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
+    require('@/assets/audios/degen-arena.mp3'),
+  );
 
   const handleChangeValue = (text: string) => {
     setValue(text);
@@ -126,7 +131,7 @@ export const DegenArenaFactionSearchScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
+    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <YStack flex={1} gap="$6">
           <BlurredContent opacityBlur={0.5} borderRadius="$xl">

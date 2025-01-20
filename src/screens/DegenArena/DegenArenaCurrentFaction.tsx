@@ -13,6 +13,7 @@ import { DegenArenaLayout } from '@/layouts';
 
 // APIs
 import { useLeaveFaction, useUserFaction } from '@/apis/points';
+import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaCurrentFactionScreenProps = DegenArenaStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CURRENT_FACTION
@@ -21,6 +22,10 @@ type DegenArenaCurrentFactionScreenProps = DegenArenaStackScreenProps<
 export const DegenArenaCurrentFactionScreen = ({
   navigation,
 }: DegenArenaCurrentFactionScreenProps) => {
+  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
+    require('@/assets/audios/degen-arena.mp3'),
+  );
+
   const { data: userFaction, isLoading: isLoadingUserFaction } =
     useUserFaction();
   const {
@@ -48,7 +53,7 @@ export const DegenArenaCurrentFactionScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
+    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         {isLoadingUserFaction ? (
           <Spinner />
