@@ -32,9 +32,10 @@ const Stack = createNativeStackNavigator<DegenArenaStackParamList>();
 export const DegenArenaNavigator = () => {
   const handleNavigateOut = (
     navigation: NativeStackNavigationProp<ParamListBase, string, undefined>,
+    screens: string = SCREENS.BOTTOM_TAB,
   ) => {
     audioManager.stop();
-    navigation.navigate(SCREENS.BOTTOM_TAB);
+    navigation.navigate(screens);
   };
 
   useFocusEffect(
@@ -124,7 +125,9 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => handleNavigateOut(navigation)}
+              onClose={() =>
+                handleNavigateOut(navigation, SCREENS.DEGEN_ARENA_DASHBOARD)
+              }
             />
           ),
           headerTransparent: true,
@@ -141,7 +144,9 @@ export const DegenArenaNavigator = () => {
               iconLeftWrapper
               iconLeft={<ArrowLeft size={16} />}
               onPressLeftIcon={() => navigation.goBack()}
-              onClose={() => handleNavigateOut(navigation)}
+              onClose={() =>
+                handleNavigateOut(navigation, SCREENS.DEGEN_ARENA_DASHBOARD)
+              }
             />
           ),
           headerTransparent: true,
@@ -155,7 +160,9 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => handleNavigateOut(navigation)}
+              onClose={() =>
+                handleNavigateOut(navigation, SCREENS.DEGEN_ARENA_DASHBOARD)
+              }
             />
           ),
           headerTransparent: true,
@@ -169,7 +176,9 @@ export const DegenArenaNavigator = () => {
           header: ({ navigation }) => (
             <DegenArenaHeader
               title="Faction"
-              onClose={() => handleNavigateOut(navigation)}
+              onClose={() =>
+                handleNavigateOut(navigation, SCREENS.DEGEN_ARENA_DASHBOARD)
+              }
             />
           ),
           headerTransparent: true,

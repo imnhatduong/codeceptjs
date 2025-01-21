@@ -106,7 +106,7 @@ export const WalletsScreen = () => {
               <Logo width="$8" height="$8" color="$white10" />
             </XStack>
 
-            <YStack>
+            <YStack flex={1}>
               <Text weight="medium">Passkey smart account</Text>
               <Text size="small" opacity={0.8}>
                 Enjoy effortless cross-chain swaps
@@ -120,7 +120,11 @@ export const WalletsScreen = () => {
             {walletAddresses.map(({ title, value, chains }) => (
               <XStack justifyContent="space-between" key={title}>
                 <XStack alignItems="center" gap="$3">
-                  <Text weight="medium" size="small" w="$12">
+                  <Text
+                    weight="medium"
+                    minWidth={50}
+                    size="small"
+                    flexShrink={0}>
                     {title}
                   </Text>
 
@@ -137,7 +141,7 @@ export const WalletsScreen = () => {
                   </XStack>
                 </XStack>
 
-                {chains}
+                <XStack alignItems="center">{chains}</XStack>
               </XStack>
             ))}
           </YStack>

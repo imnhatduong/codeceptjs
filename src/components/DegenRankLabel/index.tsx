@@ -1,8 +1,11 @@
-import { GetProps, Image, XStack } from 'tamagui';
+import { GetProps, Image, View, XStack } from 'tamagui';
 import { Text } from '../Text';
+import { Triangle } from '@tamagui/lucide-icons';
+import { colors } from '@/themes/colors';
 
 interface DegenRankLabelProps {
   rank: number;
+  change?: number;
   textStyle?: GetProps<typeof Text>;
 }
 
@@ -27,10 +30,47 @@ const RANKS = {
 
 export const DegenRankLabel = ({
   rank = 0,
+  change,
   textStyle,
 }: DegenRankLabelProps) => {
   const rankStyle =
     rank > 0 && rank <= 3 ? RANKS[rank as 1 | 2 | 3] : RANKS.BASE;
+
+  const renderRankChange = () => {
+    if (typeof change !== 'number') return null;
+
+    if (change === 0) {
+      return (
+        <XStack gap="$1" alignItems="center">
+          <View h="$2.5" w="$px" bg="$green35" />
+          <View w="$2" h="$px" bg="$black30" />
+        </XStack>
+      );
+    }
+
+    const isPositive = change > 0;
+
+    return (
+      <XStack gap="$1" alignItems="center">
+        <View h="$2.5" w="$px" bg="$green35" />
+        <XStack gap="$0.5" alignItems="center">
+          <View {...(!isPositive && { transform: [{ rotate: '180deg' }] })}>
+            <Triangle
+              size={8}
+              fill={isPositive ? colors.green10 : colors.red20}
+              color={isPositive ? colors.green10 : colors.red20}
+            />
+          </View>
+          <Text
+            size="tiny"
+            weight="medium"
+            variant={isPositive ? 'success' : 'error'}>
+            {Math.abs(change)}
+          </Text>
+        </XStack>
+      </XStack>
+    );
+  };
 
   return (
     <XStack
@@ -44,6 +84,8 @@ export const DegenRankLabel = ({
       <Text size="tiny" weight="medium" color={rankStyle.color} {...textStyle}>
         {rank}
       </Text>
+
+      {renderRankChange()}
     </XStack>
   );
 };

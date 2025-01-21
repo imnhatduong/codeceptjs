@@ -34,6 +34,7 @@ exports[`Button should render properly 1`] = `
   }
 >
   <Text
+    maxFontSizeMultiplier={1.5}
     onBlur={[Function]}
     onFocus={[Function]}
     style={

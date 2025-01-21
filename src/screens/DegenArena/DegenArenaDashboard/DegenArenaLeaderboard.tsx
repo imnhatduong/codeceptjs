@@ -1,6 +1,5 @@
-import { Spinner, XStack, YStack, Image, View } from 'tamagui';
+import { Spinner, XStack, YStack, Image } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
-import { ChevronRight, Triangle } from '@tamagui/lucide-icons';
 import { Faction } from '@defi-app/sdk';
 
 // Components
@@ -12,9 +11,6 @@ import { useTopFactions } from '@/apis/points';
 // Utils
 import { formatExperience } from '@/utils';
 
-// Constants
-import { colors } from '@/themes/colors';
-
 interface DegenArenaLeaderboardProps {
   onViewFaction: (faction: Faction) => void;
 }
@@ -24,32 +20,6 @@ export const DegenArenaLeaderboard = ({
 }: DegenArenaLeaderboardProps) => {
   const { data: topFactions = [], isLoading: isTopFactionsLoading } =
     useTopFactions();
-
-  const renderRankChange = (change: number) => {
-    if (change === 0) {
-      return <View w="$2" h="$px" bg="$black30" />;
-    }
-
-    const isPositive = change > 0;
-
-    return (
-      <XStack gap="$0.5" alignItems="center">
-        <View {...(!isPositive && { transform: [{ rotate: '180deg' }] })}>
-          <Triangle
-            size={8}
-            fill={isPositive ? colors.green10 : colors.red20}
-            color={isPositive ? colors.green10 : colors.red20}
-          />
-        </View>
-        <Text
-          size="tiny"
-          weight="medium"
-          variant={isPositive ? 'success' : 'error'}>
-          {Math.abs(change)}
-        </Text>
-      </XStack>
-    );
-  };
 
   const handleRenderItem = ({
     item,
@@ -73,8 +43,9 @@ export const DegenArenaLeaderboard = ({
         })}
         pressStyle={{ opacity: 0.8 }}
         onPress={() => onViewFaction(item)}>
-        <XStack gap="$3" alignItems="center">
+        <XStack gap="$3" alignItems="center" flex={1}>
           <Image
+            flexShrink={0}
             w="$12"
             h="$12"
             bw="$px"
@@ -82,24 +53,23 @@ export const DegenArenaLeaderboard = ({
             br="$full"
             src={image}
           />
-          <YStack gap="$1" alignItems="flex-start">
-            <Text weight="medium" size="small">
+          <YStack gap="$1" alignItems="flex-start" flex={1}>
+            <Text weight="medium" size="small" flex={1} numberOfLines={1}>
               {factionName}
             </Text>
 
-            <XStack gap="$1" alignItems="center">
-              <DegenRankLabel rank={ranking} />
-              {renderRankChange(ranking24hChange)}
-            </XStack>
+            <DegenRankLabel rank={ranking} change={ranking24hChange} />
           </YStack>
         </XStack>
 
-        <XStack alignItems="center" gap="$1">
+        <YStack alignItems="flex-end" gap="$1">
           <Text size="small" weight="medium">
+            XP Pool
+          </Text>
+          <Text size="small" weight="medium" opacity={0.5}>
             {formatExperience(totalPoints)}
           </Text>
-          <ChevronRight size={16} />
-        </XStack>
+        </YStack>
       </XStack>
     );
   };

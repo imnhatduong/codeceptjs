@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ImageBackground } from 'react-native';
+import { ImageBackground, StyleSheet } from 'react-native';
 import { Image, Stack, XStack, YStack } from 'tamagui';
 import { LinearGradient } from 'tamagui/linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
@@ -11,6 +11,7 @@ import {
   SOCIALS,
   REFERRAL_BASE_URL,
 } from '@/constants';
+import { colors } from '@/themes/colors';
 
 // Components
 import {
@@ -59,10 +60,8 @@ export const DegenArenaDashboardBanner = () => {
           position: 'relative',
         }}>
         <LinearGradient
-          position="absolute"
-          width="$full"
-          height="$full"
-          colors={['$black10', '#E6000000']}
+          {...StyleSheet.absoluteFillObject}
+          colors={['#000000E5', '#00000000']}
           start={{ x: 0, y: 1 }}
           end={{ x: 0, y: 0 }}
         />
@@ -79,15 +78,13 @@ export const DegenArenaDashboardBanner = () => {
           </Stack>
 
           <XStack gap="$2">
-            <Button
-              flex={1}
-              startIcon={<Gem size="$4.5" color="$black10" />}
-              textStyle={{
-                size: 'small',
-                color: '$black10',
-              }}
-              onPress={handlePressReferAndEarn}>
-              Refer and earn
+            <Button flex={1} onPress={handlePressReferAndEarn}>
+              <XStack alignItems="center" gap="$1">
+                <Gem size={18} color={colors.black10} />
+                <Text size="small" color="$black10" weight="medium">
+                  Refer
+                </Text>
+              </XStack>
             </Button>
 
             <BlurredContent flex={1} intensity="light" borderRadius="$3">

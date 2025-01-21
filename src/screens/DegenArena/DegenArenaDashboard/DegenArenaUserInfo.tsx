@@ -1,7 +1,8 @@
-import { Spinner, XStack, YStack, Image } from 'tamagui';
+import { Spinner, XStack, YStack } from 'tamagui';
 import { Text, UserIdenticon } from '@/components';
-import { formatExperience, formatNumberShort, formatPercent } from '@/utils';
+import { formatExperience } from '@/utils';
 import { useUserFaction, useUserPoints, useUserUsername } from '@/apis/points';
+import { ChevronRight } from '@tamagui/lucide-icons';
 
 interface DegenArenaUserInfoProps {
   onJoinFaction: () => void;
@@ -32,27 +33,14 @@ export const DegenArenaUserInfo = ({
         </Text>
 
         {userFaction ? (
-          <XStack gap="$1" alignItems="flex-end" onPress={onViewCurrentFaction}>
-            <Image
-              w="$5"
-              h="$5"
-              borderRadius="$full"
-              src={userFaction.factionImage}
-            />
-            <Text size="small">{userFaction.factionName}</Text>
-            <XStack bg="$black60" px="$2" py="$0.5" borderRadius="$xl">
-              <Text size="extraTiny">
-                {formatNumberShort(userFaction.totalFactionPoints || 0)} XP (
-                {formatPercent(
-                  (userFaction.degenFactionPoints || 0) /
-                    (userFaction.totalFactionPoints || 1),
-                )}
-                )
-              </Text>
-            </XStack>
+          <XStack gap="$0.5" alignItems="center" onPress={onViewCurrentFaction}>
+            <Text size="small" opacity={0.8}>
+              {userFaction.factionName}
+            </Text>
+            <ChevronRight size={16} opacity={0.8} />
           </XStack>
         ) : (
-          <Text size="small" onPress={onJoinFaction}>
+          <Text size="small" opacity={0.8} onPress={onJoinFaction}>
             Join a faction
           </Text>
         )}
@@ -63,14 +51,18 @@ export const DegenArenaUserInfo = ({
         </Text>
         <XStack gap="$2" alignItems="center">
           <UserIdenticon username={username} />
-          <Text size="small">@{username}</Text>
+          <Text size="small" opacity={0.8}>
+            @{username}
+          </Text>
         </XStack>
       </XStack>
       <XStack justifyContent="space-between" alignItems="center">
         <Text size="small" weight="medium">
           XP Earned
         </Text>
-        <Text size="small">{formatExperience(totalPoints || 0)}</Text>
+        <Text size="small" opacity={0.8}>
+          {formatExperience(totalPoints || 0)}
+        </Text>
       </XStack>
     </YStack>
   );
