@@ -74,7 +74,29 @@ export const DashboardNavigator = () => {
         component={SecuritySettingScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Security"
+              onGoBack={() => {
+                const routes = props.navigation.getState().routes;
+                const currentRouteIndex = routes.length - 1;
+                const previousRoute = routes[currentRouteIndex - 1];
+                const currentRoute = routes[currentRouteIndex];
+
+                if (
+                  currentRoute?.name === previousRoute?.name ||
+                  previousRoute?.name === SCREENS.MFA_STACK
+                ) {
+                  props.navigation.navigate(SCREENS.BOTTOM_TAB, {
+                    screen: SCREENS.SETTINGS,
+                  });
+                } else {
+                  props.navigation.goBack();
+                }
+              }}
+            />
+          ),
         }}
       />
       <Stack.Screen

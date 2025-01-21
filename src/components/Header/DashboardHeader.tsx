@@ -18,6 +18,7 @@ export const DashboardHeader = (
     hasBack?: boolean;
     hasCloseIcon?: boolean;
     headerStyle?: YStackProps;
+    onGoBack?: () => void;
   },
 ) => {
   const insets = useSafeAreaInsets();
@@ -28,7 +29,12 @@ export const DashboardHeader = (
     hasBack = true,
     hasCloseIcon = false,
     headerStyle,
+    onGoBack,
   } = props;
+
+  const handleGoBack = () => {
+    onGoBack ? onGoBack() : navigation.goBack();
+  };
 
   return (
     <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary" {...headerStyle}>
@@ -39,7 +45,7 @@ export const DashboardHeader = (
         marginBottom="$4.5">
         <Stack minWidth="$4">
           {hasBack && (
-            <Stack onPress={navigation.goBack}>
+            <Stack onPress={handleGoBack}>
               <ArrowLeftIcon />
             </Stack>
           )}

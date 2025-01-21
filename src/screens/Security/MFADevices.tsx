@@ -14,7 +14,6 @@ import { MainLayout } from '@/layouts';
 import { useGetMFA } from '@/apis';
 import { useEffect } from 'react';
 import { useAuthStore } from '@/stores';
-import { useShallow } from 'zustand/react/shallow';
 import { MfaStackScreenProps } from '@/interfaces';
 import { SCREENS } from '@/constants';
 import { MFAIcon } from '@/icons';
