@@ -38,18 +38,16 @@ export const SecurityItem = ({
         <XStack ai="center" gap="$3">
           <Text weight="bold">{title}</Text>
           {label && (
-            <XStack
-              bg="$green70"
-              bw="$px"
-              borderColor="$white70"
+            <Text
               br="$4"
+              bg="$green70"
               px="$2"
               py="$0.5"
-              ai="center">
-              <Text ta="center" weight="medium" size="small" color="$green15">
-                {label}
-              </Text>
-            </XStack>
+              weight="medium"
+              size="small"
+              color="$green15">
+              {label}
+            </Text>
           )}
         </XStack>
         <Text size="small" opacity={0.8} mt="$2" f={1}>
