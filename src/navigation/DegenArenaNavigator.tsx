@@ -3,7 +3,8 @@ import {
   NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
 import { ArrowLeft, Search } from '@tamagui/lucide-icons';
-import { ParamListBase } from '@react-navigation/native';
+import { ParamListBase, useFocusEffect } from '@react-navigation/native';
+import { useCallback } from 'react';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -35,6 +36,14 @@ export const DegenArenaNavigator = () => {
     audioManager.stop();
     navigation.navigate(SCREENS.BOTTOM_TAB);
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        audioManager.stop();
+      };
+    }, []),
+  );
 
   return (
     <Stack.Navigator>
