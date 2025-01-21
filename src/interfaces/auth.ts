@@ -40,4 +40,5 @@ export enum BiometricType {
   FACE_RECOGNITION = 'Face recognition',
   FINGERPRINT = 'Fingerprint',
   IRIS = 'Iris',
+  BIOMETRIC = 'Biometric',
 }

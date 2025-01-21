@@ -5,11 +5,9 @@ import { shallow } from 'zustand/shallow';
 import { createWithEqualityFn } from 'zustand/traditional';
 
 import { AuthState, AuthStore } from './types';
-import { BiometricPermission } from '@/interfaces';
 
 const INITIAL_STATE: AuthState = {
   isEnabledBiometric: false,
-  biometricType: undefined,
   isAuthenticated: false,
   token: undefined,
   isOnboarding: false,
@@ -19,7 +17,6 @@ const INITIAL_STATE: AuthState = {
   },
   mfaToken: undefined,
   isDeletingMfa: false,
-  biometricPermission: BiometricPermission.UNDETERMINED,
 };
 
 export const useAuthStore = createWithEqualityFn<AuthStore>()(

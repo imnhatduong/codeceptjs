@@ -4,9 +4,15 @@ import { Text } from '../Text';
 type Props = {
   title: string;
   value: string | JSX.Element;
+  hasUnderline?: boolean;
 } & YStackProps;
 
-export const SwapInfoItem = ({ title, value, ...rest }: Props) => (
+export const SwapInfoItem = ({
+  title,
+  value,
+  hasUnderline,
+  ...rest
+}: Props) => (
   <YStack
     flex={1}
     p="$4"
@@ -17,7 +23,12 @@ export const SwapInfoItem = ({ title, value, ...rest }: Props) => (
     <Text size="small" weight="medium">
       {title}
     </Text>
-    <Text size="small" weight="medium" opacity={0.8}>
+    <Text
+      size="small"
+      weight="medium"
+      opacity={0.8}
+      textDecorationLine={hasUnderline ? 'underline' : 'none'}
+      textDecorationStyle={hasUnderline ? 'dotted' : 'solid'}>
       {value}
     </Text>
   </YStack>

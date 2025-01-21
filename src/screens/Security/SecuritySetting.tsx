@@ -70,15 +70,17 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
             onDetail={handleUpdateMFA}
           />
           <Separator borderColor="$green35" />
-          <SecurityItem
-            title={biometricType || 'Biometric'}
-            description={`Protect the app with ${biometricType || 'biometric'}.`}
-            isChecked={isEnabledBiometric}
-            label="More secure"
-            icon={<ScanFace color="$white55" size="$4" />}
-            onChange={handleUpdateBiometric}
-            onDetail={handleUpdateBiometric}
-          />
+          {biometricType && (
+            <SecurityItem
+              title={biometricType}
+              description={`Protect the app with ${biometricType}.`}
+              isChecked={isEnabledBiometric}
+              label="More secure"
+              icon={<ScanFace color="$white55" size="$4" />}
+              onChange={handleUpdateBiometric}
+              onDetail={handleUpdateBiometric}
+            />
+          )}
         </YStack>
       </YStack>
     </MainLayout>

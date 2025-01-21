@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
 import { QueryClientProvider } from '@tanstack/react-query';
+import { DialogBase } from '@/components';
 import {
   useFonts,
   Manrope_400Regular,
@@ -22,7 +23,7 @@ import { config } from '@/themes';
 // Logic
 import { dynamicClient } from '@/services';
 import { queryClient } from '@/configs';
-import { useInitialize } from '@/hooks';
+import { useBiometric, useInitialize } from '@/hooks';
 
 // Constants
 import { ENV } from '@/constants';
@@ -46,13 +47,16 @@ const App = () => {
     'Manrope-SemiBold': Manrope_600SemiBold,
     'Manrope-Bold': Manrope_700Bold,
   });
-
-  const { appIsReady } = useInitialize();
+  const { getBiometric } = useBiometric();
+  const { appIsReady, hasAuthError, logout } = useInitialize();
 
   useEffect(() => {
     if (appIsReady) {
       SplashScreen.hide();
+    } else {
+      getBiometric();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [appIsReady]);
 
   if (!loaded && !error && !appIsReady) {
@@ -74,6 +78,14 @@ const App = () => {
             <Navigation onReady={SplashScreen.hideAsync} />
           </GestureHandlerRootView>
         </QueryClientProvider>
+
+        <DialogBase
+          open={hasAuthError}
+          title="Authentication failed."
+          message="Please log in with your email or social account."
+          buttonLabel="OK"
+          onPress={logout}
+        />
       </TamaguiProvider>
     </>
   );

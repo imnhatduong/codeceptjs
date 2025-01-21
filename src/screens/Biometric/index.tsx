@@ -25,11 +25,13 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
   const [
     isOnboarding,
     biometricType,
+    biometricPermission,
     setEnabledBiometric,
     setBiometricPermission,
   ] = useAuthStore(state => [
     state.isOnboarding,
     state.biometricType,
+    state.biometricPermission,
     state.setEnabledBiometric,
     state.setBiometricPermission,
   ]);
@@ -64,21 +66,26 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
     });
 
     if (available) {
-      Alert.alert(
-        `Do you want to allow "Defi" to use ${biometricType}?`,
-        'Defi needs to authenticate',
-        [
-          {
-            text: "Don't Allow",
-            onPress: handleCancelBiometric,
-            style: 'cancel',
-          },
-          {
-            text: 'Allow',
-            onPress: handleAllowBiometric,
-          },
-        ],
-      );
+      if (biometricPermission === BiometricPermission.GRANTED) {
+        setEnabledBiometric(true);
+        handleNavigate();
+      } else {
+        Alert.alert(
+          `Do you want to allow "Defi" to use ${biometricType}?`,
+          'Defi needs to authenticate',
+          [
+            {
+              text: "Don't Allow",
+              onPress: handleCancelBiometric,
+              style: 'cancel',
+            },
+            {
+              text: 'Allow',
+              onPress: handleAllowBiometric,
+            },
+          ],
+        );
+      }
     }
 
     setIsLoading(false);

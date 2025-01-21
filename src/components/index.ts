@@ -56,3 +56,5 @@ export * from './Security/SecurityItem';
 export * from './Security/MfaItem';
 
 export * from './WithDrawAmount';
+
+export * from './Dialog/DialogBase';

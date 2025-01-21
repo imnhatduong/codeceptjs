@@ -1,4 +1,6 @@
-import { XStack, YStack, Image, YStackProps } from 'tamagui';
+import { XStack, YStack, YStackProps, styled } from 'tamagui';
+import { Image } from 'expo-image';
+
 import { SwapInfoItem } from './SwapInfoItem';
 import { Text } from '../Text';
 import { Quote } from '@defi-app/sdk';
@@ -9,6 +11,15 @@ interface SwapInfoProps {
   destinationAssetSymbol: string;
   containerStyle?: YStackProps;
 }
+
+const ProviderImage = styled(Image, {
+  name: 'ProviderImage',
+
+  width: 16,
+  height: 16,
+  objectFit: 'cover',
+  borderRadius: 8,
+});
 
 export const SwapInfo = ({
   quote,
@@ -61,7 +72,12 @@ export const SwapInfo = ({
             </>
           }
         />
-        <SwapInfoItem title="Estimated cost" value={`${textRange}`} bbw={1} />
+        <SwapInfoItem
+          title="Estimated cost"
+          value={`${textRange}`}
+          bbw={1}
+          hasUnderline
+        />
       </XStack>
       <XStack w="$full">
         <SwapInfoItem
@@ -74,17 +90,20 @@ export const SwapInfo = ({
           value={
             <XStack alignItems="center">
               {providerList.map((item, index) => (
-                <Image
+                <ProviderImage
                   key={index}
-                  source={{ uri: item.provider.logoURI }}
-                  w="$4"
-                  h="$4"
-                  borderRadius="$full"
+                  source={item.provider.logoURI}
                   ml={index === 0 ? 0 : -5}
                 />
               ))}
 
-              <Text size="small" weight="medium" opacity={0.8} ml="$1">
+              <Text
+                size="small"
+                weight="medium"
+                opacity={0.8}
+                textDecorationLine="underline"
+                textDecorationStyle="dotted"
+                ml="$1">
                 {getProviderNames()}
               </Text>
             </XStack>

@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
 import { ExtendedCompletedRoute, Quote } from '@defi-app/sdk';
-import { Image, Spinner, XStack, YStack } from 'tamagui';
+import { Image, Spinner, styled, XStack, YStack } from 'tamagui';
+import { Image as EImage } from 'expo-image';
 
 // Utils
 import { getIconByChainId, uniq, formatQuantity } from '@/utils';
@@ -20,6 +21,15 @@ type Props = {
   routeStatus?: ExtendedCompletedRoute;
   onOpenChange: (value: boolean) => void;
 };
+
+const ProviderImage = styled(EImage, {
+  name: 'ProviderImage',
+
+  width: 24,
+  height: 24,
+  objectFit: 'cover',
+  borderRadius: 12,
+});
 
 const SwapProgressBase = ({
   isOpen,
@@ -56,7 +66,7 @@ const SwapProgressBase = ({
           <Spinner mt="$10" />
         </YStack>
       ) : (
-        <YStack alignItems="center" flex={1} px="$4">
+        <YStack alignItems="center" flex={1} px="$4" mb="$10">
           <Image
             source={require('@/assets/images/dot-grid.png')}
             position="absolute"
@@ -89,14 +99,7 @@ const SwapProgressBase = ({
             {stepStatuses.map((step, index) => (
               <YStack key={index} alignItems="center">
                 <RoutingItem
-                  icon={
-                    <Image
-                      source={{ uri: step.icon }}
-                      w="$6"
-                      h="$6"
-                      borderRadius="$full"
-                    />
-                  }
+                  icon={<ProviderImage source={step.icon} />}
                   value={step.line1}
                   bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
                   subText={

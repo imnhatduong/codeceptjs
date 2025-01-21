@@ -9,15 +9,15 @@ import {
 import { Alert } from 'react-native';
 
 export const BIOMETRIC_MAPPING = {
-  [AuthenticationType.FACIAL_RECOGNITION]: {
-    title: isIOS ? BiometricType.FACE_ID : BiometricType.FACE_RECOGNITION,
-  },
-  [AuthenticationType.FINGERPRINT]: {
-    title: isIOS ? BiometricType.TOUCH_ID : BiometricType.FINGERPRINT,
-  },
-  [AuthenticationType.IRIS]: {
-    title: BiometricType.IRIS,
-  },
+  [AuthenticationType.FACIAL_RECOGNITION]: isIOS
+    ? BiometricType.FACE_ID
+    : BiometricType.FACE_RECOGNITION,
+
+  [AuthenticationType.FINGERPRINT]: isIOS
+    ? BiometricType.TOUCH_ID
+    : BiometricType.FINGERPRINT,
+
+  [AuthenticationType.IRIS]: BiometricType.IRIS,
 };
 
 export const checkAvailableBiometricsAtDevice = async ({
@@ -41,28 +41,10 @@ export const getBiometricType = async () => {
   const types = await supportedAuthenticationTypesAsync();
   let type: BiometricType | undefined;
 
-  if (types.length) {
-    const faceId = types.find(
-      it => it === AuthenticationType.FACIAL_RECOGNITION,
-    );
-
-    const touchId = types.find(it => it === AuthenticationType.FINGERPRINT);
-
-    const irisId = types.find(it => it === AuthenticationType.IRIS);
-
-    switch (true) {
-      case !!faceId:
-        type = BIOMETRIC_MAPPING[AuthenticationType.FACIAL_RECOGNITION].title;
-        break;
-      case !!touchId:
-        type = BIOMETRIC_MAPPING[AuthenticationType.FINGERPRINT].title;
-        break;
-      case !!irisId:
-        type = BIOMETRIC_MAPPING[AuthenticationType.IRIS].title;
-        break;
-      default:
-        break;
-    }
+  if (types.length > 1) {
+    type = BiometricType.BIOMETRIC;
+  } else if (types.length === 1) {
+    type = BIOMETRIC_MAPPING[types[0]];
   }
 
   return type;

@@ -23,7 +23,7 @@ export const SwapRouting = ({ quote, routePreview }: Props) => {
   useEffect(() => {
     startCountdown();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [quote]);
 
   const handleShowRouting = () => {
     setShowRouting(true);

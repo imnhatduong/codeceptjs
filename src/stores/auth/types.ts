@@ -4,7 +4,7 @@ export type AuthState = {
   token?: string;
   isAuthenticated: boolean;
   isEnabledBiometric: boolean;
-  biometricType: BiometricType | undefined;
+  biometricType?: BiometricType;
   isOnboarding: boolean;
   mfa: Mfa;
   mfaToken?: string;

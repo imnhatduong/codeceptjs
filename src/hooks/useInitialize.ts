@@ -1,11 +1,10 @@
-import { useState } from 'react';
-import { Alert } from 'react-native';
+import { useCallback, useState } from 'react';
 
 import { useAuthStore } from '@/stores';
 import { useAppState } from './useAppState';
 import { checkAvailableBiometricsAtDevice } from '@/utils/biometric';
-import { useAutoLogout } from './useAuth';
 import { useBiometric } from './useBiometric';
+import { useAutoLogout } from './useAuth';
 
 export const useInitialize = () => {
   const [appIsReady, setAppIsReady] = useState(false);
@@ -13,8 +12,9 @@ export const useInitialize = () => {
     state.biometricType,
     state.setEnabledBiometric,
   ]);
-  const { autoLogout } = useAutoLogout();
   const { biometricValidation, getBiometric } = useBiometric();
+  const [hasAuthError, setHasAuthError] = useState(false);
+  const { autoLogout } = useAutoLogout();
 
   const prepare = async () => {
     let biometric = biometricType;
@@ -38,20 +38,27 @@ export const useInitialize = () => {
         setAppIsReady(true);
       },
       onError: () => {
-        Alert.alert(
-          'Authentication failed.',
-          'Please log in with your email or social account.',
-          [{ text: 'OK', onPress: autoLogout }],
-        );
+        setHasAuthError(true);
       },
     });
   };
 
+  const logout = useCallback(() => {
+    setHasAuthError(false);
+    autoLogout();
+  }, [autoLogout, setHasAuthError]);
+
   useAppState({
     onActive: prepare,
+    onInactive: () => {
+      setHasAuthError(false);
+    },
   });
 
   return {
     appIsReady,
+    hasAuthError,
+    setHasAuthError,
+    logout,
   };
 };
