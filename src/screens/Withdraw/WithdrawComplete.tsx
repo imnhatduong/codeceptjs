@@ -56,7 +56,7 @@ export const WithdrawComplete = (props: WithdrawAssetSelectionProps) => {
             </Text>
             <Text size="small" opacity={0.8} textAlign="center">
               {' '}
-              was withdrawn to
+              was withdrawn to{' '}
             </Text>
             <Text size="small" textAlign="center">
               {truncateCode(transaction?.toAddress || '', 4)}

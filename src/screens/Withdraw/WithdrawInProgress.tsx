@@ -259,13 +259,14 @@ export const WithdrawInProgressScreen = ({
       title: `${truncateCode(withdrawTransaction?.toAddress || '', 4)} ⏳`,
       subTitle: (
         <Text size="small" opacity={0.8}>
-          Min. ${limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)}{' '}
+          Min. {limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)}{' '}
           {destinationAsset.symbol}
         </Text>
       ),
       icon: (
         <XStack
-          p="$0.5"
+          w="$8"
+          h="$8"
           alignItems="center"
           justifyContent="center"
           bg="$green70"

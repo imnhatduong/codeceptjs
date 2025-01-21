@@ -3,7 +3,7 @@ import { XStack, YStack } from 'tamagui';
 import { TouchableOpacity } from 'react-native';
 import { useForm, Controller } from 'react-hook-form';
 import { useShallow } from 'zustand/react/shallow';
-import { ChainId, PortfolioAsset } from '@defi-app/sdk/index';
+import { ChainId, PortfolioAsset, QuoteStatus } from '@defi-app/sdk/index';
 
 // Components
 import { MainLayout } from '@/layouts';
@@ -37,6 +37,11 @@ import {
   validateEthereumAddress,
   validateSolanaAddress,
 } from '@/utils';
+import {
+  getQuoteStatusMessage,
+  swapErrorClassification,
+  SwapErrorType,
+} from '@/utils/swap';
 import { useBiometric } from '@/hooks';
 
 // APIs
@@ -155,7 +160,11 @@ export const WithdrawDestination = ({
     selectedAssetDetails?.id,
   ]);
 
-  const { data: transferQuote, isLoading: quoteFetching } = useTransferRoute({
+  const {
+    data: transferQuote,
+    error: quoteError,
+    isLoading: quoteFetching,
+  } = useTransferRoute({
     token: selectedAssetDetails?.id || '',
     chainId: networkValue?.toString() || '',
     amount: amountValue,
@@ -230,6 +239,24 @@ export const WithdrawDestination = ({
     setSelectedAssetToken(asset);
   };
 
+  const withdrawError = useMemo(() => {
+    if (quoteError) {
+      const withdrawErrorType = swapErrorClassification(quoteError);
+
+      if (withdrawErrorType === SwapErrorType.ROUTING_FAIL) {
+        return 'No route found - adjust withdraw amount or retry';
+      }
+
+      return quoteError.message;
+    }
+
+    if (quote && !quote.id) {
+      return getQuoteStatusMessage(quote.status as QuoteStatus);
+    }
+
+    return null;
+  }, [quote, quoteError]);
+
   return (
     <MainLayout>
       <YStack
@@ -251,10 +278,10 @@ export const WithdrawDestination = ({
               }) => (
                 <InputField
                   size="large"
-                  onChangeText={value => onChange(value)}
                   onBlur={onBlur}
                   value={value}
                   errorMessage={error?.message}
+                  onChangeText={onChange}
                 />
               )}
               rules={{
@@ -296,6 +323,22 @@ export const WithdrawDestination = ({
                       {error?.message}
                     </Text>
                   )}
+
+                  {value && (
+                    <XStack
+                      w="$full"
+                      p="$4"
+                      borderRadius="$3"
+                      gap="$3"
+                      bg="$white70">
+                      <TriangleAlert size={16} mt="$1" />
+                      <Text size="small" flex={1}>
+                        The destination address must support{' '}
+                        {getChainName(value)}. If not, you could lose your
+                        funds.
+                      </Text>
+                    </XStack>
+                  )}
                 </>
               )}
               rules={{
@@ -317,16 +360,6 @@ export const WithdrawDestination = ({
               }}
             />
           </YStack>
-          {watch('network') && (
-            <XStack w="$full" p="$4" borderRadius="$3" gap="$3" bg="$white70">
-              <TriangleAlert size={16} mt="$1" />
-              {watch('network') && (
-                <Text size="small" flex={1}>
-                  {`The destination address must support ${getChainName(watch('network'))}. If not, you could lose your funds.`}
-                </Text>
-              )}
-            </XStack>
-          )}
 
           <WithDrawAmount
             key={selectedAssetToken?.id}
@@ -337,6 +370,17 @@ export const WithdrawDestination = ({
             usdPrice={usdPrice}
             onAssetTokenChange={handleAssetTokenChange}
           />
+
+          {withdrawError && (
+            <XStack
+              bg="$orange40"
+              p="$4"
+              borderRadius="$4"
+              bw={1}
+              borderColor="$orange30">
+              <Text size="small">{withdrawError}</Text>
+            </XStack>
+          )}
 
           {quote && (
             <YStack>
