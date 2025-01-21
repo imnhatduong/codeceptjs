@@ -94,7 +94,9 @@ export type AssetStackParamList = {
 };
 
 export type SwapStackParamList = {
-  [SCREENS.SWAP_TOKEN]: undefined;
+  [SCREENS.SWAP_TOKEN]: {
+    outputToken?: string;
+  };
   [SCREENS.SWAP_IN_PROGRESS]: undefined;
 };
 

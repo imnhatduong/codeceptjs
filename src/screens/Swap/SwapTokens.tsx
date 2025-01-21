@@ -51,10 +51,13 @@ import { useAccount, useHasSolanaWallet, useBiometric } from '@/hooks';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
-export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
+export const SwapTokensScreen = ({
+  navigation,
+  route: { params },
+}: SwapTokensScreenProps) => {
   const [inputValue, setInputValue] = useState(0);
   const [inputTokenId, setInputTokenId] = useState('');
-  const [outputTokenId, setOutputTokenId] = useState('');
+  const [outputTokenId, setOutputTokenId] = useState(params?.outputToken || '');
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
@@ -159,16 +162,22 @@ export const SwapTokensScreen = ({ navigation }: SwapTokensScreenProps) => {
     refetchQuote();
     const intervalId = setInterval(refetchQuote, MAX_COUNTDOWN_TIME * 1000);
     return () => clearInterval(intervalId);
-  }, [inputTokenId, inputValue, isBelowMinAmount, outputTokenId, refetchQuote]);
+  }, [
+    user?.slippage,
+    inputTokenId,
+    inputValue,
+    isBelowMinAmount,
+    outputTokenId,
+    refetchQuote,
+  ]);
 
-  // Refetch the swap information whenever user's slippage change
+  // Prefill output token
   useEffect(() => {
-    if (!inputTokenId || !outputTokenId || !inputValue || isBelowMinAmount)
-      return;
-
-    refetchQuote();
+    if (params?.outputToken) {
+      handleSelectOutputToken(params.outputToken);
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.slippage]);
+  }, [params?.outputToken]);
 
   const handleNavigateSwap = async () => {
     if (!quote) return;

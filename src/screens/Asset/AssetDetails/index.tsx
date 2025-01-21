@@ -56,15 +56,31 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
   ];
 
   const handleNavigateDeposit = () => {
-    navigation.navigate(SCREENS.DEPOSIT_STACK);
+    navigation.navigate(SCREENS.DEPOSIT_STACK, {
+      screen: SCREENS.DEPOSIT_TOKEN_WALLET_CONNECT,
+      params: {
+        apiSymbol: params.apiSymbol,
+        chainId: null,
+      },
+    });
   };
 
   const handleNavigateSwap = () => {
-    navigation.navigate(SCREENS.SWAP_STACK);
+    navigation.navigate(SCREENS.SWAP_STACK, {
+      screen: SCREENS.SWAP_TOKEN,
+      params: {
+        outputToken: params.apiSymbol,
+      },
+    });
   };
 
   const handleNavigateWithdraw = () => {
-    navigation.navigate(SCREENS.WITHDRAW_STACK);
+    navigation.navigate(SCREENS.WITHDRAW_STACK, {
+      screen: SCREENS.WITHDRAW_DESTINATION,
+      params: {
+        token: params.apiSymbol,
+      },
+    });
   };
 
   return isLoading ? (
