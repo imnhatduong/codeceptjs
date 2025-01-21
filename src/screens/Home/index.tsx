@@ -17,6 +17,7 @@ import {
 } from '@/icons';
 import { Search } from '@tamagui/lucide-icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
+import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
 
 // APIs
@@ -221,9 +222,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                     {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
                   </Button>
                   <XStack h="$4" w="$px" bg="$green90" />
-                  {/* <PortfolioThresholdAmount
+                  <PortfolioThresholdAmount
                     threshold={user?.dustThreshold ?? 1}
-                  /> */}
+                  />
                 </XStack>
 
                 <Button
