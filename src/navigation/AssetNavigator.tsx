@@ -7,7 +7,7 @@ import { SCREENS } from '@/constants';
 import { AssetStackParamList } from '@/interfaces';
 
 // Screens
-import { BaseHeader } from '@/components';
+import { DashboardHeader } from '@/components';
 import { AssetDetailHeader } from '@/screens/Asset/AssetDetails/AssetDetailHeader';
 import { AssetDetailsScreen, AssetSearchScreen } from '@/screens';
 
@@ -19,7 +19,17 @@ export const AssetNavigator = () => {
       <Stack.Screen
         name={SCREENS.ASSET_SEARCH}
         component={AssetSearchScreen}
-        options={{ headerShown: true, header: BaseHeader }}
+        options={{
+          headerShown: true,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              hasBack={false}
+              hasCloseIcon
+              title="Explore"
+            />
+          ),
+        }}
       />
       <Stack.Screen
         name={SCREENS.ASSET_DETAILS}
