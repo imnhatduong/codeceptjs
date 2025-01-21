@@ -64,10 +64,10 @@ export const TokenSelection = ({
     onClearSearch?.();
   };
 
-  const tokensWithAmounts = useMemo(() => {
+  const tokensWithAmountsAndSorted = useMemo(() => {
     if (!portfolioAssetDetail) return tokens;
 
-    return tokens.map(token => {
+    const tokensWithAmounts = tokens.map(token => {
       const portfolioData = portfolioAssetDetail?.find(
         asset => asset.id === token?.api_symbol,
       );
@@ -80,6 +80,10 @@ export const TokenSelection = ({
         usd_amount: portfolioData?.usd_amount,
       };
     });
+
+    return tokensWithAmounts.sort(
+      (a, b) => (b.usd_amount || 0) - (a.usd_amount || 0),
+    );
   }, [tokens, portfolioAssetDetail]);
 
   const renderItem = ({
@@ -185,7 +189,7 @@ export const TokenSelection = ({
         <Spinner />
       ) : (
         <FlashList
-          data={tokensWithAmounts}
+          data={tokensWithAmountsAndSorted}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
           estimatedItemSize={40}
