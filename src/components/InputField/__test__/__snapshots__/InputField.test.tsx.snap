@@ -39,10 +39,10 @@ exports[`InputField Snapshot should match the snapshot 1`] = `
         "flexDirection": "row",
         "gap": 4,
         "justifyContent": "space-between",
-        "paddingBottom": 12,
+        "paddingBottom": 4,
         "paddingLeft": 16,
         "paddingRight": 16,
-        "paddingTop": 12,
+        "paddingTop": 4,
         "width": "100%",
       }
     }

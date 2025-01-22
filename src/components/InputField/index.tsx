@@ -76,7 +76,6 @@ const StyledInputFieldFrame = styled(XStack, {
   borderColor: '$borderColor',
   width: '$full',
   paddingHorizontal: '$4',
-  paddingVertical: '$3',
   borderRadius: '$xl',
   backgroundColor: '$backgroundColor',
   justifyContent: 'space-between',
@@ -88,6 +87,17 @@ const StyledInputFieldFrame = styled(XStack, {
       true: {
         borderColor: '$errorBorderColor',
         backgroundColor: '$errorBackgroundColor',
+      },
+    },
+    size: {
+      small: {
+        paddingVertical: '$1',
+      },
+      medium: {
+        paddingVertical: '$1',
+      },
+      large: {
+        paddingVertical: '$3',
       },
     },
   },
@@ -133,6 +143,7 @@ export const InputField = forwardRef<Input, InputFieldProps>(
       <YStack gap="$1">
         <StyledInputFieldFrame
           {...frameProps}
+          size={size}
           hasError={!!errorMessage}
           onPress={handlePress}>
           <XStack flex={1} flexBasis={0} alignItems="center" gap="$2">

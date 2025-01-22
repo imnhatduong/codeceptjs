@@ -41,7 +41,8 @@ export const AssetDetailHeader = ({
 
   return (
     <XStack
-      py={insets.top + STATUS_BAR_SPACE}
+      pt={insets.top + STATUS_BAR_SPACE}
+      pb="$6"
       bg="$primary"
       justifyContent="space-between"
       alignItems="center"
