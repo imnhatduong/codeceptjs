@@ -219,11 +219,7 @@ export const SwapItem = ({
             placeholder="0"
             value={readOnly ? readOnlyValue.toString() : inputValue.toString()}
             {...(showUSD && {
-              leftElement: (
-                <Text mt={-22} ml={-2} weight="bold" pos="absolute">
-                  $
-                </Text>
-              ),
+              prefix: '$',
             })}
             maxLength={20}
             hintText={hintValue.toString() || ''}

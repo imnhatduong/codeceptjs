@@ -67,42 +67,51 @@ exports[`InputField Snapshot should match the snapshot 1`] = `
           }
         }
       >
-        <TextInput
-          focusVisibleStyle={{}}
-          focusable={true}
-          onBlur={[Function]}
-          onChangeText={[Function]}
-          onFocus={[Function]}
-          placeholder="Enter text"
-          placeholderTextColor="#CCCCCC"
-          readOnly={false}
+        <View
           style={
             {
-              "backgroundColor": "transparent",
-              "borderBottomColor": "#172B24",
-              "borderBottomLeftRadius": 5,
-              "borderBottomRightRadius": 5,
-              "borderBottomWidth": 0,
-              "borderLeftColor": "#172B24",
-              "borderLeftWidth": 0,
-              "borderRightColor": "#172B24",
-              "borderRightWidth": 0,
-              "borderStyle": "solid",
-              "borderTopColor": "#172B24",
-              "borderTopLeftRadius": 5,
-              "borderTopRightRadius": 5,
-              "borderTopWidth": 0,
-              "color": "#FFFFFF",
-              "fontFamily": "Manrope-Medium",
-              "fontSize": 16,
-              "height": 44,
-              "lineHeight": 24,
-              "minWidth": 0,
-              "paddingLeft": 2,
-              "paddingRight": 2,
+              "alignItems": "center",
+              "flexDirection": "row",
             }
           }
-        />
+        >
+          <TextInput
+            focusVisibleStyle={{}}
+            focusable={true}
+            onBlur={[Function]}
+            onChangeText={[Function]}
+            onFocus={[Function]}
+            placeholder="Enter text"
+            placeholderTextColor="#CCCCCC"
+            readOnly={false}
+            style={
+              {
+                "backgroundColor": "transparent",
+                "borderBottomColor": "#172B24",
+                "borderBottomLeftRadius": 5,
+                "borderBottomRightRadius": 5,
+                "borderBottomWidth": 0,
+                "borderLeftColor": "#172B24",
+                "borderLeftWidth": 0,
+                "borderRightColor": "#172B24",
+                "borderRightWidth": 0,
+                "borderStyle": "solid",
+                "borderTopColor": "#172B24",
+                "borderTopLeftRadius": 5,
+                "borderTopRightRadius": 5,
+                "borderTopWidth": 0,
+                "color": "#FFFFFF",
+                "fontFamily": "Manrope-Medium",
+                "fontSize": 16,
+                "height": 44,
+                "lineHeight": 24,
+                "minWidth": 0,
+                "paddingLeft": 2,
+                "paddingRight": 2,
+              }
+            }
+          />
+        </View>
       </View>
     </View>
   </View>

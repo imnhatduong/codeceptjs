@@ -107,6 +107,7 @@ interface InputFieldProps extends ComponentProps<typeof StyledInput> {
   label?: string;
   hintText?: string;
   errorMessage?: string;
+  prefix?: string;
   leftElement?: JSX.Element;
   rightElement?: JSX.Element;
   labelProps?: GetProps<typeof Text>;
@@ -121,6 +122,7 @@ export const InputField = forwardRef<Input, InputFieldProps>(
       size = 'medium',
       hintText,
       errorMessage,
+      prefix,
       leftElement,
       rightElement,
       labelProps,
@@ -152,7 +154,10 @@ export const InputField = forwardRef<Input, InputFieldProps>(
             <YStack flex={1} flexBasis={0}>
               {label && <StyledLabel {...labelProps}>{label}</StyledLabel>}
 
-              <StyledInput {...props} ref={combineRef} size={size} />
+              <XStack ai="center">
+                {prefix && <Text weight="bold">{prefix}</Text>}
+                <StyledInput {...props} ref={combineRef} size={size} />
+              </XStack>
 
               {hintText && (
                 <Text size="small" variant="inactive" {...hintTextProps}>
