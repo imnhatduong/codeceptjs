@@ -60,7 +60,7 @@ interface DegenRankCardProps {
 export const DegenRankCard = ({
   userName,
   experience,
-  ranking = 1,
+  ranking,
   image,
   children,
 }: DegenRankCardProps) => {
