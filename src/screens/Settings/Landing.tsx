@@ -84,38 +84,47 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
             Active wallets
           </Text>
           <YStack gap="$4">
-            {activeWallets?.map(({ chainType, publicAddress }) => (
-              <XStack
-                key={publicAddress}
-                justifyContent="space-between"
-                alignItems="center"
-                gap="$3">
-                <XStack gap="$3" alignItems="center">
-                  <Logo width="$4.5" height="$4.5" />
-                  <Text weight="medium">
-                    {chainType === ChainSymbol.Solana
-                      ? ChainClassification.Solana
-                      : ChainClassification.EVM}
-                  </Text>
-                </XStack>
+            {activeWallets?.map(
+              ({ chainType, publicAddress, isEmbedded, eoaSignerAddress }) => {
+                const address =
+                  isEmbedded || !eoaSignerAddress
+                    ? publicAddress
+                    : eoaSignerAddress;
 
-                <XStack
-                  gap="$3"
-                  alignItems="center"
-                  pressStyle={{
-                    backgroundColor: '$green70',
-                    opacity: 0.5,
-                  }}
-                  onPress={() => handleCopyToClipboard(publicAddress)}>
-                  <Text size="small" weight="medium" opacity={0.8}>
-                    {truncateCode(publicAddress, 4)}
-                  </Text>
-                  <XStack alignItems="center" gap="$2">
-                    <Copy size={16} opacity={0.8} />
+                return (
+                  <XStack
+                    key={publicAddress}
+                    justifyContent="space-between"
+                    alignItems="center"
+                    gap="$3">
+                    <XStack gap="$3" alignItems="center">
+                      <Logo width="$4.5" height="$4.5" />
+                      <Text weight="medium">
+                        {chainType === ChainSymbol.Solana
+                          ? ChainClassification.Solana
+                          : ChainClassification.EVM}
+                      </Text>
+                    </XStack>
+
+                    <XStack
+                      gap="$3"
+                      alignItems="center"
+                      pressStyle={{
+                        backgroundColor: '$green70',
+                        opacity: 0.5,
+                      }}
+                      onPress={() => handleCopyToClipboard(address)}>
+                      <Text size="small" weight="medium" opacity={0.8}>
+                        {truncateCode(address, 4)}
+                      </Text>
+                      <XStack alignItems="center" gap="$2">
+                        <Copy size={16} opacity={0.8} />
+                      </XStack>
+                    </XStack>
                   </XStack>
-                </XStack>
-              </XStack>
-            ))}
+                );
+              },
+            )}
           </YStack>
         </YStack>
 

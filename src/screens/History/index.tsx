@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useFocusEffect } from '@react-navigation/native';
 import { FlashList } from '@shopify/flash-list';
 import { History, Repeat, Search, X } from '@tamagui/lucide-icons';
 import {
@@ -77,13 +78,16 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
 
   const debounceQuery = useDebounceValue(query, 300);
 
-  const { data: transactions = [], isFetching: isLoadingTransactions } =
-    useGetTransaction({
-      assets: [selectedAsset.symbol],
-      actionTypes: filteredType,
-      startDate: startDate ? convertDateOnly(startDate) : undefined,
-      endDate: endDate ? convertDateOnly(endDate) : undefined,
-    });
+  const {
+    data: transactions = [],
+    isFetching: isLoadingTransactions,
+    refetch,
+  } = useGetTransaction({
+    assets: [selectedAsset.symbol],
+    actionTypes: filteredType,
+    startDate: startDate ? convertDateOnly(startDate) : undefined,
+    endDate: endDate ? convertDateOnly(endDate) : undefined,
+  });
 
   const { data: assetTokens = [], isPending: isLoadingAssetTokens } =
     useSearchAssetTokens(
@@ -102,6 +106,12 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   );
 
   const hasSelectedAsset = !!selectedAsset.name;
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, []),
+  );
 
   // Add this function to validate dates
   const validateDates = (start: Date | null, end: Date | null) => {

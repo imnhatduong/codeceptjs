@@ -13,11 +13,13 @@ export interface SelectValue {
 interface WalletsSelectProps {
   options: SelectValue[];
   defaultValue?: SelectValue;
+  onSelect: (value: string) => void;
 }
 
 export const WalletsSelect: React.FC<WalletsSelectProps> = ({
   options,
   defaultValue,
+  onSelect,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [selectedOption, setSelectedOption] = useState(
@@ -27,6 +29,7 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
   const handleOptionSelect = (option: string) => {
     setSelectedOption(option);
     setIsOpen(false);
+    onSelect(option);
   };
 
   const handleOpenSheet = () => {

@@ -88,12 +88,26 @@ export const formatQuantity = (amount: number | string = 0) => {
   }).format(amountNumber);
 };
 
-export const formatAccountWallets = (wallets: Wallet[]) => ({
-  solanaAddress: wallets.find(wallet => wallet.chainType === ChainSymbol.Solana)
-    ?.publicAddress,
-  evmAddress: wallets.find(wallet => wallet.chainType === ChainSymbol.EVM)
-    ?.publicAddress,
-});
+export const formatAccountWallets = (wallets: Wallet[]) => {
+  const solanaWallets = wallets.find(
+    wallet => wallet.chainType === ChainSymbol.Solana && wallet.isActive,
+  );
+
+  const EvmWallets = wallets.find(
+    wallet => wallet.chainType === ChainSymbol.EVM && wallet.isActive,
+  );
+
+  return {
+    solanaAddress: solanaWallets?.isEmbedded
+      ? solanaWallets?.publicAddress
+      : solanaWallets?.eoaSignerAddress,
+    evmAddress: EvmWallets?.isEmbedded
+      ? EvmWallets?.publicAddress
+      : EvmWallets?.eoaSignerAddress,
+    isSolanaEmbedded: solanaWallets?.isEmbedded,
+    isEvmEmbedded: EvmWallets?.isEmbedded,
+  };
+};
 
 export const formatUsdShort = (amount: number) => {
   const isNegative = amount < 0;

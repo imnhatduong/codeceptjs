@@ -21,32 +21,66 @@ import {
 import { Copy, Unlink } from '@tamagui/lucide-icons';
 
 // Apis
-import { useGetWallets } from '@/apis';
+import { useActivateWallet, useGetWallets } from '@/apis';
 
 // Utils
-import { truncateCode } from '@/utils';
+import { formatAccountWallets, truncateCode } from '@/utils';
+import { useDynamic } from '@/services';
+import { useMemo } from 'react';
 
 export const WalletsScreen = () => {
-  const { data: wallets } = useGetWallets(false);
-  const activeWallets = wallets?.filter(wallet => wallet.isActive);
+  const { data: wallets } = useGetWallets();
+  const { mutateAsync: activateWallet } = useActivateWallet();
 
-  const evmWallet = activeWallets?.find(
-    wallet => wallet.chainType === ChainSymbol.EVM,
+  const activeWallets = useMemo(
+    () => formatAccountWallets(wallets || []),
+    [wallets],
   );
-  const solanaWallet = activeWallets?.find(
-    wallet => wallet.chainType === ChainSymbol.Solana,
-  );
+
+  const evmEmbeddedWallet = wallets
+    ?.filter(wallet => wallet.chainType === ChainSymbol.EVM)
+    .find(wallet => wallet.isEmbedded);
+
+  const solanaEmbeddedWallet = wallets
+    ?.filter(wallet => wallet.chainType === ChainSymbol.Solana)
+    .find(wallet => wallet.isEmbedded);
+
+  const evmActiveWalletAddress = activeWallets?.evmAddress;
+
+  const solanaActiveWalletAddress = activeWallets?.solanaAddress;
+
+  const defaultEvmActiveWallets = {
+    value: evmActiveWalletAddress || '',
+    icon: activeWallets?.isEvmEmbedded ? (
+      <Logo width="$4.5" height="$4.5" />
+    ) : (
+      <XStack />
+    ),
+  };
+
+  const defaultSolanaActiveWallets = {
+    value: solanaActiveWalletAddress || '',
+    icon: activeWallets?.isSolanaEmbedded ? (
+      <Logo width="$4.5" height="$4.5" />
+    ) : (
+      <XStack />
+    ),
+  };
 
   const evmWalletsList =
-    activeWallets
+    wallets
       ?.filter(wallet => wallet.chainType === ChainSymbol.EVM)
       ?.map(wallet => ({
-        icon: <Logo width="$4.5" height="$4.5" />,
+        icon: !wallet.isEmbedded ? (
+          <Logo width="$4.5" height="$4.5" />
+        ) : (
+          <XStack />
+        ),
         value: wallet.publicAddress,
       })) || [];
 
   const solanaWalletsList =
-    activeWallets
+    wallets
       ?.filter(wallet => wallet.chainType === ChainSymbol.Solana)
       ?.map(wallet => ({
         icon: <Logo width="$4.5" height="$4.5" />,
@@ -60,7 +94,7 @@ export const WalletsScreen = () => {
   const walletAddresses = [
     {
       title: 'EVM',
-      value: evmWallet?.publicAddress || '',
+      value: evmEmbeddedWallet?.publicAddress || '',
       chains: (
         <XStack alignItems="center">
           <EthereumIcon r={-20} width="$5" height="$5" mt="$1" />
@@ -74,12 +108,21 @@ export const WalletsScreen = () => {
     },
     {
       title: 'Solana',
-      value: solanaWallet?.publicAddress || '',
+      value: solanaEmbeddedWallet?.publicAddress || '',
       chains: <TokenSolanaIcon width="$4.5" height="$4.5" />,
       walletList: solanaWalletsList,
       icon: <TokenSolanaIcon width="$4.5" height="$4.5" />,
     },
   ];
+
+  const handleActiveWallets = (value: string) => {
+    const wallet = wallets?.find(
+      wallet =>
+        wallet.publicAddress === value || wallet.eoaSignerAddress === value,
+    );
+
+    if (wallet && !wallet.isActive) activateWallet(wallet.publicAddress);
+  };
 
   return (
     <MainLayout
@@ -156,26 +199,35 @@ export const WalletsScreen = () => {
             </Text>
           </YStack>
 
-          {walletAddresses.map(({ title, walletList, icon }) => (
-            <YStack gap="$2" key={`disconnect-wallet-${title}`}>
-              <XStack justifyContent="space-between">
-                <XStack gap="$2" alignItems="center">
-                  {icon}
-                  <Text weight="medium">{title}</Text>
-                </XStack>
-
-                <XStack gap="$2" alignItems="center">
-                  <Unlink size={14} />
-                  <Text weight="medium">Disconnect</Text>
-                </XStack>
+          <YStack gap="$2">
+            <XStack justifyContent="space-between">
+              <XStack gap="$2" alignItems="center">
+                <Logo />
+                <Text weight="medium">EVM</Text>
               </XStack>
+            </XStack>
 
-              <WalletsSelect
-                options={walletList}
-                defaultValue={walletList[0]}
-              />
-            </YStack>
-          ))}
+            <WalletsSelect
+              options={evmWalletsList}
+              defaultValue={defaultEvmActiveWallets}
+              onSelect={handleActiveWallets}
+            />
+          </YStack>
+
+          <YStack gap="$2">
+            <XStack justifyContent="space-between">
+              <XStack gap="$2" alignItems="center">
+                <Logo />
+                <Text weight="medium">Solona</Text>
+              </XStack>
+            </XStack>
+
+            <WalletsSelect
+              options={solanaWalletsList}
+              defaultValue={defaultSolanaActiveWallets}
+              onSelect={handleActiveWallets}
+            />
+          </YStack>
         </YStack>
       </YStack>
     </MainLayout>
