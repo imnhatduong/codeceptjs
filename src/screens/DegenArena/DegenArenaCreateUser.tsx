@@ -58,7 +58,7 @@ export const DegenArenaCreateUserScreen = ({
     }
 
     if (res.invalidReason === ArenaUsernameInvalidReason.USERNAME_PROFANITY) {
-      setError('Username contains profanity');
+      return setError('Username contains profanity');
     }
 
     return setError('Username taken');
