@@ -18,6 +18,7 @@ import {
   useAccountPortfolioCache,
   useDefiAccountPortfolioDetails,
   useDefiAccountPortfolio,
+  useAccountChain,
 } from '@/apis';
 
 // Constants
@@ -58,6 +59,9 @@ export const SwapTokensScreen = ({
   const [inputValue, setInputValue] = useState(0);
   const [inputTokenId, setInputTokenId] = useState('');
   const [outputTokenId, setOutputTokenId] = useState(params?.outputToken || '');
+  const [inputTokenSelectedChain, setInputTokenSelectedChain] = useState<
+    string | null
+  >(null);
   const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
   const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
@@ -74,6 +78,10 @@ export const SwapTokensScreen = ({
   const { mutate: updatePortfolioCache } = useAccountPortfolioCache();
   const { mutate: preconfirmQuote } = usePreconfirmQuote();
 
+  const { data: currentChain } = useAccountChain();
+
+  const walletCurrentSvmChainId = currentChain?.svm?.id.toString();
+
   const portfolioAssets = (
     isEoa ? portfolioDetails : portfolioCombined?.assets
   ) as (PortfolioAsset | PortfolioAssetDetails)[] | undefined;
@@ -85,6 +93,22 @@ export const SwapTokensScreen = ({
         (hasSolanaWallet && asset.chain_id === ChainId.Solana.toString())),
   );
 
+  const fromTokenAddress = isEoa
+    ? // If the wallet doesn't have the asset, we can't rely on getting the address from it
+      (portfolioInputAsset &&
+        'contract_address' in portfolioInputAsset &&
+        // Do not use the address if it is a Solana asset, the glued flow is just for EVM
+        portfolioInputAsset.chain_id !== ChainId.Solana.toString() &&
+        portfolioInputAsset.contract_address) ||
+      // So we fall back to searching in the addresses array for the appropriate chain
+      inputToken?.addresses.find(
+        addressInfo =>
+          addressInfo.chainId === inputTokenSelectedChain ||
+          addressInfo.chainId === walletCurrentSvmChainId,
+      )?.address ||
+      undefined
+    : undefined;
+
   const {
     data: quotes,
     isFetching: quoteFetching,
@@ -93,7 +117,9 @@ export const SwapTokensScreen = ({
   } = useSwapRoute({
     fromToken: inputTokenId || '',
     toToken: outputTokenId || '',
+    fromTokenAddress,
     amount: inputValue.toString(),
+    fromChainId: inputTokenSelectedChain || undefined,
     slippage: user?.slippage || undefined,
     enabled: false,
   });
@@ -124,9 +150,10 @@ export const SwapTokensScreen = ({
 
   // Get asset details to display current value exactly
   const handleSelectInputToken = useCallback(
-    (tokenId: string) => {
+    (tokenId: string, chainId?: string) => {
       setInputTokenId(tokenId);
       getToken(tokenId);
+      if (chainId) setInputTokenSelectedChain(chainId);
     },
     [getToken],
   );

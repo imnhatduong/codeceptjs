@@ -44,7 +44,9 @@ export const Swaps = createQueryKeys('swaps', {
     amount,
     evmAddress,
     solanaAddress,
+    sourceChainId,
     slippage,
+    account,
   }: {
     fromToken: string;
     toToken: string;
@@ -53,6 +55,8 @@ export const Swaps = createQueryKeys('swaps', {
     evmAddress?: string;
     solanaAddress?: PublicKey | undefined;
     slippage?: number;
+    sourceChainId?: number;
+    account: Account | undefined;
   }) => ({
     queryKey: [
       fromToken,
@@ -62,8 +66,17 @@ export const Swaps = createQueryKeys('swaps', {
       solanaAddress,
       sourceAssetAddress,
       slippage,
+      sourceChainId,
+      account?.getWallets(),
     ],
     queryFn: async ({ signal }) => {
+      const { isGluedFlow, eoaSignerAddress, isSolanaAsset } =
+        validateGluedFlow({
+          account,
+          fromToken,
+          sourceAssetAddress,
+        });
+
       const routes = await defiSdk.routes.getSwapRoutes(
         {
           evmAddress,
@@ -72,6 +85,18 @@ export const Swaps = createQueryKeys('swaps', {
           toToken,
           amount,
           slippage,
+          ...(isGluedFlow && {
+            destinationEvmAddress: eoaSignerAddress,
+          }),
+          ...(isGluedFlow &&
+            !isSolanaAsset && {
+              account,
+              gluedParams: {
+                sourceChainId,
+                // Let's let the SDK deal with it
+                sourceAssetAddress: sourceAssetAddress!,
+              },
+            }),
         },
         { signal },
       );
@@ -166,6 +191,7 @@ export function useSwapRoute({
   fromToken,
   toToken,
   fromTokenAddress,
+  fromChainId,
   slippage,
   amount,
   enabled,
@@ -187,8 +213,10 @@ export function useSwapRoute({
       toToken,
       sourceAssetAddress: fromTokenAddress,
       amount,
+      sourceChainId: fromChainId ? Number.parseInt(fromChainId) : undefined,
       slippage,
       ...wallets,
+      account,
     }),
     enabled,
     retry: (failureCount, error) => {

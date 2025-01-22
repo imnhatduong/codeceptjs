@@ -37,7 +37,7 @@ type Props = {
   isPending?: boolean;
   selectedToken?: AssetDetail;
   quote?: Quote | null;
-  onSelectToken: (tokenId: string) => void;
+  onSelectToken: (tokenId: string, chainId?: string) => void;
   onValueChange?: (value: number) => void;
 };
 
@@ -101,7 +101,7 @@ export const SwapItem = ({
 
   const handleSelectToken = useCallback(
     (tokenId: string) => {
-      onSelectToken(tokenId);
+      onSelectToken(tokenId, selectedChain?.chainId?.toString());
       handleCloseSheet();
     },
     [onSelectToken, handleCloseSheet],

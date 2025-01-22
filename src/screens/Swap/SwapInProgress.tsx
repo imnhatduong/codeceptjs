@@ -138,7 +138,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     if (currentQuote) {
       handleSwap();
     }
-  }, [currentQuote, handleSwap]);
+  }, [currentQuote]);
 
   const tempRouting = routePreview.filter(
     route => route.routeType !== 'FEE',
