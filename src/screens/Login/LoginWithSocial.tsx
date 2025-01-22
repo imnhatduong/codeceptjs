@@ -13,9 +13,10 @@ type Props = {
 
 export const LoginWithSocial = ({ onLogin }: Props) => (
   <XStack gap="$3">
-    {SOCIAL_LOGIN_METHODS.map(({ icon, provider }) => {
+    {SOCIAL_LOGIN_METHODS.map(({ icon, provider, isDisabled }) => {
       return (
         <Button
+          disabled={isDisabled}
           key={provider}
           fit={true}
           flex={1}
