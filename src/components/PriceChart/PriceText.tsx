@@ -50,8 +50,8 @@ export const PriceText = ({
   );
 
   return (
-    <YStack alignItems="center" gap="$1.5">
-      <Text weight="bold" size="megaLarge">
+    <YStack alignItems="center" gap="$1.5" px="$6">
+      <Text weight="bold" size="megaLarge" ta="center">
         {formatCurrency(price ? price : priceChange)}
       </Text>
 
