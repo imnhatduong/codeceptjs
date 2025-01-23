@@ -1,9 +1,10 @@
 import { X } from '@tamagui/lucide-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ReactNode } from 'react';
-import { Stack, XStack, YStack, Image } from 'tamagui';
+import { Stack, XStack, YStack } from 'tamagui';
 import { STATUS_BAR_SPACE } from '@/constants';
 import { Text } from '@/components';
+import { Image as EImage } from 'expo-image';
 
 interface DegenArenaHeaderProps {
   showBackground?: boolean;
@@ -61,10 +62,12 @@ export const DegenArenaHeader = ({
             </Text>
           ) : (
             <Stack flex={1} alignItems="center">
-              <Image
-                w="$11"
-                h="$11"
-                source={require('@/assets/images/degen-arena-logo.png')}
+              <EImage
+                source={require('@/assets/images/arena-symbol.webp')}
+                style={{
+                  width: 44,
+                  height: 44,
+                }}
               />
             </Stack>
           )

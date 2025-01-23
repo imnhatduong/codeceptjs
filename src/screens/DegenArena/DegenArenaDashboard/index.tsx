@@ -66,6 +66,8 @@ export const DegenArenaDashboardScreen = ({
         }}>
         <YStack
           width="$full"
+          borderWidth="$px"
+          borderColor="$white60"
           borderRadius="$5"
           backgroundColor="$white70"
           shadowColor="black"

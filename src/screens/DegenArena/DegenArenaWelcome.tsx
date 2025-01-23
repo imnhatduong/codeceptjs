@@ -1,7 +1,8 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { Image, Stack, View, YStack } from 'tamagui';
-import { ImageBackground, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ImageBackground as EImageBackground } from 'expo-image';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
 // Constants
@@ -50,9 +51,8 @@ export const DegenArenaWelcomeScreen = ({
         pb: '$0',
         pos: 'relative',
       }}>
-      <ImageBackground
-        resizeMode="cover"
-        source={require('@/assets/images/degen-arena-bg.png')}
+      <EImageBackground
+        source={require('@/assets/images/arena-art.webp')}
         style={StyleSheet.absoluteFillObject}
       />
       <LinearGradient
@@ -63,7 +63,7 @@ export const DegenArenaWelcomeScreen = ({
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
       />
-      <View position="absolute" width="$full" height="$full" opacity={0.3}>
+      <View position="absolute" width="$full" height="$full" opacity={0.4}>
         <VideoView
           style={{
             position: 'absolute',

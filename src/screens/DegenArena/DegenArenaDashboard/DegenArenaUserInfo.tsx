@@ -26,15 +26,25 @@ export const DegenArenaUserInfo = ({
   return isLoading ? (
     <Spinner />
   ) : (
-    <YStack p="$4" gap="$4">
-      <XStack justifyContent="space-between" alignItems="center">
-        <Text size="small" weight="medium">
+    <YStack bblr="$5" bbrr="$5" backgroundColor="$green80" p="$4" gap="$4">
+      <XStack py="$3" justifyContent="space-between" alignItems="center">
+        <Text flex={1} size="small" weight="medium">
           Faction
         </Text>
 
         {userFaction ? (
-          <XStack gap="$0.5" alignItems="center" onPress={onViewCurrentFaction}>
-            <Text size="small" opacity={0.8}>
+          <XStack
+            flex={1}
+            gap="$0.5"
+            alignItems="center"
+            onPress={onViewCurrentFaction}>
+            <Text
+              flex={1}
+              size="small"
+              textAlign="right"
+              opacity={0.8}
+              numberOfLines={1}
+              ellipsizeMode="tail">
               {userFaction.factionName}
             </Text>
             <ChevronRight size={16} opacity={0.8} />
@@ -56,7 +66,7 @@ export const DegenArenaUserInfo = ({
           </Text>
         </XStack>
       </XStack>
-      <XStack justifyContent="space-between" alignItems="center">
+      <XStack py="$3" justifyContent="space-between" alignItems="center">
         <Text size="small" weight="medium">
           XP Earned
         </Text>

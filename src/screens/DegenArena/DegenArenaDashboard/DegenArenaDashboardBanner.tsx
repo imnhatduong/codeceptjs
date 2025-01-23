@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { ImageBackground, StyleSheet } from 'react-native';
-import { Image, Stack, XStack, YStack } from 'tamagui';
+import { StyleSheet } from 'react-native';
+import {
+  ImageBackground as EImageBackground,
+  Image as EImage,
+} from 'expo-image';
+import { Stack, XStack, YStack } from 'tamagui';
 import { LinearGradient } from 'tamagui/linear-gradient';
 import * as WebBrowser from 'expo-web-browser';
 
@@ -51,11 +55,13 @@ export const DegenArenaDashboardBanner = () => {
 
   return (
     <>
-      <ImageBackground
-        source={require('@/assets/images/degen-arena-bg.png')}
-        resizeMode="cover"
-        borderTopLeftRadius={20}
-        borderTopRightRadius={20}
+      <EImageBackground
+        source={require('@/assets/images/arena-art.webp')}
+        imageStyle={{
+          height: 330,
+          borderTopLeftRadius: 20,
+          borderTopRightRadius: 20,
+        }}
         style={{
           position: 'relative',
         }}>
@@ -65,20 +71,47 @@ export const DegenArenaDashboardBanner = () => {
           start={{ x: 0, y: 1 }}
           end={{ x: 0, y: 0 }}
         />
-        <YStack alignItems="center" px="$4" pt="$5" pb="$6" gap="$6">
+        <YStack alignItems="center" px="$4" pt="$5" pb="$6" gap="$5">
           <Stack
             position="relative"
             justifyContent="center"
             alignItems="center">
-            <Image source={require('@/assets/images/degen-arena-logo.png')} />
-            <Image
-              position="absolute"
-              source={require('@/assets/images/degen-arena-heading.png')}
+            <EImage
+              source={require('@/assets/images/arena-symbol.webp')}
+              style={{
+                width: 115,
+                height: 107,
+              }}
             />
+            <YStack
+              w="$full"
+              pos="absolute"
+              justifyContent="center"
+              alignItems="center"
+              gap="$2.5">
+              <EImage
+                source={require('@/assets/images/arena-defi-app.png')}
+                style={{
+                  width: 74,
+                  height: 10,
+                }}
+              />
+              <EImage
+                source={require('@/assets/images/arena-logo.png')}
+                style={{
+                  width: '100%',
+                  height: 35,
+                }}
+              />
+            </YStack>
           </Stack>
 
           <XStack gap="$2">
-            <Button flex={1} onPress={handlePressReferAndEarn}>
+            <Button
+              flex={1}
+              minHeight="$10"
+              height="$10"
+              onPress={handlePressReferAndEarn}>
               <XStack alignItems="center" gap="$1">
                 <Gem size={18} color={colors.black10} />
                 <Text size="small" color="$black10" weight="medium">
@@ -89,6 +122,8 @@ export const DegenArenaDashboardBanner = () => {
 
             <BlurredContent flex={1} intensity="light" borderRadius="$3">
               <Button
+                minHeight="$10"
+                height="$10"
                 variant="ghost"
                 borderWidth="$px"
                 borderRadius="$3"
@@ -104,11 +139,15 @@ export const DegenArenaDashboardBanner = () => {
         </YStack>
 
         <BlurredContent flex={1} intensity="base">
-          <YStack borderWidth="$px" borderColor="$white70" padding="$4">
+          <YStack
+            borderTopWidth="$px"
+            borderBottomWidth="$px"
+            borderColor="$white70"
+            padding="$4">
             <DegenProgress progress={totalXP} total={MAX_XP} />
           </YStack>
         </BlurredContent>
-      </ImageBackground>
+      </EImageBackground>
 
       <Sheet
         isOpen={isOpenShareSheet}

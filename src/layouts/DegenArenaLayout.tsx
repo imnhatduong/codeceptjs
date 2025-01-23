@@ -1,5 +1,6 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ImageBackground, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { ImageBackground as EImageBackground } from 'expo-image';
 import { GetProps, Stack, View } from 'tamagui';
 import { SCREEN_HEIGHT } from '@/utils';
 import { MainLayout } from './MainLayout';
@@ -30,9 +31,8 @@ export const DegenArenaLayout = ({
         pos: 'relative',
       }}
       {...props}>
-      <ImageBackground
-        resizeMode="cover"
-        source={require('@/assets/images/degen-arena-bg.png')}
+      <EImageBackground
+        source={require('@/assets/images/arena-art.webp')}
         style={StyleSheet.absoluteFillObject}
       />
 
