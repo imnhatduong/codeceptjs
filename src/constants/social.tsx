@@ -5,10 +5,9 @@ import {
   SocialTwitterIcon,
   SocialFacebookIcon,
 } from '@/icons';
-import { isAndroid } from '@/utils';
 import { SocialProvider } from '@dynamic-labs/client';
 
-const SOCIAL_LOGIN_METHODS_BASE: {
+export const SOCIAL_LOGIN_METHODS_BASE: {
   icon: JSX.Element;
   provider: SocialProvider;
   isDisabled?: boolean;
@@ -22,14 +21,6 @@ const SOCIAL_LOGIN_METHODS_BASE: {
     provider: 'twitter',
   },
 ];
-
-export const SOCIAL_LOGIN_METHODS: {
-  icon: JSX.Element;
-  provider: SocialProvider;
-  isDisabled?: boolean;
-}[] = isAndroid
-  ? SOCIAL_LOGIN_METHODS_BASE.filter(({ provider }) => provider !== 'apple')
-  : SOCIAL_LOGIN_METHODS_BASE.filter(({ provider }) => provider !== 'facebook');
 
 export const SOCIALS = {
   discord: 'https://discord.com/invite/defiapp',
