@@ -17,6 +17,7 @@ const INITIAL_STATE: AuthState = {
   },
   mfaToken: undefined,
   isDeletingMfa: false,
+  lastLogin: undefined,
 };
 
 export const useAuthStore = createWithEqualityFn<AuthStore>()(
@@ -39,6 +40,7 @@ export const useAuthStore = createWithEqualityFn<AuthStore>()(
         })),
       setMfaToken: mfaToken => set({ mfaToken }),
       setIsDeletingMfa: isDeleting => set({ isDeletingMfa: isDeleting }),
+      setLastLogin: lastLogin => set({ lastLogin }),
       setBiometricPermission: biometricPermission =>
         set({ biometricPermission }),
       clearAuth: () => {

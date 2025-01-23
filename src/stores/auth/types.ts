@@ -10,6 +10,7 @@ export type AuthState = {
   mfaToken?: string;
   isDeletingMfa?: boolean;
   biometricPermission?: BiometricPermission;
+  lastLogin?: number;
 };
 
 export type AuthStore = AuthState & {
@@ -23,5 +24,6 @@ export type AuthStore = AuthState & {
   setMfaToken: (token: string) => void;
   setIsDeletingMfa: (isDeleting: boolean) => void;
   setBiometricPermission: (permission: BiometricPermission) => void;
+  setLastLogin: (lastLogin: number) => void;
   clearAuth: () => void;
 };

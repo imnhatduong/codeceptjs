@@ -5,10 +5,7 @@ import { useAuthStore } from '@/stores';
 import { useCallback, useEffect } from 'react';
 
 export const useBootstrap = () => {
-  const [setIsOnboarding, token] = useAuthStore(state => [
-    state.setIsOnboarding,
-    state.token,
-  ]);
+  const [setIsOnboarding] = useAuthStore(state => [state.setIsOnboarding]);
   const { getExistAccount } = useAuth();
 
   const { auth } = useDynamic();

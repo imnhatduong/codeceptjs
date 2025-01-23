@@ -9,13 +9,11 @@ type Props = {
 };
 
 export const useBiometric = () => {
-  const [biometricType, isAuthenticated, isEnabledBiometric, setBiometricType] =
-    useAuthStore(state => [
-      state.biometricType,
-      state.isAuthenticated,
-      state.isEnabledBiometric,
-      state.setBiometricType,
-    ]);
+  const [biometricType, setBiometricType] = useAuthStore(state => [
+    state.biometricType,
+
+    state.setBiometricType,
+  ]);
 
   const getBiometric = async () => {
     const type = await getBiometricType();
@@ -29,7 +27,7 @@ export const useBiometric = () => {
 
   const biometricValidation = async ({ type, onSuccess, onError }: Props) => {
     const currentType = type || biometricType;
-    if (isAuthenticated && isEnabledBiometric && currentType) {
+    if (currentType) {
       const isPassedBiometric = await validateBiometric(currentType);
 
       if (isPassedBiometric) {

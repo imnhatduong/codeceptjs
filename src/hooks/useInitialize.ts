@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { useAuthStore } from '@/stores';
 import { useAppState } from './useAppState';
@@ -8,13 +8,29 @@ import { useAutoLogout } from './useAuth';
 
 export const useInitialize = () => {
   const [appIsReady, setAppIsReady] = useState(false);
-  const [biometricType, setEnabledBiometric] = useAuthStore(state => [
+  const [
+    isAuthenticated,
+    isEnabledBiometric,
+    biometricType,
+    lastLogin,
+    setEnabledBiometric,
+    setLastLogin,
+  ] = useAuthStore(state => [
+    state.isAuthenticated,
+    state.isEnabledBiometric,
     state.biometricType,
+    state.lastLogin,
     state.setEnabledBiometric,
+    state.setLastLogin,
   ]);
   const { biometricValidation, getBiometric } = useBiometric();
   const [hasAuthError, setHasAuthError] = useState(false);
   const { autoLogout } = useAutoLogout();
+
+  useEffect(() => {
+    prepare();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const prepare = async () => {
     let biometric = biometricType;
@@ -25,22 +41,36 @@ export const useInitialize = () => {
     }
 
     // check biometric is available on device
-    const available = await checkAvailableBiometricsAtDevice({});
-    if (!available) {
-      setEnabledBiometric(false);
+    const availableBiometric = await checkAvailableBiometricsAtDevice({});
+
+    // Required user authentication if user is authenticated and last login is more than 1 hour
+    const now = new Date().getTime();
+    const shouldRequiredAuth =
+      isAuthenticated && lastLogin && (now - lastLogin) / 60000 >= 60;
+
+    if (!shouldRequiredAuth) {
       setAppIsReady(true);
       return;
     }
 
-    biometricValidation({
-      type: biometric,
-      onSuccess: () => {
-        setAppIsReady(true);
-      },
-      onError: () => {
-        setHasAuthError(true);
-      },
-    });
+    // if biometric is not available, set biometric as false
+    // and force user to login
+    if (!availableBiometric || !isEnabledBiometric) {
+      setEnabledBiometric(false);
+      setAppIsReady(true);
+      autoLogout();
+    } else if (isEnabledBiometric) {
+      // Validate biometric if biometric is available and user has enabled biometric
+      biometricValidation({
+        type: biometric,
+        onSuccess: () => {
+          setAppIsReady(true);
+        },
+        onError: () => {
+          setHasAuthError(true);
+        },
+      });
+    }
   };
 
   const logout = useCallback(() => {
@@ -51,6 +81,7 @@ export const useInitialize = () => {
   useAppState({
     onActive: prepare,
     onInactive: () => {
+      setLastLogin(Date.now());
       setHasAuthError(false);
     },
   });
