@@ -66,7 +66,7 @@ const SwapProgressBase = ({
           <Spinner mt="$10" />
         </YStack>
       ) : (
-        <YStack alignItems="center" flex={1} px="$4" mb="$10">
+        <YStack alignItems="center" flex={1} mt="$4" mb="$10">
           <Image
             source={require('@/assets/images/dot-grid.png')}
             position="absolute"
@@ -75,71 +75,74 @@ const SwapProgressBase = ({
           />
 
           {/* Swap progress */}
-          <YStack alignItems="center" pt="$15">
-            <RoutingItem
-              icon={
-                <Image
-                  source={{ uri: sourceAsset.image }}
-                  w="$6"
-                  h="$6"
-                  borderRadius="$full"
-                />
-              }
-              value={`${formatQuantity(sourceAsset.amount)} ${sourceAsset.symbol}`}
-              subText={
-                <XStack alignItems="center" gap="$1">
-                  <Text size="tiny" opacity={0.8}>
-                    On 1 chain &nbsp;&nbsp;
-                  </Text>
-                  <XStack>{getIconByChainId(Number(chains[0]), '$3')}</XStack>
-                </XStack>
-              }
-            />
-            <DashedIcon />
-            {stepStatuses.map((step, index) => (
-              <YStack key={index} alignItems="center">
-                <RoutingItem
-                  icon={
-                    <ProviderImage source={step.icon ?? sourceAsset.image} />
-                  }
-                  value={step.line1}
-                  bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
-                  subText={
-                    <XStack alignItems="center" gap="$1">
-                      <Text
-                        textTransform="capitalize"
-                        size="tiny"
-                        opacity={0.8}>
-                        {step.line2}
-                      </Text>
-                    </XStack>
-                  }
-                />
-                <DashedIcon opacity={isCompleted ? 1 : 0.5} />
-              </YStack>
-            ))}
+          <YStack w="$full" px="$4">
+            <YStack alignItems="center" pt="$15">
+              <RoutingItem
+                icon={
+                  <Image
+                    source={{ uri: sourceAsset.image }}
+                    w="$6"
+                    h="$6"
+                    borderRadius="$full"
+                  />
+                }
+                value={`${formatQuantity(sourceAsset.amount)} ${sourceAsset.symbol}`}
+                subText={
+                  <XStack alignItems="center" gap="$1">
+                    <Text size="tiny" opacity={0.8}>
+                      On 1 chain &nbsp;&nbsp;
+                    </Text>
+                    <XStack>{getIconByChainId(Number(chains[0]), '$3')}</XStack>
+                  </XStack>
+                }
+              />
+              <DashedIcon />
+              {stepStatuses.map((step, index) => (
+                <YStack key={index} alignItems="center">
+                  <RoutingItem
+                    icon={
+                      <ProviderImage source={step.icon ?? sourceAsset.image} />
+                    }
+                    value={step.line1}
+                    bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
+                    subText={
+                      <XStack alignItems="center" gap="$1">
+                        <Text
+                          textTransform="capitalize"
+                          size="tiny"
+                          opacity={0.8}>
+                          {step.line2}
+                        </Text>
+                      </XStack>
+                    }
+                  />
+                  <DashedIcon opacity={isCompleted ? 1 : 0.5} />
+                </YStack>
+              ))}
 
-            <RoutingItem
-              opacity={isCompleted ? 1 : 0.5}
-              icon={
-                <Image
-                  source={{ uri: destinationAsset.image }}
-                  w="$6"
-                  h="$6"
-                  borderRadius="$full"
-                />
-              }
-              value={`${quote ? getReadOnlyValue(quote) : formatQuantity(destinationAsset.amount)} ${destinationAsset.symbol}`}
-            />
+              <RoutingItem
+                opacity={isCompleted ? 1 : 0.5}
+                icon={
+                  <Image
+                    source={{ uri: destinationAsset.image }}
+                    w="$6"
+                    h="$6"
+                    borderRadius="$full"
+                  />
+                }
+                value={`${quote ? getReadOnlyValue(quote) : formatQuantity(destinationAsset.amount)} ${destinationAsset.symbol}`}
+              />
+            </YStack>
+
+            {/* Swap info */}
+
+            {!!quote && (
+              <SwapInfo
+                quote={quote}
+                destinationAssetSymbol={destinationAsset.symbol}
+              />
+            )}
           </YStack>
-
-          {/* Swap info */}
-          {!!quote && (
-            <SwapInfo
-              quote={quote}
-              destinationAssetSymbol={destinationAsset.symbol}
-            />
-          )}
         </YStack>
       )}
     </Sheet>
