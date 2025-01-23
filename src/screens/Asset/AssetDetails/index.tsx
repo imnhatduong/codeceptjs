@@ -115,7 +115,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
         color={colors.blue10}
         data={marketData}
         priceChange={assetDetail?.marketData.currentPriceUsd || 0}
-        priceChangePercent={assetDetail?.marketData.priceChange24h || 0}
+        priceChangePercent={(assetDetail?.marketData.priceChange24h || 0) / 100}
       />
 
       <YStack w="$full" px="$6">

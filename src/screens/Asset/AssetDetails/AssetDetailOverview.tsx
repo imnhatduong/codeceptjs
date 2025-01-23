@@ -31,6 +31,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
+  const priceChange24h = (assetDetail?.marketData.priceChange24h ?? 0) / 100;
 
   const { data: portfolioAssetDetail, isLoading: isLoadingPortfolio } =
     useAccountPortfolio({
@@ -155,10 +156,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
             <Text size="small" opacity={0.8}>
               {formatUsdShort(assetDetail.marketData.marketCapUsd)}
             </Text>
-            <PriceChange
-              changePercent={assetDetail.marketData.priceChange24h}
-              size="tiny"
-            />
+            <PriceChange changePercent={priceChange24h} size="tiny" />
           </XStack>
         ) : (
           <Text size="small">--</Text>
@@ -181,10 +179,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
             <Text size="small" opacity={0.8}>
               {formatUsdShort(assetDetail.marketData.totalVolumeUsd)}
             </Text>
-            <PriceChange
-              changePercent={assetDetail.marketData.priceChange24h}
-              size="tiny"
-            />
+            <PriceChange changePercent={priceChange24h} size="tiny" />
           </XStack>
         ) : (
           <Text size="small">--</Text>
@@ -206,9 +201,9 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
       assetDetail?.marketData.allTimeHighUsd,
       assetDetail?.marketData.circulatingSupply,
       assetDetail?.marketData.marketCapUsd,
-      assetDetail?.marketData.priceChange24h,
       assetDetail?.marketData.totalVolumeUsd,
       assetDetail?.symbol,
+      priceChange24h,
     ],
   );
 
