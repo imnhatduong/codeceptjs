@@ -279,3 +279,24 @@ export const formatDynamicCredentialsToWallets = (
 
   return wallets;
 };
+
+export const formatValue = (value: string | number | [number, number]) => {
+  if (typeof value === 'string') {
+    return value;
+  }
+  if (Array.isArray(value)) {
+    const a = formatCurrency(value[0], 'USD');
+    const b = formatCurrency(value[1], 'USD');
+    if (a === b) {
+      return a;
+    }
+    return `${a} - ${b}`;
+  }
+
+  if (value > 0 && value < 0.01) {
+    // Otherwise it'll be displayed as $0.00
+    return '<$0.01';
+  }
+
+  return formatCurrency(value, 'USD');
+};

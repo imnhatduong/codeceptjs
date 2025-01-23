@@ -47,3 +47,22 @@ export function sumBy<T, V extends number | bigint = number>(
   }
   return total || (0 as V);
 }
+
+export function maxBy<T, V extends number | string>(
+  array: T[],
+  iteratee: (item: T) => V,
+) {
+  if (array.length === 0) return;
+  let maxItem = array[0];
+  let maxValue = iteratee(maxItem);
+
+  for (const item of array) {
+    const value = iteratee(item);
+    if (value > maxValue) {
+      maxValue = value;
+      maxItem = item;
+    }
+  }
+
+  return maxItem;
+}

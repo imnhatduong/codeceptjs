@@ -6,6 +6,9 @@ import { Text } from '../Text';
 import { Quote } from '@defi-app/sdk';
 import { formatQuantity } from '@/utils';
 import { getRouteFees, getRouteProviders } from '@/utils/swap';
+import { useState } from 'react';
+import { Sheet } from '../Sheet';
+import { SwapFeeInfo } from './SwapFeeInfo';
 
 interface SwapInfoProps {
   quote: Quote;
@@ -34,6 +37,8 @@ export const SwapInfo = ({
   destinationAsset,
   containerStyle,
 }: SwapInfoProps) => {
+  const [isOpenFeeDetail, setIsOpenFeeDetail] = useState(false);
+  const [isOpenProvidersDetail, setIsOpenProvidersDetail] = useState(false);
   const { textRange } = getRouteFees(quote);
   const {
     destinationAmountAfterFeeUsd,
@@ -74,6 +79,7 @@ export const SwapInfo = ({
           value={`${textRange}`}
           bbw={1}
           hasUnderline
+          onPress={() => setIsOpenFeeDetail(true)}
         />
       </XStack>
       <XStack w="$full" f={1}>
@@ -105,8 +111,39 @@ export const SwapInfo = ({
               </Text>
             </XStack>
           }
+          onPress={() => setIsOpenProvidersDetail(true)}
         />
       </XStack>
+      {isOpenFeeDetail && (
+        <Sheet
+          snapPoints={[40]}
+          hasHandle
+          isOpen={isOpenFeeDetail}
+          onOpenChange={setIsOpenFeeDetail}>
+          <SwapFeeInfo route={quote} />
+        </Sheet>
+      )}
+      {isOpenProvidersDetail && (
+        <Sheet
+          snapPoints={[30]}
+          hasHandle
+          isOpen={isOpenProvidersDetail}
+          onOpenChange={setIsOpenProvidersDetail}>
+          <YStack pt="$2" gap="$2" px="$4" w="$full">
+            <Text w="$full" weight="bold" textAlign="center">
+              Providers
+            </Text>
+            {quote.providers
+              .filter(it => !!it)
+              .map(({ provider }) => (
+                <XStack key={provider.name} alignItems="center" gap="$2">
+                  <ProviderImage source={provider.logoURI} />
+                  <Text size="small">{provider.name}</Text>
+                </XStack>
+              ))}
+          </YStack>
+        </Sheet>
+      )}
     </YStack>
   );
 };
