@@ -247,7 +247,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
       title: `Buy ${limitDecimals(destinationAsset.amount, 6)} ${destinationAsset.symbol} ⏳`,
       subTitle: (
         <Text size="small" opacity={0.8}>
-          Min. ${limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)} $
+          Min. {limitDecimals(currentQuote.destinationAmountMinAfterFee, 6)}{' '}
           {destinationAsset.symbol}
         </Text>
       ),
