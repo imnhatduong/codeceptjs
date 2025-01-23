@@ -26,7 +26,7 @@ import { uniqBy } from '@/utils';
 
 export const getReadOnlyValue = (swapDetail?: Quote | null) => {
   const amount = swapDetail?.destinationAmountAfterFee || 0;
-  return Number(amount) > 0 ? Number(amount).toFixed(6) : 0;
+  return Number(amount) > 0 ? formatQuantity(amount) : '';
 };
 
 export const getHintValue = ({

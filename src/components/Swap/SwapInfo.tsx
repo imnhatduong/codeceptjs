@@ -5,10 +5,11 @@ import { SwapInfoItem } from './SwapInfoItem';
 import { Text } from '../Text';
 import { Quote } from '@defi-app/sdk';
 import { getRouteFees } from '@/utils/swap';
+import { formatQuantity } from '@/utils';
 
 interface SwapInfoProps {
   quote: Quote;
-  destinationAssetSymbol: string;
+  destinationAsset: string;
   containerStyle?: YStackProps;
 }
 
@@ -21,9 +22,16 @@ const ProviderImage = styled(Image, {
   borderRadius: 8,
 });
 
+const Asset = styled(Image, {
+  name: 'Asset',
+  width: 14,
+  height: 14,
+  borderRadius: 7,
+});
+
 export const SwapInfo = ({
   quote,
-  destinationAssetSymbol,
+  destinationAsset,
   containerStyle,
 }: SwapInfoProps) => {
   const { textRange } = getRouteFees(quote);
@@ -62,14 +70,15 @@ export const SwapInfo = ({
           brw={1}
           bbw={1}
           value={
-            <>
-              {Number(destinationAmountMinAfterFee).toFixed(6)}
-              &nbsp;
-              {destinationAssetSymbol}
-              <Text size="small" opacity={0.7}>
+            <XStack alignItems="center" gap="$0.5">
+              <Text size="small" opacity={0.8}>
+                {formatQuantity(destinationAmountMinAfterFee)}
+              </Text>
+              <Asset source={destinationAsset} />
+              <Text size="small" opacity={0.5}>
                 {`($${destinationAmountAfterFeeUsd.toFixed(2)})`}
               </Text>
-            </>
+            </XStack>
           }
         />
         <SwapInfoItem

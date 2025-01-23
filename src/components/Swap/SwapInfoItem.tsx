@@ -23,13 +23,17 @@ export const SwapInfoItem = ({
     <Text size="small" weight="medium">
       {title}
     </Text>
-    <Text
-      size="small"
-      weight="medium"
-      opacity={0.8}
-      textDecorationLine={hasUnderline ? 'underline' : 'none'}
-      textDecorationStyle={hasUnderline ? 'dotted' : 'solid'}>
-      {value}
-    </Text>
+    {typeof value === 'string' ? (
+      <Text
+        size="small"
+        weight="medium"
+        opacity={0.8}
+        textDecorationLine={hasUnderline ? 'underline' : 'none'}
+        textDecorationStyle={hasUnderline ? 'dotted' : 'solid'}>
+        {value}
+      </Text>
+    ) : (
+      value
+    )}
   </YStack>
 );

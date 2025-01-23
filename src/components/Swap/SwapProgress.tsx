@@ -139,7 +139,7 @@ const SwapProgressBase = ({
             {!!quote && (
               <SwapInfo
                 quote={quote}
-                destinationAssetSymbol={destinationAsset.symbol}
+                destinationAsset={destinationAsset.image!}
               />
             )}
           </YStack>
