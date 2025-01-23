@@ -36,7 +36,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     [],
   );
   const { data: user } = useGetUserDefiProfile();
-  const { mutateAsync: performSwap, isPending } = useSwapMutation();
+  const { mutateAsync: performSwap } = useSwapMutation();
   const [failed, setFailed] = useState(false);
   const [message, setMessage] = useState('');
   const [showRouting, setShowRouting] = useState(false);
@@ -47,10 +47,10 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
         newSlippage?: number;
       }) => void)
   >(null);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSwap = useCallback(async () => {
     if (!currentQuote || routePreview.length === 0) return;
-    let successNotified = false;
 
     try {
       const result = await performSwap({
@@ -63,13 +63,13 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
             route.steps.every(step => step.status === TxStatus.SUCCESS),
           );
 
-          if (allStepsSucceeded && !successNotified) {
-            successNotified = true;
+          if (allStepsSucceeded) {
+            setIsSuccess(true);
           }
         },
-        handleError: async () => {
+        handleError: async (step, remainingSlippage, error) => {
           setFailed(true);
-
+          setMessage(error.message);
           return new Promise<{
             action:
               | ExecutionFailureAction.RETRY_NEW_SLIPPAGE
@@ -149,7 +149,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
     [tempRouting],
   );
   const routeStatusText = getCurrentRouteStatus(routeStatuses);
-
+  const isPending = !failed && !isSuccess;
   let routingSubtitle = '';
   if (failed) {
     routingSubtitle = 'Failed';
@@ -267,15 +267,16 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
   return (
     <MainLayout>
       <YStack flex={1} gap="$4" px="$6" py="$4">
-        <YStack p="$4" borderRadius="$5" bg="$white70">
+        <YStack w="100%" p="$4" borderRadius="$5" bg="$white70">
           {stepList.map(
             ({ key, title, subTitle, icon, actionLabel, onAction }, index) => (
               <XStack
                 key={key}
                 alignItems="center"
                 justifyContent="space-between"
+                w="$full"
                 pos="relative">
-                <XStack alignItems="center" gap="$4">
+                <XStack alignItems="center" gap="$4" flex={1}>
                   {index < stepList.length - 1 && (
                     <View
                       pos="absolute"
@@ -289,8 +290,10 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
                   )}
 
                   {icon}
-                  <YStack gap="$0.5" py="$4">
-                    <Text weight="medium">{title}</Text>
+                  <YStack gap="$0.5" py="$4" flex={1}>
+                    <Text weight="medium" wordWrap="break-word">
+                      {title}
+                    </Text>
                     {subTitle}
                   </YStack>
                 </XStack>

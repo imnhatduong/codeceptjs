@@ -4,8 +4,8 @@ import { Image } from 'expo-image';
 import { SwapInfoItem } from './SwapInfoItem';
 import { Text } from '../Text';
 import { Quote } from '@defi-app/sdk';
-import { getRouteFees } from '@/utils/swap';
 import { formatQuantity } from '@/utils';
+import { getRouteFees, getRouteProviders } from '@/utils/swap';
 
 interface SwapInfoProps {
   quote: Quote;
@@ -36,25 +36,13 @@ export const SwapInfo = ({
 }: SwapInfoProps) => {
   const { textRange } = getRouteFees(quote);
   const {
-    providers,
     destinationAmountAfterFeeUsd,
     destinationAmountMinAfterFee,
     totalExecutionDuration,
   } = quote;
+  const { uniqueProviders, providersText } = getRouteProviders(quote, 1);
 
-  const providerList = providers.filter(it => !!it);
-
-  const getProviderNames = (): string => {
-    if (!providerList.length) {
-      return 'No providers available';
-    }
-
-    if (providerList.length === 1) {
-      return providerList[0].provider.name;
-    }
-
-    return `${providerList[0].provider.name}, +${providerList.length - 1} more`;
-  };
+  const providerList = uniqueProviders.filter(it => !!it);
 
   return (
     <YStack
@@ -88,7 +76,7 @@ export const SwapInfo = ({
           hasUnderline
         />
       </XStack>
-      <XStack w="$full">
+      <XStack w="$full" f={1}>
         <SwapInfoItem
           title="Estimated time"
           value={`${totalExecutionDuration}s`}
@@ -97,7 +85,7 @@ export const SwapInfo = ({
         <SwapInfoItem
           title="Providers"
           value={
-            <XStack alignItems="center">
+            <XStack ai="center" width="$full" pr="$2">
               {providerList.map((item, index) => (
                 <ProviderImage
                   key={index}
@@ -113,7 +101,7 @@ export const SwapInfo = ({
                 textDecorationLine="underline"
                 textDecorationStyle="dotted"
                 ml="$1">
-                {getProviderNames()}
+                {providersText}
               </Text>
             </XStack>
           }

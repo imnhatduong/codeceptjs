@@ -1,8 +1,6 @@
-import { useEffect } from 'react';
-
 // Logic
-import { useGetMFA } from '@/apis';
 import { useAuthStore } from '@/stores';
+import { checkAvailableBiometricsAtDevice } from '@/utils/biometric';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -19,12 +17,6 @@ import { MainLayout } from '@/layouts';
 type Props = SecurityStackScreenProps<typeof SCREENS.SECURITY>;
 
 export const SecuritySettingScreen = ({ navigation }: Props) => {
-  const { refetch } = useGetMFA();
-
-  useEffect(() => {
-    refetch();
-  }, [refetch]);
-
   const [
     isEnabledBiometric,
     mfa,
@@ -45,7 +37,15 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
     });
   };
 
-  const handleUpdateBiometric = () => {
+  const handleUpdateBiometric = async () => {
+    const available = await checkAvailableBiometricsAtDevice({
+      showNotification: true,
+    });
+
+    if (!available) {
+      return;
+    }
+
     if (biometricPermission === BiometricPermission.GRANTED) {
       setEnabledBiometric(!isEnabledBiometric);
     } else {

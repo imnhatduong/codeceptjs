@@ -16,7 +16,7 @@ export const SetupMFA = ({
   setupButtonLabel = 'Set up now',
   onSetup,
 }: Props) => (
-  <YStack flex={1} flexBasis={0} justifyContent="space-between">
+  <YStack flex={1} justifyContent="space-between" px="$6">
     <YStack gap="$2">
       <Text size="extraLarge" weight="bold">
         Set up multi-factor authentication

@@ -6,7 +6,7 @@ import {
   TxStatus,
   QuoteStatus,
   Quote,
-  Provider,
+  ExtendedCompletedRoute,
 } from '@defi-app/sdk';
 import { ExtendedCompletedStep } from '@defi-app/sdk/services/Account/types';
 import { QuoteExecutionError } from '@defi-app/sdk/services/ExecutionClient/execution-client';
@@ -339,14 +339,22 @@ export function getQuoteStatusMessage(quoteStatus: QuoteStatus): string | null {
   }
 }
 
-export const getRouteProviders = (providers: Provider[], maxProviders = 3) => {
-  const uniqueProviders = uniqBy(providers, provider => provider?.name).filter(
-    provider => provider?.name !== 'Transfer',
-  );
+export const getRouteProviders = (quote?: Quote | null, maxProviders = 3) => {
+  if (!quote) {
+    return {
+      uniqueProviders: [],
+      providersText: '',
+    };
+  }
+
+  const uniqueProviders = uniqBy(
+    quote.providers,
+    provider => provider?.provider.name,
+  ).filter(provider => provider?.provider.name !== 'Transfer');
 
   const providersText = `${uniqueProviders
     .slice(0, maxProviders)
-    .map(provider => provider?.name)
+    .map(provider => provider?.provider.name)
     .join(
       ', ',
     )}${uniqueProviders.length > maxProviders ? `, +${uniqueProviders.length - maxProviders} more` : ''}`;
@@ -445,4 +453,16 @@ export function swapErrorClassification(
   }
 
   return SwapErrorType.DEFAULT;
+}
+
+export function getRouteChains(routes: ExtendedCompletedRoute[]) {
+  return Array.from(
+    new Set(
+      routes.flatMap(route => [
+        route.sourceChainId,
+        route.destinationChainId,
+        ...route.steps.map(step => step.chainId),
+      ]),
+    ),
+  );
 }
