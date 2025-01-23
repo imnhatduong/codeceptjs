@@ -1,4 +1,3 @@
-import { useShallow } from 'zustand/react/shallow';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 // Screens

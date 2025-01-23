@@ -8,13 +8,13 @@ import { DegenArenaLayout } from '@/layouts';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // APIs
 import { useJoinFaction, useUserFaction } from '@/apis/points';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaFactionScreenProps = DegenArenaStackScreenProps<
+type DegenArenaFactionScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION
 >;
 

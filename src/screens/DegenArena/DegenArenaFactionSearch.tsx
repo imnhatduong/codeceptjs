@@ -13,7 +13,7 @@ import { ChevronRightIcon, CloseIcon } from '@/icons';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // APIs
 import { useSearchFactions } from '@/apis/points';
@@ -22,7 +22,7 @@ import { useSearchFactions } from '@/apis/points';
 import { formatExperience } from '@/utils';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaFactionSearchScreenProps = DegenArenaStackScreenProps<
+type DegenArenaFactionSearchScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_SEARCH
 >;
 

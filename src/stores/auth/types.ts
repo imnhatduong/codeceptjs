@@ -6,6 +6,7 @@ export type AuthState = {
   isEnabledBiometric: boolean;
   biometricType?: BiometricType;
   isOnboarding: boolean;
+  isOnboardingDegenArena: boolean;
   mfa: Mfa;
   mfaToken?: string;
   isDeletingMfa?: boolean;
@@ -19,6 +20,7 @@ export type AuthStore = AuthState & {
   setBiometricType: (type: BiometricType) => void;
   setToken: (token: string) => void;
   setIsOnboarding: (isOnboarding: boolean) => void;
+  setIsOnboardingDegenArena: (isOnboardingDegenArena: boolean) => void;
   setMfa: (mfa: Mfa) => void;
   deleteMfa: (id: string) => void;
   setMfaToken: (token: string) => void;

@@ -9,7 +9,9 @@ import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 export type BottomTabParamList = {
   [SCREENS.HOME]: undefined;
-  [SCREENS.DEGEN_ARENA]: undefined;
+  [SCREENS.DEGEN_ARENA]:
+    | NavigatorScreenParams<DegenArenaOnboardingStackParamList>
+    | undefined;
   [SCREENS.SWAP_PLACEHOLDER]: undefined;
   [SCREENS.HISTORY]: undefined;
   [SCREENS.SETTINGS]: undefined;
@@ -54,8 +56,8 @@ export type DashboardStackParamList = {
   [SCREENS.WITHDRAW_STACK]:
     | NavigatorScreenParams<WithdrawStackParamList>
     | undefined;
-  [SCREENS.DEGEN_ARENA_STACK]:
-    | NavigatorScreenParams<DegenArenaStackParamList>
+  [SCREENS.FACTION_STACK]:
+    | NavigatorScreenParams<DegenArenaFactionStackParamList>
     | undefined;
 
   // SETTINGS GROUP
@@ -115,12 +117,14 @@ export type WithdrawStackParamList = {
   [SCREENS.WITHDRAW_IN_PROGRESS]: undefined;
 };
 
-export type DegenArenaStackParamList = {
+export type DegenArenaOnboardingStackParamList = {
   [SCREENS.DEGEN_ARENA_WELCOME]: undefined;
   [SCREENS.DEGEN_ARENA_TERMS_CONDITIONS]: undefined;
   [SCREENS.DEGEN_ARENA_CREATE_USER]: undefined;
   [SCREENS.DEGEN_ARENA_REFERRAL_CODE]: undefined;
-  [SCREENS.DEGEN_ARENA_DASHBOARD]: undefined;
+};
+
+export type DegenArenaFactionStackParamList = {
   [SCREENS.DEGEN_ARENA_FACTION]: {
     factionId: string;
     factionName: string;
@@ -220,10 +224,21 @@ export type WithdrawStackScreenProps<
 >;
 
 // DegenArenaStack
-export type DegenArenaStackScreenProps<
-  Screen extends keyof DegenArenaStackParamList,
+export type DegenArenaOnboardingStackScreenProps<
+  Screen extends keyof DegenArenaOnboardingStackParamList,
 > = CompositeScreenProps<
-  NativeStackScreenProps<DegenArenaStackParamList, Screen>,
+  NativeStackScreenProps<DegenArenaOnboardingStackParamList, Screen>,
+  CompositeScreenProps<
+    BottomTabScreenProps<BottomTabParamList>,
+    NativeStackScreenProps<DashboardStackParamList>
+  >
+>;
+
+// DegenArenaFactionStack
+export type DegenArenaFactionStackScreenProps<
+  Screen extends keyof DegenArenaFactionStackParamList,
+> = CompositeScreenProps<
+  NativeStackScreenProps<DegenArenaFactionStackParamList, Screen>,
   NativeStackScreenProps<DashboardStackParamList>
 >;
 

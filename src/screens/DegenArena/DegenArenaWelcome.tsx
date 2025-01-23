@@ -1,6 +1,6 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useVideoPlayer, VideoView } from 'expo-video';
-import { Image, Spinner, Stack, View, YStack } from 'tamagui';
+import { Image, Stack, View, YStack } from 'tamagui';
 import { ImageBackground, StyleSheet } from 'react-native';
 import { LinearGradient } from 'tamagui/linear-gradient';
 
@@ -10,17 +10,16 @@ import { SCREENS } from '@/constants';
 // Components
 import { MainLayout } from '@/layouts';
 import { DegenArenaWelcomeDescriptionIcon } from '@/icons';
-import { useSuspenseIsUserEnrolledInArena } from '@/apis/points';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaOnboardingStackScreenProps } from '@/interfaces';
 
 // Utils
 import { SCREEN_HEIGHT } from '@/utils';
 import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaWelcomeScreenProps = DegenArenaStackScreenProps<
+type DegenArenaWelcomeScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_WELCOME
 >;
 
@@ -35,21 +34,12 @@ export const DegenArenaWelcomeScreen = ({
     playerOptions.play();
   });
 
-  const { data: isUserEnrolledInArena, isLoading: isEnrolledLoading } =
-    useSuspenseIsUserEnrolledInArena();
-
   const { isPlaying, togglePlayPause } = useDegenArenaAudio(
     require('@/assets/audios/landing-theme.mp3'),
   );
 
   const handleNavigate = () => {
-    if (isEnrolledLoading) return;
-
-    navigation.replace(
-      isUserEnrolledInArena
-        ? SCREENS.DEGEN_ARENA_DASHBOARD
-        : SCREENS.DEGEN_ARENA_TERMS_CONDITIONS,
-    );
+    navigation.navigate(SCREENS.DEGEN_ARENA_TERMS_CONDITIONS);
   };
 
   return (
@@ -110,7 +100,7 @@ export const DegenArenaWelcomeScreen = ({
           </YStack>
         </Stack>
 
-        {isEnrolledLoading ? <Spinner /> : <DegenArenaWelcomeDescriptionIcon />}
+        <DegenArenaWelcomeDescriptionIcon />
       </YStack>
       <Stack
         position="absolute"

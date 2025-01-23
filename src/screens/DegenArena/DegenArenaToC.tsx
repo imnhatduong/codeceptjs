@@ -9,7 +9,7 @@ import { DEGEN_ARENA_POLICIES, SCREENS, Subsection } from '@/constants';
 import { colors } from '@/themes/colors';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaOnboardingStackScreenProps } from '@/interfaces';
 
 // Components
 import { Button, Text, BlurredContent } from '@/components';
@@ -19,7 +19,7 @@ import { DegenArenaLayout } from '@/layouts';
 import { useEnrollArena } from '@/apis/points';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaToCScreenProps = DegenArenaStackScreenProps<
+type DegenArenaToCScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
 >;
 

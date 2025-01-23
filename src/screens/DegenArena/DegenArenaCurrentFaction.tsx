@@ -5,7 +5,7 @@ import { LogOut, RefreshCcw } from '@tamagui/lucide-icons';
 import { SCREENS } from '@/constants';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // Components
 import { BlurredButton, DegenFactionCard } from '@/components';
@@ -15,7 +15,7 @@ import { DegenArenaLayout } from '@/layouts';
 import { useLeaveFaction, useUserFaction } from '@/apis/points';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaCurrentFactionScreenProps = DegenArenaStackScreenProps<
+type DegenArenaCurrentFactionScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CURRENT_FACTION
 >;
 
@@ -37,7 +37,9 @@ export const DegenArenaCurrentFactionScreen = ({
   } = userFaction || {};
 
   const handleLeaveFactionSuccess = () => {
-    navigation.replace(SCREENS.DEGEN_ARENA_DASHBOARD);
+    navigation.navigate(SCREENS.BOTTOM_TAB, {
+      screen: SCREENS.DEGEN_ARENA,
+    });
   };
 
   const { mutate: leaveFaction, isPending: isLeavingFaction } = useLeaveFaction(

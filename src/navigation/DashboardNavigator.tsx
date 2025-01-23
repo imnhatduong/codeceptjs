@@ -12,7 +12,7 @@ import { BottomTabNavigation } from './BottomTabNavigator';
 import { DepositNavigator } from './DepositNavigator';
 import { SwapNavigator } from './SwapNavigator';
 import { WithdrawNavigator } from './WithdrawNavigator';
-import { DegenArenaNavigator } from './DegenArenaNavigator';
+import { DegenArenaFactionNavigator } from './DegenArenaFactionNavigator';
 
 import {
   AccountDetailsScreen,
@@ -39,11 +39,6 @@ export const DashboardNavigator = () => {
         name={SCREENS.WITHDRAW_STACK}
         component={WithdrawNavigator}
       />
-      <Stack.Screen
-        name={SCREENS.DEGEN_ARENA_STACK}
-        component={DegenArenaNavigator}
-      />
-
       {/* SETTINGS GROUP */}
       <Stack.Screen
         name={SCREENS.WALLETS}
@@ -112,6 +107,13 @@ export const DashboardNavigator = () => {
         options={{
           headerShown: true,
           header: props => <DashboardHeader {...props} title="Security" />,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.FACTION_STACK}
+        component={DegenArenaFactionNavigator}
+        options={{
+          headerShown: false,
         }}
       />
     </Stack.Navigator>

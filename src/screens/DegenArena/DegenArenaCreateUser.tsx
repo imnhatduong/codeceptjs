@@ -11,7 +11,7 @@ import { DegenArenaLayout } from '@/layouts';
 import { Button, InputField, Text } from '@/components';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaOnboardingStackScreenProps } from '@/interfaces';
 
 // Apis
 import { useCheckUsernameValid, useSetDegenUsername } from '@/apis/points';
@@ -20,7 +20,7 @@ import { useCheckUsernameValid, useSetDegenUsername } from '@/apis/points';
 import { validateUsername } from '@/utils';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaCreateUserScreenProps = DegenArenaStackScreenProps<
+type DegenArenaCreateUserScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CREATE_USER
 >;
 

@@ -11,6 +11,7 @@ const INITIAL_STATE: AuthState = {
   isAuthenticated: false,
   token: undefined,
   isOnboarding: false,
+  isOnboardingDegenArena: false,
   mfa: {
     count: 0,
     devices: [],
@@ -30,6 +31,8 @@ export const useAuthStore = createWithEqualityFn<AuthStore>()(
       setToken: token => set({ token }),
 
       setIsOnboarding: isOnboarding => set({ isOnboarding }),
+      setIsOnboardingDegenArena: isOnboardingDegenArena =>
+        set({ isOnboardingDegenArena }),
       setMfa: mfa => set({ mfa }),
       deleteMfa: id =>
         set(state => ({

@@ -1,12 +1,7 @@
 import { defiSdk } from '@/configs';
 import { useDynamic } from '@/services';
 import { createQueryKeys } from '@lukemorales/query-key-factory';
-import {
-  useMutation,
-  useQuery,
-  useQueryClient,
-  useSuspenseQuery,
-} from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useDebounceValue } from 'tamagui';
 
 export const Points = createQueryKeys('points', {
@@ -94,34 +89,18 @@ export const useUserFaction = () => {
   return { data: data?.faction, isLoading };
 };
 
-export const useIsUserEnrolledInArena = () => {
+export const useIsUserEnrolledInArena = (enabled = true) => {
   const { auth } = useDynamic();
   const userId = auth.authenticatedUser?.userId;
 
-  const { data, isLoading, isFetched } = useQuery({
+  const { data, ...rest } = useQuery({
     ...Points.degenProfile(userId || ''),
-    enabled: !!userId,
+    enabled: !!userId && enabled,
   });
 
   return {
     data: data?.enrolledInDegenArena && !!data?.username,
-    isLoading,
-    isFetched,
-  };
-};
-
-export const useSuspenseIsUserEnrolledInArena = () => {
-  const { auth } = useDynamic();
-  const userId = auth.authenticatedUser?.userId;
-
-  const { data, isLoading, isFetched } = useSuspenseQuery({
-    ...Points.degenProfile(userId || ''),
-  });
-
-  return {
-    data: data?.enrolledInDegenArena && !!data?.username,
-    isLoading,
-    isFetched,
+    ...rest,
   };
 };
 

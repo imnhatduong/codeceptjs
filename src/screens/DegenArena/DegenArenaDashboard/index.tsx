@@ -9,15 +9,18 @@ import { DegenArenaUserInfo } from './DegenArenaUserInfo';
 import { DegenArenaLeaderboard } from './DegenArenaLeaderboard';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { BottomTabScreenNavigationProps } from '@/interfaces';
 
 // SCREENS
 import { SCREENS } from '@/constants';
 import { useDegenArenaAudio } from '@/hooks';
 import { SCREEN_HEIGHT } from '@/utils';
+import { useFocusEffect } from '@react-navigation/native';
+import { audioManager } from '@/configs';
+import { useCallback } from 'react';
 
-type DegenArenaDashboardScreenProps = DegenArenaStackScreenProps<
-  typeof SCREENS.DEGEN_ARENA_DASHBOARD
+type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
+  typeof SCREENS.DEGEN_ARENA
 >;
 
 export const DegenArenaDashboardScreen = ({
@@ -27,17 +30,30 @@ export const DegenArenaDashboardScreen = ({
     require('@/assets/audios/degen-arena.mp3'),
   );
 
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        audioManager.stop();
+      };
+    }, []),
+  );
+
   const handleJoinFaction = () => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION_SEARCH);
+    navigation.navigate(SCREENS.FACTION_STACK, {
+      screen: SCREENS.DEGEN_ARENA_FACTION_SEARCH,
+    });
   };
 
   const handleViewCurrentFaction = () => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_CURRENT_FACTION);
+    navigation.navigate(SCREENS.FACTION_STACK, {
+      screen: SCREENS.DEGEN_ARENA_CURRENT_FACTION,
+    });
   };
 
   const handleNavigateFaction = (faction: Faction) => {
-    navigation.navigate(SCREENS.DEGEN_ARENA_FACTION, {
-      ...faction,
+    navigation.navigate(SCREENS.FACTION_STACK, {
+      screen: SCREENS.DEGEN_ARENA_FACTION,
+      params: faction,
     });
   };
 
@@ -45,7 +61,6 @@ export const DegenArenaDashboardScreen = ({
     <>
       <MainLayout
         contentContainerStyle={{
-          pt: 120,
           px: '$6',
           gap: '$8',
         }}>

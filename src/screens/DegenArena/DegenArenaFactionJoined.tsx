@@ -7,7 +7,7 @@ import { DegenArenaLayout } from '@/layouts';
 import { SocialTwitterIcon } from '@/icons';
 
 // Interfaces
-import { DegenArenaStackScreenProps } from '@/interfaces';
+import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -19,7 +19,7 @@ import { useGetDefiUser } from '@/apis';
 import { getJoinFactionCopy } from '@/utils';
 import { useDegenArenaAudio } from '@/hooks';
 
-type DegenArenaFactionJoinedScreenProps = DegenArenaStackScreenProps<
+type DegenArenaFactionJoinedScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_JOINED
 >;
 
@@ -50,7 +50,9 @@ export const DegenArenaFactionJoinedScreen = ({
   );
 
   const handleClose = () => {
-    navigation.replace(SCREENS.DEGEN_ARENA_DASHBOARD);
+    navigation.replace(SCREENS.BOTTOM_TAB, {
+      screen: SCREENS.DEGEN_ARENA,
+    });
   };
 
   const handleShare = async () => {

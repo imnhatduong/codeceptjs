@@ -9,7 +9,7 @@ export const SCREENS = {
   SWAP_STACK: 'SwapStack',
   WITHDRAW_STACK: 'WithdrawStack',
   SECURITY_STACK: 'SecurityStack',
-  DEGEN_ARENA_STACK: 'DegenArenaStack',
+  FACTION_STACK: 'FactionStack',
 
   // Auth
   LOGIN: 'Login',
@@ -64,12 +64,14 @@ export const SCREENS = {
   WITHDRAW_IN_PROGRESS: 'WithdrawInProgress',
   WITHDRAW_COMPLETE: 'WithdrawComplete',
 
-  // Degen Arena
+  // Degen Arena Onboarding
   DEGEN_ARENA_WELCOME: 'DegenArenaWelcome',
   DEGEN_ARENA_TERMS_CONDITIONS: 'DegenArenaTermsConditions',
   DEGEN_ARENA_CREATE_USER: 'DegenArenaCreateUser',
   DEGEN_ARENA_REFERRAL_CODE: 'DegenArenaReferralCode',
   DEGEN_ARENA_DASHBOARD: 'DegenArenaDashboard',
+
+  // Degen Arena Faction
   DEGEN_ARENA_FACTION: 'DegenArenaFaction',
   DEGEN_ARENA_FACTION_SEARCH: 'DegenArenaFactionSearch',
   DEGEN_ARENA_FACTION_JOINED: 'DegenArenaFactionJoined',

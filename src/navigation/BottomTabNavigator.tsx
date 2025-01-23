@@ -1,6 +1,6 @@
 import { RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Fragment, useState } from 'react';
+import { useState } from 'react';
 import {
   BottomTabNavigationOptions,
   createBottomTabNavigator,
@@ -13,9 +13,15 @@ import { DashboardStackScreenProps, BottomTabParamList } from '@/interfaces';
 import { colors } from '@/themes/colors';
 
 // Component
-import { HistoryScreen, HomeScreen, SettingsScreen } from '@/screens';
+import {
+  DegenArenaDashboardScreen,
+  DegenArenaHeader,
+  HistoryScreen,
+  HomeScreen,
+  SettingsScreen,
+} from '@/screens';
 import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
-import { Sheet, Text } from '@/components';
+import { FullscreenLoading, Sheet, Text } from '@/components';
 import {
   ArenaIcon,
   Logo,
@@ -27,7 +33,11 @@ import {
   ArrowShortUpIcon,
   ArrowShortDownIcon,
 } from '@/icons';
-import { Clock } from '@tamagui/lucide-icons';
+import { Clock, Search } from '@tamagui/lucide-icons';
+import { DegenArenaOnboardingNavigator } from './DegenArenaOnboardingNavigator';
+import { useShallow } from 'zustand/shallow';
+import { useIsUserEnrolledInArena } from '@/apis/points';
+import { useAuthStore } from '@/stores';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -93,6 +103,11 @@ export const BottomTabNavigation = ({
 }: BottomTabNavigationProps) => {
   const insets = useSafeAreaInsets();
   const [isOpenSheet, setIsOpenSheet] = useState(false);
+  const isOnboardingDegenArena = useAuthStore(
+    useShallow(state => state.isOnboardingDegenArena),
+  );
+  const { data: isUserEnrolledInArena, isLoading: isLoadingEnrolledInArena } =
+    useIsUserEnrolledInArena();
 
   const screenOptions = ({
     route,
@@ -126,6 +141,9 @@ export const BottomTabNavigation = ({
     headerTitleAlign: 'center',
   };
 
+  const isInDashboardDegenArena =
+    isUserEnrolledInArena && !isOnboardingDegenArena;
+
   return (
     <>
       <Tab.Navigator backBehavior="history" screenOptions={screenOptions}>
@@ -139,14 +157,35 @@ export const BottomTabNavigation = ({
         />
         <Tab.Screen
           name={SCREENS.DEGEN_ARENA}
-          component={Fragment}
-          options={options}
-          listeners={({}) => ({
-            tabPress: event => {
-              event.preventDefault();
-              navigation.navigate(SCREENS.DEGEN_ARENA_STACK);
-            },
-          })}
+          component={
+            isLoadingEnrolledInArena
+              ? FullscreenLoading
+              : isInDashboardDegenArena
+                ? DegenArenaDashboardScreen
+                : DegenArenaOnboardingNavigator
+          }
+          options={{
+            ...options,
+            ...(isInDashboardDegenArena
+              ? {
+                  header: ({ navigation }) => (
+                    <DegenArenaHeader
+                      title="Faction"
+                      iconLeft={<Search />}
+                      showBackground={true}
+                      onPressLeftIcon={() =>
+                        navigation.navigate(SCREENS.FACTION_STACK, {
+                          screen: SCREENS.DEGEN_ARENA_FACTION_SEARCH,
+                        })
+                      }
+                    />
+                  ),
+                }
+              : {
+                  headerShown: false,
+                  tabBarStyle: { display: 'none' },
+                }),
+          }}
         />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}
