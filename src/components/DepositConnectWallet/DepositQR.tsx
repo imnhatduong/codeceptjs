@@ -56,12 +56,17 @@ export const DepositQR = ({
     supportedChains.includes(chainId?.toString()),
   );
 
-  const selectedChainAddress =
-    depositAddresses.find(a =>
-      isSolanaChainId(selectedChain || '')
-        ? a.chainType === ChainSymbol.Solana
-        : a.chainType === ChainSymbol.EVM,
-    )?.publicAddress || '';
+  const selectedDeposit = depositAddresses.find(a =>
+    isSolanaChainId(selectedChain || '')
+      ? a.chainType === ChainSymbol.Solana && a.isActive
+      : a.chainType === ChainSymbol.EVM && a.isActive,
+  );
+
+  const selectedChainAddress = selectedDeposit?.publicAddress || '';
+
+  const error = selectedDeposit?.isEmbedded
+    ? null
+    : `You cannot deposit to your own external wallet: ${truncateCode(selectedDeposit?.eoaSignerAddress || '')}`;
 
   return (
     <YStack width="$full" gap="$4">
@@ -81,43 +86,62 @@ export const DepositQR = ({
           onSelectedChain={setSelectedChain}
         />
 
-        {selectedChainAddress && (
-          <QRCode size={200} value={selectedChainAddress} />
-        )}
+        {!error && (
+          <>
+            {selectedChainAddress && (
+              <QRCode size={200} value={selectedChainAddress} />
+            )}
 
-        <XStack
-          width="$full"
-          alignItems="center"
-          justifyContent="space-between"
-          p="$4.5"
-          borderTopWidth="$px"
-          borderTopColor="$borderPrimary">
-          <XStack alignItems="center" justifyContent="space-between" gap="$2">
-            {getIconByChainId(selectedChain)}
-            <Text size="small" opacity={0.8}>
-              {truncateCode(selectedChainAddress)}
-            </Text>
-          </XStack>
-          <CopyButton value={selectedChainAddress} />
-        </XStack>
+            <XStack
+              width="$full"
+              alignItems="center"
+              justifyContent="space-between"
+              p="$4.5"
+              borderTopWidth="$px"
+              borderTopColor="$borderPrimary">
+              <XStack
+                alignItems="center"
+                justifyContent="space-between"
+                gap="$2">
+                {getIconByChainId(selectedChain)}
+                <Text size="small" opacity={0.8}>
+                  {truncateCode(selectedChainAddress)}
+                </Text>
+              </XStack>
+              <CopyButton value={selectedChainAddress} />
+            </XStack>
+          </>
+        )}
       </YStack>
 
-      <XStack
-        p="$4"
-        borderWidth="$px"
-        borderColor="$borderPrimary"
-        borderRadius="$5"
-        gap="$3"
-        bg="$white70">
-        <View mt="$0.5">
-          <WarningIcon />
-        </View>
-        <Text size="small" opacity={0.8} flex={1}>
-          Only deposit {selectedToken?.toUpperCase()} on{' '}
-          {getChainName(selectedChain)}. Deposits of other assets or from other
-          networks could be lost.
-        </Text>
-      </XStack>
+      {!error ? (
+        <XStack
+          p="$4"
+          borderWidth="$px"
+          borderColor="$borderPrimary"
+          borderRadius="$5"
+          gap="$3"
+          bg="$white70">
+          <View mt="$0.5">
+            <WarningIcon />
+          </View>
+          <Text size="small" opacity={0.8} flex={1}>
+            Only deposit {selectedToken?.toUpperCase()} on{' '}
+            {getChainName(selectedChain)}. Deposits of other assets or from
+            other networks could be lost.
+          </Text>
+        </XStack>
+      ) : (
+        <XStack
+          mt="$4"
+          bg="$orange40"
+          p="$4"
+          borderRadius="$4"
+          bw={1}
+          borderColor="$orange30">
+          <Text size="small">{error}</Text>
+        </XStack>
+      )}
     </YStack>
   );
 };

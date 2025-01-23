@@ -4,13 +4,16 @@ import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 
 // Constants
-import { STATUS_BAR_SPACE } from '@/constants';
+import { QUERY_KEY, SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Icons
 import { ArrowLeftIcon, CloseIcon } from '@/icons';
 
 // Components
 import { Text } from '../Text';
+
+// Config
+import { queryClient } from '@/configs';
 
 export const DashboardHeader = (
   props: (NativeStackHeaderProps | BottomTabHeaderProps) & {
@@ -36,6 +39,14 @@ export const DashboardHeader = (
     onGoBack ? onGoBack() : navigation.goBack();
   };
 
+  const handleClose = () => {
+    navigation.reset({
+      index: 0,
+      routes: [{ name: SCREENS.BOTTOM_TAB }],
+    });
+    queryClient.invalidateQueries({ queryKey: QUERY_KEY.ACCOUNT_PORTFOLIO });
+  };
+
   return (
     <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary" {...headerStyle}>
       <XStack
@@ -55,7 +66,7 @@ export const DashboardHeader = (
         </Text>
         <Stack minWidth="$4">
           {hasCloseIcon && (
-            <Stack onPress={navigation.goBack}>
+            <Stack onPress={handleClose}>
               <CloseIcon />
             </Stack>
           )}
