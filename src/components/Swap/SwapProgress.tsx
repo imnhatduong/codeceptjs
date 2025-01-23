@@ -99,7 +99,9 @@ const SwapProgressBase = ({
             {stepStatuses.map((step, index) => (
               <YStack key={index} alignItems="center">
                 <RoutingItem
-                  icon={<ProviderImage source={step.icon} />}
+                  icon={
+                    <ProviderImage source={step.icon ?? sourceAsset.image} />
+                  }
                   value={step.line1}
                   bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
                   subText={
