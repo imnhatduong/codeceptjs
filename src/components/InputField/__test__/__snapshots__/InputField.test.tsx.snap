@@ -101,6 +101,7 @@ exports[`InputField Snapshot should match the snapshot 1`] = `
                 "borderTopRightRadius": 5,
                 "borderTopWidth": 0,
                 "color": "#FFFFFF",
+                "flex": 1,
                 "fontFamily": "Manrope-Medium",
                 "fontSize": 16,
                 "height": 44,

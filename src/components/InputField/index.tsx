@@ -16,6 +16,7 @@ const StyledInput = styled(Input, {
   name: 'InputField',
   context: InputFieldContext,
 
+  flex: 1,
   color: '$color',
   backgroundColor: 'transparent',
   borderWidth: '$0',
