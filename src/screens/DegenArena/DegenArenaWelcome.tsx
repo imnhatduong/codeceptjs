@@ -18,7 +18,8 @@ import { DegenArenaOnboardingStackScreenProps } from '@/interfaces';
 // Utils
 import { SCREEN_HEIGHT } from '@/utils';
 import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
-import { useDegenArenaAudio } from '@/hooks';
+import { useState } from 'react';
+import { audioManager } from '@/configs';
 
 type DegenArenaWelcomeScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_WELCOME
@@ -34,13 +35,16 @@ export const DegenArenaWelcomeScreen = ({
     playerOptions.loop = true;
     playerOptions.play();
   });
+  const [audioLoading, setAudioLoading] = useState(true);
 
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/landing-theme.mp3'),
-  );
+  const handleTogglePlayPause = async () => {
+    await audioManager.togglePlayPause();
+    setAudioLoading(!audioLoading);
+  };
 
   const handleNavigate = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_TERMS_CONDITIONS);
+    audioManager.loadAndPlay(require('@/assets/audios/onboarding-theme.mp3'));
   };
 
   return (
@@ -111,8 +115,8 @@ export const DegenArenaWelcomeScreen = ({
         bw="$px"
         borderColor="#FFFFFF26"
         bg="#3F4D59"
-        onPress={togglePlayPause}>
-        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+        onPress={handleTogglePlayPause}>
+        {audioLoading ? <Volume2 size={24} /> : <VolumeOff size={24} />}
       </Stack>
     </MainLayout>
   );

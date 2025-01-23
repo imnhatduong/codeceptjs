@@ -21,8 +21,8 @@ import { getJoinArenaCopy, isAndroid } from '@/utils';
 
 // APIs
 import { useGetDefiUser } from '@/apis';
-import { useDegenArenaAudio } from '@/hooks';
 import { useAuthStore } from '@/stores';
+import { audioManager } from '@/configs';
 
 type DegenArenaReferralCodeScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_REFERRAL_CODE
@@ -58,12 +58,9 @@ export const DegenArenaReferralCodeScreen = ({
 
   const { data: user, isLoading: isLoadingReferralCode } = useGetDefiUser();
 
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/onboarding-theme.mp3'),
-  );
-
   const handleSkip = () => {
     setIsOnboardingDegenArena(false);
+    audioManager.loadAndPlay(require('@/assets/audios/degen-arena.mp3'));
   };
 
   const handleShareReferralCode = async () => {
@@ -73,7 +70,7 @@ export const DegenArenaReferralCodeScreen = ({
   };
 
   return (
-    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
+    <DegenArenaLayout>
       <YStack
         pt="$4"
         pb={insets.bottom + 24}

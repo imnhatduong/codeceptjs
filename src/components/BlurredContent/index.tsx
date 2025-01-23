@@ -63,7 +63,12 @@ export const BlurredContent = ({
     <BlurContainer {...stackProps}>
       {isIOS ? (
         <BlurView
-          style={StyleSheet.absoluteFillObject}
+          style={[
+            StyleSheet.absoluteFillObject,
+            {
+              opacity: 0.7,
+            },
+          ]}
           blurAmount={blurConfig.blurAmount}
           blurType={blurConfig.blurType}
           reducedTransparencyFallbackColor="white"

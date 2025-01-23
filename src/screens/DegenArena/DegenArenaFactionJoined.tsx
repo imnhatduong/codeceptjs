@@ -17,7 +17,6 @@ import { useGetDefiUser } from '@/apis';
 
 // Utils
 import { getJoinFactionCopy } from '@/utils';
-import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaFactionJoinedScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_JOINED
@@ -36,10 +35,6 @@ export const DegenArenaFactionJoinedScreen = ({
     },
   },
 }: DegenArenaFactionJoinedScreenProps) => {
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/degen-arena.mp3'),
-  );
-
   const { data: user, isLoading: isLoadingReferralCode } = useGetDefiUser();
 
   const referralMessage = getJoinFactionCopy(
@@ -62,7 +57,7 @@ export const DegenArenaFactionJoinedScreen = ({
   };
 
   return (
-    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
+    <DegenArenaLayout>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <YStack gap="$10">
           <Text textAlign="center" size="extraLarge" weight="bold">

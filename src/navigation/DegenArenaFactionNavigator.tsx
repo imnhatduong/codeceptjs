@@ -3,8 +3,7 @@ import {
   NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
 import { ArrowLeft } from '@tamagui/lucide-icons';
-import { ParamListBase, useFocusEffect } from '@react-navigation/native';
-import { useCallback } from 'react';
+import { ParamListBase } from '@react-navigation/native';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -20,7 +19,6 @@ import {
   DegenArenaFactionJoinedScreen,
   DegenArenaCurrentFactionScreen,
 } from '@/screens';
-import { audioManager } from '@/configs';
 
 const Stack = createNativeStackNavigator<DegenArenaFactionStackParamList>();
 
@@ -28,19 +26,10 @@ export const DegenArenaFactionNavigator = () => {
   const handleNavigateOut = (
     navigation: NativeStackNavigationProp<ParamListBase, string, undefined>,
   ) => {
-    audioManager.stop();
     navigation.navigate(SCREENS.BOTTOM_TAB, {
       screen: SCREENS.DEGEN_ARENA,
     });
   };
-
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        audioManager.stop();
-      };
-    }, []),
-  );
 
   return (
     <Stack.Navigator>

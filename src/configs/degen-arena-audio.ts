@@ -31,8 +31,11 @@ class AudioManager {
 
     // Listen for track completion
     sound.setOnPlaybackStatusUpdate(status => {
-      if (status.isLoaded && status.didJustFinish) {
-        this.isPlaying = false;
+      if (status.isLoaded) {
+        this.isPlaying = status.isPlaying;
+        if (status.didJustFinish) {
+          this.isPlaying = false;
+        }
       }
     });
   }

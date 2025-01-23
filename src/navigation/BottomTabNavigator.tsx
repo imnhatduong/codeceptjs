@@ -38,6 +38,7 @@ import { DegenArenaOnboardingNavigator } from './DegenArenaOnboardingNavigator';
 import { useShallow } from 'zustand/shallow';
 import { useIsUserEnrolledInArena } from '@/apis/points';
 import { useAuthStore } from '@/stores';
+import { audioManager } from '@/configs';
 
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -154,6 +155,11 @@ export const BottomTabNavigation = ({
             header: PortfolioHeader,
             ...options,
           }}
+          listeners={({}) => ({
+            tabPress: _ => {
+              audioManager.stop();
+            },
+          })}
         />
         <Tab.Screen
           name={SCREENS.DEGEN_ARENA}
@@ -186,6 +192,19 @@ export const BottomTabNavigation = ({
                   tabBarStyle: { display: 'none' },
                 }),
           }}
+          listeners={({}) => ({
+            tabPress: _ => {
+              if (isInDashboardDegenArena) {
+                audioManager.loadAndPlay(
+                  require('@/assets/audios/degen-arena.mp3'),
+                );
+              } else {
+                audioManager.loadAndPlay(
+                  require('@/assets/audios/landing-theme.mp3'),
+                );
+              }
+            },
+          })}
         />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}
@@ -201,11 +220,21 @@ export const BottomTabNavigation = ({
           name={SCREENS.HISTORY}
           component={HistoryScreen}
           options={options}
+          listeners={({}) => ({
+            tabPress: _ => {
+              audioManager.stop();
+            },
+          })}
         />
         <Tab.Screen
           name={SCREENS.SETTINGS}
           component={SettingsScreen}
           options={options}
+          listeners={({}) => ({
+            tabPress: _ => {
+              audioManager.stop();
+            },
+          })}
         />
       </Tab.Navigator>
       {isOpenSheet && (
@@ -229,6 +258,7 @@ export const BottomTabNavigation = ({
 
                   navigation.navigate(destination);
                   setIsOpenSheet(false);
+                  audioManager.stop();
                 }}
                 {...(!!index && {
                   borderTopWidth: '$px',

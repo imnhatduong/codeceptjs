@@ -18,7 +18,6 @@ import { useCheckUsernameValid, useSetDegenUsername } from '@/apis/points';
 
 // Utils
 import { validateUsername } from '@/utils';
-import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaCreateUserScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CREATE_USER
@@ -30,10 +29,6 @@ export const DegenArenaCreateUserScreen = ({
   const insets = useSafeAreaInsets();
   const [username, setUsername] = useState<string>('');
   const [error, setError] = useState('');
-
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/onboarding-theme.mp3'),
-  );
 
   const handleCreateUserSuccess = () => {
     navigation.navigate(SCREENS.DEGEN_ARENA_REFERRAL_CODE);
@@ -72,7 +67,7 @@ export const DegenArenaCreateUserScreen = ({
   };
 
   return (
-    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
+    <DegenArenaLayout>
       <YStack
         pt="$4"
         pb={insets.bottom + 24}

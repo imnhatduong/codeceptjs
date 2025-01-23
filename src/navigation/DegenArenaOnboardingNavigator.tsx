@@ -2,7 +2,11 @@ import {
   createNativeStackNavigator,
   NativeStackNavigationProp,
 } from '@react-navigation/native-stack';
-import { ParamListBase, useFocusEffect } from '@react-navigation/native';
+import {
+  ParamListBase,
+  useFocusEffect,
+  useNavigation,
+} from '@react-navigation/native';
 import { useCallback } from 'react';
 
 // Constants
@@ -20,10 +24,14 @@ import {
   DegenArenaWelcomeScreen,
 } from '@/screens';
 import { audioManager } from '@/configs';
+import { isAndroid } from '@/utils';
+import { BackHandler } from 'react-native';
 
 const Stack = createNativeStackNavigator<DegenArenaOnboardingStackParamList>();
 
 export const DegenArenaOnboardingNavigator = () => {
+  const navigationNative = useNavigation();
+
   const handleNavigateOut = (
     navigation: NativeStackNavigationProp<ParamListBase, string, undefined>,
   ) => {
@@ -35,10 +43,28 @@ export const DegenArenaOnboardingNavigator = () => {
 
   useFocusEffect(
     useCallback(() => {
-      return () => {
+      if (!isAndroid) {
+        return;
+      }
+
+      const onBackPress = () => {
         audioManager.stop();
+        handleNavigateOut(
+          navigationNative as NativeStackNavigationProp<
+            ParamListBase,
+            string,
+            undefined
+          >,
+        );
+        return true;
       };
-    }, []),
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+      return () => {
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+      };
+    }, [navigationNative]),
   );
 
   return (

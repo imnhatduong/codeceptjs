@@ -5,4 +5,3 @@ export * from './useInitialize';
 export * from './useAppState';
 export * from './useBootstrap';
 export * from './useBiometric';
-export * from './useDegenArenaAudio';

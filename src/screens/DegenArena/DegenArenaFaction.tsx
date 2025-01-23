@@ -12,7 +12,6 @@ import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // APIs
 import { useJoinFaction, useUserFaction } from '@/apis/points';
-import { useDegenArenaAudio } from '@/hooks';
 
 type DegenArenaFactionScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION
@@ -32,10 +31,6 @@ export const DegenArenaFactionScreen = ({
     },
   },
 }: DegenArenaFactionScreenProps) => {
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/degen-arena.mp3'),
-  );
-
   const { data: userFaction, isLoading: isUserFactionLoading } =
     useUserFaction();
   const alreadyInFaction = userFaction?.factionId === factionId;
@@ -77,7 +72,7 @@ export const DegenArenaFactionScreen = ({
   };
 
   return (
-    <DegenArenaLayout isPlaying={isPlaying} onTogglePlayPause={togglePlayPause}>
+    <DegenArenaLayout>
       <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
         <DegenFactionCard
           avatar={image}

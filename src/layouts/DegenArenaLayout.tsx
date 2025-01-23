@@ -6,21 +6,26 @@ import { SCREEN_HEIGHT } from '@/utils';
 import { MainLayout } from './MainLayout';
 import { LinearGradient } from 'tamagui/linear-gradient';
 import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
+import { useState } from 'react';
+import { audioManager } from '@/configs';
 
 type DegenArenaLayoutProps = GetProps<typeof MainLayout> & {
-  isPlaying?: boolean;
   hasBlurBackground?: boolean;
-  onTogglePlayPause?: () => void;
 };
 
 export const DegenArenaLayout = ({
   children,
   hasBlurBackground = true,
-  isPlaying = true,
-  onTogglePlayPause,
+
   ...props
 }: DegenArenaLayoutProps) => {
   const insets = useSafeAreaInsets();
+  const [audioLoading, setAudioLoading] = useState(true);
+
+  const handleTogglePlayPause = async () => {
+    await audioManager.togglePlayPause();
+    setAudioLoading(!audioLoading);
+  };
 
   return (
     <MainLayout
@@ -57,8 +62,8 @@ export const DegenArenaLayout = ({
         bw="$px"
         borderColor="#FFFFFF26"
         bg="#3F4D59"
-        onPress={onTogglePlayPause}>
-        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+        onPress={handleTogglePlayPause}>
+        {audioLoading ? <Volume2 size={24} /> : <VolumeOff size={24} />}
       </Stack>
     </MainLayout>
   );

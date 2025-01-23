@@ -13,11 +13,11 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 
 // SCREENS
 import { SCREENS } from '@/constants';
-import { useDegenArenaAudio } from '@/hooks';
-import { SCREEN_HEIGHT } from '@/utils';
+import { isAndroid, SCREEN_HEIGHT } from '@/utils';
 import { useFocusEffect } from '@react-navigation/native';
 import { audioManager } from '@/configs';
-import { useCallback } from 'react';
+import { useCallback, useState } from 'react';
+import { BackHandler } from 'react-native';
 
 type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
   typeof SCREENS.DEGEN_ARENA
@@ -26,17 +26,7 @@ type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
 export const DegenArenaDashboardScreen = ({
   navigation,
 }: DegenArenaDashboardScreenProps) => {
-  const { isPlaying, togglePlayPause } = useDegenArenaAudio(
-    require('@/assets/audios/degen-arena.mp3'),
-  );
-
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        audioManager.stop();
-      };
-    }, []),
-  );
+  const [audioLoading, setAudioLoading] = useState(true);
 
   const handleJoinFaction = () => {
     navigation.navigate(SCREENS.FACTION_STACK, {
@@ -56,6 +46,30 @@ export const DegenArenaDashboardScreen = ({
       params: faction,
     });
   };
+
+  const handleTogglePlayPause = async () => {
+    await audioManager.togglePlayPause();
+    setAudioLoading(!audioLoading);
+  };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!isAndroid) {
+        return;
+      }
+
+      const onBackPress = () => {
+        audioManager.stop();
+        return false; // Allow default back behavior
+      };
+
+      BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+      return () => {
+        BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+      };
+    }, []),
+  );
 
   return (
     <>
@@ -92,8 +106,8 @@ export const DegenArenaDashboardScreen = ({
         bw="$px"
         borderColor="#FFFFFF25"
         bg="#2F4D59"
-        onPress={togglePlayPause}>
-        {isPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+        onPress={handleTogglePlayPause}>
+        {audioLoading ? <Volume2 size={24} /> : <VolumeOff size={24} />}
       </Stack>
     </>
   );
