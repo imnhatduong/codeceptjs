@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Constants
 import { CHAINS_ALL, SCREENS } from '@/constants';
@@ -53,9 +54,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     }
   };
 
-  useEffect(() => {
-    handleGetAccount();
-  }, [defiWallets]);
+  useFocusEffect(
+    useCallback(() => {
+      handleGetAccount();
+    }, [defiWallets]),
+  );
 
   const { data: wallets } = useGetWallets();
 

@@ -1,3 +1,5 @@
+import { useCallback, useMemo } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import { XStack, YStack } from 'tamagui';
 import { setStringAsync } from 'expo-clipboard';
 
@@ -31,9 +33,18 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 type SettingsProps = BottomTabScreenNavigationProps<typeof SCREENS.SETTINGS>;
 
 export const SettingsScreen = ({ navigation }: SettingsProps) => {
-  const { data: wallets } = useGetWallets();
+  const { data: wallets, refetch } = useGetWallets(false);
 
-  const activeWallets = wallets?.filter(wallet => wallet.isActive);
+  const activeWallets = useMemo(
+    () => wallets?.filter(wallet => wallet.isActive),
+    [wallets],
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      refetch();
+    }, []),
+  );
 
   const { onLogout } = useAuth();
   const handleCopyToClipboard = async (address: string) => {

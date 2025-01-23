@@ -4,6 +4,7 @@ import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { truncateCode } from '@/utils';
 import { ChevronDown } from '@tamagui/lucide-icons';
+import { CheckIcon } from '@/icons';
 
 export interface SelectValue {
   icon: JSX.Element;
@@ -49,8 +50,10 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
         px="$4"
         width="$full"
         onPress={handleOpenSheet}>
-        <XStack gap="$4" alignItems="center">
-          {defaultValue?.icon}
+        <XStack alignItems="center">
+          <XStack width="$6" height="$6" alignItems="center" marginRight="$2">
+            {defaultValue?.icon}
+          </XStack>
           <Text weight="medium">{truncateCode(selectedOption)}</Text>
         </XStack>
         <ChevronDown size={18} />
@@ -62,12 +65,21 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
             key={option.value}
             borderBottomWidth="$px"
             borderColor="$green70"
-            pb="$6"
+            py="$3"
+            justifyContent="space-between"
+            alignItems="center"
             onPress={() => handleOptionSelect(option.value)}>
-            <XStack width="$6" height="$6" alignItems="center">
-              {defaultValue?.icon}
+            <XStack>
+              <XStack
+                width="$6"
+                height="$6"
+                alignItems="center"
+                marginRight="$4">
+                {option?.icon}
+              </XStack>
+              <Text>{truncateCode(option.value)}</Text>
             </XStack>
-            <Text>{truncateCode(option.value, 14, 18)}</Text>
+            {selectedOption === option.value && <CheckIcon />}
           </XStack>
         ))}
       </Sheet>

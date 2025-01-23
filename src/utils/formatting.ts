@@ -1,5 +1,6 @@
 import { ChainSymbol } from '../constants';
 import { Wallet } from '@/interfaces';
+import { JwtVerifiedCredential } from '@dynamic-labs/sdk-api-core';
 
 const getFractionDigits = (amount: number) => {
   if (amount === 0) return 0;
@@ -246,4 +247,35 @@ export const formatAmountValue = (amount: number = 0, showUSD = false) => {
   }
 
   return showUSD ? `$${result}` : result;
+};
+
+export const formatChainString = (chain?: string) => {
+  switch (chain) {
+    case 'eip155':
+      return 'EVM';
+    case 'solana':
+      return 'SOL';
+    default:
+      return chain;
+  }
+};
+
+export const formatDynamicCredentialsToWallets = (
+  credentials: JwtVerifiedCredential[],
+) => {
+  const wallets = credentials
+    ?.map(({ id, chain, address, walletName }) => {
+      if (!chain || !address || !walletName) return;
+      return {
+        chain: formatChainString(chain),
+        additionalAddresses: [],
+        address,
+        id,
+        key: walletName,
+        isAuthenticated: true, // Assume all credentials are authenticated
+      };
+    })
+    ?.filter(Boolean);
+
+  return wallets;
 };

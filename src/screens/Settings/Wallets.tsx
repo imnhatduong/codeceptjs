@@ -1,8 +1,9 @@
 import { Separator, XStack, YStack } from 'tamagui';
 import { setStringAsync } from 'expo-clipboard';
+import { useMemo, useState } from 'react';
 
 // Constants
-import { ChainSymbol } from '@/constants';
+import { ChainSymbol, QUERY_KEY } from '@/constants';
 
 // Components
 import { WalletsSelect, Text } from '@/components';
@@ -12,25 +13,39 @@ import { MainLayout } from '@/layouts';
 import {
   EthereumIcon,
   Logo,
+  LogoBackground,
   TokenArbitrumOneIcon,
   TokenBNBSmartChainIcon,
   TokenBaseIcon,
   TokenEthereumIcon,
   TokenSolanaIcon,
 } from '@/icons';
-import { Copy, Unlink } from '@tamagui/lucide-icons';
+import { Copy } from '@tamagui/lucide-icons';
 
 // Apis
 import { useActivateWallet, useGetWallets } from '@/apis';
 
 // Utils
-import { formatAccountWallets, truncateCode } from '@/utils';
+import {
+  formatAccountWallets,
+  truncateCode,
+  formatDynamicCredentialsToWallets,
+} from '@/utils';
+
+// Services
 import { useDynamic } from '@/services';
-import { useMemo } from 'react';
+import { queryClient } from '@/configs';
 
 export const WalletsScreen = () => {
   const { data: wallets } = useGetWallets();
   const { mutateAsync: activateWallet } = useActivateWallet();
+  const { auth } = useDynamic();
+
+  const dynamicWallets = auth?.authenticatedUser?.verifiedCredentials
+    ? formatDynamicCredentialsToWallets(
+        auth?.authenticatedUser?.verifiedCredentials,
+      )
+    : null;
 
   const activeWallets = useMemo(
     () => formatAccountWallets(wallets || []),
@@ -49,14 +64,17 @@ export const WalletsScreen = () => {
 
   const solanaActiveWalletAddress = activeWallets?.solanaAddress;
 
-  const defaultEvmActiveWallets = {
-    value: evmActiveWalletAddress || '',
-    icon: activeWallets?.isEvmEmbedded ? (
-      <Logo width="$4.5" height="$4.5" />
-    ) : (
-      <XStack />
-    ),
-  };
+  const defaultEvmActiveWallets = useMemo(
+    () => ({
+      value: evmActiveWalletAddress || '',
+      icon: activeWallets?.isEvmEmbedded ? (
+        <Logo width="$4.5" height="$4.5" />
+      ) : (
+        <XStack />
+      ),
+    }),
+    [activeWallets],
+  );
 
   const defaultSolanaActiveWallets = {
     value: solanaActiveWalletAddress || '',
@@ -67,24 +85,51 @@ export const WalletsScreen = () => {
     ),
   };
 
+  const [selectedActiveEvmWallet, setSelectedActiveEvmWallet] = useState(
+    defaultEvmActiveWallets,
+  );
+  const [selectedActiveSolanaWallet, setSelectedActiveSolanaWallet] = useState(
+    defaultSolanaActiveWallets,
+  );
+
   const evmWalletsList =
     wallets
-      ?.filter(wallet => wallet.chainType === ChainSymbol.EVM)
+      ?.filter(
+        wallet =>
+          wallet.chainType === ChainSymbol.EVM &&
+          dynamicWallets?.some(
+            dynamicWallet =>
+              dynamicWallet?.address === wallet.publicAddress ||
+              dynamicWallet?.address === wallet.eoaSignerAddress,
+          ),
+      )
       ?.map(wallet => ({
-        icon: !wallet.isEmbedded ? (
-          <Logo width="$4.5" height="$4.5" />
-        ) : (
-          <XStack />
-        ),
-        value: wallet.publicAddress,
+        icon: wallet.isEmbedded ? <Logo width="$6" height="6$" /> : <XStack />,
+        value: wallet.isEmbedded
+          ? wallet.publicAddress
+          : wallet.eoaSignerAddress || '',
       })) || [];
 
   const solanaWalletsList =
     wallets
-      ?.filter(wallet => wallet.chainType === ChainSymbol.Solana)
+      ?.filter(
+        wallet =>
+          wallet.chainType === ChainSymbol.Solana &&
+          dynamicWallets?.some(
+            dynamicWallet =>
+              dynamicWallet?.address === wallet.publicAddress ||
+              dynamicWallet?.address === wallet.eoaSignerAddress,
+          ),
+      )
       ?.map(wallet => ({
-        icon: <Logo width="$4.5" height="$4.5" />,
-        value: wallet.publicAddress,
+        icon: wallet.isEmbedded ? (
+          <Logo width="$4.5" height="$4.5" />
+        ) : (
+          <XStack />
+        ),
+        value: wallet.isEmbedded
+          ? wallet.publicAddress
+          : wallet.eoaSignerAddress || '',
       })) || [];
 
   const handleCopyToClipboard = async (address: string) => {
@@ -97,7 +142,7 @@ export const WalletsScreen = () => {
       value: evmEmbeddedWallet?.publicAddress || '',
       chains: (
         <XStack alignItems="center">
-          <EthereumIcon r={-20} width="$5" height="$5" mt="$1" />
+          <EthereumIcon r={-20} width="$5.5" height="$5.5" mt="$1" />
           <TokenArbitrumOneIcon r={-12} width="$4.5" height="$4.5" />
           <TokenBaseIcon r={-6} width="$4.5" height="$4.5" />
           <TokenBNBSmartChainIcon width="$4.5" height="$4.5" />
@@ -115,13 +160,36 @@ export const WalletsScreen = () => {
     },
   ];
 
-  const handleActiveWallets = (value: string) => {
+  const handleActiveWallets = async (value: string) => {
     const wallet = wallets?.find(
       wallet =>
         wallet.publicAddress === value || wallet.eoaSignerAddress === value,
     );
+    if (wallet && !wallet.isActive) {
+      await activateWallet(wallet.publicAddress);
+    }
 
-    if (wallet && !wallet.isActive) activateWallet(wallet.publicAddress);
+    if (wallet?.chainType === ChainSymbol.EVM) {
+      setSelectedActiveEvmWallet({
+        value,
+        icon: wallet?.isEmbedded ? (
+          <Logo width="$4.5" height="$4.5" />
+        ) : (
+          <XStack />
+        ),
+      });
+    } else if (wallet?.chainType === ChainSymbol.Solana) {
+      setSelectedActiveSolanaWallet({
+        value,
+        icon: wallet?.isEmbedded ? (
+          <Logo width="$4.5" height="$4.5" />
+        ) : (
+          <XStack />
+        ),
+      });
+    }
+
+    queryClient.invalidateQueries({ queryKey: QUERY_KEY.GET_WALLETS });
   };
 
   return (
@@ -138,6 +206,9 @@ export const WalletsScreen = () => {
           borderColor="$borderPrimary"
           bg="$green60"
           gap="$4">
+          <XStack position="absolute" top="$0" right="$0">
+            <LogoBackground />
+          </XStack>
           <XStack alignItems="center" gap="$4">
             <XStack
               backgroundColor="$green70"
@@ -202,14 +273,14 @@ export const WalletsScreen = () => {
           <YStack gap="$2">
             <XStack justifyContent="space-between">
               <XStack gap="$2" alignItems="center">
-                <Logo />
+                <TokenEthereumIcon width="$6" height="$6" />
                 <Text weight="medium">EVM</Text>
               </XStack>
             </XStack>
 
             <WalletsSelect
               options={evmWalletsList}
-              defaultValue={defaultEvmActiveWallets}
+              defaultValue={selectedActiveEvmWallet}
               onSelect={handleActiveWallets}
             />
           </YStack>
@@ -217,14 +288,14 @@ export const WalletsScreen = () => {
           <YStack gap="$2">
             <XStack justifyContent="space-between">
               <XStack gap="$2" alignItems="center">
-                <Logo />
-                <Text weight="medium">Solona</Text>
+                <TokenSolanaIcon width="$6" height="$6" />
+                <Text weight="medium">Solana</Text>
               </XStack>
             </XStack>
 
             <WalletsSelect
               options={solanaWalletsList}
-              defaultValue={defaultSolanaActiveWallets}
+              defaultValue={selectedActiveSolanaWallet}
               onSelect={handleActiveWallets}
             />
           </YStack>
