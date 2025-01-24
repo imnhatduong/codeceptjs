@@ -11,7 +11,7 @@ import { BiometricPermission, SecurityStackScreenProps } from '@/interfaces';
 // Components
 import { ScanFace, Smartphone } from '@tamagui/lucide-icons';
 import { Separator, YStack } from 'tamagui';
-import { MainHeading, SecurityItem } from '@/components';
+import { MainHeading, SecurityItem, Text, Button } from '@/components';
 import { MainLayout } from '@/layouts';
 
 type Props = SecurityStackScreenProps<typeof SCREENS.SECURITY>;
@@ -58,32 +58,46 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
       contentContainerStyle={{
         backgroundColor: '$green60',
       }}>
-      <YStack f={1} px="$6" w="$full">
-        <MainHeading
-          title="Choose a login method"
-          description="If you close the app, you’ll need to login again. Make it easy with a quick access option."
-        />
-        <YStack gap="$4" mt="$6" f={1}>
-          <SecurityItem
-            title="MFA"
-            description="Protect the app with multi-factor authentication."
-            isChecked={mfa.count > 0}
-            icon={<Smartphone color="$white55" size="$4" />}
-            onChange={handleUpdateMFA}
-            onDetail={handleUpdateMFA}
+      <YStack f={1} px="$6" w="$full" justifyContent="space-between">
+        <YStack f={1}>
+          <MainHeading
+            title="Choose a login method"
+            description="If you close the app, you’ll need to login again. Make it easy with a quick access option."
           />
-          <Separator borderColor="$green35" />
-          {biometricType && (
+          <YStack gap="$4" mt="$6" f={1}>
             <SecurityItem
-              title={biometricType}
-              description={`Protect the app with ${biometricType}.`}
-              isChecked={isEnabledBiometric}
-              label="More secure"
-              icon={<ScanFace color="$white55" size="$4" />}
-              onChange={handleUpdateBiometric}
-              onDetail={handleUpdateBiometric}
+              title="MFA"
+              description="Protect the app with multi-factor authentication."
+              isChecked={mfa.count > 0}
+              icon={<Smartphone color="$white55" size="$4" />}
+              onChange={handleUpdateMFA}
+              onDetail={handleUpdateMFA}
             />
-          )}
+            <Separator borderColor="$green35" />
+            {biometricType && (
+              <SecurityItem
+                title={biometricType}
+                description={`Protect the app with ${biometricType}.`}
+                isChecked={isEnabledBiometric}
+                label="More secure"
+                icon={<ScanFace color="$white55" size="$4" />}
+                onChange={handleUpdateBiometric}
+                onDetail={handleUpdateBiometric}
+              />
+            )}
+          </YStack>
+        </YStack>
+
+        <YStack alignItems="center" gap="$4">
+          <Text size="small" variant="secondary">
+            See something that doesn't look right
+          </Text>
+          <Button
+            variant="secondary"
+            borderWidth="$px"
+            borderColor="$borderPrimary">
+            Contact support
+          </Button>
         </YStack>
       </YStack>
     </MainLayout>

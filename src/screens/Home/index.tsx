@@ -43,7 +43,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const [isDescending, setIsDescending] = useState(true);
   const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
-  const isFocusedScreen = navigation.isFocused();
 
   const { getAccount } = useAuth();
   const { data: defiWallets } = useGetDefiWallets();
@@ -68,14 +67,12 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     useAccountPortfolio({
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
-      enabled: isFocusedScreen,
       refetchInterval: 5000,
     });
   const { data: portfolioDetails = [], isLoading: isLoadingDetailPortfolio } =
     useDetailPortfolio({
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
-      enabled: isFocusedScreen,
       refetchInterval: 5000,
     });
   const {
@@ -85,7 +82,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
     refetchInterval: 5000,
-    enabled: isFocusedScreen,
   });
   const { data: user, isLoading: isLoadingUserDefiProfile } =
     useGetUserDefiProfile();

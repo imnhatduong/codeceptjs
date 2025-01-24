@@ -53,7 +53,6 @@ export const AccountDetailsScreen = () => {
   return (
     <MainLayout
       contentContainerStyle={{
-        paddingBottom: 24,
         backgroundColor: '$green60',
       }}>
       <YStack flex={1} w="$full" px="$6">
