@@ -20,6 +20,7 @@ import { SCREEN_HEIGHT } from '@/utils';
 import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
 import { useState } from 'react';
 import { audioManager } from '@/configs';
+import { useAuthStore } from '@/stores';
 
 type DegenArenaWelcomeScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_WELCOME
@@ -36,6 +37,9 @@ export const DegenArenaWelcomeScreen = ({
     playerOptions.play();
   });
   const [audioLoading, setAudioLoading] = useState(true);
+  const setIsOnboardingDegenArena = useAuthStore(
+    state => state.setIsOnboardingDegenArena,
+  );
 
   const handleTogglePlayPause = async () => {
     await audioManager.togglePlayPause();
@@ -43,6 +47,7 @@ export const DegenArenaWelcomeScreen = ({
   };
 
   const handleNavigate = () => {
+    setIsOnboardingDegenArena(true);
     navigation.navigate(SCREENS.DEGEN_ARENA_TERMS_CONDITIONS);
     audioManager.loadAndPlay(require('@/assets/audios/onboarding-theme.mp3'));
   };

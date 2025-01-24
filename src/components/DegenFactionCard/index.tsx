@@ -1,11 +1,12 @@
 import { ReactNode } from 'react';
 import { User } from '@tamagui/lucide-icons';
-import { Image, XStack, YStack } from 'tamagui';
-import { DegenRankCard } from '../DegenRankCard';
+import { Image, Stack, XStack, YStack } from 'tamagui';
 import { Text } from '../Text';
 import { formatExperience } from '@/utils';
 import { DegenRankLabel } from '../DegenRankLabel';
 import { UserIdenticon } from '../UserIdenticon';
+import { LinearGradient } from 'tamagui/linear-gradient';
+import { BlurredContent } from '../BlurredContent';
 
 const StatBox = ({ children }: { children: ReactNode }) => (
   <XStack
@@ -33,43 +34,64 @@ export const DegenFactionCard = ({
   avatar,
   experience,
   numberOfDegens,
-}: DegenFactionCardProps) => {
-  return (
-    <DegenRankCard>
-      <YStack
-        justifyContent="center"
+}: DegenFactionCardProps) => (
+  <Stack
+    pos="relative"
+    borderRadius="$5"
+    borderWidth="$px"
+    borderColor="#E9C46F">
+    <BlurredContent borderRadius="$5">
+      <LinearGradient
         alignItems="center"
-        pt="$10"
-        pb="$6"
-        gap="$6">
-        {avatar ? (
-          <Image
-            borderWidth="$1"
-            borderColor="#E9C46F"
-            borderRadius="$full"
-            src={avatar}
-            w={120}
-            h={120}
-          />
-        ) : (
-          <UserIdenticon username={factionName} size={120} />
-        )}
-        <Text textAlign="center" size="ultraLarge" weight="bold">
-          {factionName}
-        </Text>
-        <XStack alignItems="center" gap="$2">
-          <DegenRankLabel rank={rank} textStyle={{ size: 'small' }} />
-          <StatBox>
-            <User size="$4" />
-            <Text size="small">{numberOfDegens}</Text>
-          </StatBox>
-          <StatBox>
-            <Text size="small" weight="medium">
-              {formatExperience(experience)}
-            </Text>
-          </StatBox>
-        </XStack>
-      </YStack>
-    </DegenRankCard>
-  );
-};
+        colors={['#4E4D38', '#E9C46F1A']}
+        start={{ x: 0.6, y: 0.6 }}
+        end={{ x: 1.2, y: 0 }}>
+        <YStack
+          justifyContent="center"
+          alignItems="center"
+          pt="$10"
+          pb="$6"
+          gap="$6">
+          {avatar ? (
+            <Image
+              borderWidth="$1"
+              borderColor="#E9C46F"
+              borderRadius="$full"
+              src={avatar}
+              w={120}
+              h={120}
+            />
+          ) : (
+            <UserIdenticon username={factionName} size={120} />
+          )}
+          <Text textAlign="center" size="ultraLarge" weight="bold">
+            {factionName}
+          </Text>
+          <XStack alignItems="center" gap="$2">
+            <DegenRankLabel rank={rank} textStyle={{ size: 'small' }} />
+            <StatBox>
+              <User size="$4" />
+              <Text size="small">{numberOfDegens}</Text>
+            </StatBox>
+            <StatBox>
+              <Text size="small" weight="medium">
+                {formatExperience(experience)}
+              </Text>
+            </StatBox>
+          </XStack>
+        </YStack>
+      </LinearGradient>
+    </BlurredContent>
+    <Stack
+      position="absolute"
+      top={-10}
+      left="50%"
+      style={{
+        transform: [{ translateX: -41 }],
+      }}>
+      <Stack position="relative">
+        <Image source={require('@/assets/images/frame-crown.png')} />
+      </Stack>
+    </Stack>
+  </Stack>
+);
