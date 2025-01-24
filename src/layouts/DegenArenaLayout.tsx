@@ -16,15 +16,16 @@ type DegenArenaLayoutProps = GetProps<typeof MainLayout> & {
 export const DegenArenaLayout = ({
   children,
   hasBlurBackground = true,
-
   ...props
 }: DegenArenaLayoutProps) => {
   const insets = useSafeAreaInsets();
-  const [audioLoading, setAudioLoading] = useState(true);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(
+    audioManager.isTrackPlaying(),
+  );
 
   const handleTogglePlayPause = async () => {
     await audioManager.togglePlayPause();
-    setAudioLoading(!audioLoading);
+    setIsAudioPlaying(!isAudioPlaying);
   };
 
   return (
@@ -63,7 +64,7 @@ export const DegenArenaLayout = ({
         borderColor="#FFFFFF26"
         bg="#3F4D59"
         onPress={handleTogglePlayPause}>
-        {audioLoading ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+        {isAudioPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
       </Stack>
     </MainLayout>
   );

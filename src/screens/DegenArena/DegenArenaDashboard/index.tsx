@@ -26,7 +26,9 @@ type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
 export const DegenArenaDashboardScreen = ({
   navigation,
 }: DegenArenaDashboardScreenProps) => {
-  const [audioLoading, setAudioLoading] = useState(true);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(
+    audioManager.isTrackPlaying(),
+  );
 
   const handleJoinFaction = () => {
     navigation.navigate(SCREENS.FACTION_STACK, {
@@ -49,7 +51,7 @@ export const DegenArenaDashboardScreen = ({
 
   const handleTogglePlayPause = async () => {
     await audioManager.togglePlayPause();
-    setAudioLoading(!audioLoading);
+    setIsAudioPlaying(!isAudioPlaying);
   };
 
   useFocusEffect(
@@ -101,13 +103,13 @@ export const DegenArenaDashboardScreen = ({
         position="absolute"
         bottom={SCREEN_HEIGHT * (14 / 100)}
         right="$5"
-        p="$1"
+        p="$2"
         br="$full"
         bw="$px"
         borderColor="#FFFFFF25"
         bg="#2F4D59"
         onPress={handleTogglePlayPause}>
-        {audioLoading ? <Volume2 size={24} /> : <VolumeOff size={24} />}
+        {isAudioPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
       </Stack>
     </>
   );
