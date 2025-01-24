@@ -32,11 +32,12 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
     () =>
       assetDetail?.marketData.priceSparkLineWeek.price.map((price, index) => ({
         timestamp:
-          Date.now() -
-          (assetDetail.marketData.priceSparkLineWeek.price.length - index) *
-            60 *
-            60 *
-            1000,
+          (Date.now() -
+            (assetDetail.marketData.priceSparkLineWeek.price.length - index) *
+              60 *
+              60 *
+              1_000) *
+          1000,
         value: price,
       })) ?? [],
     [assetDetail?.marketData.priceSparkLineWeek.price],
