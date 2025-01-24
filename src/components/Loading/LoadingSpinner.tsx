@@ -39,12 +39,12 @@ export const LoadingSpinner: React.FC<Props> = ({
       <Animated.View
         style={[
           styles.progress,
-          { borderTopColor: color },
+          { borderTopColor: color, borderRadius: size / 2 },
           {
             // Transforms 0 -> 360 to '0deg' -> '360deg'
             transform: [
               {
-                rotateZ: spin,
+                rotate: spin,
               },
             ],
           },
@@ -58,10 +58,6 @@ const styles = StyleSheet.create({
   progress: {
     width: '100%',
     height: '100%',
-    borderRadius: 32 / 2,
-    borderLeftColor: 'transparent',
-    borderRightColor: 'transparent',
-    borderBottomColor: 'transparent',
     borderWidth: 2,
     position: 'absolute',
   },
