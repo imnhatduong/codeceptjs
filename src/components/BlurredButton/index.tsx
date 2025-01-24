@@ -11,7 +11,7 @@ interface BlurredButtonProps extends ComponentProps<typeof Button> {
 export const BlurredButton = ({
   blurredStyles,
   children,
-  opacityBlur = 0.5,
+  opacityBlur = 1,
   ...rest
 }: BlurredButtonProps) => (
   <BlurredContent

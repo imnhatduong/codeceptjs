@@ -1,7 +1,8 @@
 import { Spinner, YStack } from 'tamagui';
+import { LogIn } from '@tamagui/lucide-icons';
 
 // Components
-import { Button, DegenFactionCard } from '@/components';
+import { BlurredButton, DegenFactionCard } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
 
 // Constants
@@ -61,13 +62,24 @@ export const DegenArenaFactionScreen = ({
     }
 
     if (alreadyInFaction) {
-      return <Button disabled>Joined Faction</Button>;
+      return (
+        <BlurredButton
+          pointerEvents="none"
+          textStyle={{
+            color: '$white60',
+          }}>
+          Joined Faction
+        </BlurredButton>
+      );
     }
 
     return (
-      <Button isLoading={isLoadingJoinFaction} onPress={handleJoinFaction}>
+      <BlurredButton
+        isLoading={isLoadingJoinFaction}
+        startIcon={<LogIn size="$5" />}
+        onPress={handleJoinFaction}>
         Join Faction
-      </Button>
+      </BlurredButton>
     );
   };
 

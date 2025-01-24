@@ -19,6 +19,7 @@ import { colors } from '@/themes/colors';
 
 // Components
 import {
+  BlurredButton,
   BlurredContent,
   Button,
   CopyButton,
@@ -120,11 +121,10 @@ export const DegenArenaDashboardBanner = () => {
               </XStack>
             </Button>
 
-            <BlurredContent flex={1} intensity="light" borderRadius="$3">
-              <Button
+            <Stack flex={1}>
+              <BlurredButton
                 minHeight="$10"
                 height="$10"
-                variant="ghost"
                 borderWidth="$px"
                 borderRadius="$3"
                 borderColor="$white60"
@@ -133,8 +133,8 @@ export const DegenArenaDashboardBanner = () => {
                 }}
                 onPress={handleViewRules}>
                 View rules
-              </Button>
-            </BlurredContent>
+              </BlurredButton>
+            </Stack>
           </XStack>
         </YStack>
 
@@ -142,7 +142,8 @@ export const DegenArenaDashboardBanner = () => {
           <YStack
             borderTopWidth="$px"
             borderBottomWidth="$px"
-            borderColor="$green35"
+            borderTopColor="$white60"
+            borderBottomColor="$green35"
             padding="$4">
             <DegenProgress progress={totalXP} total={MAX_XP} />
           </YStack>

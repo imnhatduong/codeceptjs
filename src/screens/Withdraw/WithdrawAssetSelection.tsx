@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
+import { PortfolioAsset } from '@defi-app/sdk';
 
 // Component
 import { MainLayout } from '@/layouts';
@@ -16,7 +17,7 @@ import { useAccountPortfolio, useDetailPortfolio, useGetWallets } from '@/apis';
 
 // Utils
 import { formatAccountWallets, uniqBy } from '@/utils';
-import { useAccount, useIsSolanaWalletEmbedded } from '@/hooks';
+import { useIsSolanaWalletEmbedded } from '@/hooks';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -32,6 +33,10 @@ export const WithdrawAssetSelection = ({
   const accounts = formatAccountWallets(wallets || []);
   const isSolanaWalletEmbedded = useIsSolanaWalletEmbedded();
 
+  const { data: portfolioAsset } = useAccountPortfolio({
+    evmAddress: accounts.evmAddress || '',
+    solanaAddress: accounts.solanaAddress || '',
+  });
   const { data: portfolioAssetDetail } = useDetailPortfolio({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
@@ -49,6 +54,7 @@ export const WithdrawAssetSelection = ({
 
   const dataTransformed = useMemo(() => {
     if (!portfolioAssetDetail) return [];
+
     const filteredByWallet =
       !hasExternalWallet && isSolanaWalletEmbedded
         ? portfolioAssetDetail
@@ -57,12 +63,21 @@ export const WithdrawAssetSelection = ({
               return asset.chain_id !== SOLANA_CHAIN_ID;
             else return asset.chain_id === SOLANA_CHAIN_ID;
           });
+
     const uniquePortfolio = uniqBy(filteredByWallet, asset => asset.id);
+
     if (!query) return uniquePortfolio;
+
     return uniquePortfolio.filter(asset =>
       asset.symbol.toLowerCase().includes(query.toLowerCase()),
     );
-  }, [portfolioAssetDetail, query, isSolanaWalletEmbedded]);
+  }, [
+    portfolioAssetDetail,
+    hasExternalWallet,
+    isSolanaWalletEmbedded,
+    query,
+    hasExternalSolanWallet,
+  ]);
 
   const handleSelectToken = (
     _apiSymbol?: string,
@@ -79,8 +94,8 @@ export const WithdrawAssetSelection = ({
       <YStack flex={1} width="$full" px="$6">
         <TokenSelection
           hideChainList
-          portfolioAssetDetail={portfolioAssetDetail}
-          tokens={dataTransformed || []} // TODO: Fix types
+          portfolioAssetDetail={portfolioAsset}
+          tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
           onSearch={setQuery}
           onSelectToken={handleSelectToken}
         />

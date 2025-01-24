@@ -86,7 +86,7 @@ export const BlurredContent = ({
               width="100%"
               height="100%"
               opacity={opacityBlur}
-              fill="rgba(73, 78, 80, 0.6)"
+              fill="rgba(106, 112, 114, 0.6)"
             />
           </Svg>
         </View>

@@ -200,7 +200,7 @@ export const BottomTabNavigation = ({
               ? {
                   header: ({ navigation }) => (
                     <DegenArenaHeader
-                      title="Faction"
+                      title="Degen Arena"
                       iconLeft={<Search />}
                       showBackground={true}
                       onPressLeftIcon={() =>
