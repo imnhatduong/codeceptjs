@@ -57,6 +57,7 @@ import {
 
 // Store
 import { useAuthStore, useWithdrawStore } from '@/stores';
+import { isEmptyObject } from '@/utils/object';
 
 type WithdrawDestinationProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_DESTINATION
@@ -124,7 +125,13 @@ export const WithdrawDestination = ({
     }
   }, [token, selectedAssetDetails]);
 
-  const { control, handleSubmit, watch, resetField } = useForm<WithDrawForm>({
+  const {
+    control,
+    handleSubmit,
+    watch,
+    resetField,
+    formState: { errors },
+  } = useForm<WithDrawForm>({
     defaultValues: {
       address: '',
       amount: '',
@@ -169,7 +176,11 @@ export const WithdrawDestination = ({
     chainId: networkValue?.toString() || '',
     amount: amountValue,
     toAddress: addressValue,
-    enabled: !!addressValue && !!networkValue && !!amountValue,
+    enabled:
+      !!addressValue &&
+      !!networkValue &&
+      !!amountValue &&
+      isEmptyObject(errors),
   });
 
   const quote =

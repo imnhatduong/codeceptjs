@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { YStack } from 'tamagui';
 
 // Component
@@ -6,16 +6,17 @@ import { MainLayout } from '@/layouts';
 import { TokenSelection } from '@/components';
 
 // Constants
-import { SCREENS } from '@/constants';
+import { ChainSymbol, SCREENS, SOLANA_CHAIN_ID } from '@/constants';
 
 // Interfaces
 import { WithdrawStackScreenProps } from '@/interfaces';
 
 // API calls
-import { useAccountPortfolio, useGetWallets } from '@/apis';
+import { useAccountPortfolio, useDetailPortfolio, useGetWallets } from '@/apis';
 
 // Utils
-import { formatAccountWallets } from '@/utils';
+import { formatAccountWallets, uniqBy } from '@/utils';
+import { useAccount, useIsSolanaWalletEmbedded } from '@/hooks';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -29,23 +30,39 @@ export const WithdrawAssetSelection = ({
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
+  const isSolanaWalletEmbedded = useIsSolanaWalletEmbedded();
 
-  const { data: portfolioAssetDetail } = useAccountPortfolio({
+  const { data: portfolioAssetDetail } = useDetailPortfolio({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
   });
 
-  const dataTransformed = useMemo(
-    () =>
-      portfolioAssetDetail?.filter(
-        asset =>
-          asset.symbol
-            ?.toLocaleLowerCase()
-            .includes(query?.toLocaleLowerCase()) ||
-          asset.name?.toLocaleLowerCase().includes(query?.toLocaleLowerCase()),
-      ),
-    [portfolioAssetDetail, query],
-  );
+  const hasExternalWallet = wallets
+    ?.filter(wallet => wallet.isActive)
+    ?.some(wallet => !wallet.isEmbedded);
+
+  const hasExternalSolanWallet = wallets
+    ?.filter(
+      wallet => wallet.isActive && wallet.chainType === ChainSymbol.Solana,
+    )
+    ?.some(wallet => !wallet.isEmbedded);
+
+  const dataTransformed = useMemo(() => {
+    if (!portfolioAssetDetail) return [];
+    const filteredByWallet =
+      !hasExternalWallet && isSolanaWalletEmbedded
+        ? portfolioAssetDetail
+        : portfolioAssetDetail.filter(asset => {
+            if (hasExternalSolanWallet)
+              return asset.chain_id !== SOLANA_CHAIN_ID;
+            else return asset.chain_id === SOLANA_CHAIN_ID;
+          });
+    const uniquePortfolio = uniqBy(filteredByWallet, asset => asset.id);
+    if (!query) return uniquePortfolio;
+    return uniquePortfolio.filter(asset =>
+      asset.symbol.toLowerCase().includes(query.toLowerCase()),
+    );
+  }, [portfolioAssetDetail, query, isSolanaWalletEmbedded]);
 
   const handleSelectToken = (
     _apiSymbol?: string,
@@ -63,7 +80,7 @@ export const WithdrawAssetSelection = ({
         <TokenSelection
           hideChainList
           portfolioAssetDetail={portfolioAssetDetail}
-          tokens={dataTransformed || []}
+          tokens={dataTransformed || []} // TODO: Fix types
           onSearch={setQuery}
           onSelectToken={handleSelectToken}
         />
