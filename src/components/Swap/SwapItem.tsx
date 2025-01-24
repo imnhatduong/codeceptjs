@@ -68,6 +68,16 @@ export const SwapItem = ({
   );
 
   const dataTransformed = useMemo(() => sortByPopularAssetIds(data), [data]);
+  const filteredPortfolio = useMemo(
+    () =>
+      portfolio.filter(
+        token =>
+          !query ||
+          token.name.toLowerCase().includes(query.toLowerCase()) ||
+          token.symbol.toLowerCase().includes(query.toLowerCase()),
+      ),
+    [portfolio, query],
+  );
 
   const debouncedChangeInput = useMemo(
     () => (onValueChange ? debounce(onValueChange, 500) : null),
@@ -144,7 +154,7 @@ export const SwapItem = ({
           <TokenSelection
             selectedChain={selectedChain.name}
             tokens={dataTransformed}
-            portfolioAssetDetail={portfolio}
+            portfolioAssetDetail={filteredPortfolio}
             onSearch={setQuery}
             isLoading={isPending}
             value={query}
