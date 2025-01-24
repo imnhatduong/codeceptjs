@@ -32,7 +32,7 @@ interface TokenSelectionProps {
   tokens: AssetItem[] | PortfolioAsset[];
   onSearch: (query: string) => void;
   onSelectChain?: (chain: ChainItem) => void;
-  onSelectToken: (apiSymbol?: string, name?: string, id?: string) => void;
+  onSelectToken: (symbol?: string, name?: string, id?: string) => void;
   onClearSearch?: () => void;
 }
 
@@ -67,38 +67,35 @@ export const TokenSelection = ({
   const tokensWithAmountsAndSorted = useMemo(() => {
     if (!portfolioAssetDetail) return tokens;
 
-    const tokensWithAmounts = tokens.map(token => {
-      const portfolioData = portfolioAssetDetail?.find(
-        asset => asset.id === token?.api_symbol,
-      );
+    // Get portfolio assets first
+    const portfolioTokens = portfolioAssetDetail.map(asset => ({
+      ...asset,
+      amount: asset.amount,
+      usd_amount: asset.usd_amount,
+    }));
 
-      if (!portfolioData) return token;
-
-      return {
-        ...token,
-        amount: portfolioData?.amount,
-        usd_amount: portfolioData?.usd_amount,
-      };
-    });
-
-    return tokensWithAmounts.sort(
-      (a, b) => (b.usd_amount || 0) - (a.usd_amount || 0),
+    // Filter tokens to exclude ones that exist in portfolio
+    const remainingTokens = tokens.filter(
+      token =>
+        !portfolioAssetDetail.some(asset => asset.symbol === token.symbol),
     );
-  }, [tokens, portfolioAssetDetail]);
+
+    // Combine arrays with portfolio first, sorted by USD amount
+    return [...portfolioTokens, ...remainingTokens].sort(
+      (a, b) => (b.usd_amount ?? 0) - (a.usd_amount ?? 0),
+    );
+  }, [portfolioAssetDetail, tokens]);
 
   const renderItem = ({
-    item: { name, symbol, thumb, api_symbol, amount, usd_amount, id },
+    item: { name, symbol, thumb, amount, usd_amount, id },
     index,
   }: {
-    item: (AssetItem | PortfolioAsset) & {
-      amount?: number;
-      usd_amount?: number;
-    };
+    item: AssetItem | PortfolioAsset;
     index: number;
   }) => {
     const displayTotalHolding = portfolioAssetDetail && usd_amount && amount;
     const handlePressTokenItem = () => {
-      onSelectToken(api_symbol, name, id);
+      onSelectToken(id, name, id);
     };
 
     return (

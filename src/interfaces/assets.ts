@@ -12,6 +12,8 @@ export interface AssetItem {
   price?: number;
   currency?: string;
   usd_24h_change?: number;
+  amount?: string;
+  usd_amount?: number;
 }
 
 export interface AssetMarketData {

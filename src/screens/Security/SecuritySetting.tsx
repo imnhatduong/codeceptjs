@@ -54,7 +54,10 @@ export const SecuritySettingScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <YStack f={1} px="$6" w="$full">
         <MainHeading
           title="Choose a login method"

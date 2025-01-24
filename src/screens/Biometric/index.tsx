@@ -92,7 +92,10 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <YStack
         flex={1}
         flexBasis={0}

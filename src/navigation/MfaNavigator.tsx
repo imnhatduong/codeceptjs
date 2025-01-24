@@ -25,7 +25,13 @@ export const MfaNavigator: React.FC = () => {
         component={SetupMFAScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Security"
+              headerStyle={{ bg: '$green60' }}
+            />
+          ),
         }}
       />
       <Stack.Screen
@@ -40,6 +46,7 @@ export const MfaNavigator: React.FC = () => {
               onGoBack={() => {
                 props.navigation.replace(SCREENS.SECURITY);
               }}
+              headerStyle={{ bg: '$green60' }}
             />
           ),
         }}
@@ -49,7 +56,13 @@ export const MfaNavigator: React.FC = () => {
         component={SetupAuthenticatorScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Security"
+              headerStyle={{ bg: '$green60' }}
+            />
+          ),
         }}
       />
       <Stack.Screen
@@ -57,7 +70,13 @@ export const MfaNavigator: React.FC = () => {
         component={MFAVerificationScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Security"
+              headerStyle={{ bg: '$green60' }}
+            />
+          ),
         }}
       />
     </Stack.Navigator>

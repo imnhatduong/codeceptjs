@@ -21,7 +21,10 @@ export const SetupAuthenticatorScreen = ({
   };
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <SetupAuthenticator {...params} onPressContinue={handlePressContinue} />
     </MainLayout>
   );

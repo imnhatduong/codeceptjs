@@ -212,7 +212,8 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                 px="$4"
                 py="$3"
                 alignItems="center"
-                justifyContent="space-between">
+                justifyContent="space-between"
+                backgroundColor="$green60">
                 <XStack gap="$2" alignItems="center">
                   <Button
                     fit
@@ -242,7 +243,7 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                 </Button>
               </XStack>
 
-              <YStack height="auto">
+              <YStack backgroundColor="$green60" height="auto">
                 <PortfolioAssetList
                   isShowMarketValue={isShowMarketValue}
                   portfolio={filteredPortfolio}

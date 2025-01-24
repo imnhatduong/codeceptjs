@@ -34,7 +34,10 @@ export const SetupMFAScreen = ({ navigation }: Props) => {
   };
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <SetupMFA
         hasRemindButton={isOnboarding}
         onRemindMeLater={handleRemindMeLater}

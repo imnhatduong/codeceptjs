@@ -170,7 +170,11 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
         </YStack>
 
         <YStack mt="auto">
-          <Button onPress={onLogout} variant="secondary">
+          <Button
+            onPress={onLogout}
+            variant="secondary"
+            borderWidth="$px"
+            borderColor="$borderPrimary">
             Sign out
           </Button>
         </YStack>

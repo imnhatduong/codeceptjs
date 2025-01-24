@@ -54,14 +54,14 @@ const getBlurConfig = (intensity: BlurContentProps['intensity'] = 'medium') => {
 export const BlurredContent = ({
   children,
   intensity = 'medium',
-  opacityBlur = 0.5,
+  opacityBlur = 0.8,
   ...stackProps
 }: BlurContentProps) => {
   const blurConfig = getBlurConfig(intensity);
 
   return (
     <BlurContainer {...stackProps}>
-      {isIOS ? (
+      {!isIOS ? (
         <BlurView
           style={[
             StyleSheet.absoluteFillObject,
@@ -86,8 +86,7 @@ export const BlurredContent = ({
               width="100%"
               height="100%"
               opacity={opacityBlur}
-              fill="rgba(0, 0, 0, 0.8)"
-              filter="url(#blurFilter)"
+              fill="rgba(73, 78, 80, 0.9)"
             />
           </Svg>
         </View>

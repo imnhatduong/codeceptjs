@@ -26,7 +26,7 @@ export const DegenArenaUserInfo = ({
   return isLoading ? (
     <Spinner />
   ) : (
-    <YStack bblr="$5" bbrr="$5" backgroundColor="$green80" p="$4" gap="$4">
+    <YStack bblr="$5" bbrr="$5" backgroundColor="$green60" p="$4" gap="$4">
       <XStack py="$3" justifyContent="space-between" alignItems="center">
         <Text flex={1} size="small" weight="medium">
           Faction

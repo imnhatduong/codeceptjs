@@ -30,12 +30,15 @@ export const LoginWithSocial = ({ onLogin }: Props) => {
       {SOCIAL_LOGIN_METHODS.map(({ icon, provider, isDisabled }) => {
         return (
           <Button
-            disabled={isDisabled}
             key={provider}
             fit={true}
             flex={1}
             variant="outline"
-            onPress={() => onLogin(provider)}>
+            onPress={() => {
+              if (isDisabled) return;
+
+              onLogin(provider);
+            }}>
             {icon}
           </Button>
         );

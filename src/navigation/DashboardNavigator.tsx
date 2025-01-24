@@ -60,7 +60,11 @@ export const DashboardNavigator = () => {
         options={{
           headerShown: true,
           header: props => (
-            <DashboardHeader {...props} title="Account Details" />
+            <DashboardHeader
+              {...props}
+              title="Account Details"
+              headerStyle={{ bg: '$green60' }}
+            />
           ),
         }}
       />
@@ -90,6 +94,7 @@ export const DashboardNavigator = () => {
                   props.navigation.goBack();
                 }
               }}
+              headerStyle={{ bg: '$green60' }}
             />
           ),
         }}
@@ -106,7 +111,13 @@ export const DashboardNavigator = () => {
         component={SetupBiometricScreen}
         options={{
           headerShown: true,
-          header: props => <DashboardHeader {...props} title="Security" />,
+          header: props => (
+            <DashboardHeader
+              {...props}
+              title="Security"
+              headerStyle={{ bg: '$green60' }}
+            />
+          ),
         }}
       />
       <Stack.Screen

@@ -51,7 +51,11 @@ export const AccountDetailsScreen = () => {
   ];
 
   return (
-    <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
+    <MainLayout
+      contentContainerStyle={{
+        paddingBottom: 24,
+        backgroundColor: '$green60',
+      }}>
       <YStack flex={1} w="$full" px="$6">
         <YStack
           py="$4"
@@ -95,7 +99,12 @@ export const AccountDetailsScreen = () => {
           <Text size="small" variant="secondary">
             See something that doesn't look right
           </Text>
-          <Button variant="secondary">Contact support</Button>
+          <Button
+            variant="secondary"
+            borderWidth="$px"
+            borderColor="$borderPrimary">
+            Contact support
+          </Button>
         </YStack>
       </YStack>
     </MainLayout>

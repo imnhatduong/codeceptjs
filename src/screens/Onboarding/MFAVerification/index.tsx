@@ -1,4 +1,3 @@
-import { useShallow } from 'zustand/react/shallow';
 import { useCallback } from 'react';
 
 // Constants
@@ -62,7 +61,10 @@ export const MFAVerificationScreen = ({
   };
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <VerifyOTP
         title="Confirm code"
         disabled={isPending || isDeleting}

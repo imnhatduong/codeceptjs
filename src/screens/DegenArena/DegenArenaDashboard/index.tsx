@@ -81,9 +81,9 @@ export const DegenArenaDashboardScreen = ({
         <YStack
           width="$full"
           borderWidth="$px"
-          borderColor="$white60"
+          borderColor="$green35"
           borderRadius="$5"
-          backgroundColor="$white70"
+          backgroundColor="$green60"
           shadowColor="black"
           shadowOffset={{ width: 0, height: 3 }}
           shadowOpacity={0.5}

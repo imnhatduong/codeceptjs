@@ -47,7 +47,10 @@ export const MFADevicesScreen = ({ navigation }: Props) => {
 
   if (isRefetching) {
     return (
-      <MainLayout>
+      <MainLayout
+        contentContainerStyle={{
+          backgroundColor: '$green60',
+        }}>
         <YStack px="$6" w="$full" jc="center" ai="center">
           <Spinner />
         </YStack>
@@ -56,7 +59,10 @@ export const MFADevicesScreen = ({ navigation }: Props) => {
   }
 
   return (
-    <MainLayout>
+    <MainLayout
+      contentContainerStyle={{
+        backgroundColor: '$green60',
+      }}>
       <YStack px="$6" w="$full">
         <YStack bg="$green60" p="$4" br="$4" bw={1} borderColor="$green35">
           <Accordion type="multiple">

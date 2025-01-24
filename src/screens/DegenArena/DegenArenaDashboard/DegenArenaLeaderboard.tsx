@@ -97,7 +97,7 @@ export const DegenArenaLeaderboard = ({
           ),
         )}
 
-      <YStack br="$xl" bw="$px" boc="$borderPrimary">
+      <YStack br="$xl" bw="$px" boc="$green35" backgroundColor="$green60">
         <FlashList
           data={topFactions}
           keyExtractor={({ factionId }) => factionId}

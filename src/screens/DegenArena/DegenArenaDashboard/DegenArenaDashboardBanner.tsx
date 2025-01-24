@@ -142,7 +142,7 @@ export const DegenArenaDashboardBanner = () => {
           <YStack
             borderTopWidth="$px"
             borderBottomWidth="$px"
-            borderColor="$white70"
+            borderColor="$green35"
             padding="$4">
             <DegenProgress progress={totalXP} total={MAX_XP} />
           </YStack>
