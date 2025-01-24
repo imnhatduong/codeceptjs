@@ -2,10 +2,11 @@ import { RouteProp } from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useState } from 'react';
 import {
+  BottomTabBarButtonProps,
   BottomTabNavigationOptions,
   createBottomTabNavigator,
 } from '@react-navigation/bottom-tabs';
-import { YStack, Image, XStack } from 'tamagui';
+import { YStack, Image, XStack, View, ViewProps } from 'tamagui';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -23,7 +24,6 @@ import {
 import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 import { FullscreenLoading, Sheet, Text } from '@/components';
 import {
-  ArenaIcon,
   Logo,
   UserIcon,
   ChevronRightIcon,
@@ -33,7 +33,7 @@ import {
   ArrowShortUpIcon,
   ArrowShortDownIcon,
 } from '@/icons';
-import { Clock, Search } from '@tamagui/lucide-icons';
+import { Clock, Search, Swords } from '@tamagui/lucide-icons';
 import { DegenArenaOnboardingNavigator } from './DegenArenaOnboardingNavigator';
 import { useShallow } from 'zustand/shallow';
 import { useIsUserEnrolledInArena } from '@/apis/points';
@@ -43,10 +43,10 @@ import { audioManager } from '@/configs';
 const Tab = createBottomTabNavigator<BottomTabParamList>();
 
 const TabBarIconMaps = {
-  [SCREENS.HOME]: ({ color }: { color: string }) => (
+  [SCREENS.HOME]: (color: string) => (
     <Logo width="$6" height="$6" color={color} />
   ),
-  [SCREENS.DEGEN_ARENA]: ArenaIcon,
+  [SCREENS.DEGEN_ARENA]: (color: string) => <Swords color={color} />,
   [SCREENS.SWAP_PLACEHOLDER]: () => (
     <Image
       mt="$2"
@@ -55,9 +55,29 @@ const TabBarIconMaps = {
       src={require('@/assets/images/bottom-tab-action.png')}
     />
   ),
-  [SCREENS.HISTORY]: ({ color }: { color: string }) => <Clock color={color} />,
-  [SCREENS.SETTINGS]: UserIcon,
+  [SCREENS.HISTORY]: (color: string) => <Clock color={color} />,
+  [SCREENS.SETTINGS]: (color: string) => <UserIcon color={color} />,
 };
+
+const renderTabBarIcon =
+  (name: keyof typeof TabBarIconMaps) =>
+  ({ color, focused }: { color: string; focused: boolean }) => (
+    <View
+      w="$full"
+      flex={1}
+      pt={5}
+      transform={[{ translateY: -5 }]}
+      alignItems="center"
+      justifyContent="center"
+      borderTopWidth="$0.5"
+      borderTopColor={focused ? '$white10' : 'transparent'}>
+      {TabBarIconMaps[name](color)}
+    </View>
+  );
+
+const renderTabBarButton = (props: BottomTabBarButtonProps) => (
+  <View {...(props as ViewProps)} />
+);
 
 // TODO: Will correct disable flag and destination screen
 const TAB_BAR_MORE_ACTIONS = [
@@ -116,12 +136,12 @@ export const BottomTabNavigation = ({
     route: RouteProp<BottomTabParamList, keyof BottomTabParamList>;
   }) => ({
     tabBarShowLabel: false,
-    tabBarIcon: TabBarIconMaps[route.name],
+    tabBarIcon: renderTabBarIcon(route.name),
+    tabBarButton: renderTabBarButton,
     tabBarActiveTintColor: colors.white10,
     tabBarInactiveTintColor: '#788781',
     tabBarStyle: {
-      height: 72,
-      paddingTop: 12,
+      height: 80,
       paddingBottom: insets.bottom ? 24 : 10,
       paddingHorizontal: 8,
       borderTopWidth: 1,
@@ -129,6 +149,10 @@ export const BottomTabNavigation = ({
       elevation: 0,
       backgroundColor: colors.primary,
     },
+    tabBarIconStyle: {
+      flex: 1,
+      width: '100%',
+    } as const,
   });
 
   const options: BottomTabNavigationOptions = {

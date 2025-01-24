@@ -44,7 +44,6 @@ const ButtonFrame = styled(XStack, {
         shadowOffset: { width: 0, height: 4 },
         shadowOpacity: 0.25,
         shadowRadius: 4,
-        elevationAndroid: 4,
 
         pressStyle: {
           backgroundColor: '$secondaryBackgroundPress',

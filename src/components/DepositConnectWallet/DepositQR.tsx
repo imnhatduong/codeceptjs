@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { View, XStack, YStack } from 'tamagui';
 import QRCode from 'react-native-qrcode-svg';
 
@@ -67,6 +67,12 @@ export const DepositQR = ({
   const error = selectedDeposit?.isEmbedded
     ? null
     : `You cannot deposit to your own external wallet: ${truncateCode(selectedDeposit?.eoaSignerAddress || '')}`;
+
+  useEffect(() => {
+    if (!selectedChain) {
+      setSelectedChain(Number(supportedChains[0]));
+    }
+  }, [selectedChain, supportedChains]);
 
   return (
     <YStack width="$full" gap="$4">

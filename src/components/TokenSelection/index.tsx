@@ -167,12 +167,14 @@ export const TokenSelection = ({
                 variant="secondary"
                 width="$12"
                 height="$12"
-                backgroundColor="$green80"
+                backgroundColor={
+                  selectedChain === chain.name ? '#FFFFFF26' : '$green80'
+                }
                 borderRadius="$2xl"
                 padding="$2"
                 onPress={() => onSelectChain?.(chain)}
-                borderWidth={selectedChain === chain.name ? '$0.5' : '$0'}
-                borderColor="$black60">
+                borderWidth={selectedChain === chain.name ? '$px' : '$0'}
+                borderColor="$borderPrimary">
                 {chain.icon}
               </Button>
             ))}

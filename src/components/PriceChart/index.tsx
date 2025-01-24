@@ -51,9 +51,14 @@ export const PriceChart = ({
         <LineChart height={230}>
           <LineChart.Path color={color}>
             <LineChart.Gradient>
-              <Stop stopColor={color} stopOpacity={0.15} />
-              <Stop offset="50%" stopColor={color} stopOpacity={0.08} />
-              <Stop offset="80%" stopColor={color} stopOpacity={0.04} />
+              <Stop stopColor={color} stopOpacity={0.25} />
+              <Stop offset="30%" stopColor={color} stopOpacity={0.15} />
+              <Stop offset="40%" stopColor={color} stopOpacity={0.08} />
+              <Stop offset="50%" stopColor={color} stopOpacity={0.0} />
+              <Stop offset="80%" stopColor={colors.primary} stopOpacity={0.4} />
+              <Stop offset="85%" stopColor={colors.primary} stopOpacity={0.6} />
+              <Stop offset="90%" stopColor={colors.primary} stopOpacity={0.8} />
+              <Stop offset="100%" stopColor={colors.primary} stopOpacity={1} />
             </LineChart.Gradient>
           </LineChart.Path>
           <LineChart.CursorCrosshair color={color} />
