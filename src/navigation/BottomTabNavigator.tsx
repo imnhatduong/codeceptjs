@@ -1,6 +1,10 @@
-import { RouteProp } from '@react-navigation/native';
+import {
+  RouteProp,
+  useFocusEffect,
+  useNavigationState,
+} from '@react-navigation/native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import {
   BottomTabBarButtonProps,
   BottomTabNavigationOptions,
@@ -169,6 +173,22 @@ export const BottomTabNavigation = ({
   const isInDashboardDegenArena =
     isUserEnrolledInArena && !isOnboardingDegenArena;
 
+  const activeRoute = useNavigationState(state => state.routes[state.index]);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (activeRoute.state?.index === 1) {
+        if (isInDashboardDegenArena) {
+          audioManager.loadAndPlay(require('@/assets/audios/degen-arena.mp3'));
+        } else {
+          audioManager.loadAndPlay(
+            require('@/assets/audios/landing-theme.mp3'),
+          );
+        }
+      }
+    }, [activeRoute.state?.index, isInDashboardDegenArena]),
+  );
+
   return (
     <>
       <Tab.Navigator backBehavior="history" screenOptions={screenOptions}>
@@ -216,19 +236,6 @@ export const BottomTabNavigation = ({
                   tabBarStyle: { display: 'none' },
                 }),
           }}
-          listeners={({}) => ({
-            tabPress: _ => {
-              if (isInDashboardDegenArena) {
-                audioManager.loadAndPlay(
-                  require('@/assets/audios/degen-arena.mp3'),
-                );
-              } else {
-                audioManager.loadAndPlay(
-                  require('@/assets/audios/landing-theme.mp3'),
-                );
-              }
-            },
-          })}
         />
         <Tab.Screen
           name={SCREENS.SWAP_PLACEHOLDER}
