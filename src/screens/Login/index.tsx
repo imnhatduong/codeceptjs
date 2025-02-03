@@ -1,5 +1,9 @@
 import { SocialProvider } from '@dynamic-labs/client';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {
+  AndroidSoftInputModes,
+  KeyboardController,
+} from 'react-native-keyboard-controller';
 
 // Constants
 import { FAQ_ITEMS, SCREENS, STATUS_BAR_SPACE } from '@/constants';
@@ -51,9 +55,13 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
   useFocusEffect(
     useCallback(() => {
       dynamicClient.auth.once('authSuccess', onLoginSuccess);
+      KeyboardController.setInputMode(
+        AndroidSoftInputModes.SOFT_INPUT_ADJUST_PAN,
+      );
 
       return () => {
         dynamicClient.auth.off('authSuccess', onLoginSuccess);
+        KeyboardController.setDefaultMode();
       };
     }, [onLoginSuccess]),
   );
