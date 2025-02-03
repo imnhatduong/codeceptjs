@@ -37,9 +37,9 @@ export const PortfolioAssetItem = ({
       alignItems="center"
       gap="$3"
       onPress={onPress}>
-      <Image src={thumb} width="$7" height="$7" />
-      <XStack flex={1} justifyContent="space-between">
-        <YStack gap="$0.5">
+      <Image src={thumb} width="$7" height="$7" br="$full" />
+      <XStack flex={1} gap="$1" justifyContent="space-between">
+        <YStack flex={1} gap="$0.5">
           <Text size="small" weight="medium">
             {name}
           </Text>
@@ -49,12 +49,15 @@ export const PortfolioAssetItem = ({
           </Text>
         </YStack>
 
-        <YStack gap="$0.5" alignItems="flex-end">
+        <YStack flex={1} gap="$0.5" alignItems="flex-end">
           <Text size="small" weight="medium">
             {formatCurrency(isShowMarketValue ? price : usdAmount)}
           </Text>
 
-          <Text size="tiny" variant={isNegativeChange ? 'error' : 'success'}>
+          <Text
+            size="tiny"
+            textAlign="right"
+            variant={isNegativeChange ? 'error' : 'success'}>
             {isNegativeChange ? '-' : '+'}
             {formatCurrency(
               Math.abs(
