@@ -149,7 +149,10 @@ export const Accounts = createQueryKeys('accounts', {
     queryKey: [account?.getWallets() || ''],
     queryFn: async () => {
       if (!account) throw new Error('Account not provided');
-      return account.getPortfolioDetails();
+      // Fixed for without eoaSigner
+      return account.getPortfolioDetails({
+        accountType: AccountType.SMART_ACCOUNT,
+      });
     },
   }),
   portfolioDayPerformance: (account: Account | undefined) => ({
@@ -207,15 +210,12 @@ export function useDefiAccountPortfolio({
   refetchInterval?: number;
   enabled?: boolean;
 } = {}) {
-  const { activeQuoteId } = useSwapStore();
   const { account } = useUserStore();
 
   return useQuery({
     ...Accounts.portfolio(account),
     enabled: enabled && !!account,
-    // Until we have optimistic swaps, we want to pause refetching the portfolio while swapping so users don't see
-    // a temporary state where they are missing an asset while it is bridging
-    refetchInterval: activeQuoteId ? false : refetchInterval,
+    refetchInterval,
   });
 }
 
@@ -226,14 +226,11 @@ export function useDefiAccountPortfolioDetails({
   refetchInterval?: number;
   enabled?: boolean;
 } = {}) {
-  const { activeQuoteId } = useSwapStore();
   const { account } = useUserStore();
   return useQuery({
     ...Accounts.portfolioDetails(account),
     enabled: enabled && !!account,
-    // Until we have optimistic swaps, we want to pause refetching the portfolio while swapping so users don't see
-    // a temporary state where they are missing an asset while it is bridging
-    refetchInterval: activeQuoteId ? false : refetchInterval,
+    refetchInterval,
   });
 }
 

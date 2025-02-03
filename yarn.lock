@@ -1159,10 +1159,10 @@
     ieee754 "^1.2.1"
     react-native-quick-base64 "^2.0.5"
 
-"@defi-app/sdk@^1.0.0-alpha.160":
-  version "1.0.0-alpha.160"
-  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.160/1de1c0ec7e760871fefed3d646ff244527472916#1de1c0ec7e760871fefed3d646ff244527472916"
-  integrity sha512-ujUWCdwvWF0Fq571h8NttlRYXYPHWxldGNha2IOWrRhpoCzQwDOooZFbAg+QrlawbGuEQD2kwJPehFvPIkP+2A==
+"@defi-app/sdk@^1.0.0-alpha.168":
+  version "1.0.0-alpha.168"
+  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.168/d1cf70e69055e6c90a92920726ea9e06cfcc95dd#d1cf70e69055e6c90a92920726ea9e06cfcc95dd"
+  integrity sha512-mO74K/hzhgXcpZxJiLXvPzm4g4wQQx2ex4AszVFcY0nltaMdVex6oXud3Sr+BBrFarm210W3SDFf8TQUO8zzDw==
   dependencies:
     "@amplitude/analytics-browser" "^2.11.9"
     "@lifi/sdk" "^3.2.1"
@@ -1171,6 +1171,7 @@
     "@zerodev/permissions" "5.3.1"
     "@zerodev/sdk" "5.3.2"
     "@zerodev/webauthn-key" "5.3.2"
+    big.js "^6.2.2"
     buffer "^6.0.3"
     cbor-sync "^1.0.4"
     jwt-decode "^4.0.0"
@@ -7535,6 +7536,11 @@ big-integer@1.6.x:
   version "1.6.52"
   resolved "https://registry.yarnpkg.com/big-integer/-/big-integer-1.6.52.tgz#60a887f3047614a8e1bffe5d7173490a97dc8c85"
   integrity sha512-QxD8cf2eVqJOOz63z6JIN9BzvVs/dlySa5HGSBH5xtR8dPteIRQnBxxKqkNTiT6jbDTF6jAfrd4oMcND9RGbQg==
+
+big.js@^6.2.2:
+  version "6.2.2"
+  resolved "https://registry.yarnpkg.com/big.js/-/big.js-6.2.2.tgz#be3bb9ac834558b53b099deef2a1d06ac6368e1a"
+  integrity sha512-y/ie+Faknx7sZA5MfGA2xKlu0GDv8RWrXGsmlteyJQ2lvoKv9GBK/fpRMc2qlSoBAgNxrixICFCBefIq8WCQpQ==
 
 bigint-buffer@^1.1.5:
   version "1.1.5"

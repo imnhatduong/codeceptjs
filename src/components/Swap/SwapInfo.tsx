@@ -104,10 +104,10 @@ export const SwapInfo = ({
                 size="small"
                 weight="medium"
                 opacity={0.8}
-                textDecorationLine="underline"
+                textDecorationLine={providersText ? 'underline' : 'none'}
                 textDecorationStyle="dotted"
                 ml="$1">
-                {providersText}
+                {providersText || 'No providers'}
               </Text>
             </XStack>
           }

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 // Logic
 import { useCountdown } from '@/hooks';
@@ -29,10 +29,6 @@ export const SwapRouting = ({ quote, routePreview }: Props) => {
     setShowRouting(true);
   };
 
-  const routeStatus = routePreview.filter(
-    route => route.routeType !== 'FEE',
-  )[0];
-
   return (
     <YStack justifyContent="center">
       <RouteButton
@@ -40,11 +36,11 @@ export const SwapRouting = ({ quote, routePreview }: Props) => {
         quote={quote}
         onPress={handleShowRouting}
       />
-      {routeStatus && (
+      {!!routePreview.length && (
         <SwapProgress
           isOpen={showRouting}
           quote={quote}
-          routeStatus={routeStatus}
+          routes={routePreview}
           onOpenChange={setShowRouting}
         />
       )}

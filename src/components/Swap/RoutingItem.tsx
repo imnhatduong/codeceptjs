@@ -7,7 +7,8 @@ type Props = {
   bridgeIcon?: JSX.Element;
   subText?: string | JSX.Element;
   opacity?: number;
-};
+  w?: number | string;
+} & React.ComponentProps<typeof XStack>;
 
 export const RoutingItem = ({
   icon,
@@ -15,11 +16,12 @@ export const RoutingItem = ({
   value,
   bridgeIcon,
   subText,
+  w = 264,
 }: Props) => (
   <XStack
     alignItems="center"
     justifyContent="space-between"
-    w={264}
+    w={w}
     p="$3"
     br="$4"
     opacity={opacity}

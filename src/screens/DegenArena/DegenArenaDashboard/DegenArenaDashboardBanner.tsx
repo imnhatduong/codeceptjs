@@ -102,6 +102,7 @@ export const DegenArenaDashboardBanner = () => {
                 style={{
                   width: '100%',
                   height: 35,
+                  resizeMode: 'contain',
                 }}
               />
             </YStack>

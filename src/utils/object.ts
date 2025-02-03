@@ -23,3 +23,5 @@ export function keyBy<T>(
     {} as Record<string, T>,
   );
 }
+
+export const isEmptyObject = (object: any) => Object.keys(object).length === 0;

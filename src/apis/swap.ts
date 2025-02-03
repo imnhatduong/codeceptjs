@@ -70,13 +70,6 @@ export const Swaps = createQueryKeys('swaps', {
       account?.getWallets(),
     ],
     queryFn: async ({ signal }) => {
-      const { isGluedFlow, eoaSignerAddress, isSolanaAsset } =
-        validateGluedFlow({
-          account,
-          fromToken,
-          sourceAssetAddress,
-        });
-
       const routes = await defiSdk.routes.getSwapRoutes(
         {
           evmAddress,
@@ -85,18 +78,6 @@ export const Swaps = createQueryKeys('swaps', {
           toToken,
           amount,
           slippage,
-          ...(isGluedFlow && {
-            destinationEvmAddress: eoaSignerAddress,
-          }),
-          ...(isGluedFlow &&
-            !isSolanaAsset && {
-              account,
-              gluedParams: {
-                sourceChainId,
-                // Let's let the SDK deal with it
-                sourceAssetAddress: sourceAssetAddress!,
-              },
-            }),
         },
         { signal },
       );
@@ -151,31 +132,12 @@ export const Swaps = createQueryKeys('swaps', {
       account?.getWallets(),
     ],
     queryFn: async ({ signal }) => {
-      const { isGluedFlow, eoaSignerAddress, isSolanaAsset } =
-        validateGluedFlow({
-          account,
-          fromToken,
-          sourceAssetAddress,
-        });
-
       const prefetchRoutes = {
         evmAddress,
         solanaAddress: solanaAddress?.toBase58(),
         fromToken,
         toToken,
         slippage,
-        ...(isGluedFlow && {
-          destinationEvmAddress: eoaSignerAddress,
-        }),
-        ...(isGluedFlow &&
-          !isSolanaAsset && {
-            account,
-            gluedParams: {
-              sourceChainId,
-              // Let's let the SDK deal with it
-              sourceAssetAddress: sourceAssetAddress!,
-            },
-          }),
       };
 
       await defiSdk.routes.prefetchSwapQuote(prefetchRoutes, {

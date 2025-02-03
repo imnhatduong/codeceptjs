@@ -28,14 +28,13 @@ import { ArrowLeftRight } from '@tamagui/lucide-icons';
 import { Button } from '../Button';
 
 // Interfaces
-import { AssetDetail } from '@/interfaces';
-import { Quote } from '@defi-app/sdk';
+import { AssetDetailsResult, Quote } from '@defi-app/sdk';
 
 type Props = {
   hasSwapUSD?: boolean;
   readOnly?: boolean;
   isPending?: boolean;
-  selectedToken?: AssetDetail;
+  selectedToken?: AssetDetailsResult;
   quote?: Quote | null;
   onSelectToken: (tokenId: string, chainId?: string) => void;
   onValueChange?: (value: number) => void;

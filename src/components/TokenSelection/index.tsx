@@ -120,7 +120,7 @@ export const TokenSelection = ({
           </YStack>
         </XStack>
         <XStack gap="$3" alignItems="center">
-          {displayTotalHolding && (
+          {!!displayTotalHolding && (
             <YStack alignItems="flex-end">
               <Text size="small">{formatQuantity(amount)}</Text>
               <Text size="tiny" opacity={0.8}>

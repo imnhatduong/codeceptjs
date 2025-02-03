@@ -3,7 +3,7 @@ import { TouchableOpacity } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
 
 // Interfaces
-import { AssetDetail, SwapStackScreenProps } from '@/interfaces';
+import { SwapStackScreenProps } from '@/interfaces';
 import {
   ChainId,
   PortfolioAsset,
@@ -13,13 +13,13 @@ import {
 
 // Logic
 import {
-  useGetTokenById,
   useGetUserDefiProfile,
   useAccountPortfolioCache,
-  useDefiAccountPortfolioDetails,
   useDefiAccountPortfolio,
   useAccountChain,
   useGetWallets,
+  useGetDefiTokenDetails,
+  useAccountPortfolio,
 } from '@/apis';
 
 // Constants
@@ -48,7 +48,7 @@ import {
   swapErrorClassification,
   SwapErrorType,
 } from '@/utils/swap';
-import { limitDecimals } from '@/utils';
+import { formatAccountWallets, limitDecimals } from '@/utils';
 import { useAccount, useHasSolanaWallet } from '@/hooks';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
@@ -63,8 +63,6 @@ export const SwapTokensScreen = ({
   const [inputTokenSelectedChain, setInputTokenSelectedChain] = useState<
     string | null
   >(null);
-  const [inputToken, setInputToken] = useState<AssetDetail | undefined>();
-  const [outputToken, setOutputToken] = useState<AssetDetail | undefined>();
   const { data: user } = useGetUserDefiProfile();
   const hasSolanaWallet = useHasSolanaWallet();
 
@@ -88,9 +86,18 @@ export const SwapTokensScreen = ({
 
   const [showSetting, setShowSetting] = useState(false);
   const { data: portfolioCombined } = useDefiAccountPortfolio();
-  const { data: portfolioDetails } = useDefiAccountPortfolioDetails();
-  const { mutate: updatePortfolioCache } = useAccountPortfolioCache();
+  const { mutate: updatePortfolioCache, isPending: isUpdatingPortfolioCache } =
+    useAccountPortfolioCache();
+  const accounts = formatAccountWallets(wallets || []);
+  const { data: portfolioDetails = [] } = useAccountPortfolio({
+    evmAddress: accounts.evmAddress || '',
+    solanaAddress: accounts.solanaAddress || '',
+  });
   const { mutate: preconfirmQuote } = usePreconfirmQuote();
+  const { data: { asset: inputToken = undefined } = {} } =
+    useGetDefiTokenDetails(inputTokenId);
+  const { data: { asset: outputToken = undefined } = {} } =
+    useGetDefiTokenDetails(outputTokenId);
 
   const { data: currentChain } = useAccountChain();
 
@@ -103,7 +110,9 @@ export const SwapTokensScreen = ({
   const portfolioInputAsset = portfolioAssets?.find(
     asset =>
       asset.id === inputTokenId &&
-      (!('chain_id' in asset) ||
+      (!inputTokenSelectedChain ||
+        !('chain_id' in asset) ||
+        inputTokenSelectedChain === asset.chain_id ||
         (hasSolanaWallet && asset.chain_id === ChainId.Solana.toString())),
   );
 
@@ -142,6 +151,7 @@ export const SwapTokensScreen = ({
   const { data: routePreview = [], isFetching: isFlowFetching } =
     useSwapRouteFlow({
       quoteId: quote?.id,
+      enabled: !!portfolioInputAsset,
     });
 
   useEffect(() => {
@@ -151,34 +161,20 @@ export const SwapTokensScreen = ({
     }
   }, [preconfirmQuote, quote?.id]);
 
-  const handleGetTokenSuccess = (data: AssetDetail) => {
-    if (data.id === inputTokenId) {
-      setInputToken(data);
-    } else if (data.id === outputTokenId) {
-      setOutputToken(data);
-    }
-    updatePortfolioCache();
-  };
-
-  const { mutate: getToken } = useGetTokenById(handleGetTokenSuccess);
-
   // Get asset details to display current value exactly
   const handleSelectInputToken = useCallback(
     (tokenId: string, chainId?: string) => {
       setInputTokenId(tokenId);
-      getToken(tokenId);
+      setInputValue(0);
       if (chainId) setInputTokenSelectedChain(chainId);
     },
-    [getToken],
+    [],
   );
 
-  const handleSelectOutputToken = useCallback(
-    (tokenId: string) => {
-      setOutputTokenId(tokenId);
-      getToken(tokenId);
-    },
-    [getToken],
-  );
+  const handleSelectOutputToken = useCallback((tokenId: string) => {
+    setOutputTokenId(tokenId);
+    updatePortfolioCache();
+  }, []);
 
   const debouncedInputValue =
     (inputToken?.marketData.currentPriceUsd || 0) *
@@ -193,7 +189,14 @@ export const SwapTokensScreen = ({
 
   // Prefetch swap information every 60 seconds to get the latest value
   useEffect(() => {
-    if (!inputTokenId || !outputTokenId || !inputValue || isBelowMinAmount)
+    if (
+      !inputTokenId ||
+      !outputTokenId ||
+      !inputValue ||
+      isBelowMinAmount ||
+      inputTokenId === outputTokenId ||
+      isUpdatingPortfolioCache
+    )
       return;
 
     refetchQuote();
@@ -206,6 +209,7 @@ export const SwapTokensScreen = ({
     isBelowMinAmount,
     outputTokenId,
     refetchQuote,
+    isUpdatingPortfolioCache,
   ]);
 
   // Prefill output token
@@ -229,13 +233,10 @@ export const SwapTokensScreen = ({
   };
 
   const handleSwitchAssets = useCallback(() => {
-    setInputToken(outputToken);
-    setOutputToken(inputToken);
-
     setInputTokenId(outputTokenId);
     setOutputTokenId(inputTokenId);
     setInputValue(0);
-  }, [inputToken, inputTokenId, outputToken, outputTokenId]);
+  }, [inputTokenId, outputTokenId]);
 
   const isAmountValid = inputValue > 0;
 

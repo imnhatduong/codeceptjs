@@ -1,3 +1,4 @@
+import { CompletedActionAsset, ExtendedCompletedStep } from '@defi-app/sdk';
 import { AssetAddress } from './assets';
 
 export interface CreateSwapPayload {
@@ -31,3 +32,35 @@ export interface RouteDetail {
   status: string;
   steps: Step[];
 }
+
+export type StepNode = ExtendedCompletedStep & {
+  nodeType: 'step';
+  routeId: number | string;
+  routeStepIndex: number;
+  chainId: string;
+  children: NodeType[];
+  amount?: number;
+};
+
+export type TerminalNode = {
+  nodeType: 'terminal';
+  amount: string;
+  chainId: string;
+  children: NodeType[];
+  tokenSymbol: string | undefined;
+  token: CompletedActionAsset | undefined;
+  tokenAddress: string | undefined;
+  isFeeTerminal: boolean;
+};
+
+export type NodeType =
+  | StepNode
+  | {
+      nodeType: 'root';
+      amount: string;
+      chainId: string;
+      tokenSymbol: string | undefined;
+      token: CompletedActionAsset | undefined;
+      children: NodeType[];
+    }
+  | TerminalNode;

@@ -177,9 +177,6 @@ export const WithdrawInProgressScreen = ({
     return null;
   }
 
-  const nonFeeRouteStatuses = routeStatuses.filter(
-    route => route.routeType !== 'FEE',
-  )[0];
   const { sourceAsset, destinationAsset } = tempRouting;
 
   const handleShowRouting = () => {
@@ -349,11 +346,11 @@ export const WithdrawInProgressScreen = ({
           </XStack>
         )}
       </YStack>
-      {nonFeeRouteStatuses && (
+      {!!routePreview.length && (
         <SwapProgress
           isOpen={showRouting}
           quote={currentQuote}
-          routeStatus={nonFeeRouteStatuses}
+          routes={routePreview}
           onOpenChange={setShowRouting}
         />
       )}

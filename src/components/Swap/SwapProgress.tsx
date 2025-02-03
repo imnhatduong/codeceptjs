@@ -5,51 +5,60 @@ import { Image as EImage } from 'expo-image';
 
 // Utils
 import { getIconByChainId, uniq, formatQuantity } from '@/utils';
-import { getReadOnlyValue, getStepStatus } from '@/utils/swap';
+import { createHierarchy, getReadOnlyValue, getStepStatus } from '@/utils/swap';
 
 // Components
-import { DashedIcon } from '@/icons';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { RoutingItem } from './RoutingItem';
 import { SwapInfo } from './SwapInfo';
+import { StepNode, TerminalNode } from '@/interfaces';
 
 type Props = {
   isOpen: boolean;
   quote?: Quote;
   isLoading?: boolean;
-  routeStatus?: ExtendedCompletedRoute;
+  routes: ExtendedCompletedRoute[];
   onOpenChange: (value: boolean) => void;
 };
 
 const ProviderImage = styled(EImage, {
   name: 'ProviderImage',
-
   width: 24,
   height: 24,
   objectFit: 'cover',
   borderRadius: 12,
 });
 
+const DashedIcon = styled(YStack, {
+  name: 'DashedIcon',
+  width: 1,
+  borderStyle: 'dashed',
+  borderLeftWidth: 2,
+  borderColor: 'white',
+  minHeight: 60,
+});
+
 const SwapProgressBase = ({
   isOpen,
   quote,
   isLoading = false,
-  routeStatus,
+  routes,
   onOpenChange,
 }: Props) => {
+  const nonFeeRouteStatuses = routes.filter(route => route.routeType !== 'FEE');
+  const { root, getChildren, terminal } = createHierarchy(nonFeeRouteStatuses);
+
+  const steps = getChildren(root).filter(
+    node => node.nodeType === 'step',
+  ) as StepNode[];
+
   const chains = useMemo(
     () =>
-      routeStatus ? uniq(routeStatus.steps.map(step => step.chainId)) : [],
-    [routeStatus],
-  );
-  if (!routeStatus) {
-    return null;
-  }
-  const { steps, sourceAsset, destinationAsset, status } = routeStatus;
-  const isCompleted = (status as string) === 'COMPLETED';
-  const stepStatuses = steps.map(step =>
-    getStepStatus(sourceAsset.amount, step),
+      uniq(
+        nonFeeRouteStatuses.map(routeStatus => routeStatus.steps[0].chainId),
+      ),
+    [nonFeeRouteStatuses],
   );
 
   return (
@@ -75,18 +84,19 @@ const SwapProgressBase = ({
           />
 
           {/* Swap progress */}
+
           <YStack w="$full" px="$4">
-            <YStack alignItems="center" pt="$15">
+            <YStack alignItems="center" pt="$15" justifyContent="center">
               <RoutingItem
                 icon={
                   <Image
-                    source={{ uri: sourceAsset.image }}
+                    source={{ uri: root.token?.image }}
                     w="$6"
                     h="$6"
                     borderRadius="$full"
                   />
                 }
-                value={`${formatQuantity(sourceAsset.amount)} ${sourceAsset.symbol}`}
+                value={`${formatQuantity(root.amount)} ${root.tokenSymbol}`}
                 subText={
                   <XStack alignItems="center" gap="$1">
                     <Text size="tiny" opacity={0.8}>
@@ -97,49 +107,101 @@ const SwapProgressBase = ({
                 }
               />
               <DashedIcon />
-              {stepStatuses.map((step, index) => (
-                <YStack key={index} alignItems="center">
-                  <RoutingItem
-                    icon={
-                      <ProviderImage source={step.icon ?? sourceAsset.image} />
-                    }
-                    value={step.line1}
-                    bridgeIcon={getIconByChainId(Number(chains[index]), '$3')}
-                    subText={
-                      <XStack alignItems="center" gap="$1">
-                        <Text
-                          textTransform="capitalize"
-                          size="tiny"
-                          opacity={0.8}>
-                          {step.line2}
-                        </Text>
-                      </XStack>
-                    }
-                  />
-                  <DashedIcon opacity={isCompleted ? 1 : 0.5} />
-                </YStack>
-              ))}
+              <XStack flex={1} gap="$4" justifyContent="center">
+                {steps.map((step, index) => {
+                  const status = getStepStatus(step);
 
+                  const childSteps = getChildren(step).filter(
+                    it => it.nodeType === 'step',
+                  ) as StepNode[];
+
+                  return (
+                    <YStack flex={1} key={index} alignItems="center">
+                      <RoutingItem
+                        f={1}
+                        w={steps.length === 1 ? 264 : '100%'}
+                        icon={
+                          status.icon ? (
+                            <ProviderImage source={status.icon} />
+                          ) : (
+                            getIconByChainId(Number(step.chainId))
+                          )
+                        }
+                        value={status.line1}
+                        bridgeIcon={getIconByChainId(
+                          Number(step.chainId),
+                          '$3',
+                        )}
+                        subText={
+                          status.line2 && (
+                            <XStack alignItems="center" gap="$1" flex={1}>
+                              <Text
+                                textTransform="capitalize"
+                                size="tiny"
+                                opacity={0.8}>
+                                {status.line2}
+                              </Text>
+                            </XStack>
+                          )
+                        }
+                      />
+
+                      <DashedIcon
+                        height={childSteps.length > 0 ? 60 : '100%'}
+                      />
+
+                      {childSteps.length > 0 &&
+                        childSteps.map((child, index) => {
+                          const childStatus = getStepStatus(child);
+                          return (
+                            <YStack key={index} alignItems="center">
+                              <RoutingItem
+                                f={1}
+                                w={childSteps.length === 1 ? 264 : '100%'}
+                                icon={
+                                  <ProviderImage source={childStatus.icon} />
+                                }
+                                value={childStatus.line1}
+                                bridgeIcon={getIconByChainId(
+                                  Number(child.chainId),
+                                  '$3',
+                                )}
+                                subText={
+                                  <XStack alignItems="center" gap="$1">
+                                    <Text
+                                      textTransform="capitalize"
+                                      size="tiny"
+                                      opacity={0.8}>
+                                      {childStatus.line2}
+                                    </Text>
+                                  </XStack>
+                                }
+                              />
+                              <DashedIcon />
+                            </YStack>
+                          );
+                        })}
+                    </YStack>
+                  );
+                })}
+              </XStack>
               <RoutingItem
-                opacity={isCompleted ? 1 : 0.5}
                 icon={
                   <Image
-                    source={{ uri: destinationAsset.image }}
+                    source={{ uri: terminal.token?.image }}
                     w="$6"
                     h="$6"
                     borderRadius="$full"
                   />
                 }
-                value={`${quote ? getReadOnlyValue(quote) : formatQuantity(destinationAsset.amount)} ${destinationAsset.symbol}`}
+                value={`${quote ? getReadOnlyValue(quote) : formatQuantity(terminal.amount)} ${terminal.tokenSymbol}`}
               />
             </YStack>
-
-            {/* Swap info */}
 
             {!!quote && (
               <SwapInfo
                 quote={quote}
-                destinationAsset={destinationAsset.image!}
+                destinationAsset={terminal.token?.image || ''}
               />
             )}
           </YStack>

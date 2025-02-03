@@ -66,3 +66,49 @@ export function maxBy<T, V extends number | string>(
 
   return maxItem;
 }
+export type KeysOfKind<T, TCondition> = {
+  [K in keyof T]: T[K] extends TCondition ? K : never;
+}[keyof T];
+
+export function groupBy<T>(
+  array: T[],
+  iteratee: KeysOfKind<T, string | number> | ((item: T) => string),
+) {
+  const result: Record<string, T[]> = {};
+
+  for (const item of array) {
+    const key =
+      typeof iteratee === 'function'
+        ? iteratee(item)
+        : (item[iteratee] as string);
+    if (!result[key]) result[key] = [];
+    result[key].push(item);
+  }
+
+  return result;
+}
+
+export function partition<T, V extends T>(
+  arr: T[],
+  predicate: (item: T) => item is V,
+): [V[], Exclude<T, V>[]];
+export function partition<T>(
+  arr: T[],
+  predicate: (item: T) => boolean,
+): [T[], T[]];
+export function partition<T>(
+  arr: T[],
+  predicate: (item: T) => boolean,
+): [T[], T[]] {
+  const truthy: T[] = [];
+  const falsy: T[] = [];
+
+  for (const item of arr) {
+    if (predicate(item)) {
+      truthy.push(item);
+    } else {
+      falsy.push(item);
+    }
+  }
+  return [truthy, falsy];
+}

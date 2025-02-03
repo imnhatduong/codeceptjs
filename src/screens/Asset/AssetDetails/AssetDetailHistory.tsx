@@ -112,10 +112,6 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
     }
   };
 
-  const routeStatus = routePreview.filter(
-    route => route.routeType !== 'FEE',
-  )[0];
-
   return (
     <YStack gap="$6">
       <XStack w="$full" gap="$2" alignItems="center">
@@ -135,11 +131,11 @@ export const AssetDetailHistory = ({ assetId }: AssetDetailHistoryProps) => {
 
       {renderContent()}
 
-      {isOpenTransactionDetail && (
+      {isOpenTransactionDetail && !!routePreview.length && (
         <SwapProgress
           isOpen={isOpenTransactionDetail}
           isLoading={isLoading}
-          routeStatus={routeStatus}
+          routes={routePreview}
           onOpenChange={handleOpenChangeTransactionDetail}
         />
       )}

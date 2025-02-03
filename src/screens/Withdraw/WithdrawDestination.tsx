@@ -399,7 +399,7 @@ export const WithdrawDestination = ({
 
               <SwapInfo
                 quote={quote}
-                destinationAssetSymbol={selectedAssetDetails?.symbol || ''}
+                destinationAsset={selectedAssetDetails?.thumb || ''}
                 containerStyle={{ mt: '$4' }}
               />
             </YStack>

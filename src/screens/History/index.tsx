@@ -219,10 +219,6 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
     );
   };
 
-  const routeStatus = routePreview.filter(
-    route => route.routeType !== 'FEE',
-  )[0];
-
   return (
     <MainLayout
       contentContainerStyle={{
@@ -311,11 +307,11 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
           </Sheet>
         )}
 
-        {isOpenTransactionDetail && (
+        {isOpenTransactionDetail && !!routePreview.length && (
           <SwapProgress
             isOpen={isOpenTransactionDetail}
             isLoading={isLoading}
-            routeStatus={routeStatus}
+            routes={routePreview}
             onOpenChange={handleOpenChangeTransactionDetail}
           />
         )}

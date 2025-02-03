@@ -1,5 +1,3 @@
-import { AssetDetail } from '@/interfaces';
-
 import {
   CompletedRoute,
   StepAction,
@@ -7,6 +5,7 @@ import {
   QuoteStatus,
   Quote,
   ExtendedCompletedRoute,
+  AssetDetailsResult,
 } from '@defi-app/sdk';
 import { ExtendedCompletedStep } from '@defi-app/sdk/services/Account/types';
 import { QuoteExecutionError } from '@defi-app/sdk/services/ExecutionClient/execution-client';
@@ -20,13 +19,15 @@ import {
   formatCurrency,
   formatQuantity,
   formatTextList,
+  limitDecimals,
 } from './formatting';
 import { MIN_SOL_BALANCE } from '@defi-app/sdk/services/Account/constants';
-import { uniqBy } from '@/utils';
+import { groupBy, partition, sumBy, uniqBy } from '@/utils';
+import { NodeType, StepNode, TerminalNode } from '@/interfaces';
 
 export const getReadOnlyValue = (swapDetail?: Quote | null) => {
   const amount = swapDetail?.destinationAmountAfterFee || 0;
-  return Number(amount) > 0 ? formatQuantity(amount) : '';
+  return Number(amount) > 0 ? limitDecimals(amount, 6) : '';
 };
 
 export const getHintValue = ({
@@ -39,11 +40,11 @@ export const getHintValue = ({
   showUSD: boolean;
   inputValue: string | number;
   readOnly: boolean;
-  selectedToken?: AssetDetail;
+  selectedToken?: AssetDetailsResult;
   quote?: Quote | null;
 }) => {
   if (readOnly && quote) {
-    return (quote.destinationAmountBeforeFeeUsd || 0) - (quote.feeInUsd || 0);
+    return limitDecimals(quote.destinationAmountAfterFeeUsd, 6);
   }
 
   if (Number(inputValue) > 0) {
@@ -131,7 +132,8 @@ export function getCurrentRouteStatus(
   return formatCapitalize(formatTextList(Array.from(ongoingActions)));
 }
 
-export const getStepStatus = (amount: number, step: ExtendedCompletedStep) => {
+export const getStepStatus = (step: StepNode) => {
+  const amount = step.amount || 0;
   const formattedAmount = formatQuantity(amount);
   const defaultLine1 = `${formattedAmount} ${step.sourceAsset?.symbol}`;
   let stepStatus: { line1: string; line2?: string; icon?: string } = {
@@ -466,3 +468,128 @@ export function getRouteChains(routes: ExtendedCompletedRoute[]) {
     ),
   );
 }
+
+export const createHierarchy = (allRouteStatuses: ExtendedCompletedRoute[]) => {
+  const routeStatuses = allRouteStatuses.filter(
+    route => route.steps.length > 0,
+  );
+  const gluedTransferRoute = routeStatuses.find(
+    route => route.routeType === 'TRANSFER_FROM',
+  );
+
+  const getParentRoute = (route: ExtendedCompletedRoute) => {
+    if (route.routeType === 'TRANSFER_FROM') return null;
+    if (gluedTransferRoute) {
+      return gluedTransferRoute;
+    }
+    return null;
+  };
+  const routesByParent = groupBy(
+    routeStatuses,
+    route => getParentRoute(route)?.routeId || 'root',
+  );
+
+  const [nonFeeRoutes, feeRoutes] = partition(
+    routeStatuses,
+    route => route.routeType !== 'FEE',
+  );
+  const rootRoutes = routeStatuses.filter(route => !getParentRoute(route));
+  const sourceAmount = sumBy(rootRoutes, routeStatus => {
+    return routeStatus.sourceAsset.amount;
+  });
+
+  const routesByToken = groupBy(
+    nonFeeRoutes,
+    route => route.destinationAsset.id || route.destinationAsset.symbol,
+  );
+
+  const feeRoutesByToken = groupBy(
+    feeRoutes,
+    route => route.destinationAsset.id || route.destinationAsset.symbol,
+  );
+
+  // We want separate terminal nodes so if the fee token is the same as the output token it doesn't show the fee as
+  // going to the same output
+  const terminalNodes = [
+    ...Object.entries(routesByToken),
+    ...Object.entries(feeRoutesByToken),
+  ].map(([, groupedRoutes]): TerminalNode => {
+    const outputToken = groupedRoutes[0].destinationAsset;
+    const outputTokenAddress =
+      groupedRoutes[0].steps.at(-1)?.destinationAsset.address;
+    const outputAmount = sumBy(
+      groupedRoutes,
+      route => route.destinationAsset.amount,
+    );
+    return {
+      nodeType: 'terminal',
+      amount: outputAmount.toString(),
+      chainId: groupedRoutes[0].destinationChainId,
+      tokenAddress: outputTokenAddress,
+      tokenSymbol: outputToken?.symbol,
+      token: outputToken,
+      isFeeTerminal: groupedRoutes[0].routeType === 'FEE',
+      children: [],
+    };
+  });
+
+  const treeificate = (routeStatus: ExtendedCompletedRoute): NodeType => {
+    const isRouteFee = routeStatus.routeType === 'FEE';
+    const lastStep = routeStatus.steps.at(-1)!;
+    const terminalNode = terminalNodes.find(
+      node =>
+        (node.token?.id === lastStep.destinationAsset.id ||
+          node.tokenSymbol === lastStep.destinationAsset.symbol) &&
+        isRouteFee === node.isFeeTerminal,
+    );
+
+    if (!terminalNode) {
+      throw new Error('Terminal node not found');
+    }
+
+    const childRoutes: ExtendedCompletedRoute[] | undefined =
+      routesByParent[routeStatus.routeId];
+
+    const children = childRoutes?.map(treeificate);
+
+    return routeStatus.steps.reduceRight<NodeType>(
+      (prevNode, stepInfo, index) => ({
+        routeId: routeStatus.routeId,
+        routeStepIndex: index,
+        nodeType: 'step',
+        ...(index === 0 && {
+          amount: routeStatus.sourceAsset.amount,
+        }),
+        ...stepInfo,
+        children: (() => {
+          // For the glued flow and other possible dependent routes, the children get linked to the terminal instead of
+          // this route
+          if (prevNode === terminalNode && children) {
+            return children;
+          }
+          return [prevNode];
+        })(),
+      }),
+      terminalNode,
+    );
+  };
+
+  const rootNode: NodeType = {
+    nodeType: 'root',
+    amount: sourceAmount.toString(),
+    tokenSymbol: rootRoutes[0].sourceAsset.symbol,
+    token: rootRoutes[0].sourceAsset,
+    chainId: rootRoutes[0].sourceChainId,
+    children: rootRoutes.map(treeificate),
+  };
+
+  const getChildren = (node: NodeType) => {
+    return node.children;
+  };
+
+  return {
+    root: rootNode,
+    terminal: terminalNodes[0],
+    getChildren,
+  };
+};
