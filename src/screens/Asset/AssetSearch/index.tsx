@@ -85,6 +85,9 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
             ref={flashListRef}
             data={filterDataByCategory(tokens, category)}
             keyExtractor={item => item.id}
+            contentContainerStyle={{
+              paddingBottom: 24,
+            }}
             renderItem={({
               item: {
                 name,
@@ -115,6 +118,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   return (
     <MainLayout
       contentContainerStyle={{
+        paddingBottom: 0,
         height: SCREEN_HEIGHT - HEADER_HEIGHT - insets.top - STATUS_BAR_SPACE,
       }}>
       <YStack flex={1} w="$full" px="$6" gap="$4">

@@ -208,6 +208,9 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
         estimatedItemSize={10}
         keyExtractor={item => item[0]}
         ItemSeparatorComponent={() => <View h="$6" />}
+        contentContainerStyle={{
+          paddingBottom: 24,
+        }}
         renderItem={({ item: [date, dateTransactions] }) => (
           <TransactionDayGroup
             date={date}
@@ -222,6 +225,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   return (
     <MainLayout
       contentContainerStyle={{
+        paddingBottom: 0,
         height:
           SCREEN_HEIGHT -
           HEADER_HEIGHT -
