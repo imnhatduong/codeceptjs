@@ -13,6 +13,7 @@ import { DegenArenaLayout } from '@/layouts';
 
 // APIs
 import { useLeaveFaction, useUserFaction } from '@/apis/points';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaCurrentFactionScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CURRENT_FACTION
@@ -50,34 +51,36 @@ export const DegenArenaCurrentFactionScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
-        {isLoadingUserFaction ? (
-          <Spinner />
-        ) : (
-          <DegenFactionCard
-            avatar={factionImage}
-            rank={ranking}
-            factionName={factionName}
-            experience={totalFactionPoints}
-            numberOfDegens={numberOfDegens}
-          />
-        )}
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
+          {isLoadingUserFaction ? (
+            <Spinner />
+          ) : (
+            <DegenFactionCard
+              avatar={factionImage}
+              rank={ranking}
+              factionName={factionName}
+              experience={totalFactionPoints}
+              numberOfDegens={numberOfDegens}
+            />
+          )}
 
-        <YStack gap="$4">
-          <BlurredButton
-            startIcon={<RefreshCcw size="$5" />}
-            onPress={handleSwapFaction}>
-            Swap faction
-          </BlurredButton>
-          <BlurredButton
-            startIcon={<LogOut size="$5" />}
-            isLoading={isLeavingFaction}
-            onPress={handleLeaveFaction}>
-            Leave faction
-          </BlurredButton>
+          <YStack gap="$4">
+            <BlurredButton
+              startIcon={<RefreshCcw size="$5" />}
+              onPress={handleSwapFaction}>
+              Swap faction
+            </BlurredButton>
+            <BlurredButton
+              startIcon={<LogOut size="$5" />}
+              isLoading={isLeavingFaction}
+              onPress={handleLeaveFaction}>
+              Leave faction
+            </BlurredButton>
+          </YStack>
         </YStack>
-      </YStack>
-    </DegenArenaLayout>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

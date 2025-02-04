@@ -17,6 +17,7 @@ import { useGetDefiUser } from '@/apis';
 
 // Utils
 import { getJoinFactionCopy } from '@/utils';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaFactionJoinedScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_JOINED
@@ -57,33 +58,35 @@ export const DegenArenaFactionJoinedScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
-        <YStack gap="$10">
-          <Text textAlign="center" size="extraLarge" weight="bold">
-            You’ve joined {factionName}!
-          </Text>
-          <DegenFactionCard
-            avatar={image}
-            rank={ranking}
-            factionName={factionName}
-            experience={totalPoints}
-            numberOfDegens={numberOfDegens}
-          />
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
+          <YStack gap="$10">
+            <Text textAlign="center" size="extraLarge" weight="bold">
+              You’ve joined {factionName}!
+            </Text>
+            <DegenFactionCard
+              avatar={image}
+              rank={ranking}
+              factionName={factionName}
+              experience={totalPoints}
+              numberOfDegens={numberOfDegens}
+            />
+          </YStack>
+          <YStack gap="$4">
+            <BlurredButton onPress={handleClose}>Maybe later</BlurredButton>
+            <Button
+              startIcon={<SocialTwitterIcon width="$4" height="$4" />}
+              textStyle={{
+                color: '$black10',
+              }}
+              isLoading={isLoadingReferralCode}
+              onPress={handleShare}>
+              Share
+            </Button>
+          </YStack>
         </YStack>
-        <YStack gap="$4">
-          <BlurredButton onPress={handleClose}>Maybe later</BlurredButton>
-          <Button
-            startIcon={<SocialTwitterIcon width="$4" height="$4" />}
-            textStyle={{
-              color: '$black10',
-            }}
-            isLoading={isLoadingReferralCode}
-            onPress={handleShare}>
-            Share
-          </Button>
-        </YStack>
-      </YStack>
-    </DegenArenaLayout>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

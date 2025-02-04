@@ -18,6 +18,7 @@ import { DegenArenaLayout } from '@/layouts';
 // APIs
 import { useEnrollArena } from '@/apis/points';
 import { audioManager } from '@/configs';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaToCScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_TERMS_CONDITIONS
@@ -80,95 +81,97 @@ export const DegenArenaToCScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack pos="relative" w="$full" flex={1}>
-        <ScrollView
-          ref={scrollViewRef}
-          bounces={false}
-          showsVerticalScrollIndicator={false}
-          scrollEventThrottle={16}
-          onScroll={handleScroll}>
-          <YStack
-            w="$full"
-            flex={1}
-            px="$6"
-            pt="$4"
-            pb={insets.bottom + 100}
-            gap="$4">
-            <Text weight="bold" size="extraLarge">
-              Terms of service and privacy policy
-            </Text>
+    <DegenArenaSoundWrapper isPlaying={true}>
+      <DegenArenaLayout>
+        <YStack pos="relative" w="$full" flex={1}>
+          <ScrollView
+            ref={scrollViewRef}
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+            scrollEventThrottle={16}
+            onScroll={handleScroll}>
+            <YStack
+              w="$full"
+              flex={1}
+              px="$6"
+              pt="$4"
+              pb={insets.bottom + 100}
+              gap="$4">
+              <Text weight="bold" size="extraLarge">
+                Terms of service and privacy policy
+              </Text>
 
-            {DEGEN_ARENA_POLICIES.map(
-              ({ title, content, subsections }, index) => (
-                <YStack key={title} gap="$4">
-                  <Text opacity={0.8} weight="medium">
-                    {index + 1}. {title}
-                  </Text>
-
-                  {content && (
+              {DEGEN_ARENA_POLICIES.map(
+                ({ title, content, subsections }, index) => (
+                  <YStack key={title} gap="$4">
                     <Text opacity={0.8} weight="medium">
-                      {content}
+                      {index + 1}. {title}
                     </Text>
-                  )}
-                  {subsections && (
-                    <YStack gap="$1">{renderSubsections(subsections)}</YStack>
-                  )}
-                </YStack>
-              ),
-            )}
-          </YStack>
-        </ScrollView>
 
-        <BlurredContent
-          intensity="dark"
-          pos="absolute"
-          right={0}
-          left={0}
-          bottom={0}>
-          {hasReachedEnd ? (
-            <XStack
-              w="$full"
-              h={72 + insets.bottom}
-              alignItems="center"
-              justifyContent="center"
-              gap="$2.5"
-              px="$6">
-              <Button
-                fit
-                flex={1}
-                variant="outline"
-                startIcon={<X size={20} />}
-                bg="$black10"
-                elevationAndroid={0}
-                borderColor="$white70"
-                onPress={handleDeclineToc}>
-                Decline
-              </Button>
-              <Button
-                fit
-                flex={1}
-                startIcon={<Check size={20} color={colors.black10} />}
-                textStyle={{ color: '$black10' }}
-                isLoading={isLoadingEndRollArena}
-                onPress={handleAcceptToC}>
-                Accept
-              </Button>
-            </XStack>
-          ) : (
-            <XStack
-              w="$full"
-              h={72 + insets.bottom}
-              alignItems="center"
-              justifyContent="center"
-              gap="$2.5"
-              onPress={handleScrollDown}>
-              <Text>Scroll down</Text>
-              <ChevronsDown size={16} />
-            </XStack>
-          )}
-        </BlurredContent>
-      </YStack>
-    </DegenArenaLayout>
+                    {content && (
+                      <Text opacity={0.8} weight="medium">
+                        {content}
+                      </Text>
+                    )}
+                    {subsections && (
+                      <YStack gap="$1">{renderSubsections(subsections)}</YStack>
+                    )}
+                  </YStack>
+                ),
+              )}
+            </YStack>
+          </ScrollView>
+
+          <BlurredContent
+            intensity="dark"
+            pos="absolute"
+            right={0}
+            left={0}
+            bottom={0}>
+            {hasReachedEnd ? (
+              <XStack
+                w="$full"
+                h={72 + insets.bottom}
+                alignItems="center"
+                justifyContent="center"
+                gap="$2.5"
+                px="$6">
+                <Button
+                  fit
+                  flex={1}
+                  variant="outline"
+                  startIcon={<X size={20} />}
+                  bg="$black10"
+                  elevationAndroid={0}
+                  borderColor="$white70"
+                  onPress={handleDeclineToc}>
+                  Decline
+                </Button>
+                <Button
+                  fit
+                  flex={1}
+                  startIcon={<Check size={20} color={colors.black10} />}
+                  textStyle={{ color: '$black10' }}
+                  isLoading={isLoadingEndRollArena}
+                  onPress={handleAcceptToC}>
+                  Accept
+                </Button>
+              </XStack>
+            ) : (
+              <XStack
+                w="$full"
+                h={72 + insets.bottom}
+                alignItems="center"
+                justifyContent="center"
+                gap="$2.5"
+                onPress={handleScrollDown}>
+                <Text>Scroll down</Text>
+                <ChevronsDown size={16} />
+              </XStack>
+            )}
+          </BlurredContent>
+        </YStack>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

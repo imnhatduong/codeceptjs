@@ -18,6 +18,7 @@ import { useCheckUsernameValid, useSetDegenUsername } from '@/apis/points';
 
 // Utils
 import { validateUsername } from '@/utils';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaCreateUserScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_CREATE_USER
@@ -67,47 +68,49 @@ export const DegenArenaCreateUserScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack
-        pt="$4"
-        pb={insets.bottom + 24}
-        px="$6"
-        w="$full"
-        flex={1}
-        justifyContent="space-between">
-        <YStack gap="$4">
-          <Text weight="bold" size="extraLarge">
-            Create your username
-          </Text>
-          <InputField
-            size="small"
-            autoCapitalize="none"
-            placeholder="Enter a username..."
-            frameProps={{
-              borderColor: '$white70',
-              bg: '$white70',
-            }}
-            onChangeText={handleChangeText}
-          />
-          {error && (
-            <Text variant="error" size="small">
-              {error}
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack
+          pt="$4"
+          pb={insets.bottom + 24}
+          px="$6"
+          w="$full"
+          flex={1}
+          justifyContent="space-between">
+          <YStack gap="$4">
+            <Text weight="bold" size="extraLarge">
+              Create your username
             </Text>
-          )}
-          {USERNAME_RULES.map(rule => (
-            <Text key={rule} opacity={0.8} size="small">
-              • {rule}
-            </Text>
-          ))}
-        </YStack>
+            <InputField
+              size="small"
+              autoCapitalize="none"
+              placeholder="Enter a username..."
+              frameProps={{
+                borderColor: '$white70',
+                bg: '$white70',
+              }}
+              onChangeText={handleChangeText}
+            />
+            {error && (
+              <Text variant="error" size="small">
+                {error}
+              </Text>
+            )}
+            {USERNAME_RULES.map(rule => (
+              <Text key={rule} opacity={0.8} size="small">
+                • {rule}
+              </Text>
+            ))}
+          </YStack>
 
-        <Button
-          disabled={!username}
-          isLoading={isLoadingSetDegenUsername || isLoadingCheckUsernameValid}
-          onPress={handleCreateUser}>
-          Create username
-        </Button>
-      </YStack>
-    </DegenArenaLayout>
+          <Button
+            disabled={!username}
+            isLoading={isLoadingSetDegenUsername || isLoadingCheckUsernameValid}
+            onPress={handleCreateUser}>
+            Create username
+          </Button>
+        </YStack>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

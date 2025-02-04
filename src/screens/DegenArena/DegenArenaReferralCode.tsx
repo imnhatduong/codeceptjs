@@ -23,6 +23,7 @@ import { getJoinArenaCopy, isAndroid } from '@/utils';
 import { useGetDefiUser } from '@/apis';
 import { useAuthStore } from '@/stores';
 import { audioManager } from '@/configs';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaReferralCodeScreenProps = DegenArenaOnboardingStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_REFERRAL_CODE
@@ -70,58 +71,60 @@ export const DegenArenaReferralCodeScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack
-        pt="$4"
-        pb={insets.bottom + 24}
-        px="$6"
-        w="$full"
-        flex={1}
-        justifyContent="space-between">
-        <YStack gap="$2">
-          <Text weight="bold" size="extraLarge">
-            Share your referral code
-          </Text>
-          <Text opacity={0.8} size="small">
-            Earn 10% of your referral's XP when they use Defi App
-          </Text>
-          <YStack
-            alignItems="center"
-            justifyContent="center"
-            width="$full"
-            py="$8"
-            br="$4"
-            bw="$px"
-            borderColor="$white70"
-            bg="$white70"
-            mt="$4">
-            <Image
-              source={require('@/assets/images/bg-grid.png')}
-              position="absolute"
-            />
-            <ShareReferralCodeIcon />
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack
+          pt="$4"
+          pb={insets.bottom + 24}
+          px="$6"
+          w="$full"
+          flex={1}
+          justifyContent="space-between">
+          <YStack gap="$2">
+            <Text weight="bold" size="extraLarge">
+              Share your referral code
+            </Text>
+            <Text opacity={0.8} size="small">
+              Earn 10% of your referral's XP when they use Defi App
+            </Text>
+            <YStack
+              alignItems="center"
+              justifyContent="center"
+              width="$full"
+              py="$8"
+              br="$4"
+              bw="$px"
+              borderColor="$white70"
+              bg="$white70"
+              mt="$4">
+              <Image
+                source={require('@/assets/images/bg-grid.png')}
+                position="absolute"
+              />
+              <ShareReferralCodeIcon />
+            </YStack>
+          </YStack>
+
+          <YStack gap="$4">
+            <Button
+              variant="outline"
+              borderColor="$white60"
+              bg="$white70"
+              onPress={handleSkip}>
+              Maybe later
+            </Button>
+            <Button
+              startIcon={<SocialTwitterIcon width="$4" height="$4" />}
+              textStyle={{
+                color: '$black10',
+              }}
+              isLoading={isLoadingReferralCode}
+              onPress={handleShareReferralCode}>
+              Share
+            </Button>
           </YStack>
         </YStack>
-
-        <YStack gap="$4">
-          <Button
-            variant="outline"
-            borderColor="$white60"
-            bg="$white70"
-            onPress={handleSkip}>
-            Maybe later
-          </Button>
-          <Button
-            startIcon={<SocialTwitterIcon width="$4" height="$4" />}
-            textStyle={{
-              color: '$black10',
-            }}
-            isLoading={isLoadingReferralCode}
-            onPress={handleShareReferralCode}>
-            Share
-          </Button>
-        </YStack>
-      </YStack>
-    </DegenArenaLayout>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

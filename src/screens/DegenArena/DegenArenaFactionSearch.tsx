@@ -19,6 +19,7 @@ import { useSearchFactions } from '@/apis/points';
 
 // Utils
 import { formatExperience } from '@/utils';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaFactionSearchScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION_SEARCH
@@ -125,39 +126,41 @@ export const DegenArenaFactionSearchScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
-        <YStack flex={1} gap="$6">
-          <BlurredContent opacityBlur={0.5} borderRadius="$xl">
-            <InputField
-              frameProps={{
-                backgroundColor: '$backgroundSecondary',
-                borderWidth: '$px',
-                borderColor: '$white60',
-              }}
-              size="small"
-              placeholder="Search factions..."
-              value={value}
-              leftElement={<Search />}
-              {...(value && {
-                rightElement: <X size={24} onPress={handleClearSearch} />,
-              })}
-              onChangeText={handleChangeValue}
-            />
-          </BlurredContent>
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
+          <YStack flex={1} gap="$6">
+            <BlurredContent opacityBlur={0.5} borderRadius="$xl">
+              <InputField
+                frameProps={{
+                  backgroundColor: '$backgroundSecondary',
+                  borderWidth: '$px',
+                  borderColor: '$white60',
+                }}
+                size="small"
+                placeholder="Search factions..."
+                value={value}
+                leftElement={<Search />}
+                {...(value && {
+                  rightElement: <X size={24} onPress={handleClearSearch} />,
+                })}
+                onChangeText={handleChangeValue}
+              />
+            </BlurredContent>
 
-          {isLoadingFactions ? (
-            <Spinner />
-          ) : (
-            <FlashList
-              data={data}
-              keyExtractor={keyExtractor}
-              renderItem={renderItem}
-              estimatedItemSize={40}
-            />
-          )}
+            {isLoadingFactions ? (
+              <Spinner />
+            ) : (
+              <FlashList
+                data={data}
+                keyExtractor={keyExtractor}
+                renderItem={renderItem}
+                estimatedItemSize={40}
+              />
+            )}
+          </YStack>
         </YStack>
-      </YStack>
-    </DegenArenaLayout>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

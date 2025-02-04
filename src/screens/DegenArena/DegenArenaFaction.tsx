@@ -13,6 +13,7 @@ import { DegenArenaFactionStackScreenProps } from '@/interfaces';
 
 // APIs
 import { useJoinFaction, useUserFaction } from '@/apis/points';
+import { DegenArenaSoundWrapper } from './DegenArenaSoundWrapper';
 
 type DegenArenaFactionScreenProps = DegenArenaFactionStackScreenProps<
   typeof SCREENS.DEGEN_ARENA_FACTION
@@ -84,18 +85,20 @@ export const DegenArenaFactionScreen = ({
   };
 
   return (
-    <DegenArenaLayout>
-      <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
-        <DegenFactionCard
-          avatar={image}
-          rank={ranking}
-          factionName={factionName}
-          experience={totalPoints}
-          numberOfDegens={numberOfDegens}
-        />
+    <DegenArenaSoundWrapper>
+      <DegenArenaLayout>
+        <YStack flex={1} justifyContent="space-between" p="$6" pt="$4">
+          <DegenFactionCard
+            avatar={image}
+            rank={ranking}
+            factionName={factionName}
+            experience={totalPoints}
+            numberOfDegens={numberOfDegens}
+          />
 
-        {renderActions()}
-      </YStack>
-    </DegenArenaLayout>
+          {renderActions()}
+        </YStack>
+      </DegenArenaLayout>
+    </DegenArenaSoundWrapper>
   );
 };

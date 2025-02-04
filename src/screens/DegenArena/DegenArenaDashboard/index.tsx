@@ -1,6 +1,5 @@
-import { Stack, YStack } from 'tamagui';
+import { YStack } from 'tamagui';
 import { Faction } from '@defi-app/sdk';
-import { Volume2, VolumeOff } from '@tamagui/lucide-icons';
 
 // Components
 import { MainLayout } from '@/layouts';
@@ -13,11 +12,12 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 
 // SCREENS
 import { SCREENS } from '@/constants';
-import { isAndroid, SCREEN_HEIGHT } from '@/utils';
+import { isAndroid } from '@/utils';
 import { useFocusEffect } from '@react-navigation/native';
 import { audioManager } from '@/configs';
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { BackHandler } from 'react-native';
+import { DegenArenaSoundWrapper } from '../DegenArenaSoundWrapper';
 
 type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
   typeof SCREENS.DEGEN_ARENA
@@ -26,10 +26,6 @@ type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
 export const DegenArenaDashboardScreen = ({
   navigation,
 }: DegenArenaDashboardScreenProps) => {
-  const [isAudioPlaying, setIsAudioPlaying] = useState(
-    audioManager.isTrackPlaying(),
-  );
-
   const handleJoinFaction = () => {
     navigation.navigate(SCREENS.FACTION_STACK, {
       screen: SCREENS.DEGEN_ARENA_FACTION_SEARCH,
@@ -47,11 +43,6 @@ export const DegenArenaDashboardScreen = ({
       screen: SCREENS.DEGEN_ARENA_FACTION,
       params: faction,
     });
-  };
-
-  const handleTogglePlayPause = async () => {
-    await audioManager.togglePlayPause();
-    setIsAudioPlaying(!isAudioPlaying);
   };
 
   useFocusEffect(
@@ -74,7 +65,7 @@ export const DegenArenaDashboardScreen = ({
   );
 
   return (
-    <>
+    <DegenArenaSoundWrapper isPlaying={true}>
       <MainLayout
         contentContainerStyle={{
           px: '$6',
@@ -99,18 +90,6 @@ export const DegenArenaDashboardScreen = ({
 
         <DegenArenaLeaderboard onViewFaction={handleNavigateFaction} />
       </MainLayout>
-      <Stack
-        position="absolute"
-        bottom={SCREEN_HEIGHT * (14 / 100)}
-        right="$5"
-        p="$2"
-        br="$full"
-        bw="$px"
-        borderColor="#FFFFFF25"
-        bg="#2F4D59"
-        onPress={handleTogglePlayPause}>
-        {isAudioPlaying ? <Volume2 size={24} /> : <VolumeOff size={24} />}
-      </Stack>
-    </>
+    </DegenArenaSoundWrapper>
   );
 };
