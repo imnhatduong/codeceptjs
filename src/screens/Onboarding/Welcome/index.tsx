@@ -14,9 +14,11 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
   const handleEnterApp = () => {
     navigation.navigate(SCREENS.ROOT_STACK);
   };
-
   return (
-    <MainLayout contentContainerStyle={{ paddingTop: insets.top }}>
+    <MainLayout
+      contentContainerStyle={{
+        paddingTop: insets.top * 2,
+      }}>
       <View flexGrow={1} w="$full">
         <View flexGrow={1}>
           <View
