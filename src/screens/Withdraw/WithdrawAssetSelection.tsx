@@ -17,7 +17,7 @@ import { useAccountPortfolio, useDetailPortfolio, useGetWallets } from '@/apis';
 
 // Utils
 import { formatAccountWallets, uniqBy } from '@/utils';
-import { useIsSolanaWalletEmbedded } from '@/hooks';
+import { useAccount, useIsSolanaWalletEmbedded } from '@/hooks';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -46,22 +46,20 @@ export const WithdrawAssetSelection = ({
     ?.filter(wallet => wallet.isActive)
     ?.some(wallet => !wallet.isEmbedded);
 
-  const hasExternalSolanWallet = wallets
-    ?.filter(
-      wallet => wallet.isActive && wallet.chainType === ChainSymbol.Solana,
-    )
-    ?.some(wallet => !wallet.isEmbedded);
+  const { isEoa } = useAccount();
 
   const dataTransformed = useMemo(() => {
     if (!portfolioAssetDetail) return [];
 
     const filteredByWallet =
-      !hasExternalWallet && isSolanaWalletEmbedded
+      !hasExternalWallet && isEoa
         ? portfolioAssetDetail
         : portfolioAssetDetail.filter(asset => {
-            if (hasExternalSolanWallet)
+            if (isEoa) {
               return asset.chain_id !== SOLANA_CHAIN_ID;
-            else return asset.chain_id === SOLANA_CHAIN_ID;
+            } else {
+              return asset.chain_id === SOLANA_CHAIN_ID;
+            }
           });
 
     const uniquePortfolio = uniqBy(filteredByWallet, asset => asset.id);
@@ -76,7 +74,7 @@ export const WithdrawAssetSelection = ({
     hasExternalWallet,
     isSolanaWalletEmbedded,
     query,
-    hasExternalSolanWallet,
+    isEoa,
   ]);
 
   const handleSelectToken = (
@@ -94,7 +92,9 @@ export const WithdrawAssetSelection = ({
       <YStack flex={1} width="$full" px="$6">
         <TokenSelection
           hideChainList
-          portfolioAssetDetail={portfolioAsset}
+          portfolioAssetDetail={
+            (dataTransformed || []) as unknown as PortfolioAsset[]
+          }
           tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
           onSearch={setQuery}
           onSelectToken={handleSelectToken}
