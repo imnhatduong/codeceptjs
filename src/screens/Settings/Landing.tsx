@@ -1,8 +1,7 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { XStack, YStack } from 'tamagui';
 import { setStringAsync } from 'expo-clipboard';
-import { useEffect } from 'react';
 
 // Constants
 import { ChainClassification, ChainSymbol, SCREENS } from '@/constants';
@@ -20,7 +19,7 @@ import {
 } from '@tamagui/lucide-icons';
 
 // Hooks
-import { useAuth } from '@/hooks';
+import { useAuth, useWallets } from '@/hooks';
 
 // Utils
 import { truncateCode } from '@/utils';
@@ -34,13 +33,9 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 type SettingsProps = BottomTabScreenNavigationProps<typeof SCREENS.SETTINGS>;
 
 export const SettingsScreen = ({ navigation }: SettingsProps) => {
-  const { data: wallets, refetch } = useGetWallets(false);
+  const { refetch } = useGetWallets(false);
   const { refetch: refetchMFA } = useGetMFA();
-
-  const activeWallets = useMemo(
-    () => wallets?.filter(wallet => wallet.isActive),
-    [wallets],
-  );
+  const { activeWallets } = useWallets();
 
   useFocusEffect(
     useCallback(() => {

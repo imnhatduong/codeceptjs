@@ -50,10 +50,14 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
         width="$full"
         onPress={handleOpenSheet}>
         <XStack alignItems="center">
-          <XStack width="$6" height="$6" alignItems="center" marginRight="$2">
-            {defaultValue?.icon}
-          </XStack>
-          <Text weight="medium">{truncateCode(selectedOption)}</Text>
+          {selectedOption && (
+            <XStack width="$6" height="$6" alignItems="center" marginRight="$2">
+              {defaultValue?.icon}
+            </XStack>
+          )}
+          <Text weight="medium">
+            {selectedOption ? truncateCode(selectedOption) : 'Connect a wallet'}
+          </Text>
         </XStack>
         <ChevronDown size={18} />
       </XStack>

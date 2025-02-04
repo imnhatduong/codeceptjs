@@ -2,9 +2,13 @@ import { ChainSymbol } from '../constants';
 import { Wallet } from '@/interfaces';
 import { JwtVerifiedCredential } from '@dynamic-labs/sdk-api-core';
 
-const getFractionDigits = (amount: number) => {
-  if (amount === 0) return 0;
-  if (Math.abs(amount) >= 1) return 2;
+export const getFractionDigits = (amount: number): number => {
+  if (amount === 0) {
+    return 0;
+  }
+  if (Math.abs(amount) >= 1) {
+    return 2;
+  }
 
   const leadingZeros = Math.floor(Math.abs(Math.log10(Math.abs(amount))));
 

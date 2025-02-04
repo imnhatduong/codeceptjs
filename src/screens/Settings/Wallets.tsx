@@ -23,74 +23,26 @@ import {
 import { Copy } from '@tamagui/lucide-icons';
 
 // Apis
-import { useActivateWallet, useGetWallets } from '@/apis';
+import { useActivateWallet } from '@/apis';
 
 // Utils
-import {
-  formatAccountWallets,
-  truncateCode,
-  formatDynamicCredentialsToWallets,
-} from '@/utils';
+import { truncateCode } from '@/utils';
 
 // Services
-import { useDynamic } from '@/services';
 import { queryClient } from '@/configs';
+import { useWallets } from '@/hooks';
 
 export const WalletsScreen = () => {
-  const { data: wallets } = useGetWallets();
   const { mutateAsync: activateWallet } = useActivateWallet();
-  const { auth } = useDynamic();
-
-  const dynamicWallets = auth?.authenticatedUser?.verifiedCredentials
-    ? formatDynamicCredentialsToWallets(
-        auth?.authenticatedUser?.verifiedCredentials,
-      )
-    : null;
-
-  const activeWallets = useMemo(
-    () => formatAccountWallets(wallets || []),
-    [wallets],
-  );
-
-  const evmEmbeddedWallet = wallets
-    ?.filter(wallet => wallet.chainType === ChainSymbol.EVM)
-    .find(wallet => wallet.isEmbedded);
-
-  const solanaEmbeddedWallet = wallets
-    ?.filter(wallet => wallet.chainType === ChainSymbol.Solana)
-    .find(wallet => wallet.isEmbedded);
-
-  const evmActiveWalletAddress = activeWallets?.evmAddress;
-
-  const solanaActiveWalletAddress = activeWallets?.solanaAddress;
-
-  const defaultEvmActiveWallets = useMemo(
-    () => ({
-      value: evmActiveWalletAddress || '',
-      icon: activeWallets?.isEvmEmbedded ? (
-        <Logo width="$4.5" height="$4.5" />
-      ) : (
-        <XStack />
-      ),
-    }),
-    [activeWallets],
-  );
-
-  const defaultSolanaActiveWallets = {
-    value: solanaActiveWalletAddress || '',
-    icon: activeWallets?.isSolanaEmbedded ? (
-      <Logo width="$4.5" height="$4.5" />
-    ) : (
-      <XStack />
-    ),
-  };
-
-  const [selectedActiveEvmWallet, setSelectedActiveEvmWallet] = useState(
-    defaultEvmActiveWallets,
-  );
-  const [selectedActiveSolanaWallet, setSelectedActiveSolanaWallet] = useState(
-    defaultSolanaActiveWallets,
-  );
+  const {
+    defiWallets: wallets,
+    dynamicWallets,
+    evmEmbeddedWallet,
+    solanaEmbeddedWallet,
+    activeFormatDefiWallets,
+    evmActiveWalletAddress,
+    solanaActiveWalletAddress,
+  } = useWallets();
 
   const evmWalletsList =
     wallets
@@ -131,6 +83,34 @@ export const WalletsScreen = () => {
           ? wallet.publicAddress
           : wallet.eoaSignerAddress || '',
       })) || [];
+
+  const defaultEvmActiveWallets = useMemo(
+    () => ({
+      value: evmActiveWalletAddress || '',
+      icon: activeFormatDefiWallets?.isEvmEmbedded ? (
+        <Logo width="$4.5" height="$4.5" />
+      ) : (
+        <XStack />
+      ),
+    }),
+    [activeFormatDefiWallets],
+  );
+
+  const defaultSolanaActiveWallets = {
+    value: solanaActiveWalletAddress || '',
+    icon: activeFormatDefiWallets?.isSolanaEmbedded ? (
+      <Logo width="$4.5" height="$4.5" />
+    ) : (
+      <XStack />
+    ),
+  };
+
+  const [selectedActiveEvmWallet, setSelectedActiveEvmWallet] = useState(
+    defaultEvmActiveWallets,
+  );
+  const [selectedActiveSolanaWallet, setSelectedActiveSolanaWallet] = useState(
+    defaultSolanaActiveWallets,
+  );
 
   const handleCopyToClipboard = async (address: string) => {
     await setStringAsync(address);

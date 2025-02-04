@@ -24,4 +24,6 @@ export function keyBy<T>(
   );
 }
 
-export const isEmptyObject = (object: any) => Object.keys(object).length === 0;
+export const isEmptyObject = (obj: object): boolean => {
+  return Object.keys(obj).length === 0;
+};

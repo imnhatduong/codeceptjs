@@ -110,7 +110,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   useFocusEffect(
     useCallback(() => {
       refetch();
-    }, []),
+    }, [refetch]),
   );
 
   // Add this function to validate dates
