@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 // Logic
 import { getHintValue, getReadOnlyValue } from '@/utils/swap';
@@ -33,18 +33,24 @@ type Props = {
   hasSwapUSD?: boolean;
   readOnly?: boolean;
   isPending?: boolean;
+  isShowKeyboardToolbar?: boolean;
+  quickInputAmount?: number;
   selectedToken?: AssetDetailsResult;
   quote?: Quote | null;
   onSelectToken: (tokenId: string, chainId?: string) => void;
   onValueChange?: (value: number) => void;
+  onQuickInputChange?: (value: number) => void;
 };
 
 export const SwapItem = ({
   hasSwapUSD = false,
   readOnly = false,
+  isShowKeyboardToolbar = false,
   selectedToken,
+  quickInputAmount = 0,
   quote,
   onValueChange,
+  onQuickInputChange,
   onSelectToken,
 }: Props) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -81,6 +87,15 @@ export const SwapItem = ({
     () => (onValueChange ? debounce(onValueChange, 500) : null),
     [onValueChange],
   );
+
+  useEffect(() => {
+    if (quickInputAmount > 0) {
+      setInputValue(quickInputAmount);
+      onValueChange?.(quickInputAmount);
+      setShowUSD(false);
+      onQuickInputChange?.(0);
+    }
+  }, [onQuickInputChange, onValueChange, quickInputAmount]);
 
   const handleInputValueChange = (value: string) => {
     const tokenAmount = showUSD
@@ -223,11 +238,13 @@ export const SwapItem = ({
             }}
             keyboardType="decimal-pad"
             inputMode="decimal"
-            returnKeyType="done"
             placeholder="0"
             value={readOnly ? readOnlyValue.toString() : inputValue.toString()}
             {...(showUSD && {
               prefix: '$',
+            })}
+            {...(!isShowKeyboardToolbar && {
+              returnKeyType: 'done',
             })}
             maxLength={20}
             hintText={hintValue.toString() || ''}

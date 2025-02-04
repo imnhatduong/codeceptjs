@@ -50,6 +50,7 @@ import {
 } from '@/utils/swap';
 import { formatAccountWallets, limitDecimals } from '@/utils';
 import { useAccount, useHasSolanaWallet } from '@/hooks';
+import { AutoFillAmount } from '@/components/AutoFillAmount';
 
 type SwapTokensScreenProps = SwapStackScreenProps<typeof SCREENS.SWAP_TOKEN>;
 
@@ -70,6 +71,7 @@ export const SwapTokensScreen = ({
     useShallow(state => [state.setCurrentQuote, state.setRoutePreview]),
   );
   const { isEoa } = useAccount();
+  const [quickInputAmount, setQuickInputAmount] = useState(0);
 
   /**
    * Prevent external wallet from accessing the swap
@@ -186,6 +188,7 @@ export const SwapTokensScreen = ({
   const minimumTokenAmount = inputToken
     ? (MINIMUM_SWAP_AMOUNT_USD / inputToken.marketData.currentPriceUsd) * 1.001 // Buffer amount to ensure it is above the minimum
     : '';
+  const isShowKeyboardToolbar = !!inputTokenId;
 
   // Prefetch swap information every 60 seconds to get the latest value
   useEffect(() => {
@@ -284,149 +287,165 @@ export const SwapTokensScreen = ({
     quoteError,
   ]);
 
+  const handleAutoFill = useCallback(
+    (percent: number) => {
+      const amount =
+        Number.parseFloat(portfolioInputAsset?.amount || '') * percent;
+
+      setQuickInputAmount(amount);
+    },
+    [portfolioInputAsset?.amount],
+  );
+
   return (
-    <MainLayout>
-      {hasExternalWallet ? (
-        <XStack
-          mt="$4"
-          bg="$orange40"
-          p="$4"
-          mx="$6"
-          borderRadius="$4"
-          bw={1}
-          borderColor="$orange30">
-          <Text>
-            External wallet swaps are not supported on the mobile app. Please
-            use the web app to complete your swap.
-          </Text>
-        </XStack>
-      ) : (
-        <YStack
-          flex={1}
-          flexBasis={0}
-          w="$full"
-          px="$6"
-          justifyContent="space-between">
-          <YStack>
-            <SwapItem
-              key={inputTokenId}
-              hasSwapUSD
-              selectedToken={inputToken}
-              quote={quote}
-              onSelectToken={handleSelectInputToken}
-              onValueChange={setInputValue}
-            />
-            <YStack justifyContent="center" alignItems="center">
-              <XStack
-                w="$10"
-                h="$10"
-                justifyContent="center"
-                alignItems="center"
-                t={-12}
-                borderRadius="$circle"
-                bg="$primary"
-                zIndex="$1"
-                position="absolute">
-                <TouchableOpacity onPress={handleSwitchAssets}>
-                  <ArrowDownUp size={20} />
-                </TouchableOpacity>
-              </XStack>
-            </YStack>
-            <Stack mt="$4">
+    <>
+      <MainLayout>
+        {hasExternalWallet ? (
+          <XStack
+            mt="$4"
+            bg="$orange40"
+            p="$4"
+            mx="$6"
+            borderRadius="$4"
+            bw={1}
+            borderColor="$orange30">
+            <Text>
+              External wallet swaps are not supported on the mobile app. Please
+              use the web app to complete your swap.
+            </Text>
+          </XStack>
+        ) : (
+          <YStack
+            flex={1}
+            flexBasis={0}
+            w="$full"
+            px="$6"
+            justifyContent="space-between">
+            <YStack>
               <SwapItem
-                key={outputTokenId}
-                selectedToken={outputToken}
-                readOnly
-                isPending={quoteFetching || isFlowFetching}
+                key={inputTokenId}
+                hasSwapUSD
+                isShowKeyboardToolbar={isShowKeyboardToolbar}
+                selectedToken={inputToken}
                 quote={quote}
-                onSelectToken={handleSelectOutputToken}
+                quickInputAmount={quickInputAmount}
+                onQuickInputChange={setQuickInputAmount}
+                onSelectToken={handleSelectInputToken}
+                onValueChange={setInputValue}
               />
-            </Stack>
-            {swapError && (
-              <XStack
-                mt="$4"
-                bg="$orange40"
-                p="$4"
-                borderRadius="$4"
-                bw={1}
-                borderColor="$orange30">
-                <Text size="small">{swapError}</Text>
-              </XStack>
-            )}
-          </YStack>
-          <YStack gap="$4">
-            {routePreview && quote ? (
-              <>
-                {!swapError && (
-                  <SwapRouting routePreview={routePreview} quote={quote} />
-                )}
-                <YStack alignContent="center" justifyContent="center">
-                  <Button disabled={swappingDisabled} onPress={handleSwap}>
-                    <Text
-                      weight="bold"
-                      color={swappingDisabled ? '$green85' : '$black10'}>
-                      Swap
+              <YStack justifyContent="center" alignItems="center">
+                <XStack
+                  w="$10"
+                  h="$10"
+                  justifyContent="center"
+                  alignItems="center"
+                  t={-12}
+                  borderRadius="$circle"
+                  bg="$primary"
+                  zIndex="$1"
+                  position="absolute">
+                  <TouchableOpacity onPress={handleSwitchAssets}>
+                    <ArrowDownUp size={20} />
+                  </TouchableOpacity>
+                </XStack>
+              </YStack>
+              <Stack mt="$4">
+                <SwapItem
+                  key={outputTokenId}
+                  selectedToken={outputToken}
+                  readOnly
+                  isPending={quoteFetching || isFlowFetching}
+                  quote={quote}
+                  onSelectToken={handleSelectOutputToken}
+                />
+              </Stack>
+              {swapError && (
+                <XStack
+                  mt="$4"
+                  bg="$orange40"
+                  p="$4"
+                  borderRadius="$4"
+                  bw={1}
+                  borderColor="$orange30">
+                  <Text size="small">{swapError}</Text>
+                </XStack>
+              )}
+            </YStack>
+            <YStack gap="$4">
+              {routePreview && quote ? (
+                <>
+                  {!swapError && (
+                    <SwapRouting routePreview={routePreview} quote={quote} />
+                  )}
+                  <YStack alignContent="center" justifyContent="center">
+                    <Button disabled={swappingDisabled} onPress={handleSwap}>
+                      <Text
+                        weight="bold"
+                        color={swappingDisabled ? '$green85' : '$black10'}>
+                        Swap
+                      </Text>
+                    </Button>
+                    <TouchableOpacity
+                      style={{
+                        position: 'absolute',
+                        top: 0,
+                        bottom: 0,
+                        right: 0,
+                        zIndex: 1,
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}
+                      onPress={handleShowSetting}>
+                      <XStack
+                        px="$4"
+                        borderLeftWidth="$px"
+                        borderLeftColor="$green85">
+                        <Settings2
+                          size={20}
+                          color={swappingDisabled ? 'white' : '$black10'}
+                        />
+                      </XStack>
+                    </TouchableOpacity>
+                  </YStack>
+                </>
+              ) : (
+                <XStack>
+                  <Button disabled isLoading={quoteFetching || isFlowFetching}>
+                    <Text weight="bold" color="$green85">
+                      Select a token
                     </Text>
                   </Button>
-                  <TouchableOpacity
-                    style={{
-                      position: 'absolute',
-                      top: 0,
-                      bottom: 0,
-                      right: 0,
-                      zIndex: 1,
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}
+                  <XStack
+                    top={0}
+                    bottom={0}
+                    right={0}
+                    alignItems="center"
+                    justifyContent="center"
+                    gap="$1"
+                    zIndex={1}
+                    position="absolute"
                     onPress={handleShowSetting}>
                     <XStack
                       px="$4"
                       borderLeftWidth="$px"
                       borderLeftColor="$green85">
-                      <Settings2
-                        size={20}
-                        color={swappingDisabled ? 'white' : '$black10'}
-                      />
+                      <Settings2 size={20} />
                     </XStack>
-                  </TouchableOpacity>
-                </YStack>
-              </>
-            ) : (
-              <XStack>
-                <Button disabled isLoading={quoteFetching || isFlowFetching}>
-                  <Text weight="bold" color="$green85">
-                    Select a token
-                  </Text>
-                </Button>
-                <XStack
-                  top={0}
-                  bottom={0}
-                  right={0}
-                  alignItems="center"
-                  justifyContent="center"
-                  gap="$1"
-                  zIndex={1}
-                  position="absolute"
-                  onPress={handleShowSetting}>
-                  <XStack
-                    px="$4"
-                    borderLeftWidth="$px"
-                    borderLeftColor="$green85">
-                    <Settings2 size={20} />
                   </XStack>
                 </XStack>
-              </XStack>
+              )}
+            </YStack>
+
+            {showSetting && (
+              <TransactionSetting
+                isOpen={showSetting}
+                onOpenChange={setShowSetting}
+              />
             )}
           </YStack>
-
-          {showSetting && (
-            <TransactionSetting
-              isOpen={showSetting}
-              onOpenChange={setShowSetting}
-            />
-          )}
-        </YStack>
-      )}
-    </MainLayout>
+        )}
+      </MainLayout>
+      {isShowKeyboardToolbar && <AutoFillAmount onAutoFill={handleAutoFill} />}
+    </>
   );
 };

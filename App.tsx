@@ -13,6 +13,7 @@ import {
 } from '@expo-google-fonts/manrope';
 import * as SplashScreen from 'expo-splash-screen';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
 
 // Navigation
 import { Navigation } from './src/navigation';
@@ -67,26 +68,28 @@ const App = () => {
     <>
       <dynamicClient.reactNative.WebView />
 
-      <TamaguiProvider config={config}>
-        <StatusBar
-          barStyle="light-content"
-          backgroundColor="transparent"
-          translucent={true}
-        />
-        <QueryClientProvider client={queryClient}>
-          <GestureHandlerRootView>
-            <Navigation onReady={SplashScreen.hideAsync} />
-          </GestureHandlerRootView>
-        </QueryClientProvider>
+      <StatusBar
+        barStyle="light-content"
+        backgroundColor="transparent"
+        translucent={true}
+      />
+      <KeyboardProvider>
+        <TamaguiProvider config={config}>
+          <QueryClientProvider client={queryClient}>
+            <GestureHandlerRootView>
+              <Navigation onReady={SplashScreen.hideAsync} />
+            </GestureHandlerRootView>
+          </QueryClientProvider>
 
-        <DialogBase
-          open={hasAuthError}
-          title="Authentication failed."
-          message="Please log in with your email or social account."
-          buttonLabel="OK"
-          onPress={logout}
-        />
-      </TamaguiProvider>
+          <DialogBase
+            open={hasAuthError}
+            title="Authentication failed."
+            message="Please log in with your email or social account."
+            buttonLabel="OK"
+            onPress={logout}
+          />
+        </TamaguiProvider>
+      </KeyboardProvider>
     </>
   );
 };
