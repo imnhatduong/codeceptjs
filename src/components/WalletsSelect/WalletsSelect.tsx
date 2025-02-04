@@ -3,8 +3,7 @@ import { XStack } from 'tamagui';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { truncateCode } from '@/utils';
-import { ChevronDown } from '@tamagui/lucide-icons';
-import { CheckIcon } from '@/icons';
+import { Check, ChevronDown } from '@tamagui/lucide-icons';
 
 export interface SelectValue {
   icon: JSX.Element;
@@ -79,7 +78,7 @@ export const WalletsSelect: React.FC<WalletsSelectProps> = ({
               </XStack>
               <Text>{truncateCode(option.value)}</Text>
             </XStack>
-            {selectedOption === option.value && <CheckIcon />}
+            {selectedOption === option.value && <Check size={20} />}
           </XStack>
         ))}
       </Sheet>

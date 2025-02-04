@@ -1,13 +1,12 @@
 import { useState } from 'react';
 import { Image, Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
-import { Search } from '@tamagui/lucide-icons';
+import { ChevronRight, Search, X } from '@tamagui/lucide-icons';
 import { FlashList } from '@shopify/flash-list';
 import { Faction } from '@defi-app/sdk';
 
 // Component
 import { BlurredContent, DegenRankLabel, InputField, Text } from '@/components';
 import { DegenArenaLayout } from '@/layouts';
-import { ChevronRightIcon, CloseIcon } from '@/icons';
 
 // Constants
 import { SCREENS } from '@/constants';
@@ -119,7 +118,7 @@ export const DegenArenaFactionSearchScreen = ({
               </Text>
             </YStack>
           </XStack>
-          <ChevronRightIcon width="$4.5" height="$4.5" color="$white10" />
+          <ChevronRight size={18} />
         </XStack>
       </BlurredContent>
     );
@@ -141,7 +140,7 @@ export const DegenArenaFactionSearchScreen = ({
               value={value}
               leftElement={<Search />}
               {...(value && {
-                rightElement: <CloseIcon onPress={handleClearSearch} />,
+                rightElement: <X size={24} onPress={handleClearSearch} />,
               })}
               onChangeText={handleChangeValue}
             />

@@ -1,7 +1,7 @@
 import { Accordion, Square, XStack } from 'tamagui';
 
 // Icons
-import { ChevronDownIcon } from '@/icons';
+import { ChevronDown } from '@tamagui/lucide-icons';
 
 // Components
 import { Text } from '../Text';
@@ -33,7 +33,7 @@ export const AccordionList = ({ items }: AccordionListProps) => (
                 {item.title}
               </Text>
               <Square animation="quick" rotate={open ? '180deg' : '0deg'}>
-                <ChevronDownIcon />
+                <ChevronDown size={20} />
               </Square>
             </XStack>
           )}

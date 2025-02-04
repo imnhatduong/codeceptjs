@@ -1,8 +1,8 @@
 import { Controller, useForm } from 'react-hook-form';
 import { Button, InputField } from '@/components';
-import { ArrowShortRightIcon } from '@/icons';
 import { useSendOTPEmail } from '@/apis';
 import { ERROR_MESSAGES, REGEX } from '@/constants';
+import { ArrowRight } from '@tamagui/lucide-icons';
 
 interface LoginWithEmail {
   onLoginSuccess: (value: string) => void;
@@ -73,7 +73,7 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
               }}
               isLoading={isPending}
               onPress={handleSubmit(handleLoginWithEmail)}>
-              <ArrowShortRightIcon />
+              <ArrowRight size={18} />
             </Button>
           }
           onBlur={onBlur}

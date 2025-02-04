@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { WalletIcon } from '@/icons';
 import { DEFAULT_EXTERNAL_WALLETS } from '@/constants';
 import { XStack, YStack } from 'tamagui';
 import { Button } from '../Button';
 import { Sheet } from '../Sheet';
 import { Text } from '../Text';
+import { Wallet } from '@tamagui/lucide-icons';
+import { colors } from '@/themes/colors';
 
 interface ConnectWalletProps {
   onConnectWallet: () => void;
@@ -24,7 +25,9 @@ export const ConnectWallet = ({ onConnectWallet }: ConnectWalletProps) => {
 
   return (
     <>
-      <Button startIcon={<WalletIcon />} onPress={handleOpenSheet}>
+      <Button
+        startIcon={<Wallet size={18} color={colors.black10} />}
+        onPress={handleOpenSheet}>
         Deposit from your wallet
       </Button>
       <Sheet

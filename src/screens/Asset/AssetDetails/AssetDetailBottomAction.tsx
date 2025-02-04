@@ -1,4 +1,5 @@
-import { ArrowShortDownIcon, ArrowShortUpIcon, ArrowUpDownIcon } from '@/icons';
+import { ArrowDown, ArrowUp, ArrowUpDown } from '@tamagui/lucide-icons';
+
 import { XStack } from 'tamagui';
 
 interface AssetDetailBottomActionProps {
@@ -15,17 +16,17 @@ export const AssetDetailBottomAction = ({
   const bottomActions = [
     {
       label: 'Deposit',
-      icon: <ArrowShortDownIcon />,
+      icon: <ArrowDown size={20} />,
       onPress: onPressDeposit,
     },
     {
       label: 'Swap',
-      icon: <ArrowUpDownIcon />,
+      icon: <ArrowUpDown size={20} />,
       onPress: onPressSwap,
     },
     {
       label: 'Withdraw',
-      icon: <ArrowShortUpIcon />,
+      icon: <ArrowUp size={20} />,
       onPress: onPressWithdraw,
     },
   ];

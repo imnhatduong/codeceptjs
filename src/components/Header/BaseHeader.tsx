@@ -6,7 +6,8 @@ import { NativeStackHeaderProps } from '@react-navigation/native-stack';
 import { STATUS_BAR_SPACE } from '@/constants';
 
 // Icons
-import { ArrowLeftIcon, Logo } from '@/icons';
+import { ArrowLeft } from '@tamagui/lucide-icons';
+import { Logo } from '@/icons';
 
 export const BaseHeader = (props: NativeStackHeaderProps) => {
   const insets = useSafeAreaInsets();
@@ -21,7 +22,7 @@ export const BaseHeader = (props: NativeStackHeaderProps) => {
         marginBottom="$4.5">
         <Stack minWidth="$4">
           <Stack onPress={navigation.goBack}>
-            <ArrowLeftIcon />
+            <ArrowLeft size={24} />
           </Stack>
         </Stack>
         <Logo />

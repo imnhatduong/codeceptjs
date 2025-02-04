@@ -11,12 +11,12 @@ import { BottomTabScreenNavigationProps } from '@/interfaces';
 // Components
 import { Button, InputField, PriceChart, ChainSelect } from '@/components';
 import {
-  ArrowDownWideIcon,
-  ArrowUpWideIcon,
-  LineChartIcon,
-  PieChartIcon,
-} from '@/icons';
-import { Search } from '@tamagui/lucide-icons';
+  Search,
+  ArrowDownWideNarrow,
+  ArrowUpWideNarrow,
+  ChartLine,
+  ChartPie,
+} from '@tamagui/lucide-icons';
 import { PortfolioAssetList } from './PortfolioAssetList';
 import { PortfolioThresholdAmount } from './PortfolioThresholdAmount';
 import { MainLayout } from '@/layouts';
@@ -224,7 +224,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                     minHeight="auto"
                     backgroundColor="$white70"
                     onPress={() => setIsDescending(!isDescending)}>
-                    {isDescending ? <ArrowDownWideIcon /> : <ArrowUpWideIcon />}
+                    {isDescending ? (
+                      <ArrowDownWideNarrow size={18} />
+                    ) : (
+                      <ArrowUpWideNarrow size={18} />
+                    )}
                   </Button>
                   <XStack h="$4" w="$px" bg="$green90" />
                   <PortfolioThresholdAmount
@@ -240,7 +244,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
                   minHeight="auto"
                   backgroundColor="$white70"
                   onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
-                  {isShowMarketValue ? <LineChartIcon /> : <PieChartIcon />}
+                  {isShowMarketValue ? (
+                    <ChartLine size={18} />
+                  ) : (
+                    <ChartPie size={18} />
+                  )}
                 </Button>
               </XStack>
 

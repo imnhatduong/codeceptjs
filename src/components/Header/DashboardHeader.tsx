@@ -7,7 +7,7 @@ import { BottomTabHeaderProps } from '@react-navigation/bottom-tabs';
 import { QUERY_KEY, SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Icons
-import { ArrowLeftIcon, CloseIcon } from '@/icons';
+import { ArrowLeft, X } from '@tamagui/lucide-icons';
 
 // Components
 import { Text } from '../Text';
@@ -57,7 +57,7 @@ export const DashboardHeader = (
         <Stack minWidth="$4">
           {hasBack && (
             <Stack onPress={handleGoBack}>
-              <ArrowLeftIcon />
+              <ArrowLeft size={24} />
             </Stack>
           )}
         </Stack>
@@ -67,7 +67,7 @@ export const DashboardHeader = (
         <Stack minWidth="$4">
           {hasCloseIcon && (
             <Stack onPress={handleClose}>
-              <CloseIcon />
+              <X size={24} />
             </Stack>
           )}
         </Stack>

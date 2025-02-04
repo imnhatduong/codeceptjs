@@ -19,12 +19,11 @@ import { DEFAULT_CHAIN_LIST } from '@/constants';
 // Components
 import { XStack, YStack, Image, debounce } from 'tamagui';
 import { TouchableOpacity } from 'react-native';
-import { ChevronDownIcon } from '@/icons';
 import { InputField } from '../InputField';
 import { TokenSelection } from '../TokenSelection';
 import { Text } from '../Text';
 import { Sheet } from '../Sheet';
-import { ArrowLeftRight } from '@tamagui/lucide-icons';
+import { ArrowLeftRight, ChevronDown } from '@tamagui/lucide-icons';
 import { Button } from '../Button';
 
 // Interfaces
@@ -113,7 +112,7 @@ export const SwapItem = ({
       onSelectToken(tokenId, selectedChain?.chainId?.toString());
       handleCloseSheet();
     },
-    [onSelectToken, handleCloseSheet],
+    [onSelectToken, selectedChain?.chainId, handleCloseSheet],
   );
 
   const handleClearSearch = useCallback(() => setQuery(''), []);
@@ -196,7 +195,7 @@ export const SwapItem = ({
           ) : (
             <Text>Select token</Text>
           )}
-          <ChevronDownIcon color="white" />
+          <ChevronDown size={20} />
         </XStack>
       </TouchableOpacity>
 

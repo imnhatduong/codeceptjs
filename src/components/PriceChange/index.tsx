@@ -1,7 +1,8 @@
 import { Text } from '../Text';
-import { ArrowUpRightIcon, ArrowDownRightIcon } from '@/icons';
+import { ArrowDownRight, ArrowUpRight } from '@tamagui/lucide-icons';
 import { formatPercent } from '@/utils';
 import { GetProps, XStack } from 'tamagui';
+import { colors } from '@/themes/colors';
 
 interface PriceChangeProps extends GetProps<typeof Text> {
   changePercent: number;
@@ -13,9 +14,9 @@ export const PriceChange = ({ changePercent, ...props }: PriceChangeProps) => {
   return (
     <XStack gap="$1" alignItems="center">
       {isNegative ? (
-        <ArrowDownRightIcon width="$3.5" height="$3.5" />
+        <ArrowDownRight size={14} color={colors.red10} />
       ) : (
-        <ArrowUpRightIcon width="$3.5" height="$3.5" />
+        <ArrowUpRight size={14} color={colors.green10} />
       )}
 
       <Text size="small" color={isNegative ? '$red10' : '$green10'} {...props}>

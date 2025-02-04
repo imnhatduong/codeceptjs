@@ -1,8 +1,7 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { View, XStack, YStack, Image, Circle } from 'tamagui';
-import { Route } from '@tamagui/lucide-icons';
+import { CircleAlert, Route } from '@tamagui/lucide-icons';
 
-import { WarningIcon } from '@/icons';
 import { MainLayout } from '@/layouts';
 import { Button, SwapProgress, Text } from '@/components';
 import { getIconByChainId, limitDecimals, uniq } from '@/utils';
@@ -317,7 +316,7 @@ export const SwapInProgressScreen = ({}: SwapInProgressScreenProps) => {
 
         <XStack w="$full" p="$4" borderRadius="$5" gap="$3" bg="$white70">
           <View mt="$0.5">
-            <WarningIcon />
+            <CircleAlert size={16} />
           </View>
           <Text size="small" opacity={0.8} flex={1}>
             Don&#39;t close the app until trade is complete. Closing the app

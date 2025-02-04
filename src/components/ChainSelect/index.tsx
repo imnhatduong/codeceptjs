@@ -8,7 +8,8 @@ import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 
 // Icons
-import { ChevronDownIcon, TokenAllIcon } from '@/icons';
+import { ChevronDown } from '@tamagui/lucide-icons';
+import { TokenAllIcon } from '@/icons';
 
 // Utils
 import { getChainName, getIconByChainId } from '@/utils';
@@ -50,7 +51,7 @@ export const ChainSelect = ({
         borderRadius="$0"
         {...(!showTriggerIconOnly && {
           startIcon: getIconByChainId(selectedChainId),
-          endIcon: <ChevronDownIcon />,
+          endIcon: <ChevronDown size={20} />,
           borderBottomWidth: '$px',
           borderBottomColor: '$borderPrimary',
           p: '$4.5',

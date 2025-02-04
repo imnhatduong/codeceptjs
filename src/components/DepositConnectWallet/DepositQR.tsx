@@ -6,7 +6,7 @@ import QRCode from 'react-native-qrcode-svg';
 import { Text } from '../Text';
 import { CopyButton } from '../CopyButton';
 import { ChainSelect } from '../ChainSelect';
-import { WarningIcon } from '@/icons';
+import { CircleAlert } from '@tamagui/lucide-icons';
 
 // Constants
 import { AssetAddress, Wallet } from '@/interfaces';
@@ -129,7 +129,7 @@ export const DepositQR = ({
           gap="$3"
           bg="$white70">
           <View mt="$0.5">
-            <WarningIcon />
+            <CircleAlert size={16} />
           </View>
           <Text size="small" opacity={0.8} flex={1}>
             Only deposit {selectedToken?.toUpperCase()} on{' '}

@@ -1,8 +1,4 @@
-import {
-  ArrowRightLeftIcon,
-  ArrowShortDownIcon,
-  ArrowShortUpIcon,
-} from '@/icons';
+import { ArrowRightLeft, ArrowDown, ArrowUp } from '@tamagui/lucide-icons';
 
 export enum FILTER_TIME {
   ALL_TIME = 'all',
@@ -51,15 +47,15 @@ export const TRANSACTION_FILTER_TYPE = [
     value: 'All',
   },
   {
-    icon: <ArrowRightLeftIcon width="$4.5" height="$4.5" />,
+    icon: <ArrowRightLeft size={18} />,
     value: 'SWAP',
   },
   {
-    icon: <ArrowShortDownIcon width="$4.5" height="$4.5" />,
+    icon: <ArrowDown size={18} />,
     value: 'DEPOSIT',
   },
   {
-    icon: <ArrowShortUpIcon width="$4.5" height="$4.5" />,
+    icon: <ArrowUp size={18} />,
     value: 'TRANSFER',
   },
 ];

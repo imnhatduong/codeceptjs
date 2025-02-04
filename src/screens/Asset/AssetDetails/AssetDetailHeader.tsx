@@ -11,8 +11,7 @@ import { useTokenDetails } from '@/apis';
 // Components
 import { Button } from '@/components';
 import { AddressPicker } from './AddressPicker';
-import { CandleStickChartIcon, CloseIcon, LineChartIcon } from '@/icons';
-import { Search } from '@tamagui/lucide-icons';
+import { ChartCandlestick, ChartLine, Search, X } from '@tamagui/lucide-icons';
 
 type AssetDetailParams = {
   apiSymbol: string;
@@ -70,9 +69,9 @@ export const AssetDetailHeader = ({
             backgroundColor="$white70"
             onPress={handlePress}>
             {isShowCandleStickChart ? (
-              <CandleStickChartIcon />
+              <ChartCandlestick size={18} />
             ) : (
-              <LineChartIcon />
+              <ChartLine size={18} />
             )}
           </Button>
         )}
@@ -82,7 +81,7 @@ export const AssetDetailHeader = ({
         onPress={() => {
           navigation.goBack();
         }}>
-        <CloseIcon width="$6" height="$6" />
+        <X size={24} />
       </XStack>
     </XStack>
   );

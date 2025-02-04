@@ -1,14 +1,13 @@
 import { ReactNode } from 'react';
-import { XStack, XStackProps } from 'tamagui';
+import { GetProps, XStack, XStackProps } from 'tamagui';
 import { setStringAsync } from 'expo-clipboard';
-
+import { Copy } from '@tamagui/lucide-icons';
 import { Text } from '../Text';
-import { CopyIcon, SvgFactoryProps } from '@/icons';
 
 interface CopyButtonProps extends XStackProps {
   value: string;
   children?: ReactNode;
-  iconProps?: SvgFactoryProps;
+  iconProps?: GetProps<typeof Copy>;
 }
 
 export const CopyButton = ({
@@ -38,7 +37,7 @@ export const CopyButton = ({
           Copy
         </Text>
       )}
-      <CopyIcon mt="$2" {...iconProps} />
+      <Copy size={16} {...iconProps} />
     </XStack>
   );
 };

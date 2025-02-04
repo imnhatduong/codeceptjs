@@ -27,17 +27,19 @@ import {
 } from '@/screens';
 import { PortfolioHeader } from '@/screens/Home/PortfolioHeader';
 import { FullscreenLoading, Sheet, Text } from '@/components';
+import { Logo } from '@/icons';
 import {
-  Logo,
-  UserIcon,
-  ChevronRightIcon,
-  ArrowRightLeftIcon,
-  TrendingUpIcon,
-  CandleStickChartIcon,
-  ArrowShortUpIcon,
-  ArrowShortDownIcon,
-} from '@/icons';
-import { Clock, Search, Swords } from '@tamagui/lucide-icons';
+  Clock,
+  Search,
+  Swords,
+  ArrowRightLeft,
+  ArrowDown,
+  ArrowUp,
+  ChevronRight,
+  ChartCandlestick,
+  TrendingUp,
+  User,
+} from '@tamagui/lucide-icons';
 import { DegenArenaOnboardingNavigator } from './DegenArenaOnboardingNavigator';
 import { useShallow } from 'zustand/shallow';
 import { useIsUserEnrolledInArena } from '@/apis/points';
@@ -60,7 +62,7 @@ const TabBarIconMaps = {
     />
   ),
   [SCREENS.HISTORY]: (color: string) => <Clock color={color} />,
-  [SCREENS.SETTINGS]: (color: string) => <UserIcon color={color} />,
+  [SCREENS.SETTINGS]: (color: string) => <User color={color} />,
 };
 
 const renderTabBarIcon =
@@ -88,33 +90,33 @@ const TAB_BAR_MORE_ACTIONS = [
   {
     label: 'Swap',
     description: 'Exchange one asset for another',
-    icon: ArrowRightLeftIcon,
+    icon: <ArrowRightLeft size={20} />,
     destination: SCREENS.SWAP_STACK,
   },
   {
     label: 'Earn',
     description: 'Grow your assets by earning interest',
-    icon: TrendingUpIcon,
+    icon: <TrendingUp size={20} />,
     destination: SCREENS.SWAP_STACK,
     isComingSoon: true,
   },
   {
     label: 'Trade',
     description: 'Grow your assets by earning interest',
-    icon: CandleStickChartIcon,
+    icon: <ChartCandlestick size={20} />,
     destination: SCREENS.SWAP_STACK,
     isComingSoon: true,
   },
   {
     label: 'Deposit',
     description: 'Deposit crypto or cash',
-    icon: ArrowShortDownIcon,
+    icon: <ArrowDown size={20} />,
     destination: SCREENS.DEPOSIT_STACK,
   },
   {
     label: 'Withdraw',
     description: 'Withdraw crypto or cash',
-    icon: ArrowShortUpIcon,
+    icon: <ArrowUp size={20} />,
     destination: SCREENS.WITHDRAW_STACK,
   },
 ];
@@ -276,7 +278,7 @@ export const BottomTabNavigation = ({
           onOpenChange={setIsOpenSheet}>
           {TAB_BAR_MORE_ACTIONS.map(
             (
-              { label, description, icon: Icon, isComingSoon, destination },
+              { label, description, icon, isComingSoon, destination },
               index,
             ) => (
               <XStack
@@ -304,7 +306,7 @@ export const BottomTabNavigation = ({
                     alignItems="center"
                     justifyContent="center"
                     opacity={isComingSoon ? 0.5 : 1}>
-                    <Icon />
+                    {icon}
                   </XStack>
 
                   <YStack gap="$1">
@@ -328,7 +330,7 @@ export const BottomTabNavigation = ({
                   </YStack>
                 </XStack>
 
-                <ChevronRightIcon />
+                <ChevronRight size={18} color={colors.black30} />
               </XStack>
             ),
           )}

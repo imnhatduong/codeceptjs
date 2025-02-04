@@ -6,12 +6,8 @@ import { ChainSelect } from '../ChainSelect';
 import { useState } from 'react';
 import { ASSET_DETAIL_MOCK, ASSET_MOCK } from '@/mocks/assets';
 import { truncateCode } from '@/utils';
-import {
-  ChevronDownIcon,
-  TokenEthereumIcon,
-  UnlinkIcon,
-  WalletMetaMaskIcon,
-} from '@/icons';
+import { ChevronDown, Unlink } from '@tamagui/lucide-icons';
+import { TokenEthereumIcon, WalletMetaMaskIcon } from '@/icons';
 import { Sheet } from '../Sheet';
 
 interface DepositTransferProps {
@@ -49,7 +45,7 @@ export const DepositTransfer = ({
             justifyContent="flex-start"
             textStyle={{ flex: 1 }}
             startIcon={<WalletMetaMaskIcon />}
-            endIcon={<UnlinkIcon />}
+            endIcon={<Unlink size={16} />}
             onPress={onUnlink}>
             {truncateCode(ASSET_DETAIL_MOCK.addresses[0].address)}
           </Button>
@@ -102,7 +98,7 @@ export const DepositTransfer = ({
                 shadowRadius={4}
                 elevationAndroid={4}
                 startIcon={<TokenEthereumIcon width="$5" height="$5" />}
-                endIcon={<ChevronDownIcon color="$white10" />}
+                endIcon={<ChevronDown size={20} />}
                 textStyle={{ weight: 'medium' }}
                 onPress={handleOpenSelectToken}>
                 {selectedToken.symbol}

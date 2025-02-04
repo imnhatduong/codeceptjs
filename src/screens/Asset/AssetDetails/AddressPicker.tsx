@@ -1,8 +1,8 @@
 import { Popover, XStack, YStack } from 'tamagui';
 
 import { Button, CopyButton, Text } from '@/components';
-import { ChevronDownIcon } from '@/icons';
 import { getChainName, getIconByChainId, truncateCode } from '@/utils';
+import { ChevronDown } from '@tamagui/lucide-icons';
 
 type AddressPickerProps = {
   addresses: { address: string; chainId: string }[];
@@ -27,9 +27,7 @@ export const AddressPicker = ({ addresses }: AddressPickerProps) => {
           bg="$white70"
           value={displayedAddress}
           iconProps={{
-            mt: '$1',
-            width: '$3',
-            height: '$3',
+            size: 12,
           }}>
           {getIconByChainId(Number(displayedChainId), '$4')}
           <Text size="tiny" ml="$2" mr="$1">
@@ -44,7 +42,7 @@ export const AddressPicker = ({ addresses }: AddressPickerProps) => {
             minHeight="auto"
             borderRadius="$0"
             bg="$white70">
-            <ChevronDownIcon color="$white10" />
+            <ChevronDown size={16} />
           </Button>
         </Popover.Trigger>
       </XStack>
@@ -83,9 +81,7 @@ export const AddressPicker = ({ addresses }: AddressPickerProps) => {
               borderTopColor: '$borderPrimary',
             })}
             iconProps={{
-              mt: '$1',
-              width: '$5',
-              height: '$5',
+              size: 16,
               opacity: 0.8,
             }}>
             <XStack gap="$3" flex={1} alignItems="center">

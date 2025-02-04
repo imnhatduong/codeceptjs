@@ -8,7 +8,8 @@ import { LinearGradient } from 'tamagui/linear-gradient';
 import { SCREENS, STATUS_BAR_SPACE } from '@/constants';
 
 // Icons
-import { ArrowLeftIcon, Logo } from '@/icons';
+import { ArrowLeft } from '@tamagui/lucide-icons';
+import { Logo } from '@/icons';
 import { Button } from '@/components/Button';
 
 // Logic
@@ -63,7 +64,7 @@ export const OnboardingHeader = (props: NativeStackHeaderProps) => {
         <Stack minWidth="$4">
           {!disableBackButton && (
             <Stack onPress={navigation.goBack}>
-              <ArrowLeftIcon />
+              <ArrowLeft size={24} />
             </Stack>
           )}
         </Stack>

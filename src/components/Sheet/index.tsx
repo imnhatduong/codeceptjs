@@ -10,8 +10,7 @@ import {
 import { Button } from '../Button';
 import { Text } from '../Text';
 import { InputField } from '../InputField';
-import { CloseIcon } from '@/icons';
-import { Search } from '@tamagui/lucide-icons';
+import { Search, X } from '@tamagui/lucide-icons';
 
 interface SheetProps extends SheetBaseProps {
   isOpen: boolean;
@@ -87,7 +86,7 @@ export const Sheet = ({
                 {label}
               </Text>
               <Button variant="ghost" fit={true} onPress={handleCloseSheet}>
-                <CloseIcon />
+                <X size={24} />
               </Button>
             </XStack>
           )}

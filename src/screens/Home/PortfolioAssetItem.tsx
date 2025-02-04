@@ -1,7 +1,8 @@
 import { XStack, YStack, Image } from 'tamagui';
-import { ChevronRightIcon } from '@/icons';
 import { Text } from '@/components';
 import { formatCurrency, formatPercent, formatQuantity } from '@/utils';
+import { ChevronRight } from '@tamagui/lucide-icons';
+import { colors } from '@/themes/colors';
 
 interface PortfolioAssetItemProps {
   isShowMarketValue: boolean;
@@ -71,7 +72,7 @@ export const PortfolioAssetItem = ({
         </YStack>
       </XStack>
 
-      <ChevronRightIcon />
+      <ChevronRight size={18} color={colors.black30} />
     </XStack>
   );
 };

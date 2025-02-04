@@ -11,8 +11,7 @@ import { Button } from '../Button';
 import { Text } from '../Text';
 
 // Icons
-import { ChevronRightIcon, CloseIcon } from '@/icons';
-import { Search } from '@tamagui/lucide-icons';
+import { ChevronRight, Search, X } from '@tamagui/lucide-icons';
 
 // Interfaces
 import { AssetItem, ChainItem } from '@/interfaces';
@@ -20,6 +19,7 @@ import { PortfolioAsset } from '@defi-app/sdk/defi-app-sdk-types';
 
 // Utils
 import { debounce, formatQuantity, formatUsdShort } from '@/utils';
+import { colors } from '@/themes/colors';
 
 interface TokenSelectionProps {
   isLoading?: boolean;
@@ -128,7 +128,7 @@ export const TokenSelection = ({
               </Text>
             </YStack>
           )}
-          <ChevronRightIcon />
+          <ChevronRight size={18} color={colors.black30} />
         </XStack>
       </XStack>
     );
@@ -142,7 +142,7 @@ export const TokenSelection = ({
         value={value}
         leftElement={<Search />}
         rightElement={
-          onClearSearch && <CloseIcon onPress={handleClearSearch} />
+          onClearSearch && <X size={24} onPress={handleClearSearch} />
         }
         onChangeText={handleChangeValue}
       />

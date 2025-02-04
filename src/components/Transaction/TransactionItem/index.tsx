@@ -1,9 +1,15 @@
-import { ArrowRightLeftIcon, ChevronRightIcon, CloseIcon } from '@/icons';
 import { XStack, YStack, Image } from 'tamagui';
 import { Text } from '../../Text';
-import { Download, Upload } from '@tamagui/lucide-icons';
+import {
+  Download,
+  Upload,
+  ArrowRightLeft,
+  ChevronRight,
+  X,
+} from '@tamagui/lucide-icons';
 import { formatQuantity, formatTimeShort, formatAmountValue } from '@/utils';
 import { TransactionAsset } from '@/interfaces';
+import { colors } from '@/themes/colors';
 
 interface TransactionItemProps {
   type: string;
@@ -82,7 +88,7 @@ export const TransactionItem = ({
 
       case 'SWAP':
         return {
-          icon: <ArrowRightLeftIcon width="$4" height="$4" />,
+          icon: <ArrowRightLeft size={16} />,
           rightContent: (
             <YStack gap="$1">
               <XStack gap="$2" alignItems="center">
@@ -160,7 +166,7 @@ export const TransactionItem = ({
           alignItems="center"
           justifyContent="center">
           {isFailed ? (
-            <CloseIcon width="$4" height="$4" color="$red15" />
+            <X size={16} color={colors.red15} />
           ) : (
             generateTransactionContent().icon
           )}
@@ -179,7 +185,9 @@ export const TransactionItem = ({
         {generateTransactionContent().rightContent}
       </XStack>
 
-      {!isDeposit && !isFailed && <ChevronRightIcon />}
+      {!isDeposit && !isFailed && (
+        <ChevronRight size={18} color={colors.black30} />
+      )}
     </XStack>
   );
 };

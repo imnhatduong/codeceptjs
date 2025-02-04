@@ -9,7 +9,7 @@ import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { Button } from '../Button';
 import { InputField } from '../InputField';
-import { ChevronDownIcon } from '@/icons';
+import { ChevronDown } from '@tamagui/lucide-icons';
 
 // Constants
 import { MINIMUM_SWAP_AMOUNT_USD } from '@/constants';
@@ -141,7 +141,7 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
             startIcon={
               <Image src={selectedOption?.thumb} w="$5" h="$5" br="$full" />
             }
-            endIcon={<ChevronDownIcon color="$white10" />}
+            endIcon={<ChevronDown size={20} />}
             textStyle={{ weight: 'medium' }}
             onPress={handleOpenSelectToken}>
             {selectedOption?.symbol}
