@@ -2,7 +2,6 @@ import { useMemo, useState } from 'react';
 import { XStack, YStack, Image } from 'tamagui';
 import { Control, FieldValues, Path, useController } from 'react-hook-form';
 import { PortfolioAsset } from '@defi-app/sdk/index';
-import { Keyboard } from 'react-native';
 
 // Components
 import { Sheet } from '../Sheet';
@@ -75,7 +74,6 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
 
   const handleOpenSelectToken = () => {
     setIsSheetOpen(true);
-    Keyboard.dismiss();
   };
 
   const handleSelectToken = (token: string) => {

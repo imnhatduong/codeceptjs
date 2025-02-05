@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import { ReactNode, useEffect } from 'react';
 import { LinearGradient } from '@tamagui/linear-gradient';
 import {
   Sheet as SheetBase,
@@ -11,6 +11,7 @@ import { Button } from '../Button';
 import { Text } from '../Text';
 import { InputField } from '../InputField';
 import { Search, X } from '@tamagui/lucide-icons';
+import { Keyboard } from 'react-native';
 
 interface SheetProps extends SheetBaseProps {
   isOpen: boolean;
@@ -39,6 +40,10 @@ export const Sheet = ({
   const handleCloseSheet = () => {
     onOpenChange(false);
   };
+
+  useEffect(() => {
+    Keyboard.dismiss();
+  }, [isOpen]);
 
   return (
     <SheetBase

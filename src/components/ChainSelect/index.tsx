@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { Keyboard } from 'react-native';
 import { GetProps, XStack, YStack } from 'tamagui';
 
 // Components
@@ -33,7 +32,6 @@ export const ChainSelect = ({
   const [isSheetOpen, setIsSheetOpen] = useState(false);
 
   const handleOpenSheet = () => {
-    Keyboard.dismiss();
     setIsSheetOpen(true);
   };
 
