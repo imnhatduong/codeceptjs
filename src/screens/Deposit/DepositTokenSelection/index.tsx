@@ -43,7 +43,13 @@ export const DepositTokenSelectionScreen = ({
   };
 
   return (
-    <YStack w="$full" flex={1} px="$6" gap="$4" pb={insets.bottom}>
+    <YStack
+      w="$full"
+      flex={1}
+      bg="$primary"
+      px="$6"
+      gap="$4"
+      pb={insets.bottom}>
       <YStack gap="$2">
         <Text size="extraLarge" weight="bold">
           Deposit crypto

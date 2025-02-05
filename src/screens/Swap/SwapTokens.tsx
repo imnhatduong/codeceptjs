@@ -301,7 +301,7 @@ export const SwapTokensScreen = ({
 
   return (
     <>
-      <YStack flex={1} pb={insets.bottom + 24}>
+      <YStack flex={1} bg="$primary" pb={insets.bottom + 24}>
         {hasExternalWallet ? (
           <XStack
             mt="$4"
