@@ -1,6 +1,9 @@
 import { ReactNode } from 'react';
 import { Platform } from 'react-native';
-import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
+import {
+  KeyboardAvoidingView,
+  KeyboardAwareScrollView,
+} from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScrollView, ScrollViewProps, View } from 'tamagui';
 
@@ -9,28 +12,32 @@ export const MainLayout = ({
   contentContainerStyle = {},
   stickyFooter,
   ...props
-}: ScrollViewProps & { stickyFooter?: ReactNode }) => {
+}: ScrollViewProps & {
+  stickyFooter?: ReactNode;
+}) => {
   const insets = useSafeAreaInsets();
 
   return (
     <KeyboardAvoidingView
-      style={{ flexGrow: 1, flexShrink: 1 }}
+      style={{ flexGrow: 1 }}
       behavior={Platform.select({ ios: 'padding', android: 'height' })}>
-      <ScrollView
-        bounces={false}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        backgroundColor="$primary"
-        contentContainerStyle={{
-          flexGrow: 1,
-          alignItems: 'center',
-          paddingTop: '$6',
-          paddingBottom: insets.bottom + 24,
-          ...(contentContainerStyle === 'unset' ? {} : contentContainerStyle),
-        }}
-        {...props}>
-        {children}
-      </ScrollView>
+      <KeyboardAwareScrollView contentContainerStyle={{ flexGrow: 1 }}>
+        <ScrollView
+          bounces={false}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          backgroundColor="$primary"
+          contentContainerStyle={{
+            flexGrow: 1,
+            alignItems: 'center',
+            paddingTop: '$6',
+            paddingBottom: insets.bottom + 24,
+            ...(contentContainerStyle === 'unset' ? {} : contentContainerStyle),
+          }}
+          {...props}>
+          {children}
+        </ScrollView>
+      </KeyboardAwareScrollView>
 
       {stickyFooter && (
         <View

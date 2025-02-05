@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { TouchableOpacity } from 'react-native';
 import { useShallow } from 'zustand/react/shallow';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 // Interfaces
 import { SwapStackScreenProps } from '@/interfaces';
@@ -30,10 +31,9 @@ import {
 } from '@/constants';
 
 // Components
-import { Stack, XStack, YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { ArrowDownUp, Settings2 } from '@tamagui/lucide-icons';
 import { Button, SwapItem, Text, TransactionSetting } from '@/components';
-import { MainLayout } from '@/layouts';
 import { SwapRouting } from './SwapRouting';
 
 // Stores
@@ -58,6 +58,8 @@ export const SwapTokensScreen = ({
   navigation,
   route: { params },
 }: SwapTokensScreenProps) => {
+  const insets = useSafeAreaInsets();
+
   const [inputValue, setInputValue] = useState(0);
   const [inputTokenId, setInputTokenId] = useState('');
   const [outputTokenId, setOutputTokenId] = useState(params?.outputToken || '');
@@ -299,7 +301,7 @@ export const SwapTokensScreen = ({
 
   return (
     <>
-      <MainLayout>
+      <YStack flex={1} pb={insets.bottom + 24}>
         {hasExternalWallet ? (
           <XStack
             mt="$4"
@@ -315,13 +317,8 @@ export const SwapTokensScreen = ({
             </Text>
           </XStack>
         ) : (
-          <YStack
-            flex={1}
-            flexBasis={0}
-            w="$full"
-            px="$6"
-            justifyContent="space-between">
-            <YStack>
+          <YStack flex={1} w="$full" px="$6">
+            <YStack flex={1} w="$full" gap="$4">
               <SwapItem
                 key={inputTokenId}
                 hasSwapUSD
@@ -333,13 +330,13 @@ export const SwapTokensScreen = ({
                 onSelectToken={handleSelectInputToken}
                 onValueChange={setInputValue}
               />
-              <YStack justifyContent="center" alignItems="center">
+              <YStack w="$full" justifyContent="center" alignItems="center">
                 <XStack
                   w="$10"
                   h="$10"
                   justifyContent="center"
                   alignItems="center"
-                  t={-12}
+                  t={-24}
                   borderRadius="$circle"
                   bg="$primary"
                   zIndex="$1"
@@ -349,7 +346,7 @@ export const SwapTokensScreen = ({
                   </TouchableOpacity>
                 </XStack>
               </YStack>
-              <Stack mt="$4">
+              <XStack mt={-12} alignItems="stretch">
                 <SwapItem
                   key={outputTokenId}
                   selectedToken={outputToken}
@@ -358,7 +355,8 @@ export const SwapTokensScreen = ({
                   quote={quote}
                   onSelectToken={handleSelectOutputToken}
                 />
-              </Stack>
+              </XStack>
+
               {swapError && (
                 <XStack
                   mt="$4"
@@ -371,7 +369,8 @@ export const SwapTokensScreen = ({
                 </XStack>
               )}
             </YStack>
-            <YStack gap="$4">
+
+            <YStack flexShrink={0} gap="$4">
               {routePreview && quote ? (
                 <>
                   {!swapError && (
@@ -435,16 +434,15 @@ export const SwapTokensScreen = ({
                 </XStack>
               )}
             </YStack>
-
-            {showSetting && (
-              <TransactionSetting
-                isOpen={showSetting}
-                onOpenChange={setShowSetting}
-              />
-            )}
           </YStack>
         )}
-      </MainLayout>
+      </YStack>
+      {showSetting && (
+        <TransactionSetting
+          isOpen={showSetting}
+          onOpenChange={setShowSetting}
+        />
+      )}
       {isShowKeyboardToolbar && <AutoFillAmount onAutoFill={handleAutoFill} />}
     </>
   );

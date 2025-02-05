@@ -15,6 +15,7 @@ export const PortfolioAssetList = ({
 }: PortfolioAssetListProps) => {
   return (
     <FlashList
+      bounces={false}
       data={portfolio.assets}
       extraData={{ isShowMarketValue }}
       keyExtractor={item => item.id}

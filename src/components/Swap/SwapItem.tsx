@@ -158,10 +158,11 @@ export const SwapItem = ({
   }, [inputValue, readOnly, selectedToken, showUSD, quote]);
 
   return (
-    <YStack flex={1}>
+    <YStack w="$full">
       {isSheetOpen && (
         <Sheet
           isOpen={isSheetOpen}
+          moveOnKeyboardChange={false}
           snapPoints={[92]}
           onOpenChange={setIsSheetOpen}>
           <TokenSelection

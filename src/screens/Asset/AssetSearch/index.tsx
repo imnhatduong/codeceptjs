@@ -2,19 +2,13 @@ import { useRef, useState } from 'react';
 import { ScrollView, Spinner, useDebounceValue, YStack } from 'tamagui';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { FlashList } from '@shopify/flash-list';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 // Logic
 import { useSearchAssetTokens } from '@/apis';
-import { SCREEN_HEIGHT } from '@/utils';
 
 // Constants
-import {
-  ASSET_CATEGORIES,
-  CHAINS_ALL,
-  HEADER_HEIGHT,
-  SCREENS,
-  STATUS_BAR_SPACE,
-} from '@/constants';
+import { ASSET_CATEGORIES, CHAINS_ALL, SCREENS } from '@/constants';
 
 // Interfaces
 import { AssetItem, AssetStackScreenProps } from '@/interfaces';
@@ -22,7 +16,6 @@ import { AssetItem, AssetStackScreenProps } from '@/interfaces';
 // Components
 import { Search } from '@tamagui/lucide-icons';
 import { ChainSelect, InputField, Text, Button } from '@/components';
-import { MainLayout } from '@/layouts';
 import { TokenItem } from './TokenItem';
 
 const filterDataByCategory = (data: AssetItem[], category: string) => {
@@ -88,6 +81,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
             contentContainerStyle={{
               paddingBottom: 24,
             }}
+            renderScrollComponent={KeyboardAwareScrollView}
             renderItem={({
               item: {
                 name,
@@ -116,53 +110,46 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   };
 
   return (
-    <MainLayout
-      contentContainerStyle={{
-        paddingBottom: 0,
-        height: SCREEN_HEIGHT - HEADER_HEIGHT - insets.top - STATUS_BAR_SPACE,
-      }}>
-      <YStack flex={1} w="$full" px="$6" gap="$4">
-        <InputField
-          size="small"
-          placeholder="Search tokens..."
-          leftElement={<Search />}
-          rightElement={
-            <ChainSelect
-              showTriggerIconOnly
-              supportedChains={CHAINS_ALL}
-              selectedChainId={selectedChain}
-              onSelectedChain={setSelectedChain}
-            />
-          }
-          onChangeText={setSearchTerm}
-        />
+    <YStack flex={1} w="$full" px="$6" gap="$4" pt="$6" pb={insets.bottom}>
+      <InputField
+        size="small"
+        placeholder="Search tokens..."
+        leftElement={<Search />}
+        rightElement={
+          <ChainSelect
+            showTriggerIconOnly
+            supportedChains={CHAINS_ALL}
+            selectedChainId={selectedChain}
+            onSelectedChain={setSelectedChain}
+          />
+        }
+        onChangeText={setSearchTerm}
+      />
+      <ScrollView
+        bounces={false}
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        flexGrow={0}
+        contentContainerStyle={{ gap: '$2' }}>
+        {ASSET_CATEGORIES.map(({ label, value }) => (
+          <Button
+            key={label}
+            fit
+            minHeight="auto"
+            px="$4"
+            py="$1.5"
+            variant="secondary"
+            backgroundColor={category === value ? '#FFFFFF26' : '$white70'}
+            textStyle={{ size: 'small' }}
+            onPress={() => handleChangeCategory(value)}>
+            {label}
+          </Button>
+        ))}
+      </ScrollView>
 
-        <ScrollView
-          bounces={false}
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          flexGrow={0}
-          contentContainerStyle={{ gap: '$2' }}>
-          {ASSET_CATEGORIES.map(({ label, value }) => (
-            <Button
-              key={label}
-              fit
-              minHeight="auto"
-              px="$4"
-              py="$1.5"
-              variant="secondary"
-              backgroundColor={category === value ? '#FFFFFF26' : '$white70'}
-              textStyle={{ size: 'small' }}
-              onPress={() => handleChangeCategory(value)}>
-              {label}
-            </Button>
-          ))}
-        </ScrollView>
-
-        <YStack flex={1} w="$full">
-          {renderContent()}
-        </YStack>
+      <YStack flex={1} w="$full">
+        {renderContent()}
       </YStack>
-    </MainLayout>
+    </YStack>
   );
 };

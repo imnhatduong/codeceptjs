@@ -1,9 +1,5 @@
 import { SocialProvider } from '@dynamic-labs/client';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import {
-  AndroidSoftInputModes,
-  KeyboardController,
-} from 'react-native-keyboard-controller';
 
 // Constants
 import { FAQ_ITEMS, SCREENS, STATUS_BAR_SPACE } from '@/constants';
@@ -11,7 +7,6 @@ import { FAQ_ITEMS, SCREENS, STATUS_BAR_SPACE } from '@/constants';
 // Components
 import { YStack } from 'tamagui';
 import { Text, AccordionList, FullscreenLoading } from '@/components';
-import { MainLayout } from '@/layouts';
 import { LoginWithEmail } from './LoginWithEmail';
 import { LoginWithSocial } from './LoginWithSocial';
 import { LoginFooter } from './LoginFooter';
@@ -24,16 +19,14 @@ import { AppStackScreenProps } from '@/interfaces';
 
 // Logic
 import { useLoginWithSocial } from '@/apis';
-import { useAuth } from '@/hooks';
-import { useCallback } from 'react';
-import { dynamicClient } from '@/services';
-import { useFocusEffect } from '@react-navigation/native';
+import { useDynamicClientAuthEvents } from '@/hooks';
 
 type LoginScreenProps = AppStackScreenProps<typeof SCREENS.LOGIN>;
 
 export const LoginScreen = ({ navigation }: LoginScreenProps) => {
+  useDynamicClientAuthEvents();
+
   const insets = useSafeAreaInsets();
-  const { onLoginSuccess } = useAuth();
 
   const {
     mutate,
@@ -51,29 +44,15 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
     mutate(provider);
   };
 
-  // Listen whenever login with social success
-  useFocusEffect(
-    useCallback(() => {
-      dynamicClient.auth.once('authSuccess', onLoginSuccess);
-      KeyboardController.setInputMode(
-        AndroidSoftInputModes.SOFT_INPUT_ADJUST_PAN,
-      );
-
-      return () => {
-        dynamicClient.auth.off('authSuccess', onLoginSuccess);
-        KeyboardController.setDefaultMode();
-      };
-    }, [onLoginSuccess]),
-  );
-
   return (
     <>
-      <MainLayout
-        contentContainerStyle={{
-          paddingHorizontal: '$6',
-          paddingTop: insets.top + STATUS_BAR_SPACE,
-        }}>
-        <YStack flex={1} pb="$6" alignItems="center">
+      <YStack
+        pt={insets.top + STATUS_BAR_SPACE}
+        px="$6"
+        flex={1}
+        pb="$6"
+        alignItems="center">
+        <YStack flex={1} alignItems="center">
           <Logo width="$9" height="$9" />
           <YStack marginTop="$4">
             <YStack
@@ -99,9 +78,10 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
             </YStack>
           </YStack>
         </YStack>
+
         <AccordionList items={FAQ_ITEMS} />
         <LoginFooter />
-      </MainLayout>
+      </YStack>
       {isLoadingWithSocial && <FullscreenLoading />}
     </>
   );

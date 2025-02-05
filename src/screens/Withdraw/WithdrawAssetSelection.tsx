@@ -3,21 +3,20 @@ import { YStack } from 'tamagui';
 import { PortfolioAsset } from '@defi-app/sdk';
 
 // Component
-import { MainLayout } from '@/layouts';
 import { TokenSelection } from '@/components';
 
 // Constants
-import { ChainSymbol, SCREENS, SOLANA_CHAIN_ID } from '@/constants';
+import { SCREENS, SOLANA_CHAIN_ID } from '@/constants';
 
 // Interfaces
 import { WithdrawStackScreenProps } from '@/interfaces';
 
 // API calls
-import { useAccountPortfolio, useDetailPortfolio, useGetWallets } from '@/apis';
+import { useDetailPortfolio, useGetWallets } from '@/apis';
 
 // Utils
 import { formatAccountWallets, uniqBy } from '@/utils';
-import { useAccount, useIsSolanaWalletEmbedded } from '@/hooks';
+import { useAccount } from '@/hooks';
 
 type WithdrawAssetSelectionProps = WithdrawStackScreenProps<
   typeof SCREENS.WITHDRAW_ASSET_SELECTION
@@ -31,12 +30,7 @@ export const WithdrawAssetSelection = ({
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
-  const isSolanaWalletEmbedded = useIsSolanaWalletEmbedded();
 
-  const { data: portfolioAsset } = useAccountPortfolio({
-    evmAddress: accounts.evmAddress || '',
-    solanaAddress: accounts.solanaAddress || '',
-  });
   const { data: portfolioAssetDetail } = useDetailPortfolio({
     evmAddress: accounts.evmAddress || '',
     solanaAddress: accounts.solanaAddress || '',
@@ -69,13 +63,7 @@ export const WithdrawAssetSelection = ({
     return uniquePortfolio.filter(asset =>
       asset.symbol.toLowerCase().includes(query.toLowerCase()),
     );
-  }, [
-    portfolioAssetDetail,
-    hasExternalWallet,
-    isSolanaWalletEmbedded,
-    query,
-    isEoa,
-  ]);
+  }, [portfolioAssetDetail, hasExternalWallet, query, isEoa]);
 
   const handleSelectToken = (
     _apiSymbol?: string,
@@ -88,18 +76,16 @@ export const WithdrawAssetSelection = ({
   };
 
   return (
-    <MainLayout>
-      <YStack flex={1} width="$full" px="$6">
-        <TokenSelection
-          hideChainList
-          portfolioAssetDetail={
-            (dataTransformed || []) as unknown as PortfolioAsset[]
-          }
-          tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
-          onSearch={setQuery}
-          onSelectToken={handleSelectToken}
-        />
-      </YStack>
-    </MainLayout>
+    <YStack flex={1} width="$full" px="$6">
+      <TokenSelection
+        hideChainList
+        portfolioAssetDetail={
+          (dataTransformed || []) as unknown as PortfolioAsset[]
+        }
+        tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
+        onSearch={setQuery}
+        onSelectToken={handleSelectToken}
+      />
+    </YStack>
   );
 };

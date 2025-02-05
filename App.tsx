@@ -73,7 +73,7 @@ const App = () => {
         backgroundColor="transparent"
         translucent={true}
       />
-      <KeyboardProvider>
+      <KeyboardProvider navigationBarTranslucent>
         <TamaguiProvider config={config}>
           <QueryClientProvider client={queryClient}>
             <GestureHandlerRootView>

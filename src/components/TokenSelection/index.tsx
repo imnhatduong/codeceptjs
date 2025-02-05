@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Image, ScrollView, Spinner, XStack, YStack } from 'tamagui';
 import { FlashList } from '@shopify/flash-list';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 // Constants
 import { DEFAULT_CHAIN_LIST } from '@/constants';
@@ -191,6 +192,7 @@ export const TokenSelection = ({
           data={tokensWithAmountsAndSorted}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
+          renderScrollComponent={KeyboardAwareScrollView}
           estimatedItemSize={40}
         />
       )}

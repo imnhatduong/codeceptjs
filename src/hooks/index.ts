@@ -6,3 +6,4 @@ export * from './useAppState';
 export * from './useBootstrap';
 export * from './useBiometric';
 export * from './useWallets';
+export * from './useDynamicClientAuthEvents';

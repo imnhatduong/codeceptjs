@@ -10,6 +10,7 @@ import {
   XStack,
   YStack,
 } from 'tamagui';
+import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 
 // Constants
 import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
@@ -200,6 +201,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
         contentContainerStyle={{
           paddingBottom: 24,
         }}
+        renderScrollComponent={KeyboardAwareScrollView}
         renderItem={({ item: [date, dateTransactions] }) => (
           <TransactionDayGroup
             date={date}
@@ -274,6 +276,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
       {isOpenTokenSelection && (
         <Sheet
           hasHandle
+          moveOnKeyboardChange={false}
           isOpen={isOpenTokenSelection}
           snapPoints={[92]}
           onOpenChange={setIsOpenTokenSelection}>
