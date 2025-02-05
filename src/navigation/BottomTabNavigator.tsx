@@ -252,7 +252,12 @@ export const BottomTabNavigation = ({
         <Tab.Screen
           name={SCREENS.HISTORY}
           component={HistoryScreen}
-          options={options}
+          options={{
+            ...options,
+            headerStyle: {
+              borderWidth: 0,
+            },
+          }}
           listeners={({}) => ({
             tabPress: _ => {
               audioManager.stop();
@@ -262,7 +267,12 @@ export const BottomTabNavigation = ({
         <Tab.Screen
           name={SCREENS.SETTINGS}
           component={SettingsScreen}
-          options={options}
+          options={{
+            ...options,
+            headerStyle: {
+              borderWidth: 0,
+            },
+          }}
           listeners={({}) => ({
             tabPress: _ => {
               audioManager.stop();

@@ -1,5 +1,4 @@
 import { useCallback, useMemo, useState } from 'react';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { FlashList } from '@shopify/flash-list';
 import { History, Repeat, Search, X } from '@tamagui/lucide-icons';
@@ -13,19 +12,12 @@ import {
 } from 'tamagui';
 
 // Constants
-import {
-  BOTTOM_TAB_HEIGHT,
-  DEFAULT_CHAIN_LIST,
-  HEADER_HEIGHT,
-  SCREENS,
-  STATUS_BAR_SPACE,
-} from '@/constants';
+import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
 
 // Utils
 import {
   convertDateOnly,
   groupTransactionByDate,
-  SCREEN_HEIGHT,
   sortByPopularAssetIds,
 } from '@/utils';
 
@@ -40,7 +32,6 @@ import {
   SwapProgress,
   Button,
 } from '@/components';
-import { MainLayout } from '@/layouts';
 
 // APIs
 import {
@@ -55,8 +46,6 @@ type HistoryScreenProps = BottomTabScreenNavigationProps<
 >;
 
 export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
-  const insets = useSafeAreaInsets();
-
   const [isOpenTokenSelection, setIsOpenTokenSelection] = useState(false);
   const [selectedChain, setSelectedChain] = useState(DEFAULT_CHAIN_LIST[0]);
   const [selectedAsset, setSelectedAsset] = useState<{
@@ -223,103 +212,92 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
   };
 
   return (
-    <MainLayout
-      contentContainerStyle={{
-        paddingBottom: 0,
-        height:
-          SCREEN_HEIGHT -
-          HEADER_HEIGHT -
-          BOTTOM_TAB_HEIGHT -
-          insets.top -
-          STATUS_BAR_SPACE,
-      }}>
-      <YStack flex={1} w="$full" px="$6" gap="$4">
-        <YStack bg="$white70" br="$5" bw="$px" borderColor="$borderPrimary">
-          <XStack
-            px="$4"
-            py="$3"
-            borderBottomWidth="$px"
-            borderBottomColor="$borderPrimary"
-            alignItems="center"
-            justifyContent="space-between"
-            {...(!hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
-            <YStack gap="$1">
-              <Text size="tiny">Assets</Text>
-              <Text size="small" opacity={hasSelectedAsset ? 1 : 0.25}>
-                {hasSelectedAsset ? selectedAsset.name : 'Search Assets'}
-              </Text>
-            </YStack>
-
-            <View
-              w="$8"
-              h="$8"
-              alignItems="center"
-              justifyContent="center"
-              br="$full"
-              bg="$white60"
-              {...(hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
-              {hasSelectedAsset ? <X size={16} /> : <Search size={16} />}
-            </View>
-          </XStack>
-
-          <XStack w="$full" gap="$4" alignItems="center" px="$4" py="$3">
-            <DateInputWithLabel
-              label="Start date"
-              placeholder="Add dates"
-              selectedDate={startDate}
-              onDateChange={handleStartDateChange}
-            />
-            <View h="$6" w="$px" bg="$borderPrimary" />
-            <DateInputWithLabel
-              label="End date"
-              placeholder="Add dates"
-              selectedDate={endDate}
-              onDateChange={handleEndDateChange}
-            />
-          </XStack>
-          {dateError && (
-            <Text w="$full" size="tiny" variant="error" px="$4" pb="$3">
-              Start date must be before end date
+    <YStack flex={1} w="$full" pt="$6" px="$6" gap="$4">
+      <YStack bg="$white70" br="$5" bw="$px" borderColor="$borderPrimary">
+        <XStack
+          px="$4"
+          py="$3"
+          borderBottomWidth="$px"
+          borderBottomColor="$borderPrimary"
+          alignItems="center"
+          justifyContent="space-between"
+          {...(!hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
+          <YStack gap="$1">
+            <Text size="tiny">Assets</Text>
+            <Text size="small" opacity={hasSelectedAsset ? 1 : 0.25}>
+              {hasSelectedAsset ? selectedAsset.name : 'Search Assets'}
             </Text>
-          )}
-        </YStack>
-        <XStack>
-          <TransactionFilterTypes
-            selectedTypes={filteredType}
-            onSelectTypes={setFilteredType}
-          />
+          </YStack>
+
+          <View
+            w="$8"
+            h="$8"
+            alignItems="center"
+            justifyContent="center"
+            br="$full"
+            bg="$white60"
+            {...(hasSelectedAsset && { onPress: handleToggleSearchAsset })}>
+            {hasSelectedAsset ? <X size={16} /> : <Search size={16} />}
+          </View>
         </XStack>
 
-        {renderContent()}
-
-        {isOpenTokenSelection && (
-          <Sheet
-            hasHandle
-            isOpen={isOpenTokenSelection}
-            snapPoints={[92]}
-            onOpenChange={setIsOpenTokenSelection}>
-            <TokenSelection
-              tokens={dataTransformed}
-              value={query}
-              isLoading={isLoadingAssetTokens}
-              hideChainList
-              selectedChain={selectedChain.name}
-              onSelectChain={setSelectedChain}
-              onSelectToken={handleSelectToken}
-              onSearch={setQuery}
-            />
-          </Sheet>
-        )}
-
-        {isOpenTransactionDetail && !!routePreview.length && (
-          <SwapProgress
-            isOpen={isOpenTransactionDetail}
-            isLoading={isLoading}
-            routes={routePreview}
-            onOpenChange={handleOpenChangeTransactionDetail}
+        <XStack w="$full" gap="$4" alignItems="center" px="$4" py="$3">
+          <DateInputWithLabel
+            label="Start date"
+            placeholder="Add dates"
+            selectedDate={startDate}
+            onDateChange={handleStartDateChange}
           />
+          <View h="$6" w="$px" bg="$borderPrimary" />
+          <DateInputWithLabel
+            label="End date"
+            placeholder="Add dates"
+            selectedDate={endDate}
+            onDateChange={handleEndDateChange}
+          />
+        </XStack>
+        {dateError && (
+          <Text w="$full" size="tiny" variant="error" px="$4" pb="$3">
+            Start date must be before end date
+          </Text>
         )}
       </YStack>
-    </MainLayout>
+      <XStack>
+        <TransactionFilterTypes
+          selectedTypes={filteredType}
+          onSelectTypes={setFilteredType}
+        />
+      </XStack>
+
+      {renderContent()}
+
+      {isOpenTokenSelection && (
+        <Sheet
+          hasHandle
+          isOpen={isOpenTokenSelection}
+          snapPoints={[92]}
+          onOpenChange={setIsOpenTokenSelection}>
+          <TokenSelection
+            tokens={dataTransformed}
+            value={query}
+            isLoading={isLoadingAssetTokens}
+            hideChainList
+            selectedChain={selectedChain.name}
+            onSelectChain={setSelectedChain}
+            onSelectToken={handleSelectToken}
+            onSearch={setQuery}
+          />
+        </Sheet>
+      )}
+
+      {isOpenTransactionDetail && !!routePreview.length && (
+        <SwapProgress
+          isOpen={isOpenTransactionDetail}
+          isLoading={isLoading}
+          routes={routePreview}
+          onOpenChange={handleOpenChangeTransactionDetail}
+        />
+      )}
+    </YStack>
   );
 };
