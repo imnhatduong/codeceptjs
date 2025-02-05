@@ -22,7 +22,8 @@ export const RoutingItem = ({
     alignItems="center"
     justifyContent="space-between"
     w={w}
-    p="$3"
+    py="$3"
+    px="$2"
     br="$4"
     opacity={opacity}
     bw={1}
@@ -54,7 +55,7 @@ export const RoutingItem = ({
           </XStack>
         )}
       </YStack>
-      <YStack>
+      <YStack flex={1}>
         <Text weight="medium" size="small">
           {value}
         </Text>

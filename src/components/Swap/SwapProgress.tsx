@@ -4,7 +4,7 @@ import { Image, Spinner, styled, XStack, YStack } from 'tamagui';
 import { Image as EImage } from 'expo-image';
 
 // Utils
-import { getIconByChainId, uniq, formatQuantity } from '@/utils';
+import { getIconByChainId, uniq, formatQuantity, isIOS } from '@/utils';
 import { createHierarchy, getReadOnlyValue, getStepStatus } from '@/utils/swap';
 
 // Components
@@ -12,7 +12,7 @@ import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { RoutingItem } from './RoutingItem';
 import { SwapInfo } from './SwapInfo';
-import { StepNode, TerminalNode } from '@/interfaces';
+import { StepNode } from '@/interfaces';
 
 type Props = {
   isOpen: boolean;
@@ -34,8 +34,10 @@ const DashedIcon = styled(YStack, {
   name: 'DashedIcon',
   width: 1,
   borderStyle: 'dashed',
-  borderLeftWidth: 2,
+  borderWidth: isIOS ? 1 : 0,
+  borderLeftWidth: isIOS ? 'unset' : 2,
   borderColor: 'white',
+  opacity: 0.5,
   minHeight: 60,
 });
 
@@ -116,7 +118,7 @@ const SwapProgressBase = ({
                   ) as StepNode[];
 
                   return (
-                    <YStack flex={1} key={index} alignItems="center">
+                    <YStack flex={1} key={index} alignItems="center" w="100%">
                       <RoutingItem
                         f={1}
                         w={steps.length === 1 ? 264 : '100%'}
@@ -136,9 +138,11 @@ const SwapProgressBase = ({
                           status.line2 && (
                             <XStack alignItems="center" gap="$1" flex={1}>
                               <Text
-                                textTransform="capitalize"
                                 size="tiny"
-                                opacity={0.8}>
+                                opacity={0.8}
+                                numberOfLines={1}
+                                ellipsizeMode="tail"
+                                f={1}>
                                 {status.line2}
                               </Text>
                             </XStack>
@@ -146,18 +150,16 @@ const SwapProgressBase = ({
                         }
                       />
 
-                      <DashedIcon
-                        height={childSteps.length > 0 ? 60 : '100%'}
-                      />
+                      <DashedIcon height={childSteps.length > 0 ? 60 : '95%'} />
 
                       {childSteps.length > 0 &&
                         childSteps.map((child, index) => {
                           const childStatus = getStepStatus(child);
                           return (
-                            <YStack key={index} alignItems="center">
+                            <YStack key={index} alignItems="center" w="100%">
                               <RoutingItem
                                 f={1}
-                                w={childSteps.length === 1 ? 264 : '100%'}
+                                w="100%"
                                 icon={
                                   <ProviderImage source={childStatus.icon} />
                                 }
@@ -168,10 +170,7 @@ const SwapProgressBase = ({
                                 )}
                                 subText={
                                   <XStack alignItems="center" gap="$1">
-                                    <Text
-                                      textTransform="capitalize"
-                                      size="tiny"
-                                      opacity={0.8}>
+                                    <Text size="tiny" opacity={0.8}>
                                       {childStatus.line2}
                                     </Text>
                                   </XStack>
