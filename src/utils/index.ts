@@ -13,3 +13,4 @@ export * from './transactions';
 export * from './validations';
 export * from './parsing';
 export * from './with-timeout';
+export * from './degen-arena';

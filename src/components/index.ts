@@ -51,6 +51,7 @@ export * from './DegenRankCard';
 export * from './DegenFactionCard';
 export * from './BlurredButton';
 export * from './DegenRankLabel';
+export * from './DegenArrowProgress';
 
 export * from './Security/SecurityItem';
 export * from './Security/MfaItem';
