@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { XStack, YStack, Image } from 'tamagui';
+import { XStack, YStack, Image, debounce } from 'tamagui';
 import { Control, FieldValues, Path, useController } from 'react-hook-form';
 import { PortfolioAsset } from '@defi-app/sdk/index';
 
@@ -8,7 +8,7 @@ import { Sheet } from '../Sheet';
 import { Text } from '../Text';
 import { Button } from '../Button';
 import { InputField } from '../InputField';
-import { ChevronDown } from '@tamagui/lucide-icons';
+import { ArrowUpDown, ChevronDown } from '@tamagui/lucide-icons';
 
 // Constants
 import { MINIMUM_SWAP_AMOUNT_USD } from '@/constants';
@@ -42,15 +42,16 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
 }: WithDrawAmountProps<T, K>) => {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const selectedOption = options?.find(token => token.id === selectedToken);
+  const [showUSD, setShowUSD] = useState(false);
+  const [inputValue, setInputValue] = useState<string>('');
 
   const {
-    field: { onChange, onBlur, value },
+    field: { onChange, onBlur },
     fieldState: { error },
   } = useController({
     name,
     control,
     rules: {
-      required: 'Amount is required',
       validate: value => {
         const parsed = parseFormattedFloat(value);
         const usdValue = parsed * usdPrice;
@@ -67,9 +68,19 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
     },
   });
 
+  const debouncedChangeInput = useMemo(
+    () => (onAmountChange ? debounce(onAmountChange, 300) : null),
+    [onAmountChange],
+  );
+
   const handleAmountChange = (value: string) => {
-    onChange(value);
-    onAmountChange?.(value);
+    const tokenAmount = showUSD
+      ? Number(value) / (usdPrice ?? 0)
+      : Number(value);
+
+    setInputValue(value);
+    onChange(tokenAmount.toString());
+    debouncedChangeInput?.(tokenAmount.toString());
   };
 
   const handleOpenSelectToken = () => {
@@ -86,21 +97,39 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
   };
 
   const hintValue = useMemo(() => {
-    const parsed = parseFormattedFloat(value);
-    const usdValue = parsed * usdPrice;
+    const parsed = parseFormattedFloat(inputValue);
+    const showValue = showUSD ? parsed / usdPrice : parsed * usdPrice;
 
-    if (!usdValue) {
-      return '-';
+    if (!showValue) {
+      return null;
     }
 
-    return formatCurrency(usdValue);
-  }, [value, usdPrice]);
+    return showUSD
+      ? `${limitDecimals(showValue, 7)} ${selectedOption?.symbol}`
+      : formatCurrency(showValue);
+  }, [inputValue, usdPrice, showUSD, selectedOption?.symbol]);
+
+  const handleToggleUSD = () => {
+    const isShowUSD = !showUSD;
+    const convertedInputValue = isShowUSD
+      ? Number(inputValue) * (usdPrice ?? 0)
+      : Number(inputValue) / (usdPrice ?? 0);
+
+    setShowUSD(isShowUSD);
+    setInputValue(
+      Number.isNaN(convertedInputValue) ? '' : convertedInputValue.toString(),
+    );
+  };
+
+  const handlePressBalance = () => {
+    handleAmountChange(formatQuantity(selectedOption?.amount));
+  };
 
   return (
     <YStack gap="$2">
-      <XStack w="$full" justifyContent="space-between">
+      <XStack w="$full" justifyContent="space-between" alignItems="center">
         <Text>Amount</Text>
-        <XStack gap="$1">
+        <XStack gap="$1" onPress={handlePressBalance}>
           <Text opacity={0.8} size="small">
             Balance:
           </Text>
@@ -110,26 +139,65 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
         </XStack>
       </XStack>
 
-      <InputField
-        size="large"
-        hintText={hintValue}
-        hintTextProps={{
-          weight: 'medium',
-          variant: 'default',
-          opacity: 0.8,
-        }}
-        keyboardType="decimal-pad"
-        inputMode="decimal"
-        returnKeyType="done"
-        onChangeText={handleAmountChange}
-        onBlur={onBlur}
-        errorMessage={error?.message}
-        rightElement={
+      <XStack
+        width="$full"
+        justifyContent="space-between"
+        mt="$0.5"
+        pb="$2"
+        borderRadius="$3"
+        borderWidth="$px"
+        borderColor={error?.message ? '$red10' : '$borderPrimary'}
+        bg={error?.message ? '$red30' : '$green50'}>
+        <YStack py="$2" flex={1}>
+          <InputField
+            size="large"
+            fontFamily="$heading"
+            frameProps={{
+              bg: 'transparent',
+              bw: 0,
+              h: '$8',
+              w: '$full',
+              mb: '$2',
+            }}
+            numberOfLines={1}
+            keyboardType="decimal-pad"
+            inputMode="decimal"
+            returnKeyType="done"
+            {...(showUSD && {
+              prefix: '$',
+            })}
+            value={inputValue}
+            onChangeText={handleAmountChange}
+            onBlur={onBlur}
+          />
+          <XStack opacity={0.8} alignItems="center" ml="$4" minHeight="$6">
+            {hintValue && (
+              <>
+                <Text size="small" weight="medium" variant="default">
+                  {hintValue}
+                </Text>
+                <XStack>
+                  <Button
+                    variant="ghost"
+                    fit
+                    disabled={!selectedToken}
+                    onPress={handleToggleUSD}>
+                    <XStack alignItems="center" px="$2">
+                      <ArrowUpDown size={14} />
+                    </XStack>
+                  </Button>
+                </XStack>
+              </>
+            )}
+          </XStack>
+        </YStack>
+        <XStack flexShrink={0} justifyContent="center" alignItems="center">
           <Button
             fit
             variant="outline"
             bg="$green40"
             px="$4"
+            mr="$4"
             borderRadius="$full"
             shadowColor="$shadowPrimary"
             shadowOffset={{ width: 0, height: 4 }}
@@ -144,8 +212,14 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
             onPress={handleOpenSelectToken}>
             {selectedOption?.symbol}
           </Button>
-        }
-      />
+        </XStack>
+      </XStack>
+
+      {error?.message && (
+        <Text size="small" variant="error">
+          {error?.message}
+        </Text>
+      )}
 
       {isSheetOpen && (
         <Sheet

@@ -48,6 +48,8 @@ export const Sheet = ({
   return (
     <SheetBase
       modal
+      moveOnKeyboardChange
+      unmountChildrenWhenHidden
       open={isOpen}
       dismissOnSnapToBottom
       animation="quicker"

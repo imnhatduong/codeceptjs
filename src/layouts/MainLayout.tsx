@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
-import { KeyboardAvoidingView, Platform } from 'react-native';
+import { Platform } from 'react-native';
+import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ScrollView, ScrollViewProps, View } from 'tamagui';
 
@@ -13,10 +14,8 @@ export const MainLayout = ({
 
   return (
     <KeyboardAvoidingView
-      enabled={false}
       style={{ flexGrow: 1, flexShrink: 1 }}
-      behavior={Platform.select({ ios: 'padding', android: 'height' })}
-      keyboardVerticalOffset={insets.bottom + 50}>
+      behavior={Platform.select({ ios: 'padding', android: 'height' })}>
       <ScrollView
         bounces={false}
         showsVerticalScrollIndicator={false}
