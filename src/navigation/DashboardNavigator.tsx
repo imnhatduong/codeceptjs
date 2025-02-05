@@ -19,6 +19,7 @@ import {
   SecuritySettingScreen,
   SetupBiometricScreen,
   WalletsScreen,
+  ReferralCodeModal,
 } from '@/screens';
 import { DashboardHeader } from '@/components';
 import { MfaNavigator } from '@/navigation/MfaNavigator';
@@ -125,6 +126,15 @@ export const DashboardNavigator = () => {
         component={DegenArenaFactionNavigator}
         options={{
           headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name={SCREENS.REFERRAL_CODE_MODAL}
+        component={ReferralCodeModal}
+        options={{
+          headerShown: false,
+          presentation: 'transparentModal',
+          animation: 'slide_from_bottom',
         }}
       />
     </Stack.Navigator>

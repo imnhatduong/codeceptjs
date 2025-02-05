@@ -1,23 +1,27 @@
+import { useCallback } from 'react';
+import { BackHandler } from 'react-native';
 import { YStack } from 'tamagui';
 import { Faction } from '@defi-app/sdk';
+import { useFocusEffect } from '@react-navigation/native';
 
 // Components
 import { MainLayout } from '@/layouts';
 import { DegenArenaDashboardBanner } from './DegenArenaDashboardBanner';
 import { DegenArenaUserInfo } from './DegenArenaUserInfo';
 import { DegenArenaLeaderboard } from './DegenArenaLeaderboard';
+import { DegenArenaSoundWrapper } from '../DegenArenaSoundWrapper';
 
 // Interfaces
 import { BottomTabScreenNavigationProps } from '@/interfaces';
 
 // SCREENS
 import { SCREENS } from '@/constants';
+
+// Utils
 import { isAndroid } from '@/utils';
-import { useFocusEffect } from '@react-navigation/native';
+
+// Configs
 import { audioManager } from '@/configs';
-import { useCallback } from 'react';
-import { BackHandler } from 'react-native';
-import { DegenArenaSoundWrapper } from '../DegenArenaSoundWrapper';
 
 type DegenArenaDashboardScreenProps = BottomTabScreenNavigationProps<
   typeof SCREENS.DEGEN_ARENA
@@ -43,6 +47,10 @@ export const DegenArenaDashboardScreen = ({
       screen: SCREENS.DEGEN_ARENA_FACTION,
       params: faction,
     });
+  };
+
+  const handleOpenModalRefer = () => {
+    navigation.navigate(SCREENS.REFERRAL_CODE_MODAL);
   };
 
   useFocusEffect(
@@ -81,7 +89,9 @@ export const DegenArenaDashboardScreen = ({
           shadowOffset={{ width: 0, height: 3 }}
           shadowOpacity={0.5}
           shadowRadius={1}>
-          <DegenArenaDashboardBanner />
+          <DegenArenaDashboardBanner
+            onOpenReferralModal={handleOpenModalRefer}
+          />
           <DegenArenaUserInfo
             onJoinFaction={handleJoinFaction}
             onViewCurrentFaction={handleViewCurrentFaction}

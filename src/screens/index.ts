@@ -17,3 +17,6 @@ export * from './DegenArena';
 // Settings
 export * from './Settings';
 export * from './Security/SecuritySetting';
+
+// Modals
+export * from './Modal/ReferralCodeModal';

@@ -76,4 +76,7 @@ export const SCREENS = {
   DEGEN_ARENA_FACTION_SEARCH: 'DegenArenaFactionSearch',
   DEGEN_ARENA_FACTION_JOINED: 'DegenArenaFactionJoined',
   DEGEN_ARENA_CURRENT_FACTION: 'DegenArenaCurrentFaction',
+
+  // Modal
+  REFERRAL_CODE_MODAL: 'ReferralCodeModal',
 } as const;

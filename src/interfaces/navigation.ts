@@ -69,6 +69,9 @@ export type DashboardStackParamList = {
   [SCREENS.SECURITY]: undefined;
   [SCREENS.MFA_STACK]: NavigatorScreenParams<MfaStackParamList> | undefined;
   [SCREENS.SETUP_BIOMETRIC]: undefined;
+
+  // MODALS
+  [SCREENS.REFERRAL_CODE_MODAL]: undefined;
 };
 
 export type DepositStackParamList = {
