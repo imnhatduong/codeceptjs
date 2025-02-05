@@ -22,7 +22,6 @@ export const SegmentedControl = ({
 
   return (
     <XStack
-      alignSelf="flex-start"
       backgroundColor="$white70"
       gap="$1"
       p="$1"
@@ -35,7 +34,7 @@ export const SegmentedControl = ({
         return (
           <Button
             key={value}
-            fit
+            flex={1}
             minHeight="auto"
             px="$4"
             py="$2"

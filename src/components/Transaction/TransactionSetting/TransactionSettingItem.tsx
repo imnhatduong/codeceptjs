@@ -27,7 +27,12 @@ export const TransactionSettingItem = ({
           </Text>
         </YStack>
         <XStack h="$6">
-          <Switch defaultChecked={defaultChecked} onChange={onToggle} />
+          <Switch
+            py={4}
+            px={3}
+            defaultChecked={defaultChecked}
+            onChange={onToggle}
+          />
         </XStack>
       </XStack>
       {footerContent && (
