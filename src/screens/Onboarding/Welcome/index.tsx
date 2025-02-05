@@ -14,6 +14,7 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
   const handleEnterApp = () => {
     navigation.navigate(SCREENS.ROOT_STACK);
   };
+
   return (
     <MainLayout
       contentContainerStyle={{
@@ -84,7 +85,13 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
         </View>
 
         <View paddingHorizontal="$6">
-          <Button onPress={handleEnterApp}>Enter Defi App</Button>
+          <Button
+            onPress={handleEnterApp}
+            textStyle={{
+              adjustsFontSizeToFit: true,
+            }}>
+            Enter Defi App
+          </Button>
         </View>
       </View>
     </MainLayout>
