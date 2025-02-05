@@ -48,6 +48,10 @@ export const useInitialize = () => {
     const shouldRequiredAuth =
       isAuthenticated && lastLogin && (now - lastLogin) / 60000 >= 60;
 
+    if (!availableBiometric) {
+      setEnabledBiometric(false);
+    }
+
     if (!shouldRequiredAuth) {
       setAppIsReady(true);
       return;
@@ -56,7 +60,6 @@ export const useInitialize = () => {
     // if biometric is not available, set biometric as false
     // and force user to login
     if (!availableBiometric || !isEnabledBiometric) {
-      setEnabledBiometric(false);
       setAppIsReady(true);
       autoLogout();
     } else if (isEnabledBiometric) {
@@ -81,8 +84,11 @@ export const useInitialize = () => {
   useAppState({
     onActive: prepare,
     onInactive: () => {
+      if (hasAuthError) {
+        setHasAuthError(false);
+        return;
+      }
       setLastLogin(Date.now());
-      setHasAuthError(false);
     },
   });
 
