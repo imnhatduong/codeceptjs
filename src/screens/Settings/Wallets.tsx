@@ -253,7 +253,13 @@ export const WalletsScreen = () => {
           <YStack gap="$2">
             <XStack justifyContent="space-between">
               <XStack gap="$2" alignItems="center">
-                <TokenEthereumIcon width="$6" height="$6" />
+                <TokenEthereumIcon
+                  width="$4.5"
+                  height="$4.5"
+                  borderRadius="$full"
+                  borderWidth="$px"
+                  borderColor="$borderPrimary"
+                />
                 <Text weight="medium">EVM</Text>
               </XStack>
             </XStack>
@@ -268,7 +274,13 @@ export const WalletsScreen = () => {
           <YStack gap="$2">
             <XStack justifyContent="space-between">
               <XStack gap="$2" alignItems="center">
-                <TokenSolanaIcon width="$6" height="$6" />
+                <TokenSolanaIcon
+                  width="$4.5"
+                  height="$4.5"
+                  borderRadius="$full"
+                  borderWidth="$px"
+                  borderColor="$borderPrimary"
+                />
                 <Text weight="medium">Solana</Text>
               </XStack>
             </XStack>
