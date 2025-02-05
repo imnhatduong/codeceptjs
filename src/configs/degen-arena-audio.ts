@@ -43,6 +43,13 @@ class AudioManager {
   async togglePlayPause() {
     if (!this.sound) return;
 
+    const status = await this.sound.getStatusAsync();
+    if (!status.isLoaded) {
+      // Reload the sound if it's not loaded
+      await this.loadAndPlay(this.currentTrack);
+      return;
+    }
+
     if (this.isPlaying) {
       await this.sound.pauseAsync();
     } else {
