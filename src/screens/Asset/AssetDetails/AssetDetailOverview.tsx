@@ -5,7 +5,7 @@ import { Link, PriceChange, Text } from '@/components';
 import { HoldingsIcon, PNLIcon, PercentIcon, PurchaseIcon } from '@/icons';
 
 import {
-  useAccountPortfolio,
+  useDetailPortfolio,
   useGetTransaction,
   useGetWallets,
   useTokenDetails,
@@ -13,6 +13,7 @@ import {
 import { PortfolioAsset } from '@/interfaces';
 import {
   formatAccountWallets,
+  formatCurrency,
   formatNumberShort,
   formatPercent,
   formatQuantity,
@@ -34,7 +35,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
   const priceChange24h = (assetDetail?.marketData.priceChange24h ?? 0) / 100;
 
   const { data: portfolioAssetDetail, isLoading: isLoadingPortfolio } =
-    useAccountPortfolio({
+    useDetailPortfolio({
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
     });
@@ -107,7 +108,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
         icon: <PurchaseIcon />,
         value: (
           <Text size="small" opacity={0.8}>
-            {formatUsdShort(avgPurchasePrice)}
+            {formatCurrency(avgPurchasePrice)}
           </Text>
         ),
       },
