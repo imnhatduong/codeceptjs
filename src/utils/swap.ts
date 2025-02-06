@@ -359,7 +359,7 @@ export const getRouteProviders = (quote?: Quote | null, maxProviders = 3) => {
     .map(provider => provider?.provider.name)
     .join(
       ', ',
-    )}${uniqueProviders.length > maxProviders ? `, +${uniqueProviders.length - maxProviders} more` : ''}`;
+    )}${uniqueProviders.length > maxProviders ? ` +${uniqueProviders.length - maxProviders}` : ''}`;
 
   return {
     uniqueProviders,

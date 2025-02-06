@@ -150,7 +150,7 @@ const SwapProgressBase = ({
                         }
                       />
 
-                      <DashedIcon height={childSteps.length > 0 ? 60 : '95%'} />
+                      <DashedIcon height={childSteps.length > 0 ? 60 : '80%'} />
 
                       {childSteps.length > 0 &&
                         childSteps.map((child, index) => {
