@@ -49,14 +49,6 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { getAccount } = useAuth();
   const { data: defiWallets } = useGetDefiWallets();
 
-  useFocusEffect(
-    useCallback(() => {
-      if (defiWallets) {
-        getAccount(defiWallets);
-      }
-    }, [defiWallets, getAccount]),
-  );
-
   const { data: wallets } = useGetWallets();
 
   const accounts = formatAccountWallets(wallets || []);
@@ -84,8 +76,11 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
     refetchInterval: 5000,
     enabled: isFocused,
   });
-  const { data: user, isLoading: isLoadingUserDefiProfile } =
-    useGetUserDefiProfile();
+  const {
+    data: user,
+    isLoading: isLoadingUserDefiProfile,
+    refetch: refetchUserDefiProfile,
+  } = useGetUserDefiProfile();
 
   const isLoadingPortfolioAsset =
     isLoadingPortfolio || isLoadingDetailPortfolio;
@@ -162,6 +157,16 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
       },
     });
   };
+
+  useFocusEffect(
+    useCallback(() => {
+      if (defiWallets) {
+        getAccount(defiWallets);
+      }
+
+      refetchUserDefiProfile();
+    }, [defiWallets, getAccount, refetchUserDefiProfile]),
+  );
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>

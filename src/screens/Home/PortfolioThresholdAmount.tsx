@@ -98,7 +98,7 @@ export const PortfolioThresholdAmount = ({
                 $
               </Text>
             }
-            value={value}
+            defaultValue={value}
             onSubmitEditing={handleSubmit}
             onChangeText={setValue}
           />
