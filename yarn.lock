@@ -1176,60 +1176,60 @@
     cbor-sync "^1.0.4"
     jwt-decode "^4.0.0"
 
-"@dynamic-labs/assert-package-version@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/assert-package-version/-/assert-package-version-4.3.0.tgz#8467de204b9c67c8295962179fcaf1254fbbfa3d"
-  integrity sha512-GDqioUKDwtRxHKfOqzpebycJ2Fxp/zQVvdAs3aa6+rBnrRyeZiu+tRrt7k/MbRTKDbFTtALYlslGGBH0wdo7Jg==
+"@dynamic-labs/assert-package-version@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/assert-package-version/-/assert-package-version-4.5.0.tgz#363133d9d5f42f0e9f9e2b255228920e16b70eb9"
+  integrity sha512-/1FwvpWQV3fP5NwRwSb9hakxfUSYcxETqhyKpW4tS9FB3yI9yjcN2wbQPuwLIDyhZfk+RBAKQG8AIK8cJX4IEQ==
   dependencies:
-    "@dynamic-labs/logger" "4.3.0"
+    "@dynamic-labs/logger" "4.5.0"
 
-"@dynamic-labs/client@4.3.0", "@dynamic-labs/client@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/client/-/client-4.3.0.tgz#677db3d676352017e37f8963dc8008a5af884267"
-  integrity sha512-OWw0AF38P/OWIEGTOI4CNaSIee4Y6BdDpkxQRzuTo5azQN1NlICM1bEPU9UZq+UKW/cv1qIS41Qimr1+wsvHcg==
+"@dynamic-labs/client@4.5.0", "@dynamic-labs/client@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/client/-/client-4.5.0.tgz#55f40ff4602cff32b8622fb134a9f595b845c437"
+  integrity sha512-yy9k7x737qMjoTnph6lxTHdQgseyRCmiZXS5Ie1fIyLvgXs4L4YmtZhDhjd36cq39uZVnrS5ud1vM6/gIUpG/Q==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/message-transport" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/message-transport" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
     "@vue/reactivity" "^3.4.21"
     eventemitter3 "5.0.1"
 
-"@dynamic-labs/embedded-wallet-evm@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet-evm/-/embedded-wallet-evm-4.3.0.tgz#e112a21a427d095e1a0f345652e1f01dac427976"
-  integrity sha512-KTN3bcV5cP4myl8hmfESif4cGwQZz3X8UpbYXjuUFWr8IHWiOvii5LWefgkjwnBjvDl7h2DiSEc/E/TarUA94g==
+"@dynamic-labs/embedded-wallet-evm@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet-evm/-/embedded-wallet-evm-4.5.0.tgz#5ec84cdb09599fa710c014cd8d7f7344bb587f12"
+  integrity sha512-8bR7/rgXShSfuqYmDwIa02ZjPmT/E80xBXaLt4DAbFcJO8mBLviY7dW1MyIy3qBYzeBq8joZeStl8Pz3v/Urhg==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/embedded-wallet" "4.3.0"
-    "@dynamic-labs/ethereum-core" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/types" "4.3.0"
-    "@dynamic-labs/utils" "4.3.0"
-    "@dynamic-labs/wallet-book" "4.3.0"
-    "@dynamic-labs/wallet-connector-core" "4.3.0"
-    "@dynamic-labs/webauthn" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/embedded-wallet" "4.5.0"
+    "@dynamic-labs/ethereum-core" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
+    "@dynamic-labs/webauthn" "4.5.0"
     "@turnkey/api-key-stamper" "0.4.3"
     "@turnkey/iframe-stamper" "2.0.0"
     "@turnkey/viem" "0.6.2"
     "@turnkey/webauthn-stamper" "0.5.0"
 
-"@dynamic-labs/embedded-wallet-solana@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet-solana/-/embedded-wallet-solana-4.3.0.tgz#22c2ff42ed8708d718ee8d57a86d800391d9c432"
-  integrity sha512-Muk0NFyIIyThHLfDT8oxQOXcqqqsVzlKoYY1zb7jFYrQF1fMt+eUwvk2ST4u6zXKURMwLhBytsJicnGsTUVcOg==
+"@dynamic-labs/embedded-wallet-solana@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet-solana/-/embedded-wallet-solana-4.5.0.tgz#79a42588404e7d8ee47ce3ddb814c3356fe9abd2"
+  integrity sha512-EPNINpf7H/FDsfGhWUd0tFqVElPOfSztWi+NDqRu19FhdLPHIvTmjD+wRBYaMuCUCA4JNjBb38fIYLn7BANVNw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/embedded-wallet" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/rpc-providers" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/solana-core" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
-    "@dynamic-labs/utils" "4.3.0"
-    "@dynamic-labs/wallet-book" "4.3.0"
-    "@dynamic-labs/wallet-connector-core" "4.3.0"
-    "@dynamic-labs/webauthn" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/embedded-wallet" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/rpc-providers" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/solana-core" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
+    "@dynamic-labs/webauthn" "4.5.0"
     "@solana/web3.js" "1.92.1"
     "@turnkey/iframe-stamper" "2.0.0"
     "@turnkey/solana" "1.0.1"
@@ -1238,141 +1238,161 @@
     react-dom "18.2.0"
     viem "2.21.57"
 
-"@dynamic-labs/embedded-wallet@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet/-/embedded-wallet-4.3.0.tgz#5ef44014aaa5f3000aa9b900f7d28e7f6b29db99"
-  integrity sha512-8z9qYwtHrETpm4TPAJWF+uFOLs9L/cRxCorIzsxxfd2DbTHpCkdn8dWpeh2NYU6xRlLlpSHdRtz3xTv2xXQWDA==
+"@dynamic-labs/embedded-wallet@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/embedded-wallet/-/embedded-wallet-4.5.0.tgz#a0c5d524daf87df95a6f3419d1d95ab8411646dd"
+  integrity sha512-v/YBaAr1BhTJcbrLdnKkP0gU53N8Rzksm9UsIa15xzfoTuP7QZJGW/2RsN+EOOhgzRJjxI16wWIgP8Xb9X3oWw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/utils" "4.3.0"
-    "@dynamic-labs/wallet-book" "4.3.0"
-    "@dynamic-labs/wallet-connector-core" "4.3.0"
-    "@dynamic-labs/webauthn" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
+    "@dynamic-labs/webauthn" "4.5.0"
     "@turnkey/api-key-stamper" "0.4.3"
     "@turnkey/http" "2.15.0"
     "@turnkey/iframe-stamper" "2.0.0"
     "@turnkey/webauthn-stamper" "0.5.0"
 
-"@dynamic-labs/ethereum-core@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/ethereum-core/-/ethereum-core-4.3.0.tgz#1afae1515988d3c91667723d581cb451e764a166"
-  integrity sha512-Dv/Hbh2rmEkmAnOGh/1eP4bbgy/UuqgVgSqb2rFxEm8bXTIUCGlxSGLbmADq8dftTwSwOv1kmyYPzlmbLrmDsw==
+"@dynamic-labs/ethereum-core@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/ethereum-core/-/ethereum-core-4.5.0.tgz#fbf1985cda1003aa78ee30271d1c1aa8e53b7c21"
+  integrity sha512-cWFY/L61xDnAmaIlmhOLQqQkDWqTswcCBVru6Ya5Wto/IBMM7EESP7ZPv48RyFLYxdKZQu/pOMrH6mv1g7Z6gg==
   dependencies:
-    "@dynamic-labs/sdk-api-core" "0.0.586"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/rpc-providers" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
 
-"@dynamic-labs/ethereum@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/ethereum/-/ethereum-4.3.0.tgz#a298974ad5dfd7ac5828d94f480125849c523a9a"
-  integrity sha512-AQSbVHUavREIai7TcFkWZggpoSRL2Cd633wdPTK1SbXvohvvuruSxvnjVu7AbVSAm451YoyQ2x4MmdJF9jVTyg==
+"@dynamic-labs/ethereum@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/ethereum/-/ethereum-4.5.0.tgz#64c429775bacbb4fb6901cc2dc81a86bb9f1b369"
+  integrity sha512-E2LnZrSfyHkvA9JmTKPWsKLiI3v3JFghns/Tw9c87T4/9pQrOf8KRSsl3jLYA6DWgWGqMt23s5XTCx0FSdKfpA==
   dependencies:
     "@coinbase/wallet-sdk" "4.0.4"
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/embedded-wallet-evm" "4.3.0"
-    "@dynamic-labs/ethereum-core" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
-    "@dynamic-labs/utils" "4.3.0"
-    "@dynamic-labs/wallet-book" "4.3.0"
-    "@dynamic-labs/wallet-connector-core" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/embedded-wallet-evm" "4.5.0"
+    "@dynamic-labs/ethereum-core" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
     "@metamask/sdk" "0.30.1"
     "@walletconnect/ethereum-provider" "2.11.2"
-    "@walletconnect/types" "2.10.6"
+    "@walletconnect/types" "2.17.3"
     buffer "6.0.3"
     eventemitter3 "5.0.1"
 
-"@dynamic-labs/iconic@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/iconic/-/iconic-4.3.0.tgz#608e25012134ea7be35b616058005e0eba2ac9ee"
-  integrity sha512-ujoBXRiFL867MijGJkxZLNZdN6dFNO15AxZHi/p210zSh8Jl+oI6l95RewxxckiwiNkRYlQLRNr+/wsMDcSltw==
+"@dynamic-labs/iconic@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/iconic/-/iconic-4.5.0.tgz#86d2809d0894bfae30b40d92513044b7358d3fa5"
+  integrity sha512-KI/vsD0j/DgSTHgB+brjiMF9RgehhOecBoIdssipI1bv6+pD9TA/5mbLehWUAXhzpg4fJELwztq7oIby2VLrxw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
     sharp "0.33.2"
 
-"@dynamic-labs/logger@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/logger/-/logger-4.3.0.tgz#d6afecedced1da6561c87ea37fe90b1dcf94251b"
-  integrity sha512-bQjyWlEW5MA5WVR0kOLu/AKZMtb0dTQR5yPskEKo4ynfA149fr+cOsslhsOS1hKxpCZaQBz8gJIrsSfxL5kErA==
-
-"@dynamic-labs/message-transport@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/message-transport/-/message-transport-4.3.0.tgz#af712ec901daf61d9b43f49c878b932bcea2c5fd"
-  integrity sha512-5ewEGzfVOWb+QNEJ4De2V2A7jBKQw7MHlyrf9nOzTjy/K2SAZDr9ZB6W6uUaaB0gvvQy6XbtbXToAfy7qgODYA==
+"@dynamic-labs/logger@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/logger/-/logger-4.5.0.tgz#6bf7c148cd51616967bc01ae2de79aa33fd88080"
+  integrity sha512-3GjknSvv746qqz6vLf5TCvHgC6KAOm7Nb01lmxGFA+msX++DuHIwaQRI8RiTYKwb+7dFiMdjbQCsPimSKINj5Q==
   dependencies:
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/types" "4.3.0"
+    eventemitter3 "5.0.1"
+
+"@dynamic-labs/message-transport@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/message-transport/-/message-transport-4.5.0.tgz#21ecbdcd2cf0f36354c9a8c122f318a451a40aea"
+  integrity sha512-LqjXiN8AXnff+6Lx0ZnkmKULud7ip10Zu7yHUeCKoMgo9fpwRSVs5it1HD+wnNDZhxMi11J04tj/HuAnXHtA4Q==
+  dependencies:
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/webauthn" "4.5.0"
     "@vue/reactivity" "^3.4.21"
     eventemitter3 "5.0.1"
 
-"@dynamic-labs/react-hooks@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-hooks/-/react-hooks-4.3.0.tgz#b7c49f7755d37bc7302ac1ac23f15b164e9b5ff6"
-  integrity sha512-nD/l71OnaYSS5VtsT4PBcHPDKlCt/FScV7VHjr70GIdPqUgoD5k+RL3HS1y+y981bpiy1+x+bIegbnySP095Kw==
+"@dynamic-labs/react-hooks@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-hooks/-/react-hooks-4.5.0.tgz#af58323c8dacd9c67da7509aad20d09f0bfa4995"
+  integrity sha512-cArXzE2fZoq1tAVuSPtaAKbKag7+oISSvJQHLU59oMG+VMLdAMNF4WZeYwXibF6D/TZz+1G4jI3kSpeBqxWaBQ==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
     "@vue/reactivity" "^3.4.21"
 
-"@dynamic-labs/react-native-extension@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-native-extension/-/react-native-extension-4.3.0.tgz#01abdf00b8ead956c669045c0f2f02b923813372"
-  integrity sha512-EyEYpfqZNxprkKM528edWdrBFM5nM17ItOBTYJTV/rpINI6rhPrXEjBGpELWLz7wwHeGO6vxe4KeLhSMHj8+CA==
+"@dynamic-labs/react-native-extension@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/react-native-extension/-/react-native-extension-4.5.0.tgz#1acfa8a5483619815aa270ebf8fe0c683e240088"
+  integrity sha512-dJNb5+WeGSvDKAHsVMUy6hInb15HG2BheZ8XWJVXW3YApL7rEaZz8zmMULcuzoxE2JkfxF0mw7bTiaC6O1AJpA==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/client" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/message-transport" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/client" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/message-transport" "4.5.0"
     "@turnkey/react-native-passkey-stamper" "0.2.15"
 
-"@dynamic-labs/rpc-providers@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/rpc-providers/-/rpc-providers-4.3.0.tgz#47b98ada2ee368033df8036756a0269aaa5f5f26"
-  integrity sha512-kNwsi0Qnjj1gFRazzAtd4SJKGMsTrXivuo4DgQ/OR0+HSxUjt/GzDH+jyThLjk8B1wnWvryj62RS87/Izz94gg==
+"@dynamic-labs/rpc-providers@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/rpc-providers/-/rpc-providers-4.5.0.tgz#a145b83771640375f9c68fc01cf4ecc729b391aa"
+  integrity sha512-Ose6wnPW6ReyFI4aurJ5f7Arqpm6AHy2vKbLG8l/V3PiWMBddopmgkicBX+CieviKcnGjR7ghkS8uKORUAwv0A==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
 
-"@dynamic-labs/sdk-api-core@0.0.586":
-  version "0.0.586"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/sdk-api-core/-/sdk-api-core-0.0.586.tgz#582e0c4951b15494b1d3529e29acc6567bcc867a"
-  integrity sha512-qwmC53aJAWrzTJYLO7xc1qpnD4VVFYExpIQLEtCG+R8I7NgDU6vr0iAJQhF0ycE28yR1NTiDEXpP/HO/1Tcc/A==
+"@dynamic-labs/sdk-api-core@0.0.607":
+  version "0.0.607"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/sdk-api-core/-/sdk-api-core-0.0.607.tgz#90b0a3a81113f04d7df56195b31c5f94d45c876b"
+  integrity sha512-rA4VF/iupMGQgdxu2N2+YBCQqariCCeXfLt3q1tkrMbxzrwe1iwaoeT6isaZyzgkRceup6qGSWqpNtYyKSr2GQ==
 
-"@dynamic-labs/solana-core@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana-core/-/solana-core-4.3.0.tgz#104d2f0d126a02bfa76357bef3fab01ea60f05c4"
-  integrity sha512-B/J9H/riI5TFXlUk7Vmc32GpA002Vf3vVA51In4ilNSOD4xJf1Um1VW6Lz4QSgAnhup0FylUSR/UojT+1vKwRA==
+"@dynamic-labs/solana-core@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana-core/-/solana-core-4.5.0.tgz#0a02c88e6e2584a3026045bcc3dfe8eb12005d70"
+  integrity sha512-5X5a0CYNyN+JJuSniJiiDCVKDy3RjZ88IzbqfEVR16wPpBJgimAjZhhY1p2r+CzyZECcLXXQvZpYQfrRnB7b4Q==
   dependencies:
-    "@dynamic-labs/sdk-api-core" "0.0.586"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/rpc-providers" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
     "@solana/spl-token" "0.4.6"
     "@solana/web3.js" "1.92.1"
+    eventemitter3 "5.0.1"
 
-"@dynamic-labs/solana-extension@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana-extension/-/solana-extension-4.3.0.tgz#8929d15bbd59fdc764ffd5633166f7ae5bb7dd4b"
-  integrity sha512-w9L+nqVTFTWRiRNeFKZlcaXov9tc2W/myoeNFIO+ZLj1faA0fL0tLJIaZcoJru5/eHJes7gYYLx7e00CEHgNVQ==
+"@dynamic-labs/solana-extension@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana-extension/-/solana-extension-4.5.0.tgz#1b4507e6563fc4b2b63867b356883035d50c4c21"
+  integrity sha512-fmWlRcqLf5haBzZDH/mqZuskXe5QniLaXmyKCbhYtzq2Y6IYZPb3p+dmqT1tuRXpFWmfszb3Vcv7R+twHTdBAw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/client" "4.3.0"
-    "@dynamic-labs/message-transport" "4.3.0"
-    "@dynamic-labs/solana-core" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/client" "4.5.0"
+    "@dynamic-labs/message-transport" "4.5.0"
+    "@dynamic-labs/solana-core" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
 
-"@dynamic-labs/solana@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana/-/solana-4.3.0.tgz#c8b991b8e87b8f584aa4bc1b0b42e0391f8bbfb7"
-  integrity sha512-R3kJCSBbmxQZWEIw/JDudJ6E0yfYYFiMFT9yzfmR5APpvLf37lkvwKBIPXVM/ZmSA7rUW86Kcm1SG5DlzW+tTg==
+"@dynamic-labs/solana@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/solana/-/solana-4.5.0.tgz#cc207b6a798315d8752fd2c3b210ffbb9e788857"
+  integrity sha512-enfJ+sB/QdjsCPiVE1bea65mO/GSweQJsSwSTpa3wmZUXTqtTs9ZomFn1iL0VlgCFp18TQZmKCgvpocRwLYKYw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/embedded-wallet-solana" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/rpc-providers" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/solana-core" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
-    "@dynamic-labs/utils" "4.3.0"
-    "@dynamic-labs/wallet-book" "4.3.0"
-    "@dynamic-labs/wallet-connector-core" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/embedded-wallet-solana" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/rpc-providers" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/solana-core" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    "@dynamic-labs/wallet-connector-core" "4.5.0"
     "@solana/web3.js" "1.92.1"
     "@wallet-standard/app" "1.0.1"
     "@wallet-standard/base" "1.0.1"
@@ -1381,64 +1401,71 @@
     bs58 "5.0.0"
     tweetnacl "1.0.3"
 
-"@dynamic-labs/types@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/types/-/types-4.3.0.tgz#2be5ccef7fd00ec425c34b0b2fb82a49fe4720ee"
-  integrity sha512-YP4TR65FA4CP5tv9mGzRnyF5HjX7jEgIMvPW2I0hyyIDAjDSGM0Mj7fJFDDqzL4kFRRK+75pqrDF+aCSLRv2cw==
+"@dynamic-labs/types@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/types/-/types-4.5.0.tgz#9880b49fc5c30e92cd40ac135ad27aff8ec0c301"
+  integrity sha512-GbQkqNRVSpnLo75sIoBJdDehFSM6nmDOGOFTbKEIlkVNBSNpqEjivwlAyGbTSBVJdxmtLIKIcZXhSEzg29Myaw==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
 
-"@dynamic-labs/utils@4.3.0", "@dynamic-labs/utils@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/utils/-/utils-4.3.0.tgz#ab95caee9404b560f4938118b84d0c5367bf4142"
-  integrity sha512-eZY/hCHLN/aP2vvZIHdh7N6Mc5jTbNDhDzI4Cmm1nCrVu4i8FdZ5A1M9Y3KUpfYtoWS+hN5jeD8BFuaEIf9TcQ==
+"@dynamic-labs/utils@4.5.0", "@dynamic-labs/utils@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/utils/-/utils-4.5.0.tgz#8f9c4da2d610e25b9edd9f2de1a122d874c33a17"
+  integrity sha512-Syrf+jfK/rcCyVwclqU9fzLEVD9jY3S6yO3wuz69st6UPX6MCGerptWUrvj1rj24jOQAbGBNjYiVdpyOL+9kEQ==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/sdk-api-core" "0.0.586"
-    "@dynamic-labs/types" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
     buffer "6.0.3"
     eventemitter3 "5.0.1"
     tldts "6.0.16"
 
-"@dynamic-labs/viem-extension@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/viem-extension/-/viem-extension-4.3.0.tgz#1cbc2ac7c8bcdb799e9251f3b603c94f1688e7d5"
-  integrity sha512-rV5JOPrKNBStJ6+YTqfP+Xt8S61VFR8aiGf9l2np6vyMVng7yPo39CgEUSz1Sfz3LsVyU4f0d4S+CNHxN2vbLg==
+"@dynamic-labs/viem-extension@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/viem-extension/-/viem-extension-4.5.0.tgz#7e2940d7b5f34a3c55280d76819ea208a4a8989c"
+  integrity sha512-uoVg7RPDt8EwtMnSQ0+KKDGIOUVafx7YFZZgzYIBiAwlNhqXp4u0YECdvh+3E1lQoJcmh0JfKvDDEYWDQImAYQ==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/client" "4.3.0"
-    "@dynamic-labs/message-transport" "4.3.0"
-    "@dynamic-labs/types" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/client" "4.5.0"
+    "@dynamic-labs/message-transport" "4.5.0"
+    "@dynamic-labs/types" "4.5.0"
 
-"@dynamic-labs/wallet-book@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/wallet-book/-/wallet-book-4.3.0.tgz#9c8eaa2e8e1dcbbe1226effa9770d8c993effe00"
-  integrity sha512-83+T9QW4Th3G0/E9u8H+OCQtHaJSsHY28Ci4Oil9XEwywCFUOCsdEdW4gNOSPwHDbzjPj1OVBzJFENw4X78Ggg==
+"@dynamic-labs/wallet-book@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/wallet-book/-/wallet-book-4.5.0.tgz#cee4a3174871791dea989d32fab12530da7fae97"
+  integrity sha512-XdRDtEBYo4xZGbAIUZbMgjoY04VMKyKNihumRRtyjnAkA88/BVSa9y6HoxVGRoV05gbXxStyaokO7XkHHpxxRQ==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/iconic" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
-    "@dynamic-labs/utils" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/iconic" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
     eventemitter3 "5.0.1"
     util "0.12.5"
     zod "3.22.4"
 
-"@dynamic-labs/wallet-connector-core@4.3.0", "@dynamic-labs/wallet-connector-core@^4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/wallet-connector-core/-/wallet-connector-core-4.3.0.tgz#3124dfbd7f9beb1cdfd999319cb644cbdc7e9e03"
-  integrity sha512-XHPehhTOgyunQsf3zKB2BCxj4HeVHWuSLnOKks+AXDS6gh0m9Uge+epXU7gnAvpfobGG15x6B9PK4bPqraFvMA==
+"@dynamic-labs/wallet-connector-core@4.5.0", "@dynamic-labs/wallet-connector-core@^4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/wallet-connector-core/-/wallet-connector-core-4.5.0.tgz#40b37d3d49f6a0d1449e111252b5bcddacb33e69"
+  integrity sha512-xUb4CeQpwmhgdr5gAY3OmV/lZwolc0TAu7v8xBybvDAiurH8MI8B0dRx7V+ttWxtOMZDIHAcXuU2bYJasrO/sQ==
   dependencies:
-    "@dynamic-labs/sdk-api-core" "0.0.586"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
+    "@dynamic-labs/rpc-providers" "4.5.0"
+    "@dynamic-labs/sdk-api-core" "0.0.607"
+    "@dynamic-labs/types" "4.5.0"
+    "@dynamic-labs/utils" "4.5.0"
+    "@dynamic-labs/wallet-book" "4.5.0"
+    eventemitter3 "5.0.1"
 
-"@dynamic-labs/webauthn@4.3.0":
-  version "4.3.0"
-  resolved "https://registry.yarnpkg.com/@dynamic-labs/webauthn/-/webauthn-4.3.0.tgz#d83561aba52f869dee634c590a7f80e35661ac20"
-  integrity sha512-hEr3rg0C6riH/mEVCT5Qi/CtfWdjNMw2LPdySrP3q26Ns1HTp+bpJ2jHdRh2RxyS9EcmjUiwD60Vykyhjzugrw==
+"@dynamic-labs/webauthn@4.5.0":
+  version "4.5.0"
+  resolved "https://registry.yarnpkg.com/@dynamic-labs/webauthn/-/webauthn-4.5.0.tgz#4b7fb9c939c42df205d61277edbef867e98e985f"
+  integrity sha512-wTpaKCT4EaBbjvzluwRUoe9GmZ81q8nnoaw7EMOjJh7bdrjinmS9brEjV8CXGBxqlDC9aicxaWyL82vWRv63og==
   dependencies:
-    "@dynamic-labs/assert-package-version" "4.3.0"
-    "@dynamic-labs/logger" "4.3.0"
+    "@dynamic-labs/assert-package-version" "4.5.0"
+    "@dynamic-labs/logger" "4.5.0"
     "@simplewebauthn/browser" "9.0.1"
     "@simplewebauthn/types" "9.0.1"
 
@@ -6684,7 +6711,7 @@
     "@walletconnect/utils" "2.11.2"
     events "^3.3.0"
 
-"@walletconnect/events@^1.0.1":
+"@walletconnect/events@1.0.1", "@walletconnect/events@^1.0.1":
   version "1.0.1"
   resolved "https://registry.yarnpkg.com/@walletconnect/events/-/events-1.0.1.tgz#2b5f9c7202019e229d7ccae1369a9e86bda7816c"
   integrity sha512-NPTqaoi0oPBVNuLv7qPaJazmGHs5JGyO8eEAk5VGKmJzDR7AHzD4k6ilox5kxk1iwiOnFopBOOMLs86Oa76HpQ==
@@ -6700,6 +6727,15 @@
     "@walletconnect/events" "^1.0.1"
     "@walletconnect/time" "^1.0.2"
     tslib "1.14.1"
+
+"@walletconnect/heartbeat@1.2.2":
+  version "1.2.2"
+  resolved "https://registry.yarnpkg.com/@walletconnect/heartbeat/-/heartbeat-1.2.2.tgz#e8dc5179db7769950c6f9cf59b23516d9b95227d"
+  integrity sha512-uASiRmC5MwhuRuf05vq4AT48Pq8RMi876zV8rr8cV969uTOzWdB/k+Lj5yI2PBtB1bGQisGen7MM1GcZlQTBXw==
+  dependencies:
+    "@walletconnect/events" "^1.0.1"
+    "@walletconnect/time" "^1.0.2"
+    events "^3.3.0"
 
 "@walletconnect/jsonrpc-http-connection@^1.0.7":
   version "1.0.8"
@@ -6737,7 +6773,7 @@
     keyvaluestorage-interface "^1.0.0"
     tslib "1.14.1"
 
-"@walletconnect/jsonrpc-types@^1.0.2", "@walletconnect/jsonrpc-types@^1.0.3":
+"@walletconnect/jsonrpc-types@1.0.4", "@walletconnect/jsonrpc-types@^1.0.2", "@walletconnect/jsonrpc-types@^1.0.3":
   version "1.0.4"
   resolved "https://registry.yarnpkg.com/@walletconnect/jsonrpc-types/-/jsonrpc-types-1.0.4.tgz#ce1a667d79eadf2a2d9d002c152ceb68739c230c"
   integrity sha512-P6679fG/M+wuWg9TY8mh6xFSdYnFyFjwFelxyISxMDrlbXokorEVXYOxiqEbrU3x1BmBoCAJJ+vtEaEoMlpCBQ==
@@ -6764,7 +6800,7 @@
     events "^3.3.0"
     ws "^7.5.1"
 
-"@walletconnect/keyvaluestorage@^1.1.1":
+"@walletconnect/keyvaluestorage@1.1.1", "@walletconnect/keyvaluestorage@^1.1.1":
   version "1.1.1"
   resolved "https://registry.yarnpkg.com/@walletconnect/keyvaluestorage/-/keyvaluestorage-1.1.1.tgz#dd2caddabfbaf80f6b8993a0704d8b83115a1842"
   integrity sha512-V7ZQq2+mSxAq7MrRqDxanTzu2RcElfK1PfNYiaVnJgJ7Q7G7hTVwF8voIBx92qsRyGHZihrwNPHuZd1aKkd0rA==
@@ -6773,7 +6809,7 @@
     idb-keyval "^6.2.1"
     unstorage "^1.9.0"
 
-"@walletconnect/logger@^2.0.1":
+"@walletconnect/logger@2.1.2", "@walletconnect/logger@^2.0.1":
   version "2.1.2"
   resolved "https://registry.yarnpkg.com/@walletconnect/logger/-/logger-2.1.2.tgz#813c9af61b96323a99f16c10089bfeb525e2a272"
   integrity sha512-aAb28I3S6pYXZHQm5ESB+V6rDqIYfsnHaQyzFbwUUBFY4H0OXx/YtTl8lvhUNhMMfb9UxbwEBS253TlXUYJWSw==
@@ -6854,18 +6890,6 @@
   dependencies:
     tslib "1.14.1"
 
-"@walletconnect/types@2.10.6":
-  version "2.10.6"
-  resolved "https://registry.yarnpkg.com/@walletconnect/types/-/types-2.10.6.tgz#d9920ed4fd0113e0addbda8e7e73a5176a3163fd"
-  integrity sha512-WgHfiTG1yakmxheaBRiXhUdEmgxwrvsAdOIWaMf/spvrzVKYh6sHI3oyEEky5qj5jjiMiyQBeB57QamzCotbcQ==
-  dependencies:
-    "@walletconnect/events" "^1.0.1"
-    "@walletconnect/heartbeat" "1.2.1"
-    "@walletconnect/jsonrpc-types" "1.0.3"
-    "@walletconnect/keyvaluestorage" "^1.1.1"
-    "@walletconnect/logger" "^2.0.1"
-    events "^3.3.0"
-
 "@walletconnect/types@2.11.2":
   version "2.11.2"
   resolved "https://registry.yarnpkg.com/@walletconnect/types/-/types-2.11.2.tgz#d0359dd4106fcaa1634241a00428d3ea08d0d3c7"
@@ -6877,6 +6901,18 @@
     "@walletconnect/keyvaluestorage" "^1.1.1"
     "@walletconnect/logger" "^2.0.1"
     events "^3.3.0"
+
+"@walletconnect/types@2.17.3":
+  version "2.17.3"
+  resolved "https://registry.yarnpkg.com/@walletconnect/types/-/types-2.17.3.tgz#906f25cf0c9691704b9161eaa305262b0e7626d0"
+  integrity sha512-5eFxnbZGJJx0IQyCS99qz+OvozpLJJYfVG96dEHGgbzZMd+C9V1eitYqVClx26uX6V+WQVqVwjpD2Dyzie++Wg==
+  dependencies:
+    "@walletconnect/events" "1.0.1"
+    "@walletconnect/heartbeat" "1.2.2"
+    "@walletconnect/jsonrpc-types" "1.0.4"
+    "@walletconnect/keyvaluestorage" "1.1.1"
+    "@walletconnect/logger" "2.1.2"
+    events "3.3.0"
 
 "@walletconnect/universal-provider@2.11.2":
   version "2.11.2"
@@ -9749,15 +9785,15 @@ eventemitter3@^4.0.7:
   resolved "https://registry.yarnpkg.com/eventemitter3/-/eventemitter3-4.0.7.tgz#2de9b68f6528d5644ef5c59526a1b4a07306169f"
   integrity sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw==
 
+events@3.3.0, events@^3.3.0:
+  version "3.3.0"
+  resolved "https://registry.yarnpkg.com/events/-/events-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
+  integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
+
 events@^1.0.0, events@^1.0.2:
   version "1.1.1"
   resolved "https://registry.yarnpkg.com/events/-/events-1.1.1.tgz#9ebdb7635ad099c70dcc4c2a1f5004288e8bd924"
   integrity sha512-kEcvvCBByWXGnZy6JUlgAp2gBIUjfCAV6P6TgT1/aaQKcmuAEC4OZTV1I4EWQLz2gxZw76atuVyvHhTxvi0Flw==
-
-events@^3.3.0:
-  version "3.3.0"
-  resolved "https://registry.yarnpkg.com/events/-/events-3.3.0.tgz#31a95ad0a924e2d2c419a813aeb2c4e878ea7400"
-  integrity sha512-mQw+2fkQbALzQ7V0MY0IqdnXNOeTtP4r0lN9z7AAawCXgqea7bDii20AYrIBrFd/Hx0M2Ocz6S111CaFkUcb0Q==
 
 evp_bytestokey@^1.0.0, evp_bytestokey@^1.0.3:
   version "1.0.3"
