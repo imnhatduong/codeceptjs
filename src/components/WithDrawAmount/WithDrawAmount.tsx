@@ -177,6 +177,7 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
             keyboardType="decimal-pad"
             inputMode="decimal"
             returnKeyType="done"
+            maxHeight="$6"
             {...(showUSD && {
               prefix: '$',
             })}

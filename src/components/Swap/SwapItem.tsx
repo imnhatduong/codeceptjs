@@ -224,8 +224,8 @@ export const SwapItem = ({
 
       <XStack
         justifyContent="space-between"
+        alignItems="center"
         mt="$0.5"
-        pb="$2"
         borderBottomLeftRadius="$4"
         borderBottomRightRadius="$4"
         bg="$green50">
@@ -238,12 +238,14 @@ export const SwapItem = ({
               weight: 'medium',
               variant: 'default',
               opacity: 0.5,
+              mt: '$px',
             }}
             frameProps={{
               bg: 'transparent',
               bw: 0,
-              mt: -10,
+              mt: '$px',
             }}
+            maxHeight="$6"
             keyboardType="decimal-pad"
             inputMode="decimal"
             placeholder="0"
@@ -263,7 +265,7 @@ export const SwapItem = ({
           />
         </YStack>
         {hasSwapUSD && (
-          <XStack h={44} p="$4">
+          <XStack p="$4">
             <Button
               borderColor="$green25"
               bw={1}

@@ -147,8 +147,7 @@ export const BottomTabNavigation = ({
     tabBarActiveTintColor: colors.white10,
     tabBarInactiveTintColor: '#788781',
     tabBarStyle: {
-      height: 80,
-      paddingBottom: insets.bottom ? 24 : 10,
+      height: insets.bottom + 72,
       paddingHorizontal: 8,
       borderTopWidth: 1,
       borderColor: colors.green70,
