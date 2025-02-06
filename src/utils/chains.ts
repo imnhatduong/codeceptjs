@@ -14,7 +14,7 @@ export function isSolanaChainId(chainId: number | string) {
   );
 }
 
-const getChainId = (chainId: number | string) => {
+export const getChainId = (chainId: number | string) => {
   if (chainId === SOLANA_WALLET_NETWORK) {
     return Number.parseInt(SOLANA_CHAIN_ID, 10);
   }
@@ -37,14 +37,14 @@ export function getChainName(chainId: number | string | null) {
     return 'Solana';
   }
 
-  const chain = getChainById(getChainId(chainId));
+  const chain = getChainById(getChainId(chainId))();
 
   if (!chain) {
     console.warn(`Chain with id ${chainId} not found`);
     return 'Unknown Chain';
   }
 
-  return chain()?.name;
+  return chain?.name;
 }
 
 export const getIconByChainId = (
