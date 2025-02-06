@@ -1,6 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import { Spinner, useDebounceValue, XStack, YStack } from 'tamagui';
 import { useFocusEffect } from '@react-navigation/native';
+import { useIsFocused } from '@react-navigation/native';
 
 // Constants
 import { CHAINS_ALL, SCREENS } from '@/constants';
@@ -43,21 +44,17 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const [isDescending, setIsDescending] = useState(true);
   const [isShowMarketValue, setIsShowMarketValue] = useState(true);
   const debouncedSearchTerm = useDebounceValue(searchTerm, 300);
-  const isFocused = navigation.isFocused();
+  const isFocused = useIsFocused();
 
   const { getAccount } = useAuth();
   const { data: defiWallets } = useGetDefiWallets();
 
-  const handleGetAccount = async () => {
-    if (defiWallets) {
-      getAccount(defiWallets);
-    }
-  };
-
   useFocusEffect(
     useCallback(() => {
-      handleGetAccount();
-    }, [defiWallets]),
+      if (defiWallets) {
+        getAccount(defiWallets);
+      }
+    }, [defiWallets, getAccount]),
   );
 
   const { data: wallets } = useGetWallets();
@@ -90,12 +87,9 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
   const { data: user, isLoading: isLoadingUserDefiProfile } =
     useGetUserDefiProfile();
 
-  const isLoading =
-    isLoadingPortfolio ||
-    isLoadingDetailPortfolio ||
-    isLoadingChartPortfolio ||
-    isLoadingUserDefiProfile ||
-    !isFocused;
+  const isLoadingPortfolioAsset =
+    isLoadingPortfolio || isLoadingDetailPortfolio;
+  const isLoadingChart = isLoadingPortfolioAsset || isLoadingChartPortfolio;
 
   const usd24hChange =
     (portfolioValueChange.at(-1) ?? { usd_value: 0 })!.usd_value -
@@ -171,98 +165,105 @@ export const HomeScreen = ({ navigation }: HomeScreenProps) => {
 
   return (
     <MainLayout contentContainerStyle={{ paddingBottom: 24 }}>
-      {isLoading ? (
-        <Spinner />
+      {/* Adding time range and set time range function to display time range on chart */}
+      {isLoadingChart ? (
+        <XStack justifyContent="center" alignItems="center" h={300}>
+          <Spinner />
+        </XStack>
       ) : (
-        <>
-          {/* Adding time range and set time range function to display time range on chart */}
-          <PriceChart
-            data={portfolioPriceHistory}
-            priceChange={portfolioValue}
-            priceChangePercent={percent24hChange}
+        <PriceChart
+          data={portfolioPriceHistory}
+          priceChange={portfolioValue}
+          priceChangePercent={percent24hChange}
+        />
+      )}
+
+      <XStack px="$6">
+        <YStack
+          borderRadius="$6"
+          overflow="hidden"
+          borderWidth="$px"
+          borderColor="$borderPrimary">
+          <InputField
+            size="small"
+            placeholder="Search your assets"
+            leftElement={<Search />}
+            rightElement={
+              <ChainSelect
+                showTriggerIconOnly
+                supportedChains={CHAINS_ALL}
+                selectedChainId={selectedChain}
+                onSelectedChain={setSelectedChain}
+              />
+            }
+            frameProps={{
+              borderBottomLeftRadius: '$0',
+              borderBottomRightRadius: '$0',
+              borderWidth: '$0',
+              borderBottomWidth: '$px',
+            }}
+            onChangeText={setSearchTerm}
           />
 
-          <XStack px="$6">
-            <YStack
-              borderRadius="$6"
-              overflow="hidden"
-              borderWidth="$px"
-              borderColor="$borderPrimary">
-              <InputField
-                size="small"
-                placeholder="Search your assets"
-                leftElement={<Search />}
-                rightElement={
-                  <ChainSelect
-                    showTriggerIconOnly
-                    supportedChains={CHAINS_ALL}
-                    selectedChainId={selectedChain}
-                    onSelectedChain={setSelectedChain}
-                  />
-                }
-                frameProps={{
-                  borderBottomLeftRadius: '$0',
-                  borderBottomRightRadius: '$0',
-                  borderWidth: '$0',
-                  borderBottomWidth: '$px',
-                }}
-                onChangeText={setSearchTerm}
+          <XStack
+            px="$4"
+            py="$3"
+            alignItems="center"
+            justifyContent="space-between"
+            backgroundColor="$green60">
+            <XStack gap="$2" alignItems="center">
+              <Button
+                fit
+                variant="secondary"
+                px="$3"
+                py="$1.5"
+                minHeight="auto"
+                backgroundColor="$white70"
+                onPress={() => setIsDescending(!isDescending)}>
+                {isDescending ? (
+                  <ArrowDownWideNarrow size={18} />
+                ) : (
+                  <ArrowUpWideNarrow size={18} />
+                )}
+              </Button>
+              <XStack h="$4" w="$px" bg="$green90" />
+              <PortfolioThresholdAmount
+                disabled={isLoadingUserDefiProfile}
+                threshold={user?.dustThreshold ?? 1}
               />
+            </XStack>
 
-              <XStack
-                px="$4"
-                py="$3"
-                alignItems="center"
-                justifyContent="space-between"
-                backgroundColor="$green60">
-                <XStack gap="$2" alignItems="center">
-                  <Button
-                    fit
-                    variant="secondary"
-                    px="$3"
-                    py="$1.5"
-                    minHeight="auto"
-                    backgroundColor="$white70"
-                    onPress={() => setIsDescending(!isDescending)}>
-                    {isDescending ? (
-                      <ArrowDownWideNarrow size={18} />
-                    ) : (
-                      <ArrowUpWideNarrow size={18} />
-                    )}
-                  </Button>
-                  <XStack h="$4" w="$px" bg="$green90" />
-                  <PortfolioThresholdAmount
-                    threshold={user?.dustThreshold ?? 1}
-                  />
-                </XStack>
-
-                <Button
-                  fit
-                  variant="secondary"
-                  px="$3"
-                  py="$1.5"
-                  minHeight="auto"
-                  backgroundColor="$white70"
-                  onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
-                  {isShowMarketValue ? (
-                    <ChartLine size={18} />
-                  ) : (
-                    <ChartPie size={18} />
-                  )}
-                </Button>
-              </XStack>
-
-              <YStack backgroundColor="$green60" height="auto">
-                <PortfolioAssetList
-                  isShowMarketValue={isShowMarketValue}
-                  portfolio={filteredPortfolio}
-                  onPressAsset={handleNavigateAssetDetails}
-                />
-              </YStack>
-            </YStack>
+            <Button
+              fit
+              variant="secondary"
+              px="$3"
+              py="$1.5"
+              minHeight="auto"
+              backgroundColor="$white70"
+              onPress={() => setIsShowMarketValue(!isShowMarketValue)}>
+              {isShowMarketValue ? (
+                <ChartLine size={18} />
+              ) : (
+                <ChartPie size={18} />
+              )}
+            </Button>
           </XStack>
-        </>
-      )}
+
+          <YStack backgroundColor="$green60" height="auto">
+            {isLoadingPortfolioAsset ? (
+              <XStack justifyContent="center" p="$4">
+                <Spinner />
+              </XStack>
+            ) : (
+              <PortfolioAssetList
+                isShowMarketValue={isShowMarketValue}
+                portfolio={filteredPortfolio}
+                onPressAsset={handleNavigateAssetDetails}
+              />
+            )}
+          </YStack>
+        </YStack>
+      </XStack>
     </MainLayout>
   );
 };

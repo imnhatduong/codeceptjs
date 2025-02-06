@@ -10,10 +10,12 @@ import { useUpdateUserDustThreshold } from '@/apis';
 
 interface PortfolioThresholdAmountProps {
   threshold: number;
+  disabled?: boolean;
 }
 
 export const PortfolioThresholdAmount = ({
   threshold,
+  disabled,
 }: PortfolioThresholdAmountProps) => {
   const queryClient = useQueryClient();
   const [isSheetOpen, setIsSheetOpen] = useState(false);
@@ -62,6 +64,7 @@ export const PortfolioThresholdAmount = ({
     <>
       <Button
         fit
+        disabled={disabled}
         variant="secondary"
         px="$3"
         py="$2"

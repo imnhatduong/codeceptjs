@@ -19,6 +19,8 @@ import { DEFAULT_CHAIN_LIST, SCREENS } from '@/constants';
 import {
   convertDateOnly,
   groupTransactionByDate,
+  SCREEN_HEIGHT,
+  SCREEN_WIDTH,
   sortByPopularAssetIds,
 } from '@/utils';
 
@@ -196,6 +198,7 @@ export const HistoryScreen = ({ navigation }: HistoryScreenProps) => {
         data={transactionsByDate}
         showsVerticalScrollIndicator={false}
         estimatedItemSize={10}
+        estimatedListSize={{ width: SCREEN_WIDTH, height: SCREEN_HEIGHT }} // https://github.com/Shopify/flash-list/issues/938
         keyExtractor={item => item[0]}
         ItemSeparatorComponent={() => <View h="$6" />}
         contentContainerStyle={{
