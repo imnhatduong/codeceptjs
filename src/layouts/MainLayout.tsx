@@ -21,7 +21,9 @@ export const MainLayout = ({
     <KeyboardAvoidingView
       style={{ flexGrow: 1 }}
       behavior={Platform.select({ ios: 'padding', android: 'height' })}>
-      <KeyboardAwareScrollView contentContainerStyle={{ flexGrow: 1 }}>
+      <KeyboardAwareScrollView
+        style={{ flex: 1 }}
+        contentContainerStyle={{ flexGrow: 1 }}>
         <ScrollView
           bounces={false}
           showsVerticalScrollIndicator={false}
@@ -38,15 +40,12 @@ export const MainLayout = ({
           {children}
         </ScrollView>
       </KeyboardAwareScrollView>
-
       {stickyFooter && (
         <View
-          pos="absolute"
-          bottom={0}
-          left={0}
-          right={0}
+          flexShrink={0}
           px="$6"
-          py="$4"
+          pt="$4"
+          pb={insets.bottom + 24}
           bg="$primary"
           borderTopWidth="$px"
           borderTopColor="$borderPrimary">

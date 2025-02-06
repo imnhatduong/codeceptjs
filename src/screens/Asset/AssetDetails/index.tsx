@@ -1,6 +1,5 @@
 import { useMemo } from 'react';
 import { XStack, YStack, Image, Spinner } from 'tamagui';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SCREENS } from '@/constants';
 import { AssetStackScreenProps } from '@/interfaces';
@@ -24,7 +23,6 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
     navigation,
     route: { params },
   } = props;
-  const insets = useSafeAreaInsets();
 
   const { data: assetDetail, isLoading } = useTokenDetails(params.apiSymbol);
 
@@ -96,10 +94,7 @@ export const AssetDetailsScreen = (props: AssetDetailsScreenProps) => {
           onPressSwap={handleNavigateSwap}
           onPressWithdraw={handleNavigateWithdraw}
         />
-      }
-      contentContainerStyle={{
-        paddingBottom: 104 + insets.bottom,
-      }}>
+      }>
       <XStack alignItems="center" gap="$1" pb="$1.5">
         <Image
           src={assetDetail?.image.small}
