@@ -110,7 +110,14 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
   };
 
   return (
-    <YStack flex={1} w="$full" px="$6" gap="$4" pt="$6" pb={insets.bottom}>
+    <YStack
+      flex={1}
+      bg="$primary"
+      w="$full"
+      px="$6"
+      gap="$4"
+      pt="$6"
+      pb={insets.bottom}>
       <InputField
         size="small"
         placeholder="Search tokens..."

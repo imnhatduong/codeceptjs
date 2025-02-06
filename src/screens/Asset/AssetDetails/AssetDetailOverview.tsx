@@ -1,16 +1,15 @@
 import { useMemo } from 'react';
-import { XStack, YStack } from 'tamagui';
+import { Spinner, XStack, YStack } from 'tamagui';
 
 import { Link, PriceChange, Text } from '@/components';
 import { HoldingsIcon, PNLIcon, PercentIcon, PurchaseIcon } from '@/icons';
 
 import {
-  useDetailPortfolio,
+  useAccountPortfolio,
   useGetTransaction,
   useGetWallets,
   useTokenDetails,
 } from '@/apis';
-import { PortfolioAsset } from '@/interfaces';
 import {
   formatAccountWallets,
   formatCurrency,
@@ -34,8 +33,8 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
   const accounts = formatAccountWallets(wallets || []);
   const priceChange24h = (assetDetail?.marketData.priceChange24h ?? 0) / 100;
 
-  const { data: portfolioAssetDetail, isLoading: isLoadingPortfolio } =
-    useDetailPortfolio({
+  const { data: portfolio, isLoading: isLoadingPortfolio } =
+    useAccountPortfolio({
       evmAddress: accounts.evmAddress || '',
       solanaAddress: accounts.solanaAddress || '',
     });
@@ -63,27 +62,14 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
   }, [assetId, transactions]);
 
   const portfolioStats = useMemo(() => {
-    if (!portfolioAssetDetail || !assetDetail) return [];
+    if (!portfolio) return [];
 
-    const portfolioDict = portfolioAssetDetail.reduce(
-      (acc, curr) => {
-        if (acc[curr.id]) {
-          acc[curr.id].usd_amount += curr.usd_amount;
-          acc[curr.id].amount += curr.amount;
-        } else {
-          acc[curr.id] = curr;
-        }
-        return acc;
-      },
-      {} as Record<string, PortfolioAsset>,
-    );
+    const assetInfo = portfolio.find(item => item.id === assetId);
 
-    if (!portfolioDict[assetId]) return [];
+    if (!assetInfo) return [];
 
-    const totalPortfolioUsdAmount = portfolioAssetDetail.reduce(
-      (acc, current) => {
-        return acc + current.usd_amount;
-      },
+    const totalPortfolioUsdAmount = portfolio.reduce(
+      (acc, curr) => acc + curr.usd_amount,
       0,
     );
 
@@ -94,11 +80,11 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
         value: (
           <XStack gap="$1">
             <Text size="small" opacity={0.8}>
-              {formatQuantity(portfolioDict[assetId].amount)}{' '}
-              {assetDetail.symbol.toUpperCase()}
+              {formatQuantity(assetInfo.amount)}{' '}
+              {assetDetail?.symbol.toUpperCase()}
             </Text>
             <Text size="small" opacity={0.5}>
-              ({formatUsdShort(portfolioDict[assetId].usd_amount)})
+              ({formatUsdShort(assetInfo.usd_amount)})
             </Text>
           </XStack>
         ),
@@ -117,28 +103,27 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
         icon: <PercentIcon />,
         value: (
           <Text size="small" opacity={0.8}>
-            {formatPercent(
-              portfolioDict[assetId].usd_amount / totalPortfolioUsdAmount || 0,
-            )}
+            {formatPercent(assetInfo.usd_amount / totalPortfolioUsdAmount || 0)}
           </Text>
         ),
       },
-      ...(portfolioDict[assetId].pnl
+      ...(assetInfo.pnl
         ? [
             {
               label: 'PNL',
               icon: <PNLIcon />,
               value: (
                 <XStack gap="$1">
-                  <Text size="small" variant="success">
-                    {formatUsdShort(portfolioDict[assetId].pnl.totalPnlUsd)}
+                  <Text
+                    size="small"
+                    variant={
+                      assetInfo.pnl.totalPnlPercentage < 0 ? 'error' : 'success'
+                    }>
+                    {assetInfo.pnl.totalPnlPercentage < 0 ? '-' : '+'}
+                    {formatCurrency(assetInfo.pnl.totalPnlUsd)}
                   </Text>
                   <Text size="small" opacity={0.5}>
-                    (
-                    {formatPercent(
-                      portfolioDict[assetId].pnl.totalPnlPercentage,
-                    )}
-                    )
+                    ({formatPercent(assetInfo.pnl.totalPnlPercentage / 100)})
                   </Text>
                 </XStack>
               ),
@@ -146,7 +131,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
           ]
         : []),
     ];
-  }, [assetDetail, assetId, avgPurchasePrice, portfolioAssetDetail]);
+  }, [assetDetail?.symbol, assetId, avgPurchasePrice, portfolio]);
 
   const marketStats = useMemo(
     () => [
@@ -228,7 +213,9 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
     [assetDetail?.links.twitter, assetDetail?.links.website],
   );
 
-  return isLoading ? null : (
+  return isLoading ? (
+    <Spinner />
+  ) : (
     <YStack gap="$6">
       {portfolioStats.length > 0 && (
         <YStack bg="$white70" borderRadius="$5">
