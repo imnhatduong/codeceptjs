@@ -58,6 +58,9 @@ export const SwapItem = ({
   const [query, setQuery] = useState('');
   const [inputValue, setInputValue] = useState<string | number>('');
   const [showUSD, setShowUSD] = useState(false);
+  const [cursorPosition, setCursorPosition] = useState<
+    { start: number; end: number } | undefined
+  >();
 
   const { data: wallets } = useGetWallets();
   const accounts = formatAccountWallets(wallets || []);
@@ -157,6 +160,10 @@ export const SwapItem = ({
     return formatAmountValue(hint, !showUSD);
   }, [inputValue, readOnly, selectedToken, showUSD, quote]);
 
+  const handleBlur = () => {
+    setCursorPosition({ start: 0, end: 0 });
+  };
+
   return (
     <YStack w="$full">
       {isSheetOpen && (
@@ -250,6 +257,9 @@ export const SwapItem = ({
             maxLength={20}
             hintText={hintValue.toString() || ''}
             onChangeText={handleInputValueChange}
+            selection={cursorPosition}
+            onFocus={() => setCursorPosition(undefined)}
+            onBlur={handleBlur}
           />
         </YStack>
         {hasSwapUSD && (

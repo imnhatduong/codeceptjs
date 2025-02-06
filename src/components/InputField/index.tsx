@@ -156,7 +156,11 @@ export const InputField = forwardRef<Input, InputFieldProps>(
               {label && <StyledLabel {...labelProps}>{label}</StyledLabel>}
 
               <XStack ai="center">
-                {prefix && <Text weight="bold">{prefix}</Text>}
+                {prefix && (
+                  <Text weight="bold" height={frameProps?.height}>
+                    {prefix}
+                  </Text>
+                )}
                 <StyledInput {...props} ref={combineRef} size={size} />
               </XStack>
 

@@ -293,6 +293,7 @@ export const WithdrawDestination = ({
                   value={value}
                   errorMessage={error?.message}
                   onChangeText={onChange}
+                  numberOfLines={1}
                 />
               )}
               rules={{

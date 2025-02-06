@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { XStack, YStack, Image, debounce } from 'tamagui';
+import { useCallback, useMemo, useState } from 'react';
+import { XStack, YStack, Image, debounce, View } from 'tamagui';
 import { Control, FieldValues, Path, useController } from 'react-hook-form';
 import { PortfolioAsset } from '@defi-app/sdk/index';
 
@@ -44,6 +44,9 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
   const selectedOption = options?.find(token => token.id === selectedToken);
   const [showUSD, setShowUSD] = useState(false);
   const [inputValue, setInputValue] = useState<string>('');
+  const [cursorPosition, setCursorPosition] = useState<
+    { start: number; end: number } | undefined
+  >();
 
   const {
     field: { onChange, onBlur },
@@ -73,15 +76,18 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
     [onAmountChange],
   );
 
-  const handleAmountChange = (value: string) => {
-    const tokenAmount = showUSD
-      ? Number(value) / (usdPrice ?? 0)
-      : Number(value);
+  const handleAmountChange = useCallback(
+    (value: string) => {
+      const tokenAmount = showUSD
+        ? Number(value) / (usdPrice ?? 0)
+        : Number(value);
 
-    setInputValue(value);
-    onChange(tokenAmount.toString());
-    debouncedChangeInput?.(tokenAmount.toString());
-  };
+      setInputValue(value);
+      onChange(tokenAmount.toString());
+      debouncedChangeInput?.(tokenAmount.toString());
+    },
+    [debouncedChangeInput, onChange, showUSD, usdPrice],
+  );
 
   const handleOpenSelectToken = () => {
     setIsSheetOpen(true);
@@ -121,8 +127,17 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
     );
   };
 
-  const handlePressBalance = () => {
-    handleAmountChange(formatQuantity(selectedOption?.amount));
+  const handlePressBalance = useCallback(() => {
+    const convertedInputValue = showUSD
+      ? Number(selectedOption?.amount ?? 0) * (usdPrice ?? 0)
+      : Number(selectedOption?.amount ?? 0);
+
+    handleAmountChange(convertedInputValue.toString());
+  }, [handleAmountChange, selectedOption?.amount, showUSD, usdPrice]);
+
+  const handleBlur = () => {
+    setCursorPosition({ start: 0, end: 0 });
+    onBlur();
   };
 
   return (
@@ -143,21 +158,20 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
         width="$full"
         justifyContent="space-between"
         mt="$0.5"
-        pb="$2"
         borderRadius="$3"
         borderWidth="$px"
         borderColor={error?.message ? '$red10' : '$borderPrimary'}
         bg={error?.message ? '$red30' : '$green50'}>
-        <YStack py="$2" flex={1}>
+        <YStack py="$4" gap="$px" flex={1}>
           <InputField
             size="large"
             fontFamily="$heading"
             frameProps={{
               bg: 'transparent',
               bw: 0,
-              h: '$8',
               w: '$full',
-              mb: '$2',
+              paddingVertical: 0,
+              height: '$6',
             }}
             numberOfLines={1}
             keyboardType="decimal-pad"
@@ -168,10 +182,12 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
             })}
             value={inputValue}
             onChangeText={handleAmountChange}
-            onBlur={onBlur}
+            selection={cursorPosition}
+            onBlur={handleBlur}
+            onFocus={() => setCursorPosition(undefined)}
           />
-          <XStack opacity={0.8} alignItems="center" ml="$4" minHeight="$6">
-            {hintValue && (
+          <XStack opacity={0.8} alignItems="center" ml="$4">
+            {hintValue ? (
               <>
                 <Text size="small" weight="medium" variant="default">
                   {hintValue}
@@ -181,13 +197,16 @@ export const WithDrawAmount = <T extends FieldValues, K extends Path<T>>({
                     variant="ghost"
                     fit
                     disabled={!selectedToken}
-                    onPress={handleToggleUSD}>
+                    onPress={handleToggleUSD}
+                    minHeight={0}>
                     <XStack alignItems="center" px="$2">
                       <ArrowUpDown size={14} />
                     </XStack>
                   </Button>
                 </XStack>
               </>
+            ) : (
+              <View h="$5" />
             )}
           </XStack>
         </YStack>
