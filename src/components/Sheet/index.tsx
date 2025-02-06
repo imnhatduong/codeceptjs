@@ -45,12 +45,15 @@ export const Sheet = ({
     Keyboard.dismiss();
   }, [isOpen]);
 
+  if (!isOpen) {
+    return null;
+  }
+
   return (
     <SheetBase
       modal
       moveOnKeyboardChange
-      unmountChildrenWhenHidden
-      open={isOpen}
+      open
       dismissOnSnapToBottom
       animation="quicker"
       snapPoints={[80]}
