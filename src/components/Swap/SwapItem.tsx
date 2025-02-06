@@ -263,11 +263,16 @@ export const SwapItem = ({
               fit
               borderRadius="$8"
               disabled={!selectedToken}
-              onPress={handleToggleUSD}>
-              <XStack alignItems="center" gap="$1" px="$4">
-                <ArrowLeftRight size={14} />
-                <Text weight="medium">USD</Text>
-              </XStack>
+              onPress={handleToggleUSD}
+              startIcon={<ArrowLeftRight size={14} />}
+              px="$4"
+              gap="$1"
+              textStyle={{
+                weight: 'medium',
+                textTransform: 'uppercase',
+                adjustsFontSizeToFit: true,
+              }}>
+              {showUSD || !selectedToken ? 'USD' : selectedToken?.symbol}
             </Button>
           </XStack>
         )}
