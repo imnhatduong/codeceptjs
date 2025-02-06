@@ -63,7 +63,7 @@ export const OnboardingHeader = (props: NativeStackHeaderProps) => {
         marginBottom="$4.5">
         <Stack minWidth="$4">
           {!disableBackButton && (
-            <Stack onPress={navigation.goBack}>
+            <Stack onPress={navigation.goBack} testID="back-button">
               <ArrowLeft size={24} />
             </Stack>
           )}
@@ -76,14 +76,15 @@ export const OnboardingHeader = (props: NativeStackHeaderProps) => {
               variant="ghost"
               h="$6"
               fit={true}
-              textStyle={{ color: '$white20', fontSize: '$3.5' }}>
+              textStyle={{ color: '$white20', fontSize: '$3.5' }}
+              testID="skip-button">
               Skip
             </Button>
           )}
         </YStack>
       </XStack>
 
-      <Stack height="$2" bg="$black20" borderRadius="$0">
+      <Stack height="$2" bg="$black20" borderRadius="$0" testID="progress-bar">
         <LinearGradient
           width={`${progress}%`}
           height="$2"

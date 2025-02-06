@@ -60,7 +60,7 @@ export const BlurredContent = ({
   const blurConfig = getBlurConfig(intensity);
 
   return (
-    <BlurContainer {...stackProps}>
+    <BlurContainer {...stackProps} testID="BlurContainer">
       {isIOS ? (
         <BlurView
           style={[

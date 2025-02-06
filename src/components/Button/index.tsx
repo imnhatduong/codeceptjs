@@ -300,7 +300,7 @@ export const Button = forwardRef<typeof ButtonBase, ButtonProps>(
         {...props}>
         {isLoading ? (
           <ButtonBase.Icon loading>
-            <Spinner size="small" />
+            <Spinner size="small" testID="spinner" />
           </ButtonBase.Icon>
         ) : (
           <>

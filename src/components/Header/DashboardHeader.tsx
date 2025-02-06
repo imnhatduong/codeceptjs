@@ -56,7 +56,7 @@ export const DashboardHeader = (
         marginBottom="$4.5">
         <Stack minWidth="$4">
           {hasBack && (
-            <Stack onPress={handleGoBack}>
+            <Stack onPress={handleGoBack} testID="back-button">
               <ArrowLeft size={24} />
             </Stack>
           )}
@@ -66,7 +66,7 @@ export const DashboardHeader = (
         </Text>
         <Stack minWidth="$4">
           {hasCloseIcon && (
-            <Stack onPress={handleClose}>
+            <Stack onPress={handleClose} testID="close-button">
               <X size={24} />
             </Stack>
           )}

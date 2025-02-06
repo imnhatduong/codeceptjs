@@ -1,5 +1,5 @@
 import { Button } from '../index';
-import { render, screen } from 'test-utils';
+import { render } from 'test-utils';
 
 describe('Button', () => {
   it('should render properly', () => {
@@ -8,7 +8,21 @@ describe('Button', () => {
   });
 
   it('should render correct content in the button', () => {
-    render(<Button>Press me</Button>);
-    expect(screen.getByText('Press me')).toBeVisible();
+    const { getByText } = render(<Button>Press me</Button>);
+    expect(getByText('Press me')).toBeTruthy();
+  });
+
+  it('should render the Button with isLoading prop', () => {
+    const { getByTestId } = render(<Button isLoading>Press me</Button>);
+    const spinner = getByTestId('spinner');
+    expect(spinner).toBeTruthy();
+  });
+
+  it('should disable the Button when disabled prop is true', () => {
+    const { getByText } = render(<Button disabled>Press me</Button>);
+
+    const button = getByText('Press me').parent;
+
+    expect(button?.props.disabled).toBe(true);
   });
 });

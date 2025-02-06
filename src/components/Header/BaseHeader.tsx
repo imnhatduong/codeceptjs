@@ -14,14 +14,17 @@ export const BaseHeader = (props: NativeStackHeaderProps) => {
   const { navigation } = props;
 
   return (
-    <YStack pt={insets.top + STATUS_BAR_SPACE} bg="$primary">
+    <YStack
+      pt={insets.top + STATUS_BAR_SPACE}
+      bg="$primary"
+      testID="base-header">
       <XStack
         justifyContent="space-between"
         alignItems="center"
         paddingHorizontal="$6"
         marginBottom="$4.5">
         <Stack minWidth="$4">
-          <Stack onPress={navigation.goBack}>
+          <Stack onPress={navigation.goBack} testID="back-button">
             <ArrowLeft size={24} />
           </Stack>
         </Stack>

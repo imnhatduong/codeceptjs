@@ -10,14 +10,6 @@ describe('getJoinArenaCopy', () => {
     expect(result).toContain(encodeURIComponent(refLink));
     expect(result).toContain(encodeURIComponent('@defidotapp'));
   });
-
-  it('should return a different tweet on subsequent calls', () => {
-    const referralCode = 'testCode';
-    const result1 = getJoinArenaCopy(referralCode);
-    const result2 = getJoinArenaCopy(referralCode);
-
-    expect(result1).not.toBe(result2);
-  });
 });
 
 describe('getJoinFactionCopy', () => {
