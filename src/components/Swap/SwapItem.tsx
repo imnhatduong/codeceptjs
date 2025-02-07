@@ -284,7 +284,7 @@ export const SwapItem = ({
                 textTransform: 'uppercase',
                 adjustsFontSizeToFit: true,
               }}>
-              {showUSD || !selectedToken ? 'USD' : selectedToken?.symbol}
+              {showUSD || !selectedToken ? selectedToken?.symbol : 'USD'}
             </Button>
           </XStack>
         )}
