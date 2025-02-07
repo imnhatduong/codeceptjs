@@ -64,6 +64,7 @@ export const Sheet = ({
       onOpenChange={onOpenChange}
       {...props}>
       <SheetBase.Overlay
+        testID="sheet-overlay"
         animation="tooltip"
         enterStyle={{ opacity: 0 }}
         exitStyle={{ opacity: 0 }}

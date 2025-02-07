@@ -159,6 +159,7 @@ export const TransactionSetting = ({ isOpen = false, onOpenChange }: Props) => {
                   </XStack>
                   <XStack w={90}>
                     <InputField
+                      testID="slippage-input"
                       defaultValue={inputValue}
                       disabled={isLoadingUpdateSlippage}
                       size="small"

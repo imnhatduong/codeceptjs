@@ -101,6 +101,7 @@ export const TokenSelection = ({
 
     return (
       <XStack
+        testID="token-item"
         py="$4"
         alignItems="center"
         justifyContent="space-between"
@@ -146,7 +147,9 @@ export const TokenSelection = ({
         value={value}
         leftElement={<Search />}
         rightElement={
-          onClearSearch && <X size={24} onPress={handleClearSearch} />
+          onClearSearch && (
+            <X testID="clear-search" size={24} onPress={handleClearSearch} />
+          )
         }
         onChangeText={handleChangeValue}
       />
