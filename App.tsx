@@ -28,6 +28,7 @@ import { useBiometric, useInitialize } from '@/hooks';
 
 // Constants
 import { ENV } from '@/constants';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 SplashScreen.preventAutoHideAsync();
 
@@ -74,21 +75,23 @@ const App = () => {
         translucent={true}
       />
       <KeyboardProvider navigationBarTranslucent>
-        <TamaguiProvider config={config}>
-          <QueryClientProvider client={queryClient}>
-            <GestureHandlerRootView>
-              <Navigation onReady={SplashScreen.hideAsync} />
-            </GestureHandlerRootView>
-          </QueryClientProvider>
+        <SafeAreaProvider>
+          <TamaguiProvider config={config}>
+            <QueryClientProvider client={queryClient}>
+              <GestureHandlerRootView>
+                <Navigation onReady={SplashScreen.hideAsync} />
+              </GestureHandlerRootView>
+            </QueryClientProvider>
 
-          <DialogBase
-            open={hasAuthError}
-            title="Authentication failed."
-            message="Please log in with your email or social account."
-            buttonLabel="OK"
-            onPress={logout}
-          />
-        </TamaguiProvider>
+            <DialogBase
+              open={hasAuthError}
+              title="Authentication failed."
+              message="Please log in with your email or social account."
+              buttonLabel="OK"
+              onPress={logout}
+            />
+          </TamaguiProvider>
+        </SafeAreaProvider>
       </KeyboardProvider>
     </>
   );
