@@ -81,8 +81,8 @@ describe('chains.ts', () => {
       expect(getChainName(1)).toBe('Ethereum');
     });
 
-    it('should return "Unknown Chain" for invalid chain ID', () => {
-      expect(getChainName(3)).toBe('Unknown Chain');
+    it('should return undefined for invalid chain ID', () => {
+      expect(getChainName(3)).toBeUndefined();
     });
   });
 

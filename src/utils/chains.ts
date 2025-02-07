@@ -37,14 +37,9 @@ export function getChainName(chainId: number | string | null) {
     return 'Solana';
   }
 
-  const chain = getChainById(getChainId(chainId))();
+  const chain = getChainById(getChainId(chainId));
 
-  if (!chain) {
-    console.warn(`Chain with id ${chainId} not found`);
-    return 'Unknown Chain';
-  }
-
-  return chain?.name;
+  return chain()?.name;
 }
 
 export const getIconByChainId = (
