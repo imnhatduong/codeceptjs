@@ -17,7 +17,7 @@
     "prebuild": "expo prebuild"
   },
   "dependencies": {
-    "@defi-app/sdk": "^1.0.0-alpha.175",
+    "@defi-app/sdk": "^1.0.0-alpha.178",
     "@dynamic-labs/client": "^4.5.0",
     "@dynamic-labs/ethereum": "^4.5.0",
     "@dynamic-labs/react-hooks": "^4.5.0",

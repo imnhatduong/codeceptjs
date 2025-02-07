@@ -21,7 +21,12 @@ export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
   const truncatedCode = truncateCode(secret);
 
   return (
-    <YStack flex={1} flexBasis={0} justifyContent="space-between" px="$6">
+    <YStack
+      flex={1}
+      flexBasis={0}
+      justifyContent="space-between"
+      px="$6"
+      testID="setup-authenticator">
       <YStack gap="$2">
         <Text size="extraLarge" weight="bold">
           Set up authenticator
@@ -40,7 +45,7 @@ export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
           borderColor="$green70"
           bg="$green80"
           mt="$4">
-          <QRCode size={200} value={uri} />
+          <QRCode testID="qr-code" size={200} value={uri} />
           <XStack
             justifyContent="space-between"
             alignItems="center"
@@ -58,7 +63,9 @@ export const SetupAuthenticator = ({ secret, uri, onPressContinue }: Props) => {
         </YStack>
       </YStack>
       <YStack>
-        <Button onPress={onPressContinue}>Continue</Button>
+        <Button testID="continue-button" onPress={onPressContinue}>
+          Continue
+        </Button>
       </YStack>
     </YStack>
   );

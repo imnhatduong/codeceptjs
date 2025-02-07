@@ -1159,10 +1159,10 @@
     ieee754 "^1.2.1"
     react-native-quick-base64 "^2.0.5"
 
-"@defi-app/sdk@^1.0.0-alpha.175":
-  version "1.0.0-alpha.175"
-  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.175/6a6ae1257ff9a81ed7f6597cedd21bf84c4e0fe4#6a6ae1257ff9a81ed7f6597cedd21bf84c4e0fe4"
-  integrity sha512-+o3kj+frJWpNP+sbPuUem0Z0i2HZhc1YGfO/lwxJrC4Rk/AYJCECWsR28Lu6HjCQ/1cFCm6y+mXr059wPujoew==
+"@defi-app/sdk@^1.0.0-alpha.178":
+  version "1.0.0-alpha.178"
+  resolved "https://npm.pkg.github.com/download/@defi-app/sdk/1.0.0-alpha.178/ae2776c737cf6766f12bb838ed109dd238600896#ae2776c737cf6766f12bb838ed109dd238600896"
+  integrity sha512-sdXL8U4703nYmulEbtcr8JoyYSohapfJbg9C6SRX12MoACe7ADca15BSSydTa30hFQL4QU3K7XyBj0wodREFtg==
   dependencies:
     "@amplitude/analytics-browser" "^2.11.9"
     "@lifi/sdk" "^3.5.2"

@@ -61,6 +61,7 @@ export const SecurityItem = ({
         w={47}
         h="$7"
         thumbProps={{ size: '$9' }}
+        testID="security-switch"
         onChange={onChange}
       />
     </YStack>

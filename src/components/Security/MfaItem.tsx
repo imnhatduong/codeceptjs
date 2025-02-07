@@ -23,7 +23,7 @@ export const MfaItem = ({ id, order, onDelete }: Props) => {
       justifyContent="space-between">
       <Text size="small">Authenticator app {order}</Text>
 
-      <TouchableOpacity onPress={handlePress}>
+      <TouchableOpacity testID="delete-mfa" onPress={handlePress}>
         <Trash color="$white55" size={16} />
       </TouchableOpacity>
     </XStack>
