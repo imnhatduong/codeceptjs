@@ -17,7 +17,8 @@ export const CountDownCircle = ({ maximum, size = 14, remaining }: Props) => {
       width={metric}
       height={metric}
       viewBox={`0 0 ${metric} ${metric}`}
-      fill="none">
+      fill="none"
+      testID="countdown-circle">
       <Circle
         cx={size / 2 + margin}
         cy={size / 2 + margin}

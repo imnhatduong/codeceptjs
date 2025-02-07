@@ -21,7 +21,8 @@ export const RouteButton = ({ timeLeft, quote, onPress }: Props) => (
     borderWidth={1}
     borderColor="$green35"
     onPress={onPress}
-    px="$4">
+    px="$4"
+    testID="route-button">
     <XStack
       w="$full"
       alignItems="center"
