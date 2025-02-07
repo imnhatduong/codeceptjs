@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { YStack, Image } from 'tamagui';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
 import { BackHandler } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
@@ -32,7 +31,6 @@ type DegenArenaReferralCodeScreenProps = DegenArenaOnboardingStackScreenProps<
 export const DegenArenaReferralCodeScreen = ({
   navigation,
 }: DegenArenaReferralCodeScreenProps) => {
-  const insets = useSafeAreaInsets();
   const setIsOnboardingDegenArena = useAuthStore(
     state => state.setIsOnboardingDegenArena,
   );
@@ -75,7 +73,7 @@ export const DegenArenaReferralCodeScreen = ({
       <DegenArenaLayout>
         <YStack
           pt="$4"
-          pb={insets.bottom + 24}
+          pb="$6"
           px="$6"
           w="$full"
           flex={1}

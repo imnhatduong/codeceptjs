@@ -22,7 +22,7 @@ export const DegenArenaLayout = ({
       contentContainerStyle={{
         height: SCREEN_HEIGHT - 300,
         pt: '$0',
-        pb: '$0',
+        pb: insets.bottom - 1, // There was a pixel gap
         pos: 'relative',
       }}
       {...props}>

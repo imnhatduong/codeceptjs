@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { YStack } from 'tamagui';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ArenaUsernameInvalidReason } from '@defi-app/sdk';
 
 // Constants
@@ -27,7 +26,6 @@ type DegenArenaCreateUserScreenProps = DegenArenaOnboardingStackScreenProps<
 export const DegenArenaCreateUserScreen = ({
   navigation,
 }: DegenArenaCreateUserScreenProps) => {
-  const insets = useSafeAreaInsets();
   const [username, setUsername] = useState<string>('');
   const [error, setError] = useState('');
 
@@ -72,7 +70,7 @@ export const DegenArenaCreateUserScreen = ({
       <DegenArenaLayout>
         <YStack
           pt="$4"
-          pb={insets.bottom + 24}
+          pb="$6"
           px="$6"
           w="$full"
           flex={1}

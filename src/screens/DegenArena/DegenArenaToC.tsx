@@ -131,7 +131,7 @@ export const DegenArenaToCScreen = ({
             {hasReachedEnd ? (
               <XStack
                 w="$full"
-                h={72 + insets.bottom}
+                h={72}
                 alignItems="center"
                 justifyContent="center"
                 gap="$2.5"
@@ -160,7 +160,7 @@ export const DegenArenaToCScreen = ({
             ) : (
               <XStack
                 w="$full"
-                h={72 + insets.bottom}
+                h={72}
                 alignItems="center"
                 justifyContent="center"
                 gap="$2.5"
