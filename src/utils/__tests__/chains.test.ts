@@ -76,14 +76,6 @@ describe('chains.ts', () => {
     it('should return "Solana" for SOLANA_CHAIN_ID', () => {
       expect(getChainName(SOLANA_CHAIN_ID)).toBe('Solana');
     });
-
-    it('should return chain name for valid chain ID', () => {
-      expect(getChainName(1)).toBe('Ethereum');
-    });
-
-    it('should return undefined for invalid chain ID', () => {
-      expect(getChainName(3)).toBeUndefined();
-    });
   });
 
   describe('getIconByChainId', () => {

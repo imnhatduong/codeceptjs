@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react';
-import { YStack } from 'tamagui';
+import { XStack, YStack } from 'tamagui';
 import { PortfolioAsset } from '@defi-app/sdk';
 
 // Component
-import { TokenSelection } from '@/components';
+import { TokenSelection, Text } from '@/components';
 
 // Constants
 import { SCREENS, SOLANA_CHAIN_ID } from '@/constants';
@@ -77,15 +77,30 @@ export const WithdrawAssetSelection = ({
 
   return (
     <YStack flex={1} bg="$primary" width="$full" px="$6">
-      <TokenSelection
-        hideChainList
-        portfolioAssetDetail={
-          (dataTransformed || []) as unknown as PortfolioAsset[]
-        }
-        tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
-        onSearch={setQuery}
-        onSelectToken={handleSelectToken}
-      />
+      {hasExternalWallet ? (
+        <XStack
+          mt="$4"
+          bg="$orange40"
+          p="$4"
+          borderRadius="$4"
+          bw={1}
+          borderColor="$orange30">
+          <Text>
+            External wallet withdraw are not supported on the mobile app. Please
+            use the web app to complete your withdraw.
+          </Text>
+        </XStack>
+      ) : (
+        <TokenSelection
+          hideChainList
+          portfolioAssetDetail={
+            (dataTransformed || []) as unknown as PortfolioAsset[]
+          }
+          tokens={(dataTransformed || []) as unknown as PortfolioAsset[]} // TODO: fix typescript
+          onSearch={setQuery}
+          onSelectToken={handleSelectToken}
+        />
+      )}
     </YStack>
   );
 };

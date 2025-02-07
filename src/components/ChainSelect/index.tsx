@@ -43,13 +43,14 @@ export const ChainSelect = ({
   return (
     <>
       <Button
+        testID="select-network-button"
         variant="ghost"
         justifyContent="flex-start"
         fit={showTriggerIconOnly}
         borderRadius="$0"
         {...(!showTriggerIconOnly && {
           startIcon: getIconByChainId(selectedChainId),
-          endIcon: <ChevronDown size={20} />,
+          endIcon: <ChevronDown size={20} testID="trigger-icon-button" />,
           borderBottomWidth: '$px',
           borderBottomColor: '$borderPrimary',
           p: '$4.5',
@@ -67,7 +68,7 @@ export const ChainSelect = ({
         label="Select Network"
         snapPoints={[60]}
         onOpenChange={setIsSheetOpen}>
-        <YStack gap="$4">
+        <YStack gap="$4" testID="select-network-sheet">
           {canSelectAll && (
             <XStack
               px="$4"
@@ -92,6 +93,7 @@ export const ChainSelect = ({
           {supportedChains.map(chainId => (
             <XStack
               key={chainId}
+              testID={`chain-${chainId}-option`}
               px="$4"
               py="$3.5"
               gap="$3"
