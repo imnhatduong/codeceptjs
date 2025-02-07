@@ -77,7 +77,7 @@ export const PortfolioThresholdAmount = ({
       <Sheet
         isOpen={isSheetOpen}
         hasHandle
-        snapPoints={[35]}
+        snapPoints={[40]}
         onOpenChange={setIsSheetOpen}>
         <YStack gap="$4" pt="$2">
           <YStack gap="$2">

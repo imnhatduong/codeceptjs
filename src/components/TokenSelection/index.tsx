@@ -104,6 +104,9 @@ export const TokenSelection = ({
         py="$4"
         alignItems="center"
         justifyContent="space-between"
+        pressStyle={{
+          bg: '$green50',
+        }}
         onPress={handlePressTokenItem}
         {...(!!index && {
           borderTopWidth: '$px',
@@ -170,9 +173,9 @@ export const TokenSelection = ({
                 }
                 borderRadius="$2xl"
                 padding="$2"
-                onPress={() => onSelectChain?.(chain)}
                 borderWidth={selectedChain === chain.name ? '$px' : '$0'}
-                borderColor="$borderPrimary">
+                borderColor="$borderPrimary"
+                onPress={() => onSelectChain?.(chain)}>
                 {chain.icon}
               </Button>
             ))}

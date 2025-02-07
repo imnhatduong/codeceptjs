@@ -1,6 +1,10 @@
-import { KeyboardToolbar } from 'react-native-keyboard-controller';
-import { XStack } from 'tamagui';
+import {
+  KeyboardGestureArea,
+  KeyboardToolbar,
+} from 'react-native-keyboard-controller';
+import { Stack, XStack } from 'tamagui';
 import { Text } from '../Text';
+import { TouchableOpacity } from 'react-native-gesture-handler';
 
 const AUTOFILL_PERCENT = [
   { value: 0.25, label: '25%' },
@@ -15,26 +19,23 @@ interface AutoFillAmountProps {
 
 export const AutoFillAmount = ({ onAutoFill }: AutoFillAmountProps) => {
   return (
-    <KeyboardToolbar
-      showArrows={false}
-      content={
-        <XStack w="$full" gap="$4" pr="$4">
-          {AUTOFILL_PERCENT.map(({ label, value }) => (
-            <Text
-              key={value}
-              flex={1}
-              py="$2"
-              bg="$green30"
-              textAlign="center"
-              br="$xl"
-              weight="bold"
-              size="small"
-              onPress={() => onAutoFill(value)}>
-              {label}
-            </Text>
-          ))}
-        </XStack>
-      }
-    />
+    <KeyboardGestureArea>
+      <KeyboardToolbar
+        showArrows={false}
+        content={
+          <XStack w="$full" gap="$4" pr="$4">
+            {AUTOFILL_PERCENT.map(({ label, value }) => (
+              <Stack key={value} flex={1} py="$2" bg="$green30" br="$xl">
+                <TouchableOpacity onPress={() => onAutoFill(value)}>
+                  <Text textAlign="center" weight="bold" size="small">
+                    {label}
+                  </Text>
+                </TouchableOpacity>
+              </Stack>
+            ))}
+          </XStack>
+        }
+      />
+    </KeyboardGestureArea>
   );
 };

@@ -6,6 +6,7 @@ import {
   StackProps,
   XStack,
 } from 'tamagui';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '../Button';
 import { Text } from '../Text';
@@ -37,6 +38,8 @@ export const Sheet = ({
   onSearch,
   ...props
 }: SheetProps) => {
+  const insets = useSafeAreaInsets();
+
   const handleCloseSheet = () => {
     onOpenChange(false);
   };
@@ -77,7 +80,10 @@ export const Sheet = ({
         />
       )}
 
-      <SheetBase.Frame borderTopRightRadius="$8" borderTopLeftRadius="$8">
+      <SheetBase.Frame
+        borderTopRightRadius="$8"
+        borderTopLeftRadius="$8"
+        pb={insets.bottom}>
         <LinearGradient
           flex={1}
           p="$6"

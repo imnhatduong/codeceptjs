@@ -6,6 +6,9 @@ jest.mock('react-native-keyboard-controller', () => ({
   KeyboardToolbar: ({ content }: { content: React.ReactNode }) => (
     <>{content}</>
   ),
+  KeyboardGestureArea: ({ children }: { children: React.ReactNode }) => (
+    <>{children}</>
+  ),
 }));
 
 describe('AutoFillAmount', () => {
