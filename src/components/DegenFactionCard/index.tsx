@@ -64,7 +64,11 @@ export const DegenFactionCard = ({
           ) : (
             <UserIdenticon username={factionName} size={120} />
           )}
-          <Text textAlign="center" size="ultraLarge" weight="bold">
+          <Text
+            testID="degen-faction-name"
+            textAlign="center"
+            size="ultraLarge"
+            weight="bold">
             {factionName}
           </Text>
           <XStack alignItems="center" gap="$2">

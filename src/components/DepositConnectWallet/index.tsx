@@ -25,7 +25,12 @@ export const DepositConnectWallet = ({
         <YStack flex={1} height={1} backgroundColor="$borderPrimary" />
       </XStack>
 
-      <DepositQR addresses={asset.addresses} selectedToken={asset.symbol} />
+      <DepositQR
+        addresses={asset.addresses}
+        selectedToken={asset.symbol}
+        depositAddresses={[]}
+        defaultChainId={null}
+      />
     </YStack>
   );
 };

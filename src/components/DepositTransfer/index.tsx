@@ -40,6 +40,7 @@ export const DepositTransfer = ({
           <Text>Wallet</Text>
 
           <Button
+            testID="unlink-button"
             variant="outline"
             p="$4.5"
             justifyContent="flex-start"
@@ -87,6 +88,7 @@ export const DepositTransfer = ({
             returnKeyType="done"
             rightElement={
               <Button
+                testID="select-token-button"
                 fit
                 variant="outline"
                 bg="$green40"

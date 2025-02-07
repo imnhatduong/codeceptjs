@@ -1,17 +1,18 @@
 import { render, screen } from 'test-utils';
 import { Tabs } from '..';
+import { View } from 'tamagui';
 
 describe('Tabs', () => {
   const mockItems = [
     {
       label: 'First Tab',
       value: 'tab1',
-      content: <div>First Tab Content</div>,
+      content: <View>First Tab Content</View>,
     },
     {
       label: 'Second Tab',
       value: 'tab2',
-      content: <div>Second Tab Content</div>,
+      content: <View>Second Tab Content</View>,
     },
   ];
 

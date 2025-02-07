@@ -26,6 +26,7 @@ export const ConnectWallet = ({ onConnectWallet }: ConnectWalletProps) => {
   return (
     <>
       <Button
+        testID="connect-wallet"
         startIcon={<Wallet size={18} color={colors.black10} />}
         onPress={handleOpenSheet}>
         Deposit from your wallet

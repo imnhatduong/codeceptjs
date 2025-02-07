@@ -40,6 +40,7 @@ export const DateRangePicker = ({
   return (
     <>
       <Button
+        testID="calendar-button"
         fit
         variant="secondary"
         bg={duration === FILTER_TIME.ALL_TIME ? '$white70' : '$white60'}
@@ -59,11 +60,13 @@ export const DateRangePicker = ({
           paddingHorizontal: '$3',
         }}>
         <RadioGroup
+          testID="filter-sheet"
           w="$full"
           value={duration}
           onValueChange={handleDurationChange}>
           {Object.values(TRANSACTION_FILTER_TIME).map(({ label, value }) => (
             <RadioGroup.Item
+              testID="filter-sheet-item"
               key={value}
               label={label}
               value={value}

@@ -20,8 +20,9 @@ export const DegenArrowProgress = ({
   stopColorEnd?: string;
   inActiveColor?: string;
 }) => (
-  <View style={[styles.stepContainer, { width }]}>
+  <View testID="degen-arrow" style={[styles.stepContainer, { width }]}>
     <Svg
+      testID="gold-gradient"
       width={width}
       height={height}
       viewBox={`-1 -1 ${width + 2} ${height + 2}`}>

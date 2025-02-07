@@ -20,6 +20,7 @@ export const DateInput = ({
   return (
     <>
       <Button
+        testID="select-date-button"
         variant="outline"
         px="$4"
         justifyContent="space-between"

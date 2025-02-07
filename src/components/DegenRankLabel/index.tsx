@@ -41,7 +41,7 @@ export const DegenRankLabel = ({
 
     if (change === 0) {
       return (
-        <XStack gap="$1" alignItems="center">
+        <XStack testID="rank-zero" gap="$1" alignItems="center">
           <View h="$2.5" w="$px" bg="$green35" />
           <View w="$2" h="$px" bg="$black30" />
         </XStack>
@@ -74,6 +74,7 @@ export const DegenRankLabel = ({
 
   return (
     <XStack
+      testID="degen-rank"
       alignItems="center"
       gap="$1"
       borderRadius="$2"

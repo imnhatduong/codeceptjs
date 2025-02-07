@@ -75,7 +75,7 @@ export const DepositQR = ({
   }, [selectedChain, supportedChains]);
 
   return (
-    <YStack width="$full" gap="$4">
+    <YStack testID="deposit-qr" width="$full" gap="$4">
       <YStack
         width="$full"
         borderWidth="$px"
