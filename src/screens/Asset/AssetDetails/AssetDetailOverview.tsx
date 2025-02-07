@@ -119,7 +119,7 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
                     variant={
                       assetInfo.pnl.totalPnlPercentage < 0 ? 'error' : 'success'
                     }>
-                    {assetInfo.pnl.totalPnlPercentage < 0 ? '-' : '+'}
+                    {assetInfo.pnl.totalPnlPercentage < 0 ? '' : '+'}
                     {formatCurrency(assetInfo.pnl.totalPnlUsd)}
                   </Text>
                   <Text size="small" opacity={0.5}>
@@ -254,11 +254,16 @@ export const AssetDetailOverview = ({ assetId }: AssetDetailOverviewProps) => {
 
       <YStack bg="$white70" borderRadius="$5" p="$4" gap="$4">
         {socialInfo.map(({ label, value, href }) => (
-          <XStack key={label} justifyContent="space-between">
-            <Text weight="medium" size="small">
+          <XStack key={label} justifyContent="space-between" gap="$1">
+            <Text weight="medium" size="small" flexShrink={0}>
               {label}
             </Text>
-            <Link href={href} size="small" opacity={0.8}>
+            <Link
+              href={href}
+              size="small"
+              textAlign="right"
+              opacity={0.8}
+              flex={1}>
               {value}
             </Link>
           </XStack>
