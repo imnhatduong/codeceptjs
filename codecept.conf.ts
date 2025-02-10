@@ -13,11 +13,20 @@ export const config: CodeceptJS.MainConfig = {
     Playwright: {
       browser: "chromium",
       url: "http://localhost",
-      show: true,
+      waitForNavigation: "domcontentloaded",
+      waitForTimeout: 5000,
     },
   },
   include: {
     I: "./steps_file",
+  },
+  plugins: {
+    retryFailedStep: {
+      enabled: true,
+    },
+    screenshotOnFail: {
+      enabled: true,
+    },
   },
   name: "codeceptjs-training",
 };

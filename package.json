@@ -4,7 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "codeceptjs run --steps",
+    "test:headless": "HEADLESS=true codeceptjs run --steps",
+    "def": "codeceptjs def",
+    "typings": "codeceptjs def",
+     "create": "codeceptjs gt"
   },
   "repository": {
     "type": "git",
