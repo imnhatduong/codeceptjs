@@ -1,5 +1,3 @@
-import { Feature, Scenario, pause } from "@codeceptjs/configure";
-
 Feature("ToDo");
 
 Scenario("create todo item", ({ I }) => {

@@ -13,8 +13,10 @@ export const config: CodeceptJS.MainConfig = {
     Playwright: {
       browser: "chromium",
       url: "http://localhost",
+      show: true,
       waitForNavigation: "domcontentloaded",
       waitForTimeout: 5000,
+      windowSize: "1200x900",
     },
   },
   include: {
