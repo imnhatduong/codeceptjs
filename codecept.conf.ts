@@ -29,6 +29,9 @@ export const config: CodeceptJS.MainConfig = {
     screenshotOnFail: {
       enabled: true,
     },
+    coverage: {
+      enabled: true,
+    },
   },
   name: "codeceptjs-training",
 };
