@@ -7,7 +7,7 @@ setHeadlessWhen(process.env.HEADLESS);
 setCommonPlugins();
 
 export const config: CodeceptJS.MainConfig = {
-  tests: ".tests/**/*_test.ts",
+  tests: "./tests/**/*_test.ts",
   output: "./output",
   helpers: {
     Playwright: {
@@ -17,6 +17,10 @@ export const config: CodeceptJS.MainConfig = {
       waitForNavigation: "domcontentloaded",
       waitForTimeout: 5000,
       windowSize: "1200x900",
+    },
+    JSONResponse: {},
+    REST: {
+      endpoint: "https://jsonplaceholder.typicode.com",
     },
   },
   include: {
@@ -31,6 +35,8 @@ export const config: CodeceptJS.MainConfig = {
     },
     coverage: {
       enabled: true,
+      coverageDir: "output/coverage", // Directory to store coverage reports
+      reporters: ["html", "lcov"], // Report formats
     },
   },
   name: "codeceptjs-training",
