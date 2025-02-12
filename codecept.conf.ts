@@ -1,43 +1,64 @@
-import { setHeadlessWhen, setCommonPlugins } from "@codeceptjs/configure";
-// turn on headless mode when running with HEADLESS=true environment variable
-// export HEADLESS=true && npx codeceptjs run
-setHeadlessWhen(process.env.HEADLESS);
-
-// enable all common plugins https://github.com/codeceptjs/configure#setcommonplugins
-setCommonPlugins();
-
-export const config: CodeceptJS.MainConfig = {
-  tests: "./tests/**/*_test.ts",
-  output: "./output",
+exports.config = {
+  output: './output',
   helpers: {
     Playwright: {
-      browser: "chromium",
-      url: "http://localhost",
+      browser: 'chromium',
+      url: 'http://localhost',
       show: true,
-      waitForNavigation: "domcontentloaded",
+      waitForNavigation: 'domcontentloaded',
       waitForTimeout: 5000,
-      windowSize: "1200x900",
+      windowSize: '1200x900'
     },
     JSONResponse: {},
     REST: {
-      endpoint: "https://jsonplaceholder.typicode.com",
-    },
+      endpoint: 'https://jsonplaceholder.typicode.com'
+    }
   },
   include: {
-    I: "./steps_file",
+    I: './steps_file'
+  },
+  mocha: {},
+  bootstrap: null,
+  timeout: null,
+  teardown: null,
+  hooks: [],
+  gherkin: {
+    features: './features/*.feature',
+    steps: ['./step_definitions/steps.ts']
   },
   plugins: {
-    retryFailedStep: {
-      enabled: true,
-    },
     screenshotOnFail: {
-      enabled: true,
+      enabled: true
+    },
+    retryFailedStep: {
+      enabled: true
     },
     coverage: {
       enabled: true,
-      coverageDir: "output/coverage", // Directory to store coverage reports
-      reporters: ["html", "lcov"], // Report formats
+      coverageDir: 'output/coverage',
+      reporters: ['html', 'lcov']
     },
+    tryTo: {
+      enabled: true
+    },
+    retryTo: {
+      enabled: true
+    },
+    eachElement: {
+      enabled: true
+    },
+    pauseOnFail: {}
   },
-  name: "codeceptjs-training",
-};
+  stepTimeout: 0,
+  stepTimeoutOverride: [{
+      pattern: 'wait.*',
+      timeout: 0
+    },
+    {
+      pattern: 'amOnPage',
+      timeout: 0
+    }
+  ],
+  tests: './tests/**/*_test.ts',
+  name: 'codeceptjs-training'
+}
