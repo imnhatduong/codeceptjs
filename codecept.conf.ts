@@ -15,7 +15,7 @@ exports.config = {
       endpoint: "https://jsonplaceholder.typicode.com",
     },
     TodoHelper: {
-      require: "./todo_helper.ts",
+      require: "./helpers/todo_helper.ts",
     },
   },
   include: {
