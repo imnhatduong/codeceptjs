@@ -1,12 +1,8 @@
 Feature("ToDo");
 
 Scenario("create todo item", ({ I }) => {
-  I.amOnPage("https://todomvc.com/examples/react/dist/");
-  I.dontSeeElement(".todo-count");
-  I.fillField("What needs to be done?", "Write a guide");
-  I.pressKey("Enter");
-  I.see("Write a guide", ".todo-list");
+  I.createTodoItem("Write a guide");
+  const count = I.getTodoCount();
   I.see("1 item left", ".todo-count");
   I.saveScreenshot("todo-list.png");
-  pause();
 });

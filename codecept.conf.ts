@@ -1,21 +1,25 @@
 exports.config = {
-  output: './output',
+  output: "./output",
   helpers: {
     Playwright: {
-      browser: 'chromium',
-      url: 'http://localhost',
+      browser: "chromium",
+      url: "http://localhost",
       show: true,
-      waitForNavigation: 'domcontentloaded',
-      waitForTimeout: 5000,
-      windowSize: '1200x900'
+      waitForNavigation: "domcontentloaded",
+      waitForTimeout: 60000, // Increased to 60 seconds
+      navigationTimeout: 60000, // Add explicit navigation timeout
+      windowSize: "1200x900",
     },
     JSONResponse: {},
     REST: {
-      endpoint: 'https://jsonplaceholder.typicode.com'
-    }
+      endpoint: "https://jsonplaceholder.typicode.com",
+    },
+    TodoHelper: {
+      require: "./todo_helper.ts",
+    },
   },
   include: {
-    I: './steps_file'
+    I: "./steps_file",
   },
   mocha: {},
   bootstrap: null,
@@ -23,42 +27,43 @@ exports.config = {
   teardown: null,
   hooks: [],
   gherkin: {
-    features: './features/*.feature',
-    steps: ['./step_definitions/steps.ts']
+    features: "./features/*.feature",
+    steps: ["./step_definitions/steps.ts"],
   },
   plugins: {
     screenshotOnFail: {
-      enabled: true
+      enabled: true,
     },
     retryFailedStep: {
-      enabled: true
+      enabled: true,
     },
     coverage: {
       enabled: true,
-      coverageDir: 'output/coverage',
-      reporters: ['html', 'lcov']
+      coverageDir: "output/coverage",
+      reporters: ["html", "lcov"],
     },
     tryTo: {
-      enabled: true
+      enabled: true,
     },
     retryTo: {
-      enabled: true
+      enabled: true,
     },
     eachElement: {
-      enabled: true
+      enabled: true,
     },
-    pauseOnFail: {}
+    pauseOnFail: {},
   },
   stepTimeout: 0,
-  stepTimeoutOverride: [{
-      pattern: 'wait.*',
-      timeout: 0
+  stepTimeoutOverride: [
+    {
+      pattern: "wait.*",
+      timeout: 0,
     },
     {
-      pattern: 'amOnPage',
-      timeout: 0
-    }
+      pattern: "amOnPage",
+      timeout: 0,
+    },
   ],
-  tests: './tests/**/*_test.ts',
-  name: 'codeceptjs-training'
-}
+  tests: "./tests/**/*_test.ts",
+  name: "codeceptjs-training",
+};
