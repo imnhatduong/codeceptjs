@@ -1,5 +1,8 @@
 {
   "extends": "expo/tsconfig.base",
+  "ts-node": {
+    "files": true
+  },
   "compilerOptions": {
     "target": "es2018",
     "lib": ["es2018", "DOM"],
@@ -16,5 +19,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["**/*.ts", "**/*.tsx"]
+  "include": ["**/*.ts", "**/*.tsx"],
 }
