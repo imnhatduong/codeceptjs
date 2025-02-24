@@ -1,6 +1,6 @@
 import 'react-native-get-random-values';
 import { useEffect } from 'react';
-import { StatusBar } from 'react-native';
+import { LogBox, StatusBar } from 'react-native';
 import { TamaguiProvider } from 'tamagui';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { DialogBase } from '@/components';
@@ -39,6 +39,7 @@ SplashScreen.setOptions({
 });
 
 if (ENV.ENVIRONMENT === 'dev' || ENV.ENVIRONMENT === 'staging') {
+  LogBox.ignoreAllLogs();
   require('./ReactotronConfig');
 }
 

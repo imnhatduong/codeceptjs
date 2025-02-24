@@ -32,6 +32,7 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
               w={SCREEN_WIDTH}
               objectFit="contain"
               source={require('@/assets/images/welcome-background.png')}
+              testID="welcome-background-image"
             />
           </View>
 
@@ -89,7 +90,8 @@ export const WelcomeScreen = ({ navigation }: WelcomeScreenProps) => {
             onPress={handleEnterApp}
             textStyle={{
               adjustsFontSizeToFit: true,
-            }}>
+            }}
+            testID="enter-defi-app-button">
             Enter Defi App
           </Button>
         </View>
