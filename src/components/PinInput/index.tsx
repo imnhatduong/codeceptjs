@@ -131,6 +131,7 @@ export const PinInput = ({
       <Input
         {...StyleSheet.absoluteFillObject}
         ref={inputRef}
+        testID="otp-input"
         accessibilityLabel="OTP Input"
         autoComplete={Platform.OS === 'android' ? 'sms-otp' : 'one-time-code'}
         autoFocus

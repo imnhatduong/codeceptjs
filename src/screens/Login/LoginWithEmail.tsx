@@ -49,6 +49,7 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
         fieldState: { error },
       }) => (
         <InputField
+          testID="email-input"
           value={value}
           disabled={isPending}
           autoCapitalize="none"
@@ -60,6 +61,7 @@ export const LoginWithEmail = ({ onLoginSuccess }: LoginWithEmail) => {
           errorMessage={apiError || error?.message}
           rightElement={
             <Button
+              testID="login-button"
               disabled={!value}
               fit={true}
               minHeight="auto"

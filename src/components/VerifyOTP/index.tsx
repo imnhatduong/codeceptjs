@@ -26,7 +26,7 @@ export const VerifyOTP = ({
   return (
     <YStack px="$6" gap="$4">
       <YStack gap="$2">
-        <Text size="extraLarge" weight="bold">
+        <Text size="extraLarge" weight="bold" testID="verify-otp-title">
           {title}
         </Text>
 

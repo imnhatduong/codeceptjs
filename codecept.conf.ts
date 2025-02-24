@@ -1,4 +1,5 @@
 import { setHeadlessWhen, setCommonPlugins } from '@codeceptjs/configure';
+require('dotenv').config();
 
 // turn on headless mode when running with HEADLESS=true environment variable
 // export HEADLESS=true && npx codeceptjs run
@@ -13,17 +14,22 @@ export const config: CodeceptJS.MainConfig = {
   helpers: {
     Appium: {
       url: 'http://127.0.0.1:4723',
-      app: '/Users/nhatduong/Library/Developer/Xcode/DerivedData/Defi-gkqjcbetfclextafyzlmubtlugfl/Build/Products/Debug-iphonesimulator/Defi.app',
+      app: process.env.CODECEPTS_APP_PATH,
       platform: 'iOS',
       device: 'iPhone 16 Pro',
       desiredCapabilities: {
         platformName: 'iOS',
         platformVersion: '18.2',
         deviceName: 'iPhone 16 Pro',
-        app: '/Users/nhatduong/Library/Developer/Xcode/DerivedData/Defi-gkqjcbetfclextafyzlmubtlugfl/Build/Products/Debug-iphonesimulator/Defi.app',
+        app: process.env.CODECEPTS_APP_PATH,
         automationName: 'XCUITest',
         waitForQuiescence: false,
       },
+    },
+    MailSlurp: {
+      require: '@codeceptjs/mailslurp-helper',
+      apiKey: process.env.CODECEPTS_MAIL_SLURP_API_KEY,
+      timeout: 60000,
     },
   },
   include: {
