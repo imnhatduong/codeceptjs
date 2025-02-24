@@ -11,7 +11,7 @@ export const LoginFooter = () => {
           {!!index && (
             <View width="$px" height="$4" backgroundColor="$borderPrimary" />
           )}
-          <Link href={href} size="small">
+          <Link testID={`login-footer-item-${label}`} href={href} size="small">
             {label}
           </Link>
         </Fragment>

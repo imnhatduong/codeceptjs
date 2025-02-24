@@ -60,7 +60,7 @@ export const LoginScreen = ({ navigation }: LoginScreenProps) => {
               paddingHorizontal="$10"
               alignItems="center"
               marginBottom="$6">
-              <Text weight="bold" size="extraLarge">
+              <Text weight="bold" size="extraLarge" testID="welcome-title">
                 Welcome!
               </Text>
               <Text textAlign="center" variant="secondary">

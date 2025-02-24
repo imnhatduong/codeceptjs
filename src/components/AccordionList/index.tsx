@@ -14,7 +14,11 @@ interface AccordionListProps {
 }
 
 export const AccordionList = ({ items }: AccordionListProps) => (
-  <Accordion width="$full" type="multiple" paddingVertical="$6">
+  <Accordion
+    testID="faq-accordion"
+    width="$full"
+    type="multiple"
+    paddingVertical="$6">
     {items.map((item, index) => (
       <Accordion.Item
         key={item.title}
