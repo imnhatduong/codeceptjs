@@ -101,7 +101,7 @@ export const TokenSelection = ({
 
     return (
       <XStack
-        testID="token-item"
+        testID={`token-item-${index}`}
         py="$4"
         alignItems="center"
         justifyContent="space-between"
@@ -142,6 +142,7 @@ export const TokenSelection = ({
   return (
     <YStack flex={1} gap="$6">
       <InputField
+        testID="search-tokens-input"
         size="small"
         placeholder="Search tokens..."
         value={value}
@@ -195,6 +196,7 @@ export const TokenSelection = ({
         <Spinner />
       ) : (
         <FlashList
+          testID="token-list"
           data={tokensWithAmountsAndSorted}
           keyExtractor={keyExtractor}
           renderItem={renderItem}

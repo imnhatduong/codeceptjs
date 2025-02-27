@@ -186,7 +186,11 @@ export const SwapItem = ({
           />
         </Sheet>
       )}
-      <TouchableOpacity onPress={handleOpenSelectToken}>
+      <TouchableOpacity
+        testID={
+          readOnly ? 'output-select-token-button' : 'input-select-token-button'
+        }
+        onPress={handleOpenSelectToken}>
         <XStack
           alignItems="center"
           justifyContent="space-between"
@@ -231,6 +235,7 @@ export const SwapItem = ({
         bg="$green50">
         <YStack flex={1}>
           <InputField
+            testID={readOnly ? 'output-amount-input' : 'input-amount-input'}
             size="large"
             disabled={readOnly}
             fontFamily="$heading"

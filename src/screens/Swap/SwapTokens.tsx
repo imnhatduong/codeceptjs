@@ -359,6 +359,7 @@ export const SwapTokensScreen = ({
 
               {swapError && (
                 <XStack
+                  testID="swap-error-message"
                   mt="$4"
                   bg="$orange40"
                   p="$4"
