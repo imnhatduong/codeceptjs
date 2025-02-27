@@ -81,11 +81,11 @@ const renderTabBarIcon =
     </View>
   );
 
-const renderTabBarButton = (props: BottomTabBarButtonProps) => (
-  <View {...(props as ViewProps)} />
-);
+const renderTabBarButton =
+  (name: keyof typeof TabBarIconMaps) => (props: BottomTabBarButtonProps) => (
+    <View {...(props as ViewProps)} testID={`tab-bar-button-${name}`} />
+  );
 
-// TODO: Will correct disable flag and destination screen
 const TAB_BAR_MORE_ACTIONS = [
   {
     label: 'Swap',
@@ -143,7 +143,7 @@ export const BottomTabNavigation = ({
   }) => ({
     tabBarShowLabel: false,
     tabBarIcon: renderTabBarIcon(route.name),
-    tabBarButton: renderTabBarButton,
+    tabBarButton: renderTabBarButton(route.name),
     tabBarActiveTintColor: colors.white10,
     tabBarInactiveTintColor: '#788781',
     tabBarStyle: {

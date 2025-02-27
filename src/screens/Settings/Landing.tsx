@@ -166,6 +166,7 @@ export const SettingsScreen = ({ navigation }: SettingsProps) => {
 
         <YStack mt="auto">
           <Button
+            testID="logout-button"
             onPress={onLogout}
             variant="secondary"
             borderWidth="$px"
