@@ -21,6 +21,7 @@ export const TokenItem = ({
 }: TokenItemProps) => {
   return (
     <XStack
+      testID={`token-item-${symbol}`}
       alignItems="center"
       justifyContent="space-between"
       gap="$3"

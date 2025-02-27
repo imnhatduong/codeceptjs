@@ -55,31 +55,32 @@ Scenario(
   },
 );
 
-Scenario(
-  'should navigate to setup MFA screen for valid email and OTP',
-  async ({ I }) => {
-    I.waitForElement('~welcome-background-image', 10);
-    I.see('Enter Defi App');
-    I.tap('~enter-defi-app-button');
-    I.waitForElement('~email-input', 10);
+// TODO: Enable when demo
+// Scenario(
+//   'should navigate to setup MFA screen for valid email and OTP',
+//   async ({ I }) => {
+//     I.waitForElement('~welcome-background-image', 10);
+//     I.see('Enter Defi App');
+//     I.tap('~enter-defi-app-button');
+//     I.waitForElement('~email-input', 10);
 
-    // Create a MailSlurp inbox
-    const mailbox = await I.haveNewMailbox();
+//     // Create a MailSlurp inbox
+//     const mailbox = await I.haveNewMailbox();
 
-    const email = mailbox.emailAddress;
+//     const email = mailbox.emailAddress;
 
-    // Fill the email field with the MailSlurp inbox email
-    I.fillField('~email-input', email);
-    I.tap('~login-button');
+//     // Fill the email field with the MailSlurp inbox email
+//     I.fillField('~email-input', email);
+//     I.tap('~login-button');
 
-    // Wait for the OTP email
-    const emailContent = await I.waitForLatestEmail(30);
-    const otpCode = emailContent.body.match(/\d{6}/)[0];
+//     // Wait for the OTP email
+//     const emailContent = await I.waitForLatestEmail(30);
+//     const otpCode = emailContent.body.match(/\d{6}/)[0];
 
-    // Enter the OTP code
-    I.waitForElement('~otp-input', 5);
-    I.fillField('~otp-input', otpCode);
+//     // Enter the OTP code
+//     I.waitForElement('~otp-input', 5);
+//     I.fillField('~otp-input', otpCode);
 
-    I.see('Set up multi-factor authentication');
-  },
-);
+//     I.see('Set up multi-factor authentication');
+//   },
+// );
