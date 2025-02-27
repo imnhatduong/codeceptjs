@@ -291,6 +291,7 @@ export const BottomTabNavigation = ({
               index,
             ) => (
               <XStack
+                testID={`more-actions-sheet-item-${label}`}
                 key={label}
                 alignItems="center"
                 justifyContent="space-between"
