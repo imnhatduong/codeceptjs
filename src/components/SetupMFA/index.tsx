@@ -43,7 +43,10 @@ export const SetupMFA = ({
     </YStack>
     <YStack gap="$2">
       {hasRemindButton && (
-        <Button variant="ghost" onPress={onRemindMeLater}>
+        <Button
+          testID="remind-me-later-button"
+          variant="ghost"
+          onPress={onRemindMeLater}>
           Remind me later
         </Button>
       )}

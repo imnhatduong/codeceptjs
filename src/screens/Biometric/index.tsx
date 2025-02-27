@@ -122,7 +122,10 @@ export const SetupBiometricScreen = ({ navigation }: Props) => {
 
         <YStack gap="$2">
           {isOnboarding && (
-            <Button variant="ghost" onPress={handleNavigate}>
+            <Button
+              testID="remind-me-later-button"
+              variant="ghost"
+              onPress={handleNavigate}>
               Remind me later
             </Button>
           )}

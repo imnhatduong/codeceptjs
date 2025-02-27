@@ -75,6 +75,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
       default:
         return (
           <FlashList
+            testID="asset-search-list"
             ref={flashListRef}
             data={filterDataByCategory(tokens, category)}
             keyExtractor={item => item.id}
@@ -119,6 +120,7 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
       pt="$6"
       pb={insets.bottom}>
       <InputField
+        testID="search-input"
         size="small"
         placeholder="Search tokens..."
         leftElement={<Search />}
@@ -138,8 +140,9 @@ export const AssetSearchScreen = ({ navigation }: AssetSearchScreenProps) => {
         showsHorizontalScrollIndicator={false}
         flexGrow={0}
         contentContainerStyle={{ gap: '$2' }}>
-        {ASSET_CATEGORIES.map(({ label, value }) => (
+        {ASSET_CATEGORIES.map(({ label, value }, index) => (
           <Button
+            testID={`category-${index}-button`}
             key={label}
             fit
             minHeight="auto"

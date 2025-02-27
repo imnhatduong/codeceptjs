@@ -19,6 +19,7 @@ export const PortfolioHeader = ({ navigation }: BottomTabHeaderProps) => {
       px="$6"
       pb="$4.5">
       <XStack
+        testID="search-button"
         onPress={() => {
           navigation.navigate(SCREENS.ASSET_STACK, {
             screen: SCREENS.ASSET_SEARCH,
